@@ -1,0 +1,55 @@
+# Visualizer
+
+Web pages for browsing all of the data in this repository. Nothing is loaded from the internet (no external
+fonts, trackers or CDNs): the pages read the data in `visualizer/data/`, which is generated from the CSV files in
+`../data/`, draw their charts with a bundled copy of [Highcharts](https://www.highcharts.com)
+(`assets/highcharts/`, used under the Highcharts non-commercial license), and set their text in Source Serif 4
+(`assets/fonts/`, SIL Open Font License, see `assets/fonts/OFL.txt`).
+
+## How to open it
+
+From the repository folder, run
+
+```
+python3 visualizer/serve.py
+```
+
+It needs only Python 3 (nothing to install). It starts a small web server on your own computer (127.0.0.1; nothing is
+sent anywhere) and opens the start page in your browser. Stop it with Ctrl+C.
+
+The same pages are on the website view of the anonymized repository:
+`https://anonymous.4open.science/w/<repository id>/visualizer/`.
+
+Opening the `.html` files directly from the disk is not supported; the pages then show the command above.
+
+## Pages
+
+| Page | What it shows |
+|---|---|
+| `index.html` (Table of Contents) | the sections of the site and their subsections |
+| `culling.html` (culling-table) | all 10,894 culled papers with every vote, the revote, the exclusionary criterion and the decision; search, filters, sorting; one page per record (`culling-record.html?id=C123`) with the abstract and how the case was decided |
+| `coding.html` (coding-table) | the deep-coded papers, searchable by any coder's code, the consensus code and the theme; with "coders disagreed", every disagreement with both answers and its outcome; one page per paper (`paper.html?id=C308`) with its disagreements and outcomes, both coders' codes, the consensus, how it was resolved and the themes |
+| `themes.html` (Themes) | the questions of Table 2 (click a question to open its chart of themes or answers, the papers in each, its codes-to-themes flow and every paper's codes; the not-coded conclusion quote and "Partially relevant" are left out here), the Question Set as a tree, and "Codes to themes": the flows of the 9 questions with themes (click a code or a theme to list its papers; the same flows as SVG files in `figures/themes/`); each question also has its own page (`question.html?q=...`) |
+| `irr.html` (IRR (pre-resolution)) | the two coders' answers compared before disagreements were resolved |
+| `codes.html` (codes) | the 84 final papers by the 21 coded questions (themes, or consensus codes), then the same papers as a summary table written in LaTeX, grouped by type of study and shown as rendered (download the `.tex`) |
+| `coders.html` (coders stats) | votes and papers per coder and per coder pair, and how ties were broken |
+| `expansion.html` (2023-24 expansion) | the culling of the 2023-2024 pull and the fully deep-coded papers; one page per paper (`expansion-paper.html?id=E5`) |
+| `downloads.html` (Downloads) | the data files, with what each contains |
+| `list.html?g=...` | the papers behind one number of Figure 1 or another group (e.g., `list.html?g=cal80`) |
+| `search.html?q=...` | search across papers, questions, themes and codes |
+
+The data tables have a "Download this table (CSV)" button for the rows they show, and a link to the full data file.
+Each page's address holds everything that is shown (filters, sorting, page of results, the questions opened on the
+Themes page), so a view can be bookmarked or shared, and the browser's Back button returns to it. The "Smaller" and
+"Bigger" buttons at the top of every page make all text smaller or larger; the choice is kept in your browser only. A box that
+scrolls inside shows "Scroll for more"; an "i" button explains the number next to it.
+
+## Files
+
+| | |
+|---|---|
+| `index.html` and the other `.html` files | the pages |
+| `assets/` | the script and the stylesheet shared by all pages (`site.js`, `site.css`, `prefs.js` for the text size), Highcharts, and the text face (`fonts/`) |
+| `data/` | the data the pages read, generated from the CSV files in `../data/` |
+| `figures/` | Figure 1 of the paper, the pipeline figure, the summary table (`sok_table.tex` and its rendering `sok_table.svg`), and one codes-to-themes figure for each of the 9 questions with themes (`themes/`) |
+| `serve.py` | the local web server (see above) |

@@ -1,0 +1,22 @@
+section,question,question_key,consensus = one coder's answer,consensus = both coders' answers combined,consensus = revised answer,agreed; consensus edited
+General,Conference,conference_list,7,0,0,0
+General,Year,years_list,1,0,0,0
+General,Legal Expertise,legal_expertise_noted_options,4,0,0,0
+General,Primary law being studied,main_regulations_list,18,0,2,0
+General,Evidence of non-compliance,evidence_of_noncompliance_options,2,0,0,0
+General,Multi-law paper,multiRegulation_paper,12,0,0,1
+General,Partially relevant,multiMethods_paperFlag,25,0,0,1
+Technical,Technical type of study,technical_type_of_study,46,2,11,1
+Technical,Resource used to find companies to audit,technical_target_resource_generation,37,2,14,0
+Technical,Tools used to assess compliance,technical_tools_used,49,4,9,0
+Technical,Technical limitations noted,technical_limitations_noted,20,0,0,0
+Technical,Technical limitations were,technical_limitations_were,37,9,13,0
+Legal,Pincite used,legal_pincites,15,0,42,0
+Legal,Resources used to define law,legal_definition_of_law,45,1,6,0
+Legal,Method for law-to-technical translation,legal_application_of_definition_of_law_method,47,3,9,0
+Legal,Were legal limitations noted,legal_limitations_noted,26,0,0,2
+Legal,Legal limitations were,legal_limitations_were,28,5,4,0
+Ethics,Did this paper discuss ethics,discuss_ethics,10,0,0,0
+Ethics,Methods used to address ethics,ethics_methods_were,19,2,9,0
+Ethics,Ethical limitations noted,ethical_limitations_noted,18,0,0,0
+Ethics,Ethical limitations were,ethical_limitations_were,14,0,1,0

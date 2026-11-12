@@ -1,0 +1,10 @@
+code,criterion,include
+1a,"Paper developed a tool that relates to compliance, but authors did not test the tool in a measurement study",No
+1b,"Paper developed a tool that relates to compliance, and tested it at least minimally on a real-world entity",Yes
+2,Participants’ opinions on compliance is not a judgment of compliance without explicit legal reference,No
+3,"Participants’ opinions, even those tasked with ensuring compliance, is not a judgment of compliance",No
+4,"Technically defined part of a statute, but did not make a judgment on real-world compliance",No
+5,Exploratory look on laws in the compliance setting without explicit analysis of compliance,No
+6a,Assessing compliance to a privacy policy without explicit reference to legal significance of privacy policy,No
+6b,"Assessing compliance to a privacy policy, but with explicit reference to the legal significance of the policy",Yes
+7,"Catch-all: Preference given to inclusion, paper is close to relevant and should be determined in full paper review",Yes

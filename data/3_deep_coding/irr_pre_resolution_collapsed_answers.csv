@@ -1,0 +1,337 @@
+question_key,question,treated_as,answer_as_entered,times_entered,rule
+conference_list,Conference,acm transaction of management information systems,acm transaction of management information systems,3,
+conference_list,Conference,acm transaction of management information systems,ACM Transaction of Management Information Systems,1,case
+conference_list,Conference,acsac,ACSAC,1,case
+conference_list,Conference,acsac,acsac,1,
+conference_list,Conference,black hat,Black Hat,1,case
+conference_list,Conference,black hat,black hat,1,
+conference_list,Conference,clsr,CLSR,1,case
+conference_list,Conference,clsr,clsr,1,
+conference_list,Conference,conpro,ConPro,1,case
+conference_list,Conference,conpro,conpro,1,
+conference_list,Conference,esec/fse,ESEC/FSE,1,case
+conference_list,Conference,esec/fse,esec/fse,1,
+conference_list,Conference,esorics,esorics,2,
+conference_list,Conference,esorics,ESORICS,1,case
+conference_list,Conference,eurousec,EuroUSEC,1,case
+conference_list,Conference,eurousec,eurousec,1,
+conference_list,Conference,icail,ICAIL,1,case
+conference_list,Conference,icail,icail,1,
+conference_list,Conference,icegov,ICEGOV,1,case
+conference_list,Conference,icegov,icegov,1,
+conference_list,Conference,icws,ICWS,1,case
+conference_list,Conference,icws,icws,1,
+conference_list,Conference,idpl,International Data Privacy Law,1,case; name
+conference_list,Conference,idpl,idpl,1,
+conference_list,Conference,ieee symposium on security and privacy,ieee symposium on security and privacy,2,
+conference_list,Conference,ieee symposium on security and privacy,IEEE symposium on security and privacy,1,case
+conference_list,Conference,ieee symposium on security and privacy,Oakland,1,case; name
+conference_list,Conference,ipr,IPR,1,case
+conference_list,Conference,ipr,Internet Policy Review,1,case; name
+conference_list,Conference,lecture notes in informatics,lecture notes in informatics,2,
+conference_list,Conference,lecture notes in informatics,Lecture Notes in Informatics,1,case
+conference_list,Conference,mps,MPS,1,case
+conference_list,Conference,mps,mps,1,
+conference_list,Conference,nordchi,NordCHI,1,case
+conference_list,Conference,nordchi,nordchi,1,
+conference_list,Conference,popets,PoPETS,27,case
+conference_list,Conference,popets,Proceedings on Privacy Enhancing Technologies,1,case; name
+conference_list,Conference,raid,RAID,1,case
+conference_list,Conference,raid,raid,1,
+conference_list,Conference,stast,STAST,1,case
+conference_list,Conference,stast,stast,1,
+conference_list,Conference,wpes,WPES,11,case
+conference_list,Conference,wpes,Proceedings of the 21st Workshop on Privacy in the Electronic Society,1,case; name
+main_regulations_list,Primary law being studied,ccpa,CCPA,13,case
+main_regulations_list,Primary law being studied,ccpa,CPRA,1,case; ccpa
+main_regulations_list,Primary law being studied,eu directive 95/46/ec (gdpr predecessor),EU Directive 95/46/EC (GDPR predecessor),1,case
+main_regulations_list,Primary law being studied,eu directive 95/46/ec (gdpr predecessor),eu directive 95/46/ec (gdpr predecessor),1,
+main_regulations_list,Primary law being studied,ferpa,FERPA,1,case
+main_regulations_list,Primary law being studied,ferpa,ferpa,1,
+main_regulations_list,Primary law being studied,ftc act,ftc act,2,
+main_regulations_list,Primary law being studied,ftc act,FTC Act,1,case
+main_regulations_list,Primary law being studied,gambling law in china,gambling law in china,2,
+main_regulations_list,Primary law being studied,gambling law in china,gambling law in China,1,case
+main_regulations_list,Primary law being studied,pci data security standard (dss),PCI Data Security Standard (DSS),1,case
+main_regulations_list,Primary law being studied,pci data security standard (dss),pci data security standard (dss),1,
+main_regulations_list,Primary law being studied,swiss federal ordinance 161.116,Swiss Federal Ordinance 161.116,1,case
+main_regulations_list,Primary law being studied,swiss federal ordinance 161.116,swiss federal ordinance 161.116,1,
+main_regulations_list,Primary law being studied,(nothing named),NA,1,case; placeholder
+main_regulations_list,Primary law being studied,(nothing named),na,1,placeholder
+technical_type_of_study,Technical type of study,cryptographic proofs,cryptographic proofs,2,
+technical_type_of_study,Technical type of study,cryptographic proofs,Cryptographic proofs,1,case
+technical_type_of_study,Technical type of study,dataset comparison [cookie numbers on top 100 websites prior and after gdpr],dataset comparison [cookie numbers on top 100 websites prior and after GDPR],1,case
+technical_type_of_study,Technical type of study,dataset comparison [cookie numbers on top 100 websites prior and after gdpr],dataset comparison [cookie numbers on top 100 websites prior and after gdpr],1,
+technical_type_of_study,Technical type of study,"mgtoolkit is implemented in python 2.7. the api allows users to instantiate metagraphs, apply metagraph operations, and evaluate results.","MGtoolkit is implemented in Python 2.7. The API allows users to instantiate metagraphs, apply metagraph operations, and evaluate results.",1,case
+technical_type_of_study,Technical type of study,"mgtoolkit is implemented in python 2.7. the api allows users to instantiate metagraphs, apply metagraph operations, and evaluate results.","mgtoolkit is implemented in python 2.7. the api allows users to instantiate metagraphs, apply metagraph operations, and evaluate results.",1,
+technical_type_of_study,Technical type of study,software tool evaluation,"software tool evaluation (e.g., sabu which is an intrusion detection collaboration software))",3,example
+technical_type_of_study,Technical type of study,software tool evaluation,"software tool evaluation (e.g., SABU which is an intrusion detection collaboration software))",1,case; example
+technical_type_of_study,Technical type of study,web crawl on alexa top sites and semi-automated analysis,web crawl on Alexa top sites and semi-automated analysis,1,case
+technical_type_of_study,Technical type of study,web crawl on alexa top sites and semi-automated analysis,web crawl on alexa top sites and semi-automated analysis,1,
+technical_type_of_study,Technical type of study,website analysis,website analysis,14,
+technical_type_of_study,Technical type of study,website analysis,Website analysis,1,case
+technical_type_of_study,Technical type of study,whois record analysis,WHOIS record analysis,1,case
+technical_type_of_study,Technical type of study,whois record analysis,whois record analysis,1,
+technical_target_resource_generation,Resource used to find companies to audit,alexa top sites,alexa top sites,31,
+technical_target_resource_generation,Resource used to find companies to audit,alexa top sites,alexa top sites (random selection),2,example
+technical_target_resource_generation,Resource used to find companies to audit,app privacy policies from google play,App privacy policies from Google Play,1,case
+technical_target_resource_generation,Resource used to find companies to audit,app privacy policies from google play,app privacy policies from google play,1,
+technical_target_resource_generation,Resource used to find companies to audit,appannie most popular apps,appannie most popular apps,3,
+technical_target_resource_generation,Resource used to find companies to audit,appannie most popular apps,AppAnnie most popular apps,1,case
+technical_target_resource_generation,Resource used to find companies to audit,appcensus,AppCensus,1,case
+technical_target_resource_generation,Resource used to find companies to audit,appcensus,appcensus,1,
+technical_target_resource_generation,Resource used to find companies to audit,manual,"manual (e.g., created a list of `commonly used` services)",9,example
+technical_target_resource_generation,Resource used to find companies to audit,manual,manual,2,
+technical_target_resource_generation,Resource used to find companies to audit,manual,"manual (e.g., created a list of ""commonly used"" services)",1,example
+technical_target_resource_generation,Resource used to find companies to audit,manual,"manual (e.g., created a list of 'commonly used' services)",1,example
+technical_target_resource_generation,Resource used to find companies to audit,manual,"manual (e.g., created a list of `commonly used` services, filtering health websites, selected one platform)",1,example
+technical_target_resource_generation,Resource used to find companies to audit,manual,manual (selected one platform),1,example
+technical_target_resource_generation,Resource used to find companies to audit,manual filter,"manual filter (e.g., health websites)",3,example
+technical_target_resource_generation,Resource used to find companies to audit,manual filter,manual filter,1,
+technical_target_resource_generation,Resource used to find companies to audit,similarweb,similarweb,3,
+technical_target_resource_generation,Resource used to find companies to audit,similarweb,SimilarWeb,1,case
+technical_target_resource_generation,Resource used to find companies to audit,(nothing named),--,3,placeholder
+technical_target_resource_generation,Resource used to find companies to audit,(nothing named),NA,1,case; placeholder
+technical_target_resource_generation,Resource used to find companies to audit,(nothing named),na,6,placeholder
+technical_tools_used,Tools used to assess compliance,android’s ui/application exerciser monkey,android’s ui/application exerciser monkey,2,
+technical_tools_used,Tools used to assess compliance,android’s ui/application exerciser monkey,Android’s UI/Application Exerciser Monkey,1,case
+technical_tools_used,Tools used to assess compliance,consent-o-matic,consent-o-matic,2,
+technical_tools_used,Tools used to assess compliance,consent-o-matic,consent-O-matic,1,case
+technical_tools_used,Tools used to assess compliance,custom scripts,custom scripts,2,
+technical_tools_used,Tools used to assess compliance,custom scripts,Custom scripts,1,case
+technical_tools_used,Tools used to assess compliance,google chrome’s developer tools,google chrome’s developer tools,2,
+technical_tools_used,Tools used to assess compliance,google chrome’s developer tools,Google Chrome’s Developer Tools,1,case
+technical_tools_used,Tools used to assess compliance,lumen privacy monitor app,lumen privacy monitor app,2,
+technical_tools_used,Tools used to assess compliance,lumen privacy monitor app,Lumen Privacy Monitor app,1,case
+technical_tools_used,Tools used to assess compliance,netograph,Netograph,1,case
+technical_tools_used,Tools used to assess compliance,netograph,netograph,1,
+technical_tools_used,Tools used to assess compliance,network analysis,"network analysis (e.g., whether pii is shared from app to a server)",4,example
+technical_tools_used,Tools used to assess compliance,network analysis,"network analysis (e.g., whether PII is shared from app to a server)",1,case; example
+technical_tools_used,Tools used to assess compliance,openwpm,openwpm,12,
+technical_tools_used,Tools used to assess compliance,openwpm,OpenWPM,1,case
+technical_tools_used,Tools used to assess compliance,openwpm,openWPM,1,case
+technical_tools_used,Tools used to assess compliance,(nothing named),--,2,placeholder
+technical_tools_used,Tools used to assess compliance,(nothing named),na,5,placeholder
+technical_limitations_were,Technical limitations were,<100% ml accuracy,&lt;100% ml accuracy,2,encoding
+technical_limitations_were,Technical limitations were,<100% ml accuracy,&lt;100% ML Accuracy,1,case; encoding
+technical_limitations_were,Technical limitations were,<100% ml accuracy,<100% ml accuracy,1,
+technical_limitations_were,Technical limitations were,"<100% ml accuracy, imbalanced data","&lt;100% ML Accuracy, imbalanced data",1,case; encoding
+technical_limitations_were,Technical limitations were,"<100% ml accuracy, imbalanced data","&lt;100% ml accuracy, imbalanced data",1,encoding
+technical_limitations_were,Technical limitations were,cmps dynamically rendered; customization may thwart automated identification,CMPs dynamically rendered; customization may thwart automated identification,1,case
+technical_limitations_were,Technical limitations were,cmps dynamically rendered; customization may thwart automated identification,cmps dynamically rendered; customization may thwart automated identification,1,
+technical_limitations_were,Technical limitations were,cookie banners of iab europe’s tcf only,cookie banners of IAB Europe’s TCF only,1,case
+technical_limitations_were,Technical limitations were,cookie banners of iab europe’s tcf only,cookie banners of iab europe’s tcf only,1,
+technical_limitations_were,Technical limitations were,dataset issues,"dataset issues (e.g., limited in scope, bias in data received and analyzed)",24,example
+technical_limitations_were,Technical limitations were,dataset issues,dataset,1,meaning
+technical_limitations_were,Technical limitations were,inconsistent data request texts; nonstandard user behavior,Inconsistent data request texts; nonstandard user behavior,1,case
+technical_limitations_were,Technical limitations were,inconsistent data request texts; nonstandard user behavior,inconsistent data request texts; nonstandard user behavior,1,
+technical_limitations_were,Technical limitations were,lower bound,"lower bound (e.g., classified one type of activity, but other types of activity not looked for may have fit that classification bucket)",7,example
+technical_limitations_were,Technical limitations were,lower bound,"lower bound (e.g., checks on tracking via static (exodus) and dynamic analysis (lumen) missed some)",3,example
+technical_limitations_were,Technical limitations were,lower bound,lower bound,2,
+technical_limitations_were,Technical limitations were,lower bound,"lower bound (did not interact with website, but interaction could have triggered more measured behavior)",1,example
+technical_limitations_were,Technical limitations were,lumen and exodus,Lumen and exodus,1,case
+technical_limitations_were,Technical limitations were,lumen and exodus,lumen and exodus,1,
+technical_limitations_were,Technical limitations were,(nothing named),--,32,placeholder
+legal_pincites,Pincite used,article 12 (1) (gdpr),Article 12(1) GDPR,1,case; pincite
+legal_pincites,Pincite used,article 12 (1) (gdpr),article 12(1) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 12 (gdpr),"GDPR, Article 12",2,case; pincite
+legal_pincites,Pincite used,article 12 (gdpr),Article 12,1,case; pincite
+legal_pincites,Pincite used,article 12 (gdpr),Article 12 GDPR,1,case; pincite
+legal_pincites,Pincite used,article 12 (gdpr),article 12,1,pincite
+legal_pincites,Pincite used,article 12 (gdpr),article 12 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (1) (gdpr),13.1 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (1) (gdpr),Article 13(1) GDPR,1,case; pincite
+legal_pincites,Pincite used,article 13 (1)(a) (gdpr),GDPR 13 1.a,1,case; pincite
+legal_pincites,Pincite used,article 13 (1)(a) (gdpr),article 13 (1.a) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (1)(c) (gdpr),13(1)(c) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (1)(c) (gdpr),13.1(c) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (1)(c) (gdpr),GDPR 13 1.c,1,case; pincite
+legal_pincites,Pincite used,article 13 (1)(c) (gdpr),article 13(1)(c) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (1)(c) (gdpr),gdpr 13 1.c,1,pincite
+legal_pincites,Pincite used,article 13 (1)(e) (gdpr),GDPR 13 1.e,1,case; pincite
+legal_pincites,Pincite used,article 13 (1)(e) (gdpr),"GDPR, Article 13 1.e",1,case; pincite
+legal_pincites,Pincite used,article 13 (1)(e) (gdpr),article 13 (1.e) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (2)(a) (gdpr),13.2(a) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (2)(a) (gdpr),GDPR 13 2.a,1,case; pincite
+legal_pincites,Pincite used,article 13 (2)(a) (gdpr),article 13(2)(a) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (2)(b) (gdpr),13.2(b) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (2)(b) (gdpr),GDPR 13 2.b,1,case; pincite
+legal_pincites,Pincite used,article 13 (3) (gdpr),13(3) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (3) (gdpr),article 13 (3) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (gdpr),Article 13,3,case; pincite
+legal_pincites,Pincite used,article 13 (gdpr),Article 13 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 13 (gdpr),"GDPR, Article 13",1,case; pincite
+legal_pincites,Pincite used,article 14 (1)(d) (gdpr),14(1)(d) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 14 (1)(d) (gdpr),GDPR 14 1.d,1,case; pincite
+legal_pincites,Pincite used,article 14 (1)(d) (gdpr),article 14 (1.d) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 14 (1)(e) (gdpr),14(1)(e) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 14 (1)(e) (gdpr),GDPR 14 1.e,1,case; pincite
+legal_pincites,Pincite used,article 14 (2)(c) (gdpr),GDPR 14 2.c,1,case; pincite
+legal_pincites,Pincite used,article 14 (2)(c) (gdpr),article 14 (2.c) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 14 (gdpr),Article 14,1,case; pincite
+legal_pincites,Pincite used,article 14 (gdpr),Article 14 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 14 (gdpr),"GDPR, Article 14",1,case; pincite
+legal_pincites,Pincite used,article 15 (gdpr),article 15,4,pincite
+legal_pincites,Pincite used,article 15 (gdpr),article 15 (GDPR),3,case; pincite
+legal_pincites,Pincite used,article 15 (gdpr),"GDPR, Article 15",2,case; pincite
+legal_pincites,Pincite used,article 15 (gdpr),Art. 15,1,case; pincite
+legal_pincites,Pincite used,article 15 (gdpr),Article 15 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 15 (gdpr),Article 15 GDPR,1,case; pincite
+legal_pincites,Pincite used,article 17 (gdpr),"GDPR, Article 17",1,case; pincite
+legal_pincites,Pincite used,article 17 (gdpr),article 17,1,pincite
+legal_pincites,Pincite used,article 20 (1) (gdpr),Article 20(1) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 20 (2) (gdpr),Article 20(2) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 20 (gdpr),Article 20 (GDPR),2,case; pincite
+legal_pincites,Pincite used,article 20 (gdpr),article 20,2,pincite
+legal_pincites,Pincite used,article 20 (gdpr),Art. 20 GDPR,1,case; pincite
+legal_pincites,Pincite used,article 20 (gdpr),Article 20 GDPR,1,case; pincite
+legal_pincites,Pincite used,article 20 (gdpr),Article 20 right to data portability,1,case; pincite
+legal_pincites,Pincite used,article 20 (gdpr),article 20 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 28 (3) (gdpr),Article 28 §3 GDPR,1,case; pincite
+legal_pincites,Pincite used,article 28 (3) (gdpr),article 28(3) (GDPR),1,case; pincite
+legal_pincites,Pincite used,"article 29 (gdpr, working party)",article 29 working party (GDPR),2,case; wp29
+legal_pincites,Pincite used,"article 29 (gdpr, working party)","article 29 (working group, GPDR)",1,case; wp29
+legal_pincites,Pincite used,"article 29 (gdpr, working party)",article 29 (working party),1,wp29
+legal_pincites,Pincite used,"article 29 (gdpr, working party)",article 29 (working party) (GDPR),1,case; wp29
+legal_pincites,Pincite used,"article 29 (gdpr, working party)",article 29 working party (EDP),1,case; wp29
+legal_pincites,Pincite used,article 32 (gdpr),Article 32,1,case; pincite
+legal_pincites,Pincite used,article 32 (gdpr),Article 32 GDPR,1,case; pincite
+legal_pincites,Pincite used,article 32 (gdpr),"GDPR, Article 32",1,case; pincite
+legal_pincites,Pincite used,article 32 (gdpr),article 32 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 35 (gdpr),Article 35 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 35 (gdpr),GDPR Article 35,1,case; pincite
+legal_pincites,Pincite used,article 35 (gdpr),article 35,1,pincite
+legal_pincites,Pincite used,article 4 (1) (gdpr),Article 4(1),1,case; pincite
+legal_pincites,Pincite used,article 4 (1) (gdpr),article 4(1) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 4 (11) (gdpr),article 4(11) (GDPR),3,case; pincite
+legal_pincites,Pincite used,article 4 (11) (gdpr),Article 4(11) (GDPR),2,case; pincite
+legal_pincites,Pincite used,article 4 (11) (gdpr),4(11),1,pincite
+legal_pincites,Pincite used,article 4 (11) (gdpr),Art. 4(11) GDPR,1,case; pincite
+legal_pincites,Pincite used,article 4 (11) (gdpr),Article 4(11),1,case; pincite
+legal_pincites,Pincite used,article 4 (11) (gdpr),Articles 4(11),1,case; pincite
+legal_pincites,Pincite used,article 4 (11) (gdpr),Articles 4(11) gdpr,1,case; pincite
+legal_pincites,Pincite used,article 4 (2) (gdpr),Article 4(2),1,case; pincite
+legal_pincites,Pincite used,article 4 (2) (gdpr),article 4(2) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 4 (gdpr),Article 4,1,case; pincite
+legal_pincites,Pincite used,article 4 (gdpr),art. 4,1,pincite
+legal_pincites,Pincite used,article 4 (gdpr),article 4,1,pincite
+legal_pincites,Pincite used,article 46 (1) (gdpr),(Article 46 §1 GDPR,1,case; pincite
+legal_pincites,Pincite used,article 46 (1) (gdpr),article 46(1) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 5 (1)(a) (gdpr),Article 5(1)(a),2,case; pincite
+legal_pincites,Pincite used,article 5 (1)(a) (gdpr),Article 5(1)(a) (GDPR),2,case; pincite
+legal_pincites,Pincite used,article 5 (1)(a) (gdpr),(Article 5(1)(a) GDPR,1,case; pincite
+legal_pincites,Pincite used,article 5 (1)(a) (gdpr),5(1)(a),1,pincite
+legal_pincites,Pincite used,article 5 (1)(a) (gdpr),article 5(1)(a) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 5 (1)(b) (gdpr),Article 5(1)(b) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 5 (1)(b) (gdpr),Article 5(1)(b) GDPR,1,case; pincite
+legal_pincites,Pincite used,article 5 (3) (epd),article 5(3) (EDP),3,case; typo; pincite
+legal_pincites,Pincite used,article 5 (3) (epd),Article 5(3) (ePD),2,case; pincite
+legal_pincites,Pincite used,article 5 (3) (epd),Article 5(3),1,case; pincite; epd53
+legal_pincites,Pincite used,article 5 (3) (epd),Article 5(3) (GDPR),1,case; pincite; epd53
+legal_pincites,Pincite used,article 5 (3) (epd),Article 5(3) (eDP),1,case; typo; pincite
+legal_pincites,Pincite used,article 5 (3) (epd),article 5(3) (GDPR),1,case; pincite; epd53
+legal_pincites,Pincite used,article 5 (gdpr),"GDPR, Article 5",1,case; pincite
+legal_pincites,Pincite used,article 5 (gdpr),article 5 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 6 (1) (gdpr),Article 6(1),2,case; pincite
+legal_pincites,Pincite used,article 6 (1) (gdpr),Article 6(1) (GDPR),2,case; pincite
+legal_pincites,Pincite used,article 6 (1) (gdpr),Art. 6(1),1,case; pincite
+legal_pincites,Pincite used,article 6 (1)(a) (gdpr),Article 6 (1)(a),1,case; pincite
+legal_pincites,Pincite used,article 6 (1)(a) (gdpr),Article 6(1)(a),1,case; pincite
+legal_pincites,Pincite used,article 6 (1)(a) (gdpr),Article 6(1)(a) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 6 (1)(a) (gdpr),Article 6(1)(a) (GPDR),1,case; typo; pincite
+legal_pincites,Pincite used,article 6 (1)(a) (gdpr),article 6(1)(a) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 6 (1)(b)-(f) (gdpr),article 6(1)(b)-(f) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 6 (gdpr),Art. 6,1,case; pincite
+legal_pincites,Pincite used,article 6 (gdpr),Article 6,1,case; pincite
+legal_pincites,Pincite used,article 6 (gdpr),Article 6 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 6 (gdpr),Article 6 (GPDR) (includes scattered subsections),1,case; typo; pincite
+legal_pincites,Pincite used,article 6 (gdpr),article 6 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 7 (1) (gdpr),Article 7(1),1,case; pincite
+legal_pincites,Pincite used,article 7 (3) (gdpr),article 7(3) (GDPR),2,case; pincite
+legal_pincites,Pincite used,article 7 (3) (gdpr),Article 7(3) (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 7 (gdpr),article 7 (GDPR),3,case; pincite
+legal_pincites,Pincite used,article 7 (gdpr),article 7,2,pincite
+legal_pincites,Pincite used,article 7 (gdpr),Art. 7,1,case; pincite
+legal_pincites,Pincite used,article 7 (gdpr),Article 7,1,case; pincite
+legal_pincites,Pincite used,article 8 (gdpr),GDPR Article 8,1,case; pincite
+legal_pincites,Pincite used,article 8 (gdpr),article 8,1,pincite
+legal_pincites,Pincite used,article 8 (gdpr),article 8 (GDPR),1,case; pincite
+legal_pincites,Pincite used,article 9 (gdpr),Article 9,1,case; pincite
+legal_pincites,Pincite used,article 9 (gdpr),article 9 (GDPR),1,case; pincite
+legal_pincites,Pincite used,recital 32 (gdpr),recital 32 (GDPR),5,case; pincite
+legal_pincites,Pincite used,recital 32 (gdpr),Rec 32,1,case; pincite
+legal_pincites,Pincite used,recital 32 (gdpr),rec 32 gdpr,1,pincite
+legal_pincites,Pincite used,recital 38 (gdpr),"GDPR, Recital 38",1,case; pincite
+legal_pincites,Pincite used,recital 38 (gdpr),Recital 38 (GDPR),1,case; pincite
+legal_pincites,Pincite used,recital 38 (gdpr),recital 38,1,pincite
+legal_pincites,Pincite used,recital 38 (gdpr),recital 38 (GDPR),1,case; pincite
+legal_pincites,Pincite used,recital 39 (gdpr),Recital 39 (GDPR),1,case; pincite
+legal_pincites,Pincite used,recital 39 (gdpr),Recital 39 GDP,1,case; typo; pincite
+legal_pincites,Pincite used,recital 39 (gdpr),recital 39 (GDPR),1,case; pincite
+legal_pincites,Pincite used,recital 60 (gdpr),Recital 60 (GDPR),1,case; pincite
+legal_pincites,Pincite used,recital 60 (gdpr),recital 60 (GDPR),1,case; pincite
+legal_pincites,Pincite used,recital 64 (gdpr),"GDPR, Recital 64",1,case; pincite
+legal_pincites,Pincite used,recital 64 (gdpr),recital 64 (GDPR),1,case; pincite
+legal_pincites,Pincite used,section 1798.120 (c) (ccpa),CCPA 1798.120(c),1,case; pincite
+legal_pincites,Pincite used,section 1798.120 (c) (ccpa),"CCPA, Section 1798.120(c)",1,case; pincite
+legal_pincites,Pincite used,section 999.308 (ccpa),CCPA 999.308,1,case; pincite
+legal_pincites,Pincite used,section 999.308 (ccpa),"CCPA, Section 999.308",1,case; pincite
+legal_pincites,Pincite used,(nothing named),--,4,placeholder
+legal_pincites,Pincite used,article 5 (2) (gdpr) + article 12 (gdpr) + article 13 (gdpr) + article 14 (gdpr) + article 29 (gdpr) + article 30 (gdpr),"Art. 5.2, 12, 13, 14, 29, 30",1,case; pincite; split
+legal_pincites,Pincite used,article 15 (gdpr) + article 16 (gdpr) + article 17 (gdpr),Article 15-17,1,case; pincite; split
+legal_pincites,Pincite used,article 4 (gdpr) + article 6 (gdpr) + article 7 (gdpr),"Article 4, Article 6, Article 7",1,case; pincite; split
+legal_pincites,Pincite used,article 6 (1)(a) (gdpr) + article 6 (1)(b)-(f) (gdpr) + article 6 (1)(d) (gdpr) + article 7 (1) (gdpr),Article 6.1a; Article 6.1b–f; 6.1d; 7.1 GDPR,1,case; pincite; split
+legal_pincites,Pincite used,(nothing named),NA,12,case; placeholder
+legal_pincites,Pincite used,(nothing named),No,2,case; placeholder
+legal_pincites,Pincite used,(nothing named),None,1,case; placeholder
+legal_pincites,Pincite used,(nothing named),None listed,1,case; placeholder
+legal_pincites,Pincite used,recital 26 (gdpr) + recital 32 (gdpr),Recital 26; Recital 32,1,case; pincite; split
+legal_pincites,Pincite used,article 20 (1) (gdpr) + article 20 (2) (gdpr),gdpr 20.1 and 20.2,1,pincite; split
+legal_pincites,Pincite used,(nothing named),na,13,placeholder
+legal_pincites,Pincite used,(nothing named),no,10,placeholder
+legal_pincites,Pincite used,(nothing named),none,21,placeholder
+legal_pincites,Pincite used,(nothing named),nothing specific mentioned,1,placeholder
+legal_definition_of_law,Resources used to define law,na (paper about whether data ported is accurate (same as submitted data,NA (paper about whether data ported is accurate (same as submitted data)),1,case; example
+legal_definition_of_law,Resources used to define law,na (paper about whether data ported is accurate (same as submitted data,na (paper about whether data ported is accurate (same as submitted data)),1,example
+legal_definition_of_law,Resources used to define law,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications","not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications",39,
+legal_definition_of_law,Resources used to define law,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications",not really mentioned,2,meaning
+legal_definition_of_law,Resources used to define law,templates by data protection authorities and eu institutions,templates by data protection authorities and eu institutions,2,
+legal_definition_of_law,Resources used to define law,templates by data protection authorities and eu institutions,templates by data protection authorities and EU institutions,1,case
+legal_definition_of_law,Resources used to define law,(nothing named),na,41,placeholder
+legal_definition_of_law,Resources used to define law,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications","(an answer that names nothing: blank, or only placeholders)",40,meaning
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,custom translation method,"custom translation method (e.g., said `structured` means `csv` or `json`)",14,example
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,custom translation method,"custom translation method (e.g., said ""structured"" means ""csv"" or ""json"")",1,example
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,manual categorization of legal requirements,manual categorization of legal requirements,4,
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,manual categorization of legal requirements,Manual categorization of legal requirements,1,case
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,ml dataset analysis,ml dataset analysis,3,
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,ml dataset analysis,ML dataset analysis,1,case
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,presence of information,"presence of information (e.g., providing `illegal` information about a prompt to provide it)",2,example
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,presence of information,"presence of information (i.e., information leaked in dataset that should not have been leak-able)",1,example
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,(nothing named),--,4,placeholder
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,(nothing named),NA,1,case; placeholder
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,(nothing named),na,24,placeholder
+legal_application_of_definition_of_law_method,Method for law-to-technical translation,(nothing named),not mentioned,4,placeholder
+legal_limitations_were,Legal limitations were,law does not exactly specify legal requirements,"law does not exactly specify legal requirements (e.g., verification of a `right to know` request; DPIA process)",1,case; example
+legal_limitations_were,Legal limitations were,law does not exactly specify legal requirements,"law does not exactly specify legal requirements (e.g., verification of a `right to know` request; dpia process)",1,example
+legal_limitations_were,Legal limitations were,(nothing named),--,29,placeholder
+ethics_methods_were,Methods used to address ethics,anonymous or attempted anonymity when referring to targets,"anonymous are attempted anonymity when referring to targets (e.g., pseudonym company names(",2,example; typo
+ethics_methods_were,Methods used to address ethics,anonymous or attempted anonymity when referring to targets,"anonymous or attempted anonymity when referring to targets (e.g., pseudonym company names(",1,example
+ethics_methods_were,Methods used to address ethics,"ethics approval, irb not human subjects research","ethics approval, irb not human subjects research",4,
+ethics_methods_were,Methods used to address ethics,"ethics approval, irb not human subjects research",IRB not human subjects research,1,case; meaning
+ethics_methods_were,Methods used to address ethics,irb approval,irb approval,7,
+ethics_methods_were,Methods used to address ethics,irb approval,IRB approval,1,case
+ethics_methods_were,Methods used to address ethics,irb involved,irb involved,3,
+ethics_methods_were,Methods used to address ethics,irb involved,IRB involved,1,case
+ethics_methods_were,Methods used to address ethics,irb was not sought,"irb was not sought (e.g. study of companies, not humans)",2,example
+ethics_methods_were,Methods used to address ethics,irb was not sought,"IRB was not sought (e.g. study of companies, not humans)",1,case; example
+ethics_methods_were,Methods used to address ethics,no disclosure,"No disclosure (e.g., thought employees receive backlash)",1,case; example
+ethics_methods_were,Methods used to address ethics,no disclosure,"no disclosure (e.g., thought employees receive backlash)",1,example
+ethics_methods_were,Methods used to address ethics,sharing of main purpose of the study with cmps,sharing of main purpose of the study with CMPs (no deception),1,case; example
+ethics_methods_were,Methods used to address ethics,sharing of main purpose of the study with cmps,sharing of main purpose of the study with cmps (no deception),1,example
+ethics_methods_were,Methods used to address ethics,used authors' information for identity verification,Used authors' information for identity verification,1,case
+ethics_methods_were,Methods used to address ethics,used authors' information for identity verification,used authors' information for identity verification,1,
+ethics_methods_were,Methods used to address ethics,(nothing named),--,25,placeholder
+ethics_methods_were,Methods used to address ethics,(nothing named),na,3,placeholder
+ethics_methods_were,Methods used to address ethics,(nothing named),none,1,placeholder
+ethical_limitations_noted,Ethical limitations noted,(nothing named),--,87,placeholder
+ethical_limitations_were,Ethical limitations were,(nothing named),--,17,placeholder

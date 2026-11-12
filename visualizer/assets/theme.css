@@ -1,0 +1,31 @@
+/* Colors of the site, from the palette chosen in the build (theme.py). Generated: edit theme.py, not this file. */
+:root {
+  --bg: #F0F3F5;
+  --panel: #FFFFFF;
+  --soft: #E1E7EB;
+  --line: #D4DDE2;
+  --line-2: #A2A2A2;
+  --ink: #1C1C21;
+  --muted: #5E5E66;
+  --accent: #59798A;
+  --accent-ink: #49616E;
+  --accent-fill: #5C7E8F;
+  --accent-soft: #EBF0F2;
+  --mark: #DBE3E6;
+  --pal-0: #5C7E8F;
+  --pal-1: #5E5E66;
+  --pal-2: #49616E;
+  --pal-3: #A2A2AA;
+  --pal-4: #A5B8C1;
+  --pal-5: #33333A;
+  --pal-6: #59798A;
+  --pal-7: #C3C3C9;
+  --pal-8: #CED8DD;
+  --pal-9: #7E7E86;
+  --sec-descriptives: #6E6E76;
+  --sec-ethics: #5C7E8F;
+  --sec-technical: #49616E;
+  --sec-legal: #829299;
+}
+#search button, form.controls input[type="submit"] { background: var(--accent); border-color: var(--accent); }
+#menu li.on > a { box-shadow: inset 0 -2px 0 var(--accent-fill); }

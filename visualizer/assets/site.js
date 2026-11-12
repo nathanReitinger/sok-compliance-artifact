@@ -1,0 +1,1267 @@
+/* Visualizer of the SoK artifact: a multi-page site.
+   Every page is an ordinary .html file. It loads the data it needs (data/*.js, written by the build from the CSV files
+   in ../data/) and this script, which fills in <main id="main"> according to <body data-page="..."> and the page's
+   address (?id=..., ?q=..., filters, sorting, paging). The whole state of a page is in its address, so the browser's
+   Back button returns to exactly the same view, and #section links jump to a section of a page.
+   Charts: Highcharts (assets/highcharts/, non-commercial license). The codes-to-themes flows are drawn by sankey(). */
+(function () {
+  "use strict";
+  const main = document.getElementById("main");
+  const PAGE = document.body.dataset.page || "";
+  const P = new URLSearchParams(location.search);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const enc = encodeURIComponent;
+  const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+  const plural = (n, w, ws) => `${fmt(n)} ${+n === 1 ? w : ws || w + "s"}`;
+
+  // ---------------------------------------------------------------- addresses of the earlier one-page version
+  if (PAGE === "overview" && location.hash.startsWith("#/")) {
+    const [path, query] = location.hash.slice(2).split("?"), parts = path.split("/").filter(Boolean), qs = query ? "?" + query : "";
+    const id = parts[1] ? decodeURIComponent(parts[1]) : "";
+    const to = { culling: id ? "culling-record.html?id=" + enc(id) : "culling.html" + qs, coding: "coding.html" + qs, papers: "coding.html",
+      paper: "paper.html?id=" + enc(id), questions: "themes.html", question: "question.html?q=" + enc(id), matrix: "codes.html" + qs,
+      coders: "coders.html", agreement: "irr.html", expansion: id ? "expansion-paper.html?id=" + enc(id) : "expansion.html" + qs,
+      group: "list.html?g=" + enc(id), search: "search.html" + qs }[parts[0]];
+    if (to) { location.replace(to); return; }
+  }
+
+  // ---------------------------------------------------------------- the pages are opened through a web server
+  if (location.protocol === "file:") {
+    main.innerHTML = `<h1>Please open these pages through your local web server</h1>
+      <div class="path">python3 visualizer/serve.py</div>`;
+    return;
+  }
+
+  // ---------------------------------------------------------------- data
+  const C = window.CULLING, K = window.CODING, M = window.META || {}, X = window.EXPANSION, AG = window.AGREEMENT, FILES = window.FILES, HC = window.Highcharts;
+  const G = M.groups || {}, N = M.numbers || {};
+  const rowsOf = (cols, rows) => rows.map((r) => { const o = {}; cols.forEach((c, i) => (o[c] = r[i])); return o; });
+  const CR = C ? rowsOf(C.cols, C.rows) : [];
+  CR.forEach((o) => (o._s = [o.id, o.title, o.doi, o.authors, o.venue, o.year, o.found].join(" ").toLowerCase()));
+  const CRid = Object.fromEntries(CR.map((o) => [o.id, o]));
+  const PAP = K ? K.papers : [], PAPid = Object.fromEntries(PAP.map((p) => [p.id, p]));
+  const DEC = {};
+  if (K) K.decisions.forEach((r) => { const o = {}; K.dcols.forEach((c, i) => (o[c] = r[i])); (DEC[o.pid] = DEC[o.pid] || {})[o.q] = o; });
+  const QS = K ? K.questions.map((q) => ({ key: q.question_key, section: q.section, label: q["question (Table 2)"], values: q.values, comment: q["comment (Table 2)"], coded: !String(q.coded || "yes").startsWith("no") })) : [];
+  const QC = QS.filter((q) => q.coded), NOTCODED = new Set(QS.filter((q) => !q.coded).map((q) => q.key));
+  const QLAB = Object.fromEntries(QS.map((q) => [q.key, q.label]));
+  const RES = K ? Object.fromEntries(K.resolution.map((r) => [r.question_key, r])) : {};
+  const THEMES = K ? K.themes : [], THEMED = new Set(THEMES.map((t) => t.question_key)), MAP = K ? K.mapping : [];
+  const FINAL = PAP.filter((p) => p.status.startsWith("final")).sort((a, b) => (+a.appF || 999) - (+b.appF || 999));
+  const CODE = "code_as_entered (after a.py normalization)", THEME = "theme (a.py)";
+  const mapIdx = {}; MAP.forEach((m) => { (mapIdx[m.question_key] = mapIdx[m.question_key] || {})[m[CODE].toLowerCase()] = m[THEME]; });
+  const FIG = (M.figsizes) || {};
+  const NC_NOTE = "a quote recorded for reference; not coded, not negotiated, not in any statistic";
+
+  // ---------------------------------------------------------------- helpers
+  const items = (v) => { const s = String(v ?? "").trim(); if (s.startsWith("[")) { try { return JSON.parse(s).map(String); } catch (e) { /* plain text */ } } return s ? [s] : []; };
+  const showCode = (v) => { const it = items(v); return it.length ? it.map((x) => `<div>${esc(x)}</div>`).join("") : '<span class="muted">—</span>'; };
+  const plainCode = (v) => items(v).join("; ");
+  const themesOf = (d) => (d && d.themes ? d.themes.split(" | ").filter(Boolean) : []);
+  const codedOf = (o) => (o.adv && o.adv.startsWith("yes") ? o.adv.split(" ")[2] : "");
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  const idKey = (id) => [String(id).replace(/\d+/g, ""), parseInt(String(id).replace(/\D/g, ""), 10) || 0];
+  const cmpId = (a, b) => { const x = idKey(a), y = idKey(b); return cmp(x[0], y[0]) || x[1] - y[1]; };
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hl = (text, toks) => { let s = esc(text); toks.filter((t) => /^[\w.-]{2,}$/.test(t)).forEach((t) => { s = s.replace(new RegExp(`(${reEsc(t)})(?![^<]*>)`, "gi"), "<mark>$1</mark>"); }); return s; };
+  const rootPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const uiFont = () => getComputedStyle(document.documentElement).getPropertyValue("--font-ui").trim() || "sans-serif";
+  function resLabel(how, who) {
+    const m = { "agreed": "agreed", "consensus = one coder's answer": who ? `agreed with ${who}` : "agreed with one coder",
+      "consensus = both coders' answers combined": "combined both codes", "consensus = revised answer": "revised in negotiation",
+      "agreed; consensus edited": "agreed, then edited", "left unresolved (field not used in analysis)": "left unresolved (not analyzed)" };
+    return m[how] || how || "";
+  }
+  const L = { paper: (id) => "paper.html?id=" + enc(id), cull: (id) => "culling-record.html?id=" + enc(id), q: (k) => "question.html?q=" + enc(k),
+    list: (g) => "list.html?g=" + enc(g), xp: (id) => "expansion-paper.html?id=" + enc(id) };
+  // an address on this site with the given parameters (empty ones left out)
+  const addr = (page, params, hash) => { const s = new URLSearchParams(); Object.entries(params || {}).forEach(([k, v]) => { if (v !== "" && v != null && v !== false) s.set(k, String(v)); }); const t = s.toString(); return page + (t ? "?" + t : "") + (hash || ""); };
+
+  // ---------------------------------------------------------------- tags
+  const urlLink = (u) => (/^https?:\/\//i.test(String(u || "")) ? `<a href="${esc(u)}" rel="noreferrer noopener">${esc(u)}</a>` : esc(u || "—"));
+  const tipBtn = (text, label) => `<button type="button" class="tipbtn" data-tip="${esc(text)}" aria-label="${esc((label || "About this") + ": " + text)}">i</button>`;
+  const chip = (cls, html, title) => `<span class="chip ${cls}"${title ? ` title="${esc(title)}"` : ""}>${html}</span>`;
+  const voteClass = (v) => (v === "relevant" ? "yes" : v === "not relevant" ? "no" : v === "not a paper" ? "nap" : "plain");
+  const voteSym = (v) => (v === "relevant" ? "✓" : v === "not relevant" ? "✗" : v === "not a paper" ? "⊘" : "?");
+  function voteChips(s) {
+    if (!s) return '<span class="muted">—</span>';
+    return s.split("; ").map((x) => {
+      const rv = /^(Coder [A-F]): (.*) -> (.*)$/.exec(x), m = /^(Coder [A-F]|[^:]+): (.*)$/.exec(x);
+      if (rv) return chip(voteClass(rv[3]), `${esc(rv[1].replace("Coder ", ""))} ${voteSym(rv[2])}→${voteSym(rv[3])}`, `${rv[1]}: ${rv[2]} → ${rv[3]}`);
+      return m ? chip(voteClass(m[2]), `${esc(m[1].replace("Coder ", ""))} ${voteSym(m[2])}`, `${m[1]}: ${m[2]}`) : chip("plain", esc(x));
+    }).join("");
+  }
+  const decClass = (f) => (f.startsWith("relevant") ? "yes" : f === "not a paper" ? "nap" : f.startsWith("still split") || f.startsWith("undecided") ? "split" : "no");
+  const decBadge = (f) => (f ? chip("big " + decClass(f), esc(f.split(" (")[0]), f) : "—");
+  const decNote = (f) => { const m = /\((.*)\)/.exec(f || ""); return m ? `<div class="small muted">${esc(m[1])}</div>` : ""; };
+  const statusBadge = (st) => chip("big " + (String(st || "").startsWith("final") ? "yes" : "no"), esc(st || ""));
+  const agreeChip = (a) => (a === "agree" ? chip("yes", "agree") : a === "disagree" ? chip("split", "disagree") : `<span class="small muted">${esc(a || "—")}</span>`);
+  const cut = (t, n) => (t.length > n ? t.slice(0, n) + " …" : t);
+  const outcome = (d) => `<span class="dis-a">${chip("plain", esc(d.c1))}${esc(cut(plainCode(d.c1code) || "—", 120))}</span>
+    <span class="dis-a">${chip("plain", esc(d.c2))}${esc(cut(plainCode(d.c2code) || "—", 120))}</span>
+    <span class="dis-o">→ ${chip("yes", "consensus")}${esc(cut(plainCode(d.cons) || "—", 140))} <span class="small muted">(${esc(resLabel(d.how, d.matches && d.matches !== "both coders" ? d.matches : ""))})</span></span>`;
+  const pchip = (pid, href, title) => `<a class="pchip" href="${href || L.paper(pid)}" title="${esc(title || (PAPid[pid] || {}).title || "")}">${esc(pid)}</a>`;
+  const NOT_FIG1 = new Set(["cal80", "reldispute"]);
+  const listChips = (groups) => groups.map(([k, g]) => `<a class="chip plain" href="${L.list(k)}">${NOT_FIG1.has(k) ? "" : "Figure 1: "}${esc(g.label)} (${g.n})</a>`).join("");
+  const critChip = (o) => chip(o.cdec === "relevant" ? "yes" : "no", esc(o.ccode), `${o.ctext} (${o.cdec})`);
+  const NC_CHIP = `<span class="chip nc" title="${NC_NOTE}">quote · not coded</span>`;
+
+  // ---------------------------------------------------------------- tables: sorting links, pages of 100 rows, clickable rows
+  function sortTh(page, params, key, label, cls, hash) {
+    const on = params.sort === key, nextDir = on && params.dir !== "desc" ? "desc" : "";
+    return `<th class="sortable${on ? (params.dir === "desc" ? " desc" : " asc") : ""}${cls ? " " + cls : ""}"${on ? ` aria-sort="${params.dir === "desc" ? "descending" : "ascending"}"` : ""}><a href="${addr(page, { ...params, sort: key, dir: nextDir, page: "" }, hash)}" title="sort by this column">${esc(label)}</a></th>`;
+  }
+  const PER = 100;
+  const pageNo = (total, p) => Math.min(Math.max(1, Math.ceil(total / PER)), Math.max(1, parseInt(p, 10) || 1));
+  function pager(page, params, total, hash) {
+    const n = Math.max(1, Math.ceil(total / PER)), cur = pageNo(total, params.page);
+    if (n <= 1) return "";
+    const ln = (p, t) => `<a href="${addr(page, { ...params, page: p > 1 ? p : "" }, hash)}">${t}</a>`;
+    return `<p class="pager">${cur > 1 ? ln(1, "first") + " · " + ln(cur - 1, "← previous") + " · " : ""}rows ${fmt((cur - 1) * PER + 1)}–${fmt(Math.min(total, cur * PER))} of ${fmt(total)}${cur < n ? " · " + ln(cur + 1, "next →") + " · " + ln(n, "last") : ""}</p>`;
+  }
+  document.addEventListener("click", (e) => {
+    const tr = e.target.closest && e.target.closest("tr[data-href]");
+    if (!tr || e.target.closest("a, button, summary, input, select, label") || String(window.getSelection ? window.getSelection() : "").length) return;
+    if (e.metaKey || e.ctrlKey) window.open(tr.dataset.href); else location.href = tr.dataset.href;
+  });
+  // filter forms: choosing in a list or ticking a box shows the result at once (the choice is in the address)
+  document.addEventListener("change", (e) => {
+    const f = e.target.closest && e.target.closest("form.controls");
+    if (f && (e.target.tagName === "SELECT" || e.target.type === "checkbox")) { if (f.requestSubmit) f.requestSubmit(); else f.submit(); }
+  });
+  // "Back": the browser's back step when the previous page is on this site (you land exactly where you were)
+  const back = (fallback) => `<p class="back"><a href="${fallback}" data-back="1">&larr; Back</a></p>`;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[data-back]");
+    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (x) { same = false; }
+    if (same && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+  // table headers stay visible under the sticky row of sections
+  const setHdr = () => { const s = document.querySelector(".sections"); document.documentElement.style.setProperty("--hdr", (s ? s.offsetHeight : 0) + "px"); };
+  setHdr(); window.addEventListener("resize", setHdr);
+
+  // ---------------------------------------------------------------- downloads: this table as CSV (the rows shown), and the full released file
+  const DLMAP = {}; let dlN = 0;
+  const DL_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5M4.6 6.9 8 10.3l3.4-3.4M2.5 13.75h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const csvCell = (v) => { const s = String(v ?? ""); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  function saveCSV(name, header, rows) {
+    const text = "﻿" + [header].concat(rows).map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" })); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button[data-dl]");
+    if (!b || !DLMAP[b.dataset.dl]) return;
+    const [name, header, rows] = DLMAP[b.dataset.dl](); saveCSV(name, header, rows);
+  });
+  const fileLink = (path) => `<a href="../data/${path}" download>${esc(path.split("/").pop())}</a>`;
+  function dlLine(make, label, path) {
+    const id = "dl" + dlN++; DLMAP[id] = make;
+    return `<p class="dl"><button type="button" data-dl="${id}">${DL_ICON}${esc(label || "Download this table (CSV)")}</button>${path ? `<span>Full data file: ${fileLink(path)}</span>` : ""}</p>`;
+  }
+  const figImg = (file, alt, cls) => { const s = FIG[file] || []; return `<img class="${cls || "fig"}" src="figures/${esc(file)}"${s.length ? ` width="${Math.round(s[0])}" height="${Math.round(s[1])}"` : ""} alt="${esc(alt)}">`; };
+  const loaded = {};
+  function loadChunk(k) {
+    if (loaded[k]) return loaded[k];
+    return (loaded[k] = new Promise((resolve, reject) => {
+      if (window.__ABS && window.__ABS[k]) return resolve(window.__ABS[k]);
+      const s = document.createElement("script"); s.src = `data/abstracts/abstracts_${k}.js${M.absv ? "?v=" + M.absv : ""}`;
+      s.onload = () => resolve((window.__ABS || {})[k] || {}); s.onerror = () => reject(new Error("abstract file " + k));
+      document.head.appendChild(s);
+    }));
+  }
+  const abstractOf = (id) => loadChunk(Math.floor(parseInt(id.slice(1), 10) / 1000)).then((d) => d[id] || "");
+  const allAbstracts = () => Promise.all([...Array(11).keys()].map(loadChunk)).then((ds) => { const ix = {}; ds.forEach((d) => Object.entries(d).forEach(([k, v]) => (ix[k] = String(v).toLowerCase()))); return ix; });
+
+  // ---------------------------------------------------------------- graphics: drawn again when the text size or the width changes
+  const REDRAW = [], RESIZE = [], CHARTS = [];
+  const cssVar = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n) || "").trim() || d;
+  const PAL = ["#FF634A", "#5E5E66", "#994338", "#A2A2AA", "#FFA99B", "#33333A", "#C2503F", "#C3C3C9", "#FFD0C9", "#7E7E86"].map((d, i) => cssVar("--pal-" + i, d));
+  function chartTheme() {
+    if (!HC) return;
+    const r = rootPx(), px = (f) => Math.round(r * f) + "px", ink = cssVar("--ink", "#1C1C21"), muted = cssVar("--muted", "#5E5E66"), line = cssVar("--line", "#E7E7E7");
+    HC.setOptions({
+      chart: { backgroundColor: "transparent", animation: false, spacing: [10, 10, 12, 6], style: { fontFamily: uiFont(), fontSize: px(0.78) } },
+      title: { align: "left", style: { color: ink, fontSize: px(0.84), fontWeight: "600" } },
+      colors: PAL,
+      xAxis: { labels: { style: { color: ink, fontSize: px(0.72) } }, lineColor: line, tickColor: line, title: { style: { color: muted, fontSize: px(0.72) } } },
+      yAxis: { labels: { style: { color: muted, fontSize: px(0.7) } }, gridLineColor: line, title: { style: { color: muted, fontSize: px(0.72), fontWeight: "normal" } } },
+      legend: { itemStyle: { color: ink, fontWeight: "500", fontSize: px(0.74) }, itemHoverStyle: { color: cssVar("--accent-ink", "#994338") }, symbolRadius: 3 },
+      tooltip: { animation: false, borderRadius: 6, borderColor: cssVar("--line-2", "#D2D2D4"), backgroundColor: "#ffffff", padding: 9, shadow: { color: "rgba(20,30,45,0.12)", offsetX: 0, offsetY: 3, width: 8 }, style: { color: ink, fontSize: px(0.76) } },
+      plotOptions: { series: { animation: false, states: { inactive: { enabled: false }, hover: { brightness: -0.12 } },
+        dataLabels: { style: { color: ink, textOutline: "none", fontWeight: "500", fontSize: px(0.72) } } },
+        bar: { borderRadius: 3, borderWidth: 0, pointPadding: 0.06, groupPadding: 0.08 }, column: { borderRadius: 3, borderWidth: 0 } },
+      credits: { enabled: false }, lang: { thousandsSep: "," },
+    });
+  }
+  chartTheme();
+  function drawChart(id, make) { if (!HC || !document.getElementById(id)) return; const i = CHARTS.findIndex(([x]) => x === id); if (i >= 0) CHARTS.splice(i, 1); CHARTS.push([id, make]); HC.chart(id, make()); }
+  const dropCharts = (el) => { if (HC) HC.charts.slice().forEach((c) => { if (c && el.contains(c.renderTo)) c.destroy(); }); };
+  function redrawGraphics() {
+    if (HC) {
+      chartTheme();
+      CHARTS.forEach(([id, make]) => { const el = document.getElementById(id); if (!el) return; const old = HC.charts.find((c) => c && c.renderTo === el); if (old) old.destroy(); HC.chart(id, make()); });
+    }
+    REDRAW.forEach((f) => f());
+  }
+  let rsTimer = 0, lastW = window.innerWidth;
+  window.addEventListener("resize", () => { clearTimeout(rsTimer); rsTimer = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 8) return; lastW = window.innerWidth; RESIZE.forEach((f) => f()); }, 180); });
+  const noCharts = '<p class="small muted">(The chart needs the Highcharts files in visualizer/assets/highcharts/.)</p>';
+
+  // ---------------------------------------------------------------- text size (the buttons at the top of every page; see assets/prefs.js)
+  const TS = window.TEXT_SIZE || { steps: [118.75], def: 0, key: "" };
+  let tsIdx = TS.steps.indexOf(parseFloat(document.documentElement.style.fontSize)); if (tsIdx < 0) tsIdx = TS.def;
+  const tsButtons = () => document.querySelectorAll("button[data-textsize]").forEach((b) => { b.disabled = Number(b.dataset.textsize) < 0 ? tsIdx <= 0 : tsIdx >= TS.steps.length - 1; });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button[data-textsize]");
+    if (!b) return;
+    const i = Math.min(TS.steps.length - 1, Math.max(0, tsIdx + Number(b.dataset.textsize)));
+    if (i === tsIdx) return;
+    const doc = document.documentElement, room = () => Math.max(1, doc.scrollHeight - window.innerHeight), at = window.scrollY / room();
+    tsIdx = i; doc.style.fontSize = i === TS.def ? "" : TS.steps[i] + "%";
+    try { localStorage.setItem(TS.key, String(i)); } catch (x) { /* storage not available */ }
+    tsButtons(); setHdr(); redrawGraphics();
+    window.scrollTo(0, Math.round(at * room()));
+  });
+
+  // ---------------------------------------------------------------- culling filters
+  const VENUES = [["IEEE", "S&P"], ["IPR", "IPR"], ["WPES", "WPES"], ["NDSS", "NDSS"], ["WWW", "WWW"], ["CHI", "CHI"], ["CCS", "CCS"], ["SOUPS", "SOUPS"], ["USENIX", "USENIX"], ["PoPETS", "PoPETS"]];
+  const KWS = ["FERPA", "HIPAA", "COPPA", "CPRA", "CCPA", "GDPR"];
+  const isConf = (o) => !!o.found && o.found.split("; ").some((p) => p && !p.startsWith("ACM DL"));
+  const FILTERS = [
+    ["all", "All culled papers", () => true, "Stage"],
+    ["rel", "Relevant (any stage)", (o) => o.final.startsWith("relevant"), "Stage"],
+    ["rel_r1", "Relevant · round 1 (every vote relevant)", (o) => o.r1 === "all voters: relevant", "Stage"],
+    ["split", "Split in round 1 (revoted, or discussed in the calibration batch)", (o) => o.r1.startsWith("split"), "Stage"],
+    ["rel_rv", "Relevant · after the revote", (o) => o.rv === "revote: all relevant", "Stage"],
+    ["nr_rv", "Not relevant · after the revote", (o) => o.rv === "revote: all not relevant", "Stage"],
+    ["exa", "Exclusionary criterion recorded", (o) => !!o.ccode, "Stage"],
+    ["rel_cr", "Relevant · exclusionary criteria", (o) => !!o.ccode && o.cdec === "relevant", "Stage"],
+    ["nr", "Not relevant (any stage)", (o) => o.final.startsWith("not relevant"), "Stage"],
+    ["nap", "Not a paper", (o) => o.final === "not a paper", "Stage"],
+    ["cal", "Calibration batch (all five members)", (o) => o.cal === "yes", "Stage"],
+    ["adv", "Advanced to deep coding", (o) => o.adv.startsWith("yes"), "Stage"],
+    ["dup", "Duplicate records", (o) => !!o.dup, "Stage"],
+    ["conf", "Found in conference proceedings", isConf, "Source"],
+    ["kw", "Found by the ACM DL keyword search", (o) => o.found.includes("ACM DL keyword search"), "Source"],
+    ...VENUES.map(([v, lab]) => ["v_" + v, `Venue: ${lab}`, (o) => o.found.split("; ").some((p) => p.startsWith(v + " ")), "Source"]),
+    ...KWS.map((k) => ["k_" + k, `Keyword: ${k}`, (o) => o.found.includes("ACM DL keyword search: " + k), "Source"]),
+  ];
+  const FIL = Object.fromEntries(FILTERS.map((f) => [f[0], f]));
+  const fcount = {}; if (C) FILTERS.forEach(([k, , pred]) => (fcount[k] = CR.reduce((a, o) => a + (pred(o) ? 1 : 0), 0)));
+  const NOTES = {
+    conf: `Figure 1's ${fmt(N.conf)}: every paper from the ten venues' proceedings (2018 to 2022).`,
+    kw: `Figure 1's ${fmt(N.kw)} are search results; they are ${fmt(fcount.kw)} distinct papers (${fmt(N.conf)} + ${fmt(fcount.kw)} = ${fmt(CR.length)}).`,
+    exa: `${fmt(fcount.exa)} records have a criterion code. Figure 1's ${(G.exa65 || {}).n}: papers decided by the criteria (<a href="${L.list("exa65")}">list</a>); the other ${fmt(fcount.exa - ((G.exa65 || {}).n || 0))}: decided by the revote.`,
+  };
+  const CULL_CSV_HEAD = ["paper_id", "title", "found_via", "duplicate_group", "votes", "round1_outcome", "revote_votes (original -> revised)", "revote_outcome", "exclusionary_criterion_code", "exclusionary_criterion_decision", "final_culling_decision", "advanced_to_deep_coding"];
+  const cullCsvRow = (o) => [o.id, o.title, o.found, o.dup, o.votes, o.r1, o.revotes, o.rv, o.ccode, o.cdec, o.final, o.adv];
+
+  // ================================================================== Table of Contents: what this website has
+  function pageOverview() {
+    const L2 = (href, label, what, more) => ({ href, label, what, more });
+    const T = [
+      ["culling.html", "culling-table", `Title and abstract culling: every vote and every decision on the ${fmt(N.culled || 0)} culled papers.`, [
+        L2("culling.html", "All culled papers", `${fmt(N.culled || 0)} papers, searchable and sortable`),
+        L2("culling.html?f=rel", "By stage", "", [["culling.html?f=rel", "Relevant"], ["culling.html?f=split", "Split in round 1"], ["culling.html?f=exa", "Exclusionary criteria"], ["culling.html?f=nr", "Not relevant"], ["culling.html?f=nap", "Not a paper"], ["culling.html?f=cal", "Calibration batch"]]),
+        L2("culling.html?f=conf", "By source", "", [["culling.html?f=conf", "Conference proceedings"], ["culling.html?f=kw", "ACM DL keyword search"]]),
+        L2("culling-record.html?id=C308", "One page per paper", "votes, revote, decision, abstract"),
+      ]],
+      ["coding.html", "coding-table", "Deep coding: each coder's codes, the consensus, and how every disagreement was resolved.", [
+        L2("coding.html", "All deep-coded papers", "searchable by any code"),
+        L2("coding.html?s=final", "By status", "", [["coding.html?s=final", `Final corpus (${fmt(N.final || 0)})`], ["coding.html?s=excl", "Removed at deep coding"], ["coding.html?s=seed", "Seed papers"]]),
+        L2("coding.html?ag=disagree", "Disagreements and their outcomes", "one row per paper and question: both coders' answers, the consensus, how it was resolved"),
+        L2("paper.html?id=C308", "One page per paper", "both coders' codes, the consensus, how each disagreement was resolved"),
+      ]],
+      ["codes.html", "codes", `The ${fmt(N.final || 0)} final papers and every coded question.`, [
+        L2("codes.html", "Themes per paper", "table"),
+        L2("codes.html?mode=codes", "Consensus codes per paper", "table"),
+        L2("codes.html#sok", "Summary table", "written in LaTeX"),
+      ]],
+      ["themes.html", "Themes", "The Question Set (Table 2), the answers and themes (Tables 3 to 8), and how codes became themes.", [
+        L2("themes.html#questions", "Questions", "each opens in place"),
+        L2("themes.html#tree", "The Question Set as a tree", ""),
+        L2("themes.html#flows", "Codes to themes", "one flow per question with themes"),
+      ]],
+      ["irr.html", "IRR (pre-resolution)", "The two coders' answers compared before disagreements were resolved.", [
+        L2("irr.html#per-question", "Per question", ""),
+        L2("irr.html#merged", "Answers counted as the same", ""),
+      ]],
+      ["coders.html", "coders stats", "Pseudonymous coders (Coder A to Coder F): votes, coding assignments, coder pairs, and how ties were broken.", [
+        L2("coders.html", "Charts", ""),
+        L2("coders.html#ties", "How ties were broken", ""),
+        L2("coders.html#tables", "All counts as tables", ""),
+      ]],
+      ["expansion.html", "2023-24 expansion", "The 2023 to 2024 pull: culling, and the papers that were fully deep-coded.", [
+        L2("expansion.html#culling", "Culling", ""),
+        L2("expansion.html#coded", "Fully deep-coded papers", ""),
+      ]],
+      ["downloads.html", "Downloads", "The data files, scripts and documentation, with what each contains.", [
+        L2("downloads.html#d-1_initial_corpus", "Initial corpus", ""), L2("downloads.html#d-2_culling", "Culling", ""),
+        L2("downloads.html#d-3_deep_coding", "Deep coding", ""), L2("downloads.html#d-4_thematic_analysis", "Thematic analysis", ""),
+        L2("downloads.html#d-5_expansion_2023_2024", "2023-24 expansion", ""), L2("downloads.html#d-scripts", "Scripts", ""), L2("downloads.html#d-docs", "Documentation", ""),
+      ]],
+    ];
+    main.innerHTML = `<h1>Table of Contents</h1>
+      <ol class="tocl">${T.map(([href, title, what, subs]) => `<li><p class="t1"><a href="${href}">${esc(title)}</a></p><p class="what">${what}</p>
+        <ol>${subs.map((x) => `<li><a href="${x.href}">${esc(x.label)}</a>${x.what ? ` <span class="muted">${esc(x.what)}</span>` : ""}${x.more ? `<span class="t3">${x.more.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join("")}</span>` : ""}</li>`).join("")}</ol></li>`).join("")}</ol>
+      <p class="small muted">Search: the box at the top of every page (papers, questions, themes, codes).</p>`;
+  }
+
+  // ---------------------------------------------------------------- the Question Set as a tree (folding branches)
+  const MM_COL = { Descriptives: cssVar("--sec-descriptives", "#5E5E66"), Ethics: cssVar("--sec-ethics", "#FF634A"), Technical: cssVar("--sec-technical", "#994338"), Legal: cssVar("--sec-legal", "#9A9AA2") };
+  const ynOf = (pid, k) => { const s = items(((DEC[pid] || {})[k] || {}).cons).join(" ").trim().toLowerCase(); return s.startsWith("yes") ? "yes" : "no"; };
+  function mmTree() {
+    const q = (k) => ({ q: k }), yn = (v, ch) => ({ yn: v, children: ch || [] });
+    const lim = (k, were) => ({ q: k, children: [yn("no"), yn("yes", [q(were)])] });
+    return { label: "Paper", root: true, children: [
+      { label: "Descriptives", sec: "Descriptives", children: ["conference_list", "years_list", "legal_expertise_noted_options", "main_regulations_list", "evidence_of_noncompliance_options", "multiRegulation_paper"].map(q) },
+      { q: "discuss_ethics", sec: "Ethics", children: [yn("no"), yn("yes", [q("ethics_methods_were"), lim("ethical_limitations_noted", "ethical_limitations_were")])] },
+      { label: "Technical", sec: "Technical", children: [{ label: "Methods", children: [q("technical_type_of_study"), q("technical_target_resource_generation"), q("technical_tools_used")] }, lim("technical_limitations_noted", "technical_limitations_were")] },
+      { label: "Legal", sec: "Legal", children: [{ label: "Methods", children: [q("legal_pincites"), q("legal_definition_of_law"), q("legal_application_of_definition_of_law_method")] }, lim("legal_limitations_noted", "legal_limitations_were")] },
+    ] };
+  }
+  function mountMindMap(el, opts) { if (!el || !K) return; const folded = new Set(); const draw = () => { if (el.isConnected) mindMap(el, folded, draw, opts || {}); }; draw(); REDRAW.push(draw); }
+  function mindMap(el, folded, redraw, opts) {
+    const tree = mmTree();
+    (function deco(n, set, color, path) {
+      n.set = set; n.color = color; n.key = path.join(".") || "root";
+      (n.children || []).forEach((c, i) => deco(c, c.yn ? set.filter((pid) => ynOf(pid, n.q) === c.yn) : set, n.root ? MM_COL[c.sec] : color, path.concat(i)));
+    })(tree, FINAL.map((p) => p.id), "#8a949d", []);
+    const isYN = (k) => /Yes/.test((QS.find((x) => x.key === k) || {}).values || "");
+    const label = (n) => (n.root ? "Paper" : n.label || (n.yn ? (n.yn === "yes" ? "Yes" : "No") : QLAB[n.q] + (isYN(n.q) && n.children ? "?" : "")));
+    const badge = (n) => {
+      if (n.root || (!n.q && !n.yn)) return "";
+      if (n.yn) return `${n.set.length}`;
+      if (n.children) return "";
+      if (NOTCODED.has(n.q)) return "quote · not coded";
+      if (isYN(n.q)) { const y = n.set.filter((pid) => ynOf(pid, n.q) === "yes").length; return `yes ${y} · no ${n.set.length - y}`; }
+      const k = catsOf(n.q).length, pre = n.set.length < FINAL.length ? `${n.set.length} papers · ` : "";
+      return pre + (THEMED.has(n.q) ? `${k} themes` : n.q === "conference_list" ? `${k} venues` : n.q === "years_list" ? `${k} years` : `${k} answers`);
+    };
+    const R = rootPx(), FS = Math.max(11, Math.round(R * 0.74)), BS = Math.max(10, Math.round(FS * 0.8)), LH = Math.round(FS * 1.3), PX = Math.round(FS * 0.55), fam = uiFont();
+    const ctx = document.createElement("canvas").getContext("2d");
+    const meas = (t, w, size) => { ctx.font = `${w || 500} ${size || FS}px ${fam}`; return ctx.measureText(t).width; };
+    const wrapT = (t, max) => { const out = []; let cur = ""; t.split(/\s+/).forEach((w) => { const nx = cur ? cur + " " + w : w; if (meas(nx) > max && cur) { out.push(cur); cur = w; } else cur = nx; }); if (cur) out.push(cur); return out; };
+    const nodes = [];
+    (function size(n, depth) {
+      n.depth = depth; n.lines = n.root ? ["Paper"] : wrapT(label(n), FS * 17); n.badge = badge(n);
+      const tw = Math.max(...n.lines.map((l) => meas(l, n.q ? 500 : 600)));
+      n.bw = n.badge ? meas(n.badge, 600, BS) + BS * 1.1 : 0;
+      n.w = n.root ? FS * 6.6 : Math.max(FS * 3.4, tw + PX * 2 + (n.bw ? n.bw + 6 : 0));
+      n.h = n.root ? FS * 3.3 : n.lines.length * LH + FS;
+      n.vis = folded.has(n.key) ? [] : n.children || [];
+      nodes.push(n); n.vis.forEach((c) => size(c, depth + 1));
+    })(tree, 0);
+    let cur = FS;
+    (function place(n, x) {
+      n.x = x;
+      if (!n.vis.length) { n.y = cur + n.h - FS * 0.45; cur += n.h + FS * 0.45; }
+      else { n.vis.forEach((c) => place(c, x + n.w + (n.root ? FS * 4.4 : FS * 2.4))); n.y = (n.vis[0].y + n.vis[n.vis.length - 1].y) / 2; }
+    })(tree, 10);
+    const W = Math.ceil(Math.max(...nodes.map((n) => n.x + n.w))) + 30, H = Math.ceil(cur) + 6;
+    const sw = (d) => (d <= 1 ? 4.6 : d === 2 ? 3.8 : 3.2), bh = Math.round(BS * 1.55);
+    let links = "", gs = "";
+    nodes.forEach((n) => n.vis.forEach((c) => {
+      const x1 = n.x + n.w, y1 = n.y, x2 = c.x, y2 = c.y, dx = Math.max(18, (x2 - x1) * 0.62);
+      links += `<path class="mmc" data-to="${c.key}" d="M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}" stroke="${c.color}" stroke-width="${sw(c.depth)}"/>`;
+    }));
+    nodes.forEach((n) => {
+      if (n.root) { gs += `<g class="mmn mmroot" data-key="root" tabindex="0" role="button" aria-label="Unfold all"><rect x="${n.x}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}" rx="10"/><text x="${n.x + n.w / 2}" y="${n.y + FS * 0.45}" class="mmrt" font-size="${Math.round(FS * 1.3)}">Paper</text></g>`; return; }
+      const cls = (n.q ? "q" : n.yn ? "yn" : "s") + (NOTCODED.has(n.q) ? " nc" : ""), canFold = (n.children || []).length > 0, hidden = folded.has(n.key);
+      const txt = n.lines.map((l, i) => `<text x="${n.x + PX}" y="${n.y - FS * 0.5 - (n.lines.length - 1 - i) * LH}" class="mmt ${cls}">${esc(l)}</text>`).join("");
+      const bdg = n.badge ? `<g class="mmbadge"><rect x="${n.x + n.w - PX - n.bw}" y="${n.y - FS * 0.5 - bh + BS * 0.35}" width="${n.bw}" height="${bh}" rx="${bh / 2}" fill="${NOTCODED.has(n.q) ? "#8a949d" : n.color}"/><text x="${n.x + n.w - PX - n.bw / 2}" y="${n.y - FS * 0.5 - bh / 2 + BS * 0.35 + BS * 0.36}" font-size="${BS}">${esc(n.badge)}</text></g>` : "";
+      const fold = canFold && !n.q ? `<g class="mmfold"><circle cx="${n.x + n.w}" cy="${n.y}" r="${Math.round(FS * 0.5)}" fill="${n.color}"/><text x="${n.x + n.w}" y="${n.y + FS * 0.3}" font-size="${Math.round(FS * 0.85)}">${hidden ? "+" : "–"}</text></g>` : "";
+      gs += `<g class="mmn ${cls}${hidden ? " folded" : ""}" data-key="${n.key}"${n.q ? ` data-q="${n.q}"` : ""} tabindex="0" role="${n.q ? "link" : "button"}" aria-label="${esc(label(n))}${n.badge ? ": " + esc(n.badge) : ""}">
+        <rect class="mmhit" x="${n.x}" y="${n.y - n.h + FS * 0.3}" width="${n.w}" height="${n.h}" rx="6"/>${txt}<path class="mml" d="M${n.x},${n.y} H${n.x + n.w}" stroke="${n.color}" stroke-width="${sw(n.depth)}"${NOTCODED.has(n.q) ? ' stroke-dasharray="2 7"' : ""}/>${bdg}${fold}
+        <title>${esc(n.q ? `${QLAB[n.q]}${NOTCODED.has(n.q) ? ": a quote recorded for reference, not coded" : ""}` : n.yn ? `${n.set.length} final papers answered "${n.yn}"` : canFold ? "fold or unfold" : "")}</title></g>`;
+    });
+    el.innerHTML = `<svg class="mm" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-size="${FS}" role="group" aria-label="The Question Set as a tree">${links}${gs}</svg>`;
+    const svg = el.querySelector("svg");
+    const hot = (key) => {
+      svg.classList.toggle("hovering", !!key);
+      const anc = new Set(); if (key) { const p = key.split("."); for (let i = 1; i <= p.length; i++) anc.add(p.slice(0, i).join(".")); anc.add("root"); }
+      svg.querySelectorAll(".mmn").forEach((g) => g.classList.toggle("hot", anc.has(g.dataset.key)));
+      svg.querySelectorAll(".mmc").forEach((p) => p.classList.toggle("hot", anc.has(p.dataset.to)));
+    };
+    svg.querySelectorAll(".mmn").forEach((g) => {
+      const k = g.dataset.key;
+      g.addEventListener("mouseenter", () => hot(k)); g.addEventListener("mouseleave", () => hot(""));
+      const act = () => {
+        if (k === "root") { folded.clear(); return redraw(); }
+        if (g.dataset.q) { if (opts && opts.onQuestion) opts.onQuestion(g.dataset.q); else location.href = L.q(g.dataset.q); return; }
+        const n = nodes.find((x) => x.key === k);
+        if (n && (n.children || []).length) { if (folded.has(k)) folded.delete(k); else folded.add(k); redraw(); }
+      };
+      g.addEventListener("click", act);
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+    });
+  }
+
+  // ---------------------------------------------------------------- consensus codes -> themes, as an interactive flow
+  const pidsOf = (s) => String(s || "").split("; ").filter(Boolean);
+  function flowData(key) {
+    const rows = MAP.filter((m) => m.question_key === key && +m.n_final_papers_with_this_code > 0 && !(key === "legal_limitations_were" && m[THEME] === "none"));
+    const counts = {}; THEMES.filter((t) => t.question_key === key).forEach((t) => (counts[t[THEME]] = t));
+    const R = new Map();                                  // one node per theme as printed in the paper (as in the figure files)
+    rows.forEach((m) => {
+      const lab = m.label_in_paper || m[THEME];
+      if (!R.has(lab)) R.set(lab, { th: m[THEME], label: lab, w: 0, flows: [] });
+      const r = R.get(lab), w = +m.n_final_papers_with_this_code;
+      r.w += w; r.flows.push({ code: m[CODE], w, pids: pidsOf(m.final_papers_with_this_code), r });
+    });
+    const right = [...R.values()];
+    right.forEach((r) => { const t = counts[r.th]; r.n = t ? +t.n_papers : r.w; r.pids = t ? pidsOf(t.papers) : [...new Set(r.flows.flatMap((f) => f.pids))];
+      r.pct = t ? t.percent_from_data : ""; r.den = t ? t.denominator : ""; });
+    right.sort((a, b) => b.n - a.n || cmp(a.label, b.label));
+    right.forEach((r, j) => { r.j = j; r.col = PAL[j % PAL.length]; r.flows.sort((a, b) => b.w - a.w || cmp(a.code, b.code)); });
+    const left = right.flatMap((r) => r.flows);
+    left.forEach((f, i) => (f.i = i));
+    return { left, right };
+  }
+  function mountSankey(el, key, opts) { if (!el || !K) return; const draw = () => { if (el.isConnected) sankey(el, key, opts || {}); }; draw(); REDRAW.push(draw); RESIZE.push(draw); }
+  function sankey(holder, key, opts) {
+    const D = flowData(key);
+    if (!D.left.length) { holder.innerHTML = ""; return; }
+    const R0 = rootPx(), FS = Math.max(13, Math.round(R0 * 0.9)), LH = Math.round(FS * 1.3), fam = uiFont();
+    const ctx = document.createElement("canvas").getContext("2d");
+    const meas = (t, bold) => { ctx.font = `${bold ? "600 " : ""}${FS}px ${fam}`; return ctx.measureText(t).width; };
+    const wrapT = (text, max, maxLines, bold, suffix) => {
+      const out = []; let cur = "";
+      String(text).split(/\s+/).forEach((w) => { const nx = cur ? cur + " " + w : w; if (meas(nx, bold) > max && cur) { out.push(cur); cur = w; } else cur = nx; });
+      if (cur) out.push(cur);
+      if (out.length > maxLines) { out.length = maxLines; let last = out[maxLines - 1]; while (last.includes(" ") && meas(last + " …", bold) > max) last = last.replace(/\s+\S+$/, ""); out[maxLines - 1] = last + " …"; }
+      if (meas(out[out.length - 1] + suffix, bold) <= max) out[out.length - 1] += suffix; else out.push(suffix.trim());
+      return out;
+    };
+    const W = Math.max(760, Math.floor(holder.clientWidth || 960));
+    const bw = Math.max(8, Math.round(FS * 0.62)), pad = Math.round(FS * 0.6);
+    const leftW = Math.round(Math.min(Math.max(W * 0.34, FS * 16), FS * 30)), rightW = Math.round(Math.min(Math.max(W * 0.29, FS * 14), FS * 27));
+    const xL = leftW + pad, xR = W - rightW - pad - bw;
+    const u = Math.max(4.5, FS * 0.62), gap = Math.max(4, Math.round(FS * 0.42)), top = Math.round(LH * 1.9);
+    let y = top;
+    D.left.forEach((f) => { f.lines = wrapT(f.code, leftW - pad, 4, false, ` (${f.w})`); f.band = f.w * u; f.h = Math.max(f.band, f.lines.length * LH); f.y = y; y += f.h + gap; });
+    const leftBottom = y - gap;
+    D.right.forEach((r) => { r.lines = wrapT(r.label, rightW - pad, 5, true, ` (${r.n})`); r.band = r.w * u; r.h = Math.max(r.band, r.lines.length * LH);
+      const a = r.flows[0], b = r.flows[r.flows.length - 1]; r.y = (a.y + b.y + b.h) / 2 - r.h / 2; });
+    // themes sit next to their codes where they can, without overlapping
+    let prev = top - gap;
+    D.right.forEach((r) => { r.y = Math.max(r.y, prev + gap); prev = r.y + r.h; });
+    let next = Math.max(leftBottom, prev) + gap;
+    for (let j = D.right.length - 1; j >= 0; j--) { const r = D.right[j]; r.y = Math.min(r.y, next - gap - r.h); next = r.y; }
+    prev = top - gap;
+    D.right.forEach((r) => { r.y = Math.max(r.y, prev + gap); prev = r.y + r.h; });
+    const H = Math.ceil(Math.max(leftBottom, prev) + LH * 0.5);
+    D.right.forEach((r) => { let used = r.y + (r.h - r.band) / 2; r.flows.forEach((f) => { f.y1 = used; used += f.band; f.y0 = f.y + (f.h - f.band) / 2; }); });
+    const x0 = xL + bw, x1 = xR, cx = (x0 + x1) / 2, n1 = (v) => v.toFixed(1);
+    const band = (f) => `M${x0},${n1(f.y0)} C${n1(cx)},${n1(f.y0)} ${n1(cx)},${n1(f.y1)} ${x1},${n1(f.y1)} L${x1},${n1(f.y1 + f.band)} C${n1(cx)},${n1(f.y1 + f.band)} ${n1(cx)},${n1(f.y0 + f.band)} ${x0},${n1(f.y0 + f.band)} Z`;
+    const text = (ls, x, mid, anchor, n, bold) => {
+      const y0 = mid - ((ls.length - 1) * LH) / 2 + FS * 0.36, suf = ` (${n})`;
+      return ls.map((ln, k) => {
+        let body = esc(ln);
+        if (k === ls.length - 1 && ln.endsWith(suf)) body = `${esc(ln.slice(0, -suf.length))}<tspan class="cnt" font-weight="400">${esc(suf)}</tspan>`;
+        else if (k === ls.length - 1 && ln === suf.trim()) body = `<tspan class="cnt" font-weight="400">${esc(ln)}</tspan>`;
+        return `<text class="lab" x="${x}" y="${n1(y0 + k * LH)}" text-anchor="${anchor}"${bold ? ' font-weight="600"' : ""}>${body}</text>`;
+      }).join("");
+    };
+    const papersOf = (n) => plural(n, "paper");
+    let s = `<text class="colhead" x="${xL - Math.round(pad * 0.6)}" y="${LH}" text-anchor="end">Consensus code (papers)</text>
+      <text class="colhead" x="${xR + bw + Math.round(pad * 0.8)}" y="${LH}">Theme as reported (papers)</text>
+      <line class="hdrline" x1="0" x2="${W}" y1="${Math.round(LH * 1.45) + 0.5}" y2="${Math.round(LH * 1.45) + 0.5}"/>`;
+    s += `<g>${D.left.map((f) => `<path class="band" data-f="${f.i}" d="${band(f)}" fill="${f.r.col}"/>`).join("")}</g>`;
+    s += D.left.map((f) => `<g class="node l" data-f="${f.i}" tabindex="0" role="button" aria-label="${esc(`${f.code}: ${papersOf(f.w)}, counted as ${f.r.label}`)}">
+      <rect class="hit" x="0" y="${n1(f.y)}" width="${x0}" height="${n1(f.h)}"/><rect x="${xL}" y="${n1(f.y0)}" width="${bw}" height="${n1(f.band)}" rx="2" fill="${f.r.col}"/>
+      ${text(f.lines, xL - Math.round(pad * 0.6), f.y + f.h / 2, "end", f.w, false)}</g>`).join("");
+    s += D.right.map((r) => `<g class="node r" data-r="${r.j}" tabindex="0" role="button" aria-label="${esc(`${r.label}: ${papersOf(r.n)}`)}">
+      <rect class="hit" x="${xR}" y="${n1(r.y)}" width="${W - xR}" height="${n1(r.h)}"/><rect x="${xR}" y="${n1(r.y + (r.h - r.band) / 2)}" width="${bw}" height="${n1(r.band)}" rx="2" fill="${r.col}"/>
+      ${text(r.lines, xR + bw + Math.round(pad * 0.8), r.y + r.h / 2, "start", r.n, true)}</g>`).join("");
+    holder.innerHTML = `<div class="sankey"><svg class="sk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-size="${FS}" role="group" aria-label="${esc("Codes to themes: " + (QLAB[key] || key))}">${s}</svg><div class="sk-tip" hidden></div></div><div class="sk-detail" hidden aria-live="polite"></div>`;
+    const svg = holder.querySelector("svg"), tip = holder.querySelector(".sk-tip"), det = holder.querySelector(".sk-detail"), box = holder.querySelector(".sankey");
+    scrollCues(holder);
+    let sel = null, hov = "";
+    const same = (a, b) => !!a && !!b && a.f === b.f && a.r === b.r;
+    const itemOf = (t) => { const g = t && t.closest ? t.closest("[data-f],[data-r]") : null; if (!g || !svg.contains(g)) return null; return g.dataset.f != null ? { f: +g.dataset.f } : { r: +g.dataset.r }; };
+    function light(it) {
+      const k = it ? (it.f != null ? "f" + it.f : "r" + it.r) : "";
+      if (k === hov) return; hov = k;
+      svg.classList.toggle("hl", !!it);
+      svg.querySelectorAll(".on").forEach((e) => e.classList.remove("on"));
+      if (!it) return;
+      const fs = it.f != null ? [D.left[it.f]] : D.right[it.r].flows, rj = it.f != null ? D.left[it.f].r.j : it.r;
+      fs.forEach((f) => svg.querySelectorAll(`[data-f="${f.i}"]`).forEach((e) => e.classList.add("on")));
+      svg.querySelector(`.node.r[data-r="${rj}"]`).classList.add("on");
+    }
+    const tipHtml = (it) => {
+      if (it.f != null) { const f = D.left[it.f]; return `<b>${esc(f.code)}</b> → ${esc(f.r.label)}<br>${papersOf(f.w)}`; }
+      const r = D.right[it.r]; return `<b>${esc(r.label)}</b><br>${papersOf(r.n)}${r.pct !== "" ? ` (${esc(r.pct)}% of ${esc(r.den)})` : ""} · ${plural(r.flows.length, "code")}`;
+    };
+    svg.addEventListener("mousemove", (e) => {
+      const it = itemOf(e.target);
+      if (!it) { tip.hidden = true; light(sel); return; }
+      light(it); tip.innerHTML = tipHtml(it); tip.hidden = false;
+      const b = box.getBoundingClientRect(); let x = e.clientX - b.left + box.scrollLeft + 16; const yy = e.clientY - b.top + 16;
+      if (x + tip.offsetWidth > box.scrollLeft + box.clientWidth - 4) x = e.clientX - b.left + box.scrollLeft - tip.offsetWidth - 12;
+      tip.style.left = Math.max(0, x) + "px"; tip.style.top = yy + "px";
+    });
+    svg.addEventListener("mouseleave", () => { tip.hidden = true; light(sel); });
+    const choose = (it) => { sel = it; hov = "-"; light(it); detail(it); };
+    svg.addEventListener("click", (e) => { const it = itemOf(e.target); choose(it && !same(it, sel) ? it : null); });
+    svg.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const it = itemOf(e.target); if (it) { e.preventDefault(); choose(same(it, sel) ? null : it); } });
+    svg.addEventListener("focusin", (e) => light(itemOf(e.target)));
+    svg.addEventListener("focusout", () => light(sel));
+    det.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.skr != null) choose({ r: +b.dataset.skr }); else choose(null);
+    });
+    function detail(it) {
+      if (!it) { det.hidden = true; det.innerHTML = ""; return; }
+      let head, pids, act = "";
+      if (it.f != null) {
+        const f = D.left[it.f];
+        head = `“${esc(f.code)}” → ${esc(f.r.label)} <span class="muted">· ${papersOf(f.w)}</span>`; pids = f.pids;
+        act = `<button type="button" data-skr="${f.r.j}">All ${papersOf(f.r.n)} in this theme</button>`;
+      } else {
+        const r = D.right[it.r];
+        head = `${esc(r.label)} <span class="muted">· ${papersOf(r.n)}${r.pct !== "" ? ` (${esc(r.pct)}% of ${esc(r.den)})` : ""}</span>`; pids = r.pids;
+        const ci = opts.catLink ? opts.catLink(r) : "";
+        if (ci) act = `<a href="${ci}">Row in the table of themes</a>`;
+      }
+      det.innerHTML = `<p class="sk-head">${head}</p><ul class="papers">${pids.slice().sort(cmpId).map((p) => `<li>${pchip(p)} ${esc((PAPid[p] || {}).title || "")}</li>`).join("")}</ul>
+        <p class="sk-actions">${act}<button type="button" data-skclear="1">Clear</button></p>`;
+      det.hidden = false;
+    }
+  }
+
+  // ================================================================== the papers behind one box of Figure 1 (and other lists)
+  function pageList() {
+    const key = P.get("g") || "", g = G[key];
+    if (!g) { main.innerHTML = back("index.html") + `<p>There is no list called "${esc(key)}".</p>`; return; }
+    const coded = g.kind === "coded";
+    const cRow = (id) => { const p = PAPid[id] || {}, cull = p.cull;
+      return `<tr class="clickable" data-href="${L.paper(id)}"><td>${pchip(id)}</td><td class="ttl">${esc(p.title)}<div class="small muted">${esc(p.authors || "")}</div></td>
+        <td class="small">${esc(p.origin || "")}${cull && cull !== id ? ` · <a href="${L.cull(cull)}">${esc(cull)}</a>` : ""}</td><td class="small">${esc(p.coders || "—")}</td><td>${statusBadge(p.status)}</td></tr>`; };
+    const uRow = (id) => { const o = CRid[id]; if (!o) return cRow(id); const dups = (g.members || {})[id], cid = codedOf(o);
+      return `<tr class="clickable" data-href="${L.cull(id)}"><td>${pchip(id, L.cull(id), o.title)}</td><td class="ttl">${esc(o.title)}${dups ? `<div class="small muted">records of this paper: ${dups.map(esc).join(", ")}</div>` : ""}</td>
+        <td class="votes">${voteChips(o.votes)}</td><td class="votes">${o.revotes ? voteChips(o.revotes) : ""}${o.ccode ? critChip(o) : ""}${!o.revotes && !o.ccode ? '<span class="muted">—</span>' : ""}</td>
+        <td>${decBadge(o.final)}${cid ? ` → ${pchip(cid)}` : ""}</td></tr>`; };
+    const head = coded ? "<th>Paper</th><th>Title</th><th>Entered coding</th><th>Coders</th><th>Status</th>" : "<th>Paper</th><th>Title</th><th>Round 1</th><th>Revote / criterion</th><th>Decision → coded as</th>";
+    const counts = {}; if (coded) g.ids.forEach((id) => { const st = (PAPid[id] || {}).status || ""; counts[st] = (counts[st] || 0) + 1; });
+    const csv = () => coded
+      ? [`list_${key}.csv`, ["paper_id", "title", "how_it_entered_coding", "coders", "coding_status"], g.ids.map((id) => { const p = PAPid[id] || {}; return [id, p.title, p.origin, p.coders, p.status]; })]
+      : [`list_${key}.csv`, CULL_CSV_HEAD, g.ids.map((id) => (CRid[id] ? cullCsvRow(CRid[id]) : [id]))];
+    main.innerHTML = `${back("index.html")}
+      <h1><span class="bignum">${fmt(g.n)}</span>${esc(g.label)}</h1>
+      <p class="lead">${esc(g.note)}</p>
+      ${coded && Object.keys(counts).length > 1 ? `<p class="pillrow">${Object.entries(counts).map(([st, n]) => statusBadge(`${st}: ${n}`)).join("")}</p>` : ""}
+      <div class="count">${plural(g.ids.length, "row")}</div>
+      ${dlLine(csv, "Download this list (CSV)", ["r1", "rv24", "exa65", "cr12", "seed13"].includes(key) ? "2_culling/figure1_lists.csv" : coded || g.kind === "mixed" ? "3_deep_coding/coded_papers.csv" : "2_culling/culling_decisions.csv")}
+      <div class="tablewrap"><table><thead><tr>${head}</tr></thead><tbody>${g.ids.map(coded ? cRow : uRow).join("")}</tbody></table></div>`;
+  }
+
+  // ================================================================== culling-table
+  function pageCulling() {
+    const prm = { q: (P.get("q") || "").trim(), f: FIL[P.get("f")] && P.get("f") !== "all" ? P.get("f") : "", abs: P.get("abs") === "1" ? "1" : "", sort: P.get("sort") || "", dir: P.get("dir") === "desc" ? "desc" : "", page: P.get("page") || "" };
+    const opt = (grp) => FILTERS.filter((x) => x[3] === grp).map(([k, l]) => `<option value="${k === "all" ? "" : k}"${(prm.f || "all") === k ? " selected" : ""}>${esc(l)} (${fmt(fcount[k])})</option>`).join("");
+    main.innerHTML = `
+      <h1>Culling table</h1>
+      <p class="lead">${fmt(CR.length)} papers, culled on title and abstract.</p>
+      <p class="legend">Votes: ${chip("yes", "✓ relevant")}${chip("no", "✗ not relevant")}${chip("nap", "⊘ not a paper")} · revote: first vote → revised vote</p>
+      <form class="controls" method="get" action="culling.html" role="search">
+        <input type="text" name="q" value="${esc(prm.q)}" placeholder="Search titles, DOIs, ids (e.g. C308), authors" aria-label="Search culled papers">
+        <select name="f" aria-label="Show"><optgroup label="Stage">${opt("Stage")}</optgroup><optgroup label="Where it was found">${opt("Source")}</optgroup></select>
+        <label class="check"><input type="checkbox" name="abs" value="1"${prm.abs ? " checked" : ""}> also search the abstracts</label>
+        ${prm.sort ? `<input type="hidden" name="sort" value="${esc(prm.sort)}">${prm.dir ? '<input type="hidden" name="dir" value="desc">' : ""}` : ""}
+        <input type="submit" value="Search"> <a href="culling.html">Clear</a>
+      </form>
+      <div id="res">${prm.abs && prm.q ? '<p class="count">Loading the abstracts …</p>' : ""}</div>`;
+    const render = (absIndex) => {
+      const toks = prm.q.toLowerCase().split(/\s+/).filter(Boolean), pred = FIL[prm.f || "all"][2];
+      const hit = CR.filter((o) => pred(o) && toks.every((t) => o._s.includes(t) || (absIndex && (absIndex[o.id] || "").includes(t))));
+      const SORTS = { id: (a, b) => cmpId(a.id, b.id), title: (a, b) => cmp((a.title || "").toLowerCase(), (b.title || "").toLowerCase()),
+        r1: (a, b) => cmp(a.r1, b.r1), rv: (a, b) => cmp(a.rv || "~", b.rv || "~"), crit: (a, b) => cmp(a.ccode || "~", b.ccode || "~"),
+        final: (a, b) => cmp(a.final, b.final), coded: (a, b) => cmp(codedOf(a) ? 0 : 1, codedOf(b) ? 0 : 1) || cmpId(codedOf(a) || a.id, codedOf(b) || b.id) };
+      if (SORTS[prm.sort]) {
+        const f = SORTS[prm.sort], m = prm.dir === "desc" ? -1 : 1, blank = (o) => !(o.title || "").trim();      // untitled records always last
+        hit.sort((a, b) => (prm.sort === "title" && blank(a) !== blank(b) ? (blank(a) ? 1 : -1) : m * f(a, b)) || cmpId(a.id, b.id));
+      }
+      const pg = pageNo(hit.length, prm.page), shown = hit.slice((pg - 1) * PER, pg * PER);
+      const keep = { q: prm.q, f: prm.f, abs: prm.abs, sort: prm.sort, dir: prm.dir, page: prm.page };
+      const note = NOTES[prm.f] || (prm.f.startsWith("k_") ? NOTES.kw : "");
+      const th = (k, l) => sortTh("culling.html", keep, k, l);
+      document.getElementById("res").innerHTML = `
+        ${note ? `<div class="note">${note}</div>` : ""}
+        <div class="count">${plural(hit.length, "paper")}</div>
+        ${dlLine(() => ["culling_table.csv", CULL_CSV_HEAD, hit.map(cullCsvRow)], `Download these ${fmt(hit.length)} rows (CSV)`, "2_culling/culling_decisions.csv")}
+        ${pager("culling.html", keep, hit.length)}
+        <div class="tablewrap"><table><thead><tr>${th("id", "Paper")}${th("title", "Title")}${th("r1", "Round 1")}${th("rv", "Revote")}${th("crit", "Criterion")}${th("final", "Decision")}${th("coded", "Coded as")}</tr></thead><tbody>
+        ${shown.map((o) => { const cid = codedOf(o); return `<tr class="clickable" data-href="${L.cull(o.id)}"><td>${pchip(o.id, L.cull(o.id), o.title)}</td>
+          <td class="ttl">${hl(o.title || "(no title)", toks)}<div class="small muted">${esc(o.found)}${o.dup ? " · duplicate group " + esc(o.dup) : ""}</div></td>
+          <td class="votes">${voteChips(o.votes)}</td><td class="votes">${voteChips(o.revotes)}</td>
+          <td>${o.ccode ? critChip(o) : '<span class="muted">—</span>'}</td>
+          <td>${decBadge(o.final)}${decNote(o.final)}</td><td>${cid ? pchip(cid) : '<span class="muted">—</span>'}</td></tr>`; }).join("")}
+        </tbody></table></div>
+        ${pager("culling.html", keep, hit.length)}`;
+    };
+    if (prm.abs && prm.q) return allAbstracts().then(render);
+    render(null);
+  }
+  function pageCullRecord() {
+    const id = P.get("id") || "", o = CRid[id];
+    if (!o) { main.innerHTML = back("culling.html") + `<p>There is no culling record "${esc(id)}".</p>`; return; }
+    const coded = codedOf(o);
+    const dupLinks = o.dup ? o.dup.split("-").map((x) => (x === id ? `<b>${esc(x)}</b>` : pchip(x, L.cull(x), (CRid[x] || {}).title))).join(" ") : "";
+    const inGroups = Object.entries(G).filter(([, g]) => g.ids.includes(id) || Object.values(g.members || {}).some((m) => m.includes(id)));
+    main.innerHTML = `${back("culling.html")}
+      <h1>${esc(o.title || "(no title)")}</h1>
+      <p class="tags">${decBadge(o.final)}${o.cal === "yes" ? chip("plain big", "calibration batch") : ""}${coded ? `<a class="chip yes big" href="${L.paper(coded)}">deep-coded as ${esc(coded)}</a>` : ""}${listChips(inGroups)}</p>
+      <dl class="kv">
+        <dt>Paper id</dt><dd>${esc(o.id)}</dd>
+        ${o.authors ? `<dt>Authors</dt><dd>${esc(o.authors)}</dd>` : ""}
+        <dt>DOI / URL</dt><dd>${o.doi ? esc(o.doi) + " · " : ""}${urlLink(o.url)}</dd>
+        <dt>Found via</dt><dd>${esc(o.found || "—")}</dd>
+        ${o.dup ? `<dt>Duplicate group</dt><dd>${dupLinks} <span class="small muted">records of the same paper</span></dd>` : ""}
+        <dt>Round 1</dt><dd>${voteChips(o.votes)} <span class="small muted">${esc(o.r1)}</span></dd>
+        ${o.revotes ? `<dt>Revote</dt><dd>${voteChips(o.revotes)} <span class="small muted">${esc(o.rv)}</span></dd>` : ""}
+        ${o.ccode ? `<dt>Exclusionary criterion</dt><dd>${critChip(o)} ${esc(o.ctext)} → <b>${esc(o.cdec)}</b></dd>` : ""}
+        ${o.listed ? `<dt>Authors' relevant list</dt><dd>${esc(o.listed)}</dd>` : ""}
+        <dt>Decision</dt><dd>${esc(o.final)}</dd>
+        <dt>Deep coding</dt><dd>${coded ? `<a href="${L.paper(coded)}">${esc(o.adv.replace("yes -> ", ""))}</a>` : esc(o.adv || "did not advance")}</dd>
+        ${o.note ? `<dt>Note</dt><dd>${esc(o.note)}</dd>` : ""}
+      </dl>
+      ${dlLine(() => [`culling_record_${o.id}.csv`, CULL_CSV_HEAD, [cullCsvRow(o)]], "Download this record (CSV)", "2_culling/culling_decisions.csv")}
+      <h3 id="decided">How the case was decided</h3><div class="path">${esc(o.path.split(" | ").join("\n"))}</div>
+      <h3 id="abstract">Abstract (as shown to the coders)</h3><div class="abstract" id="abs">Loading …</div>`;
+    return abstractOf(id).then((a) => { document.getElementById("abs").textContent = a || "(no abstract)"; })
+      .catch(() => { document.getElementById("abs").textContent = "(the abstract could not be loaded)"; });
+  }
+
+  // ================================================================== coding-table
+  function pageCoding() {
+    const prm = { q: (P.get("q") || "").trim(), s: P.get("s") || "", qk: P.get("qk") || "", ag: P.get("ag") || "", sort: P.get("sort") || "", dir: P.get("dir") === "desc" ? "desc" : "" };
+    const SF = [["", "All deep-coded papers"], ["final", `Final corpus (${FINAL.length})`], ["excl", "Removed at deep coding"], ["seed", "Seed papers"]];
+    const QOPT = QS;
+    const toks = prm.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const pred = { final: (p) => p.status.startsWith("final"), excl: (p) => !p.status.startsWith("final"), seed: (p) => p.origin.startsWith("seed") }[prm.s] || (() => true);
+    if (prm.ag === "disagree") return codingDisagreements({ ...prm, hw: P.get("hw") || "", page: P.get("page") || "" }, pred, toks, SF);
+    const FIELDS = [["c1code", "c1"], ["c2code", "c2"], ["cons", "consensus"], ["themes", "theme"]];
+    const out = [];
+    PAP.filter(pred).forEach((p) => {
+      const meta = [p.id, p.title, p.authors, p.doi, p.venue].join(" ").toLowerCase();
+      const rows = Object.values(DEC[p.id] || {}).filter((d) => (!prm.qk || d.q === prm.qk) && (!prm.ag || (d.agree === prm.ag && !NOTCODED.has(d.q))));
+      let hits = [];
+      if (toks.length) rows.forEach((d) => FIELDS.forEach(([f, lab]) => { const v = String(d[f] || ""); if (toks.every((t) => v.toLowerCase().includes(t))) hits.push([d, lab, v]); }));
+      else if (prm.qk || prm.ag) hits = rows.map((d) => [d, "consensus", String(d.cons || "")]);
+      const metaHit = toks.length && toks.every((t) => meta.includes(t)) && ((!prm.qk && !prm.ag) || rows.length);
+      if (toks.length ? metaHit || hits.length : !(prm.qk || prm.ag) || rows.length) out.push([p, hits]);
+    });
+    const SORTS = { id: (a, b) => cmpId(a[0].id, b[0].id), title: (a, b) => cmp(a[0].title.toLowerCase(), b[0].title.toLowerCase()), status: (a, b) => cmp(a[0].status, b[0].status), hits: (a, b) => a[1].length - b[1].length };
+    if (SORTS[prm.sort]) { const f = SORTS[prm.sort], m = prm.dir === "desc" ? -1 : 1; out.sort((a, b) => m * f(a, b) || cmpId(a[0].id, b[0].id)); }
+    const nh = out.reduce((a, b) => a + b[1].length, 0), th = (k, l) => sortTh("coding.html", prm, k, l);
+    const who = (d, lab) => (lab === "c1" ? d.c1 : lab === "c2" ? d.c2 : lab);
+    main.innerHTML = `
+      <h1>${prm.ag === "disagree" ? "Coding table: disagreements and their outcomes" : "Coding table"}</h1>
+      <p class="lead">${PAP.length} deep-coding records: the ${PAP.filter((p) => !p.status.includes("unofficial")).length} papers that advanced to deep coding (Figure 1)${PAP.some((p) => p.status.includes("unofficial")) ? " and one seed record that was never coded" : ""}. Search covers titles, authors, ids, both coders' codes, consensus codes and themes, e.g. <a href="coding.html?q=irb">irb</a>, <a href="coding.html?q=tranco">tranco</a>, <a href="coding.html?q=openwpm">openwpm</a>, <a href="coding.html?q=planet49">planet49</a>.</p>
+      <form class="controls" method="get" action="coding.html" role="search">
+        <input type="text" name="q" value="${esc(prm.q)}" placeholder="Search titles and codes" aria-label="Search coded papers and their codes">
+        <select name="s" aria-label="Which papers">${SF.map(([k, l]) => `<option value="${k}"${k === prm.s ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
+        <select name="qk" aria-label="Question"><option value="">any question</option>${["General", "Technical", "Legal", "Ethics"].map((sec) => `<optgroup label="${sec}">${QOPT.filter((x) => x.section === sec).map((x) => `<option value="${x.key}"${x.key === prm.qk ? " selected" : ""}>${esc(x.label)}</option>`).join("")}</optgroup>`).join("")}</select>
+        <select name="ag" aria-label="Agreement"><option value="">agreed or not</option><option value="agree"${prm.ag === "agree" ? " selected" : ""}>coders agreed</option><option value="disagree"${prm.ag === "disagree" ? " selected" : ""}>coders disagreed</option></select>
+        ${prm.sort ? `<input type="hidden" name="sort" value="${esc(prm.sort)}">${prm.dir ? '<input type="hidden" name="dir" value="desc">' : ""}` : ""}
+        <input type="submit" value="Search"> <a href="coding.html">Clear</a>
+      </form>
+      <div class="count">${plural(out.length, "paper")}${nh ? ` · ${plural(nh, "matching code")}` : ""}</div>
+      ${dlLine(() => ["coding_table.csv", ["paper_id", "title", "coding_status", "question_key", "matched_field", "coder_or_record", "code"],
+        out.flatMap(([p, hits]) => (hits.length ? hits.map(([d, lab, v]) => [p.id, p.title, p.status, d.q, lab, who(d, lab), plainCode(v)]) : [[p.id, p.title, p.status, "", "", "", ""]]))],
+        "Download this table (CSV)", "3_deep_coding/coding_decisions.csv")}
+      <div class="tablewrap"><table><thead><tr>${th("id", "Paper")}${th("title", "Title")}${th("status", "Status")}${th("hits", "Matching codes")}</tr></thead><tbody>
+      ${out.map(([p, hits]) => `<tr class="clickable" data-href="${L.paper(p.id)}"><td>${pchip(p.id)}</td>
+        <td class="ttl">${hl(p.title, toks)}<div class="small muted">${hl(p.authors || "", toks)}</div></td><td>${statusBadge(p.status)}</td>
+        <td class="small">${hits.slice(0, 6).map(([d, lab, v]) => prm.ag === "disagree" && lab === "consensus" && !NOTCODED.has(d.q) ? `<div class="dis-hit"><a href="${L.q(d.q)}"><b>${esc(QLAB[d.q] || d.q)}</b></a> ${outcome(d)}</div>` : `<div><a href="${L.q(d.q)}"><b>${esc(QLAB[d.q] || d.q)}</b></a> ${chip("plain", esc(who(d, lab)))}${lab === "consensus" && d.agree ? (NOTCODED.has(d.q) ? NC_CHIP : agreeChip(d.agree)) : ""} ${hl(v.length > 180 ? v.slice(0, 180) + " …" : v, toks)}</div>`).join("")}${hits.length > 6 ? `<div class="muted">+ ${hits.length - 6} more on the paper's page</div>` : ""}</td></tr>`).join("")}
+      </tbody></table></div>`;
+  }
+
+  // ================================================================== coding-table, disagreements: every paper and question where the two coders differed
+  const HOW_KIND = { "consensus = one coder's answer": "one", "consensus = both coders' answers combined": "both", "consensus = revised answer": "revised",
+    "left unresolved (field not used in analysis)": "open", "no consensus record": "none" };
+  const HOW_OPT = [["one", "consensus = one coder's answer"], ["both", "both answers combined"], ["revised", "revised in negotiation"],
+    ["open", "left unresolved (field not used in analysis)"], ["none", "no consensus record (paper removed before negotiation)"]];
+  function codingDisagreements(prm, pred, toks, SF) {
+    const qord = new Map(QS.map((q, i) => [q.key, i])), all = [];
+    PAP.filter(pred).forEach((p) => {
+      const meta = [p.id, p.title, p.authors].join(" ").toLowerCase();
+      QS.forEach((q) => {
+        const d = (DEC[p.id] || {})[q.key];
+        if (!d || d.agree !== "disagree" || NOTCODED.has(q.key) || (prm.qk && q.key !== prm.qk)) return;
+        if (toks.length) { const t = meta + " " + [d.c1code, d.c2code, d.cons, d.themes].join(" ").toLowerCase(); if (!toks.every((x) => t.includes(x))) return; }
+        all.push({ p, q, d, k: HOW_KIND[d.how] || "other" });
+      });
+    });
+    const kinds = {}; all.forEach((r) => (kinds[r.k] = (kinds[r.k] || 0) + 1));
+    const rows = prm.hw ? all.filter((r) => r.k === prm.hw) : all;
+    const SORTS = { id: (a, b) => cmpId(a.p.id, b.p.id), q: (a, b) => qord.get(a.q.key) - qord.get(b.q.key), how: (a, b) => cmp(a.k, b.k) };
+    const f = SORTS[prm.sort] || SORTS.id, m = prm.dir === "desc" ? -1 : 1;
+    rows.sort((a, b) => m * f(a, b) || cmpId(a.p.id, b.p.id) || qord.get(a.q.key) - qord.get(b.q.key));
+    const cur = pageNo(rows.length, prm.page), shown = rows.slice((cur - 1) * PER, cur * PER), nPap = new Set(rows.map((r) => r.p.id)).size;
+    const th = (k, l) => sortTh("coding.html", prm, k, l);
+    const how = (d) => resLabel(d.how, d.matches && d.matches !== "both coders" ? d.matches : "");
+    const kindLink = ([k, l]) => (kinds[k] ? (prm.hw === k ? `<b>${esc(l)} (${fmt(kinds[k])})</b>` : `<a href="${addr("coding.html", { ...prm, hw: k, page: "" })}">${esc(l)}</a> (${fmt(kinds[k])})`) : "");
+    main.innerHTML = `
+      <h1>Coding table: disagreements and their outcomes</h1>
+      <p class="lead">One row for every paper and question where the two coders' independent answers differed: both answers as entered, the consensus code the coders settled on in negotiation (before themes), and how the disagreement was resolved. Each paper's page lists its disagreements first, then all its questions. The primary-conclusion quote is not coded and not listed.</p>
+      <form class="controls" method="get" action="coding.html" role="search">
+        <input type="text" name="q" value="${esc(prm.q)}" placeholder="Search titles and codes" aria-label="Search the disagreements">
+        <select name="s" aria-label="Which papers">${SF.map(([k, l]) => `<option value="${k}"${k === prm.s ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
+        <select name="qk" aria-label="Question"><option value="">any question</option>${["General", "Technical", "Legal", "Ethics"].map((sec) => `<optgroup label="${sec}">${QS.filter((x) => x.section === sec && !NOTCODED.has(x.key)).map((x) => `<option value="${x.key}"${x.key === prm.qk ? " selected" : ""}>${esc(x.label)}</option>`).join("")}</optgroup>`).join("")}</select>
+        <select name="ag" aria-label="Agreement"><option value="">agreed or not</option><option value="agree">coders agreed</option><option value="disagree" selected>coders disagreed</option></select>
+        <select name="hw" aria-label="How it was resolved"><option value="">any outcome</option>${HOW_OPT.map(([k, l]) => `<option value="${k}"${k === prm.hw ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
+        ${prm.sort ? `<input type="hidden" name="sort" value="${esc(prm.sort)}">${prm.dir ? '<input type="hidden" name="dir" value="desc">' : ""}` : ""}
+        <input type="submit" value="Search"> <a href="coding.html?ag=disagree">Clear</a>
+      </form>
+      <div class="count">${plural(rows.length, "disagreement")} on ${plural(nPap, "paper")}${prm.hw ? ` · <a href="${addr("coding.html", { ...prm, hw: "", page: "" })}">every outcome</a>` : ""}</div>
+      <p class="small">Outcomes: ${HOW_OPT.map(kindLink).filter(Boolean).join(" · ") || "—"}</p>
+      ${dlLine(() => ["coding_disagreements.csv", ["paper_id", "title", "coding_status", "question_key", "question", "coder_1", "coder_1_code", "coder_2", "coder_2_code", "consensus_code", "how_resolved", "consensus_matches", "themes_counted_in_paper"],
+        rows.map(({ p, q, d }) => [p.id, p.title, p.status, q.key, q.label, d.c1, plainCode(d.c1code), d.c2, plainCode(d.c2code), plainCode(d.cons), d.how, d.matches, d.themes])],
+        "Download this table (CSV)", "3_deep_coding/coding_decisions.csv")}
+      ${pager("coding.html", prm, rows.length)}
+      <div class="tablewrap"><table class="distable"><thead><tr>${th("id", "Paper")}${th("q", "Question")}<th>First coder's answer</th><th>Second coder's answer</th><th>Consensus (before themes)</th>${th("how", "How resolved")}</tr></thead><tbody>
+      ${shown.map(({ p, q, d }) => `<tr class="clickable" data-href="${L.paper(p.id)}#disagreements"><td>${pchip(p.id)}<div class="small muted">${esc(cut(p.title, 80))}</div></td>
+        <td><a href="${L.q(q.key)}"><b>${esc(q.label)}</b></a><div class="small muted">${esc(q.section)}</div></td>
+        <td class="code">${chip("plain", esc(d.c1))}${showCode(d.c1code)}</td><td class="code">${chip("plain", esc(d.c2))}${showCode(d.c2code)}</td>
+        <td class="code">${showCode(d.cons)}${themesOf(d).length ? `<div class="small muted">counted as: ${themesOf(d).map(esc).join("; ")}</div>` : ""}</td>
+        <td class="small">${esc(how(d))}</td></tr>`).join("")}
+      </tbody></table></div>
+      ${pager("coding.html", prm, rows.length)}`;
+  }
+
+  // ================================================================== one coded paper
+  const DEC_CSV_HEAD = ["paper_id", "question_key", "question", "coder_1", "coder_1_code", "coder_2", "coder_2_code", "agreement", "consensus_code", "how_resolved", "consensus_matches", "themes_counted_in_paper"];
+  const decCsvRow = (pid, q, x) => [pid, q, QLAB[q] || q, x.c1, plainCode(x.c1code), x.c2, plainCode(x.c2code), x.agree, plainCode(x.cons), x.how, x.matches, x.themes];
+  // a theme, linked to its row in the question's table of themes
+  const CATS = {};
+  const catsOf = (key) => CATS[key] || (CATS[key] = categoriesFor(key));
+  const catIdx = (key, theme) => catsOf(key).findIndex((c) => c.analysis === theme || c.label === theme);
+  const themeLink = (key, theme, here, inline) => { const i = THEMED.has(key) ? catIdx(key, theme) : -1; return i < 0 ? chip("theme", esc(theme)) : `<a class="chip theme" href="${here ? "" : L.q(key)}#cat-${inline ? key + "-" : ""}${i}">${esc(theme)}</a>`; };
+  function pagePaper() {
+    const pid = P.get("id") || "", p = PAPid[pid];
+    if (!p) { main.innerHTML = back("coding.html") + `<p>There is no coded paper "${esc(pid)}".</p>`; return; }
+    const d = DEC[pid] || {}, cull = p.cull, c = (p.coders || "").split(";").map((s) => s.trim());
+    const inGroups = Object.entries(G).filter(([, g]) => g.ids.includes(pid) || (cull && g.ids.includes(cull)));
+    const QROWS = QS;
+    const rows = QROWS.map((q) => {
+      const x = d[q.key] || {}, mapped = items(x.cons).map((cc) => (mapIdx[q.key] || {})[cc.trim().toLowerCase()]).filter(Boolean);
+      const qcell = `<td><b><a href="${L.q(q.key)}">${esc(q.label)}</a></b><div class="small muted">${esc(q.section)}</div></td>`;
+      if (NOTCODED.has(q.key)) return `<tr class="ncrow">${qcell}<td class="code">${showCode(x.c1code)}</td><td class="code">${showCode(x.c2code)}</td><td colspan="4">${NC_CHIP}</td></tr>`;
+      return `<tr class="${x.agree === "disagree" ? "dis" : ""}">${qcell}<td class="code">${showCode(x.c1code)}</td><td class="code">${showCode(x.c2code)}</td><td>${agreeChip(x.agree)}</td>
+        <td class="code">${showCode(x.cons)}</td><td class="small">${esc(resLabel(x.how, x.matches && x.matches !== "both coders" ? x.matches : ""))}</td>
+        <td>${themesOf(x).map((t) => themeLink(q.key, t)).join("") || (mapped.length ? mapped.map((t) => chip("theme", esc(t))).join("") : '<span class="muted">—</span>')}</td></tr>`;
+    }).join("");
+    main.innerHTML = `${back("coding.html")}
+      <h1>${esc(p.title)}</h1>
+      <p class="tags">${statusBadge(p.status)}${p.appF ? chip("plain big", `Appendix F #${esc(p.appF)}${p.appFtag ? " · " + esc(p.appFtag) : ""}`) : ""}${p.ref ? chip("plain big", `reference ${esc(p.ref)}`) : ""}${listChips(inGroups)}</p>
+      <dl class="kv">
+        <dt>Paper id</dt><dd>${esc(p.id)}</dd>
+        ${p.authors ? `<dt>Authors</dt><dd>${esc(p.authors)}</dd>` : ""}
+        ${p.venue || p.year ? `<dt>Venue, year</dt><dd>${esc([p.venue, p.year].filter(Boolean).join(", "))}</dd>` : ""}
+        <dt>DOI / URL</dt><dd>${p.doi ? esc(p.doi) + " · " : ""}${urlLink(p.url)}</dd>
+        <dt>Entered deep coding</dt><dd>${esc(p.origin)}${cull ? ` · <a href="${L.cull(cull)}">culling record ${esc(cull)}</a>` : ""}</dd>
+        <dt>How the status was decided</dt><dd>${esc(p.how)}</dd>
+        <dt>Coders</dt><dd>${esc(p.coders || "—")}${p.relvotes ? `<div class="small muted">${esc(p.relvotes)}</div>` : ""}</dd>
+        ${PAPER_NOTE[p.id] ? `<dt>Year</dt><dd>${PAPER_NOTE[p.id]()}</dd>` : ""}
+      </dl>
+      ${p.abstract ? `<details><summary>Abstract</summary><div class="abstract">${esc(p.abstract)}</div></details>` : ""}
+      ${(() => { const dis = QS.filter((q) => !NOTCODED.has(q.key) && (d[q.key] || {}).agree === "disagree");
+        return `<h2 id="disagreements">Disagreements and outcomes</h2>
+        ${dis.length ? `<ul class="dislist">${dis.map((q) => `<li><a href="${L.q(q.key)}"><b>${esc(q.label)}</b></a> ${outcome(d[q.key])}</li>`).join("")}</ul>` : '<p class="hint">The two coders gave the same answer to every coded question.</p>'}`; })()}
+      <h2 id="codes">How this paper was coded</h2>
+      <p class="hint">Shaded rows: the two coders disagreed.</p>
+      ${dlLine(() => [`codes_${pid}.csv`, DEC_CSV_HEAD, QROWS.filter((q) => d[q.key]).map((q) => decCsvRow(pid, q.key, d[q.key]))], "Download this table (CSV)", "3_deep_coding/coding_decisions.csv")}
+      <div class="tablewrap box"><table><thead><tr><th>Question</th><th>${esc(c[0] || "Coder 1")}</th><th>${esc(c[1] || "Coder 2")}</th><th>Agreement</th><th>Consensus (before themes)</th><th>How resolved</th><th>Theme(s) (after)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  // ================================================================== Themes and one question
+  // the venue codes as the coders entered them -> the venue's name as printed in Table 9 of the paper
+  const VENUE = { popets: "Proceedings on Privacy Enhancing Technologies", wpes: "Workshop on Privacy in the Electronic Society",
+    usenix: "USENIX Conference on Security Symposium", www: "ACM Web Conference", ccs: "ACM Computer and Communications Security Conference",
+    chi: "ACM Conference on Human Factors in Computing Systems", ares: "Availability, Reliability and Security", ndss: "Network and Distributed System Security",
+    "ieee symposium on security and privacy": "IEEE Symposium on Security and Privacy", oakland: "IEEE Symposium on Security and Privacy",
+    "acm transaction of management information systems": "ACM Transaction of Management Information Systems", "ubicomp-iswc": "Ubiquitous Computing",
+    vldb: "Very Large Data Bases", imc: "Internet Measurement Conference", soups: "Symposium on Usable Privacy and Security",
+    esorics: "European Symposium on Research in Computer Security (ESORICS)", "lecture notes in informatics": "Lecture Notes in Informatics",
+    conpro: "Workshop on Technology and Consumer Protection", "black hat": "Black Hat", icws: "IEEE International Conference on Web Services",
+    raid: "International Symposium on Research in Attacks, Intrusions and Defenses", acsac: "Annual Computer Security Applications Conference",
+    "interact. mob. wearable ubiquitous technol": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
+    teem: "Technological Ecosystems for Enhancing Multiculturality", "i-com": "Mensch und Computer 2019", icail: "International Conference on Artificial Intelligence and Law",
+    idpl: "International Data Privacy Law", ipr: "Internet Policy Review Journal on Internet Regulation", eurousec: "European Symposium on Usable Security",
+    clsr: "Computer Law & Security Review", "esec/fse": "Proceedings of the ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering",
+    stast: "Socio-Technical Aspects in Security and Trust", mps: "Proceedings of the 2nd International Workshop on Multimedia Privacy and Security",
+    icegov: "International Conference Series on Theory and Practice of Electronic Governance", nordchi: "Nordic Conference on Human-Computer Interaction", websci: "Web Science" };
+  const NONE = new Set(["na", "n/a", "none", "none listed", "nothing specific mentioned", "not mentioned"]);   // placeholders: nothing named
+  const QSCOPE = { ethical_limitations_noted: { f: (p) => ynOf(p.id, "discuss_ethics") === "yes", label: "papers that discuss ethics" } };
+  function categoriesFor(key) {
+    const themed = THEMES.filter((t) => t.question_key === key);
+    if (themed.length) return themed.map((t) => ({ label: t.label_in_paper || t[THEME], analysis: t[THEME], n: +t.n_papers, pct: t.percent_from_data, ppct: t.percent_printed_in_paper,
+      check: t.check, pids: t.papers.split("; ").filter(Boolean), den: t.denominator, denIs: t.denominator_is, where: t.where_in_paper, coded: "" }));
+    // one category for "nothing named": blank, '--', 'na', 'none', ... (for a yes/no question: no answer)
+    const yn = /Yes/.test((QS.find((x) => x.key === key) || {}).values || ""), PH = yn ? "(no answer)" : "(none named)";
+    const sc = QSCOPE[key], scope = sc ? FINAL.filter(sc.f) : FINAL;
+    const out = {}, codedAs = {};
+    scope.forEach((p) => { const d = (DEC[p.id] || {})[key]; if (!d) return; let vals = themesOf(d);
+      if (!vals.length) vals = items(d.cons).map((x) => x.trim().toLowerCase().replace(/\s+/g, " ")).filter((x) => x)
+        .map((x) => (x === "disagree-pending" ? "(left unresolved in negotiation)" : NONE.has(x) || x === "--" || (key === "legal_pincites" && x === "no") ? PH : x));
+      if (key === "conference_list") vals = vals.map((v) => { const name = VENUE[v] || v; (codedAs[name] = codedAs[name] || new Set()).add(v); return name; });
+      if (key === "years_list" && YEAR_MARK[p.id]) vals = vals.map((v) => v + YEAR_MARK[p.id]);
+      if (vals.length > 1) vals = vals.filter((v) => v !== PH);   // a placeholder next to a real answer
+      if (!vals.length) vals = [PH]; new Set(vals).forEach((v) => (out[v] = out[v] || []).push(p.id)); });
+    const order = (v) => (v === PH ? 2 : v.startsWith("(") ? 1 : 0);
+    return Object.entries(out).sort((a, b) => order(a[0]) - order(b[0]) || (key === "years_list" ? a[0].localeCompare(b[0]) : b[1].length - a[1].length || a[0].localeCompare(b[0])))
+      .map(([v, ps]) => ({ label: v, analysis: "", n: ps.length, pct: Math.round((100 * ps.length) / scope.length), ppct: "", check: "", pids: ps, den: scope.length,
+        denIs: sc ? sc.label : "papers", where: "", coded: codedAs[v] ? [...codedAs[v]].join("; ") : "" }));
+  }
+  // two years outside 2018 to 2022, marked where the year is shown
+  const ACM_STAST = "https://dl.acm.org/doi/proceedings/10.1145/3167996";
+  const YEAR_MARK = { S3: "*", C9222: "†" };
+  const PAPER_NOTE = {
+    S3: () => "* 2016: a seed paper (known before the 2018 to 2022 search), which is why it is outside the range.",
+    C9222: () => `† A 2018 paper: it is in the proceedings of the 7th Workshop on Socio-Technical Aspects in Security and Trust (STAST 2017), published by ACM in 2018 (<a href="${ACM_STAST}" rel="noreferrer noopener">dl.acm.org/doi/proceedings/10.1145/3167996</a>). Both coders coded 2017.`,
+  };
+  // facts that help to read a question's numbers next to the paper
+  const QNOTE = {
+    conference_list: () => `Venues are named as in Table 9 of the paper. ${pchip("S2")} was published at the DPM workshop held with ESORICS and is coded ESORICS; ${pchip("S3")} is coded Lecture Notes in Informatics (its bibliography entry is an arXiv preprint).`,
+    years_list: () => `${pchip("S3")} ${PAPER_NOTE.S3()} ${pchip("C9222")} ${PAPER_NOTE.C9222()}`,
+    multiRegulation_paper: () => { const n = FINAL.filter((p) => new Set(themesOf((DEC[p.id] || {}).main_regulations_list)).size > 1).length;
+      return `This is the coders' own yes/no answer. Counting the laws named under "Primary law being studied", grouped as in the paper (for example, the CCPA and the CPRA as one law), ${n} papers name more than one law.`; },
+  };
+  const whereOf = (key) => (THEMES.find((t) => t.question_key === key) || {}).where_in_paper || "";
+  const FLOW_HINT = '<p class="hint">Left: consensus codes. Right: themes as reported. Band height: final-corpus papers with the code; theme counts include each paper once. Click a code or a theme to list its papers.</p>';
+  // everything about one question: on its own page (question.html), or opened under its row on the Themes page (inline)
+  function questionBlocks(key, inline) {
+    const H = inline ? "h3" : "h2", hid = (x) => (inline ? "" : ` id="${x}"`), uid = (x) => (inline ? `${x}-${key}` : x);
+    const catId = (i) => (inline ? `cat-${key}-${i}` : `cat-${i}`);
+    const everyHead = ["paper_id", "title", "coder_1", "coder_1_code", "coder_2", "coder_2_code", "agreement", "consensus_code", "themes_counted_in_paper"];
+    const everyRow = (p) => { const d = (DEC[p.id] || {})[key] || {}; return [p.id, p.title, d.c1, plainCode(d.c1code), d.c2, plainCode(d.c2code), d.agree, plainCode(d.cons), d.themes]; };
+    if (NOTCODED.has(key)) return { mount() {}, html: `<p class="lead">Each coder copied a quote of the paper's conclusion for reference. It was not coded or negotiated and is not part of any count or statistic.</p>
+        ${dlLine(() => [`question_${key}.csv`, everyHead, FINAL.map(everyRow)], "Download this table (CSV)", "3_deep_coding/coding_decisions.csv")}
+        <div class="tablewrap box"><table><thead><tr><th>Paper</th><th>Coder 1</th><th>Coder 2</th></tr></thead><tbody>
+        ${FINAL.map((p) => { const d = (DEC[p.id] || {})[key] || {}; return `<tr><td>${pchip(p.id)}<div class="small muted">${esc(p.title)}</div></td><td class="code">${chip("plain", esc(d.c1))}${showCode(d.c1code)}</td><td class="code">${chip("plain", esc(d.c2))}${showCode(d.c2code)}</td></tr>`; }).join("")}</tbody></table></div>` };
+    const r = RES[key] || {}, cats = catsOf(key), themed = THEMED.has(key);
+    const resCols = [["consensus = one coder's answer", "agreed with one coder"], ["consensus = both coders' answers combined", "combined both codes"], ["consensus = revised answer", "revised in negotiation"], ["agreed; consensus edited", "agreed, then edited"]];
+    const den = cats.length ? cats[0].den : FINAL.length, denIs = cats.length ? cats[0].denIs : "papers", top = cats.slice(0, 30), hasCoded = cats.some((c) => c.coded);
+    const settled = resCols.filter(([c]) => +r[c] > 0).map(([c, l]) => chip("plain", `${l}: ${esc(r[c])}`)).join("");
+    const html = `${inline && QNOTE[key] ? `<p class="hint">${QNOTE[key]()}</p>` : ""}
+      <p class="tags">Disagreements settled (papers): ${settled || "—"} <a href="${addr("coding.html", { qk: key, ag: "disagree" })}">the disagreements →</a> <a href="${addr("coding.html", { qk: key })}">all codes for this question →</a></p>
+      <${H}${hid("chart")}>${themed ? `Papers per theme <span class="muted">(percent of ${denIs.startsWith("all ") ? `all ${esc(den)} ${esc(denIs.slice(4))}` : `the ${esc(den)} ${esc(denIs)}`})</span>` : `Answers across ${den === FINAL.length ? `the ${FINAL.length} final papers` : `the ${den} ${esc(denIs)}`}`}</${H}>
+      ${cats.length > top.length ? `<p class="hint">Chart: the ${top.length} largest of ${cats.length} categories.</p>` : ""}
+      ${HC ? `<div class="card"><div id="${uid("qchart")}" class="chart" style="height:calc(${top.length} * 1.75rem + 4.2rem)"></div></div><div id="${uid("picked")}"></div>` : noCharts}
+      <${H}${hid("categories")}>${themed ? "Themes and their papers" : "Answers and their papers"}</${H}>
+      ${dlLine(() => [`${key}_categories.csv`, themed ? ["theme_as_printed", "theme_in_analysis_script", "papers", "percent_data", "percent_paper", "paper_ids"] : ["answer"].concat(hasCoded ? ["coded_as"] : [], ["papers", "percent", "paper_ids"]),
+        cats.map((c) => (themed ? [c.label, c.analysis, c.n, c.pct, c.ppct, c.pids.join("; ")] : [c.label].concat(hasCoded ? [c.coded] : [], [c.n, c.pct, c.pids.join("; ")])))], "Download this table (CSV)", themed ? "4_thematic_analysis/theme_counts.csv" : "")}
+      <div class="tablewrap"><table><thead><tr><th>${themed ? "Theme (as printed)" : key === "conference_list" ? "Venue" : "Answer"}</th>${themed ? "<th>Theme in the analysis script</th>" : ""}${hasCoded ? "<th>Coded as</th>" : ""}<th class="n">Papers</th><th class="n">% data</th>${themed ? '<th class="n">% paper</th>' : ""}<th>Papers in this category</th></tr></thead><tbody>
+      ${cats.map((c, i) => `<tr id="${catId(i)}"><td><b>${esc(c.label)}</b></td>${themed ? `<td class="small muted">${esc(c.analysis)}</td>` : ""}${hasCoded ? `<td class="small muted">${esc(c.coded)}</td>` : ""}<td class="n">${c.n}</td><td class="n">${esc(c.pct)}</td>${themed ? `<td class="n">${esc(c.ppct)} ${c.check === "match" ? '<span class="ok" title="matches the paper">✓</span>' : c.check ? chip("split", esc(c.check)) : ""}</td>` : ""}<td class="pcell">${c.pids.map((x) => pchip(x)).join("")}</td></tr>`).join("")}
+      </tbody></table></div>
+      ${themed ? `<${H}${hid("flow")}>Codes to themes</${H}>${FLOW_HINT}<div class="card flowcard"><div class="flow" id="${uid("flowbox")}"></div><p class="dl"><a href="figures/themes/${esc(key)}.svg" download>Download this figure (SVG)</a></p></div>` : ""}
+      <${H}${hid("every")}>Every final paper's codes for this question</${H}>
+      ${dlLine(() => [`question_${key}.csv`, everyHead, FINAL.map(everyRow)], "Download this table (CSV)", "3_deep_coding/coding_decisions.csv")}
+      <details class="every"${!inline && location.hash === "#every" ? " open" : ""}><summary>Show all ${FINAL.length} papers</summary>
+      <div class="tablewrap box"><table><thead><tr><th>Paper</th><th>Coder 1</th><th>Coder 2</th><th>Agreement</th><th>Consensus (before themes)</th><th>Theme(s) counted</th></tr></thead><tbody>
+      ${FINAL.map((p) => { const d = (DEC[p.id] || {})[key] || {}; return `<tr class="${d.agree === "disagree" ? "dis" : ""}"><td>${pchip(p.id)}<div class="small muted">${esc(p.title)}</div></td><td class="code">${chip("plain", esc(d.c1))}${showCode(d.c1code)}</td><td class="code">${chip("plain", esc(d.c2))}${showCode(d.c2code)}</td><td>${agreeChip(d.agree)}</td><td class="code">${showCode(d.cons)}</td><td>${themesOf(d).map((t) => themeLink(key, t, true, inline)).join("") || '<span class="muted">—</span>'}</td></tr>`; }).join("")}
+      </tbody></table></div></details>`;
+    const mount = () => {
+      const pick = (c) => { const bx = document.getElementById(uid("picked")); if (!bx) return;
+        bx.innerHTML = `<div class="card picked-card"><div class="head"><span>${esc(c.label)} <span class="muted">· ${plural(c.n, "paper")}</span></span><button type="button" class="linkbtn" aria-label="Close">✕</button></div>
+          <div class="plist">${c.pids.map((pid) => `<a href="${L.paper(pid)}"><span class="pid">${esc(pid)}</span>${esc((PAPid[pid] || {}).title || "")}</a>`).join("")}</div></div>`;
+        bx.querySelector("button").addEventListener("click", () => (bx.innerHTML = "")); scrollCues(bx); };
+      drawChart(uid("qchart"), () => ({
+        chart: { type: "bar" }, title: { text: null }, legend: { enabled: false },
+        xAxis: { categories: top.map((c) => c.label), labels: { style: { width: Math.round(Math.min(rootPx() * 19, ((document.getElementById(uid("qchart")) || {}).clientWidth || 800) * 0.42)) + "px", textOverflow: "ellipsis" } } },
+        yAxis: { title: { text: "papers" }, allowDecimals: false, max: den ? +den : undefined, endOnTick: false },
+        tooltip: { formatter() { const c = top[this.point.index]; return `<b>${esc(c.label)}</b><br>${c.n} papers · ${esc(c.pct)}% of ${esc(den)}${c.ppct !== "" ? ` (paper: ${esc(c.ppct)}%)` : ""}<br><span style="color:#5a6470">click for the papers</span>`; } },
+        plotOptions: { series: { color: PAL[0], cursor: "pointer", point: { events: { click() { pick(top[this.index]); } } }, dataLabels: { enabled: true, format: "{y}" } } },
+        series: [{ name: "papers", data: top.map((c) => c.n) }],
+      }));
+      if (themed) mountSankey(document.getElementById(uid("flowbox")), key, { catLink: (rn) => { const i = catIdx(key, rn.th); return i < 0 ? "" : `#${catId(i)}`; } });
+    };
+    return { html, mount };
+  }
+  // not on the Themes page: the conclusion quote (not coded) and "Partially relevant"
+  const THEMES_HIDE = new Set(["papers_main_conclusion_is", "multiMethods_paperFlag"]);
+  function pageThemes() {
+    const secs = [["General", "Descriptives"], ["Technical", "Technical"], ["Legal", "Legal"], ["Ethics", "Ethics"]];
+    const TQ = QS.filter((q) => !THEMES_HIDE.has(q.key));
+    const wanted = (P.get("open") || "").split(",").filter((k) => TQ.some((q) => q.key === k));
+    main.innerHTML = `
+      <h1>Themes</h1>
+      <p class="lead">The Question Set (Table 2). Click a question to open its answers, themes and papers.</p>
+      <h2 id="questions">Questions</h2>
+      ${dlLine(() => ["question_set.csv", ["section", "question", "question_key", "values", "comment (Table 2)", "reported_in", "categories"],
+        TQ.map((q) => [q.section, q.label, q.key, q.values, q.comment, whereOf(q.key), q.coded ? catsOf(q.key).length : "not coded"])], "Download this table (CSV)", "3_deep_coding/question_set.csv")}
+      <div class="tablewrap"><table class="qtable"><thead><tr><th>Question</th><th>Values</th><th>Comment (Table 2)</th><th class="n">Categories</th></tr></thead><tbody>
+      ${secs.map(([s, lab]) => `<tr class="secrow" id="sec-${s}"><td colspan="4">${esc(lab)}</td></tr>` + TQ.filter((q) => q.section === s).map((q) => `
+        <tr class="qrow" id="q-${esc(q.key)}" data-q="${esc(q.key)}"><td><button type="button" class="qtoggle" aria-expanded="false" aria-controls="qd-${esc(q.key)}"><span class="caret" aria-hidden="true"></span><b>${esc(q.label)}</b></button> ${whereOf(q.key) ? chip("plain", esc(whereOf(q.key))) : ""}${q.coded ? "" : NC_CHIP}</td>
+          <td>${esc(q.values)}</td><td class="small">${esc(q.comment)}</td><td class="n">${q.coded ? catsOf(q.key).length : "—"}</td></tr>
+        <tr class="qdetail" id="qd-${esc(q.key)}" hidden><td colspan="4"><div class="qbody"></div></td></tr>`).join("")).join("")}
+      </tbody></table></div>
+      <p class="small muted">Files: ${fileLink("4_thematic_analysis/theme_counts.csv")}, ${fileLink("4_thematic_analysis/code_to_theme_mapping.csv")}.</p>
+      <h2 id="tree">The Question Set as a tree</h2>
+      <p class="hint">Counts: consensus answers of the ${FINAL.length} final papers. A question opens in the table above; a branch folds.</p>
+      <div class="card mmcard"><div id="mm" class="mmwrap"></div></div>
+      <h2 id="flows">Codes to themes</h2>
+      ${FLOW_HINT}
+      ${QS.filter((q) => THEMED.has(q.key)).map((q) => `<section class="card flowcard"><h3 id="flow-${esc(q.key)}"><button type="button" class="linkbtn qopen" data-q="${esc(q.key)}">${esc(q.label)}</button> ${chip("plain", esc(whereOf(q.key)))}</h3>
+        <div class="flow" data-flow="${esc(q.key)}"></div>
+        <p class="dl"><a href="figures/themes/${esc(q.key)}.svg" download>Download this figure (SVG)</a></p></section>`).join("")}`;
+    const isOpen = new Set();
+    const remember = () => { const u = new URLSearchParams(location.search); if (isOpen.size) u.set("open", [...isOpen].join(",")); else u.delete("open");
+      const q = u.toString(); history.replaceState(history.state, "", location.pathname + (q ? "?" + q : "") + location.hash); };
+    function toggle(key, want, scroll) {
+      const row = document.getElementById("q-" + key), det = document.getElementById("qd-" + key); if (!row || !det) return;
+      const on = want == null ? det.hidden : want, body = det.querySelector(".qbody");
+      if (on && det.hidden) {
+        const b = questionBlocks(key, true), lab = esc(QLAB[key] || key);
+        body.innerHTML = `<div class="qbar"><span>${lab}</span><button type="button" class="qclose" data-q="${esc(key)}">Close ▲</button></div>${b.html}
+          <p class="qend"><button type="button" class="qclose" data-q="${esc(key)}">▲ Close ${lab}</button></p>`;
+        det.hidden = false; b.mount(); scrollCues(body); isOpen.add(key);
+      }
+      else if (!on && !det.hidden) { dropCharts(body); body.innerHTML = ""; det.hidden = true; isOpen.delete(key); }
+      row.classList.toggle("open", !det.hidden); row.querySelector(".qtoggle").setAttribute("aria-expanded", String(!det.hidden));
+      remember();
+      if (scroll && !det.hidden) row.scrollIntoView({ block: "start" });
+    }
+    main.querySelector(".qtable").addEventListener("click", (e) => {
+      const row = e.target.closest && e.target.closest("tr.qrow"); if (!row) return;
+      if ((e.target.closest("a") && !e.target.closest(".qtoggle")) || (window.getSelection && String(window.getSelection()).trim())) return;
+      toggle(row.dataset.q);
+    });
+    main.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest("button.qopen"); if (b) { toggle(b.dataset.q, true, true); return; }
+      const c = e.target.closest && e.target.closest("button.qclose");
+      if (c) { const row = document.getElementById("q-" + c.dataset.q); toggle(c.dataset.q, false); if (row) row.scrollIntoView({ block: "nearest" }); return; }
+      const a = e.target.closest && e.target.closest('a[href^="#cat-"]'); if (!a) return;
+      const h = a.getAttribute("href"), m = /^#cat-(.+)-(\d+)$/.exec(h); if (!m || document.getElementById(h.slice(1))) return;
+      e.preventDefault(); toggle(m[1], true);
+      const t = document.getElementById(h.slice(1)); if (t) { history.replaceState(history.state, "", location.pathname + location.search + h); t.scrollIntoView(); }
+    });
+    wanted.forEach((k) => toggle(k, true));
+    mountMindMap(document.getElementById("mm"), { onQuestion: (k) => toggle(k, true, true) });
+    main.querySelectorAll("[data-flow]").forEach((el) => { const key = el.dataset.flow;
+      mountSankey(el, key, { catLink: (r) => { const i = catIdx(key, r.th); return i < 0 ? "" : `#cat-${key}-${i}`; } }); });
+  }
+  function pageQuestion() {
+    const key = P.get("q") || "", q = QS.find((x) => x.key === key);
+    if (!q) { main.innerHTML = back("themes.html") + `<p>There is no question "${esc(key)}".</p>`; return; }
+    const b = questionBlocks(key, false);
+    main.innerHTML = `${back("themes.html")}<h1>${esc(q.label)}</h1>
+      <p class="tags">${chip("plain big", esc(q.section))}${whereOf(key) ? chip("plain big", esc(whereOf(key))) : ""}${NOTCODED.has(key) ? NC_CHIP : ""}</p>
+      <dl class="kv"><dt>Values</dt><dd>${esc(q.values)}</dd><dt>Comment (Table 2)</dt><dd>${esc(q.comment)}</dd>${QNOTE[key] ? `<dt>Note</dt><dd>${QNOTE[key]()}</dd>` : ""}</dl>
+      ${b.html}`;
+    b.mount();
+  }
+
+  // ================================================================== IRR (pre-resolution)
+  function pageIRR() {
+    if (!AG) { main.innerHTML = "<p>No agreement data.</p>"; return; }
+    const qs = AG.questions;
+    const qrows = qs.filter((r) => r.question_key !== "ALL" && r.question_key !== "include" && r.krippendorff_alpha !== "");
+    const nComp = qrows.length ? +qrows[0].n_papers_compared : FINAL.length, nOne = FINAL.length - nComp;
+    const ALPHA_TIP = `One value per question: Krippendorff's α computed once from both coders' answers on all ${nComp} papers together ` +
+      `(each paper is one unit with two answers). It is not an average of per-paper values. α = 1 − observed disagreement / disagreement ` +
+      `expected by chance. 1 means perfect agreement, 0 means agreement at chance level. Because α corrects for chance, it is low when almost ` +
+      `all answers are the same (for example, nearly every answer to Evidence of non-compliance is yes): there, a few disagreements lower it a lot.`;
+    const RL = { case: "case & spacing", placeholder: "placeholder", encoding: "HTML code", punctuation: "punctuation", plural: "plural", example: "example text",
+      typo: "misspelling", pincite: "pincite notation", split: "several in one entry", epd53: "Article 5(3)", wp29: "Art. 29 Working Party", name: "venue name", ccpa: "CCPA/CPRA", meaning: "same meaning" };
+    const rules = AG.rules || {}, col = AG.collapsed || [], qorder = new Map(QS.map((q, i) => [q.key, i]));
+    const nRule = {}; col.forEach((r) => (r.rule ? r.rule.split("; ") : []).forEach((x) => (nRule[x] = (nRule[x] || 0) + 1)));
+    const prm = { cq: P.get("cq") || "", cr: P.get("cr") || "" };
+    const gm = new Map();
+    col.forEach((r) => { const k = r.question_key + "\u0000" + r.treated_as; if (!gm.has(k)) gm.set(k, { q: r.question_key, t: r.treated_as, items: [], rules: new Set() });
+      const g = gm.get(k); g.items.push(r); (r.rule ? r.rule.split("; ") : []).forEach((x) => g.rules.add(x)); });
+    const groups = [...gm.values()].sort((x, y) => (qorder.get(x.q) ?? 99) - (qorder.get(y.q) ?? 99) || (x.t.startsWith("(") - y.t.startsWith("(")) || x.t.localeCompare(y.t));
+    const shown = groups.filter((g) => (!prm.cq || g.q === prm.cq) && (!prm.cr || g.rules.has(prm.cr)));
+    const qlab = (k) => QLAB[k] || k, ruleChip = (x) => chip("rule", esc(RL[x] || x), rules[x] || "");
+    main.innerHTML = `
+      <h1>Inter-rater agreement (IRR), pre-resolution</h1>
+      <p class="lead">The two coders' independent answers before disagreements were negotiated (paper Section 3.4), on the ${nComp} final papers both coders coded${nOne > 0 ? ` (in the other ${nOne}, one coder voted the paper not relevant and entered noGoodFit in place of codes for most or all questions)` : ""}. Krippendorff's α with the MASI set distance (partial credit when two lists of codes overlap; the ordinary α for single answers). Answers that differ only in wording, spelling or notation are merged first (<a href="#merged">list</a>). The primary-conclusion quote is not coded and not included. Computed by <code>scripts/compute_agreement.py</code> from the released CSV files. Every disagreement and how it was resolved: <a href="coding.html?ag=disagree">coding-table, disagreements</a>.</p>
+      <h2 id="per-question">Per question</h2>
+      <p class="hint">One α per question, computed over all ${nComp} papers at once. Not an average. ${tipBtn(ALPHA_TIP, "How α is computed")}</p>
+      ${dlLine(() => ["irr_pre_resolution_by_question.csv", ["question_key", "section", "question", "answer_type", "krippendorff_alpha"], qrows.map((r) => [r.question_key, r.section, r.question, r.answer_type, r.krippendorff_alpha])], "Download this table (CSV)", "3_deep_coding/irr_pre_resolution_by_question.csv")}
+      <div class="tablewrap"><table><thead><tr><th>Question</th><th>Section</th><th>Answer type</th><th class="n">Krippendorff's α <span class="sub">one value per question, ${nComp} papers</span> ${tipBtn(ALPHA_TIP, "How α is computed")}</th></tr></thead><tbody>
+        ${qrows.map((r) => `<tr class="clickable" data-href="${L.q(r.question_key)}"><td><a href="${L.q(r.question_key)}">${esc(r.question)}</a></td><td class="small">${esc(r.section)}</td><td class="small">${esc(r.answer_type)}</td><td class="n">${esc(r.krippendorff_alpha)}</td></tr>`).join("")}
+      </tbody></table></div>
+      <h2 id="merged">Answers counted as the same</h2>
+      <p class="lead">Entries merged before the comparison, with the rule for each; all other entries count as written. Each coder's latest record is used.</p>
+      <dl class="rules">${Object.keys(rules).filter((x) => nRule[x]).map((x) => `<div><dt>${ruleChip(x)} ${plural(nRule[x], "entry", "entries")}</dt><dd>${esc(rules[x])}</dd></div>`).join("")}</dl>
+      <form class="controls" method="get" action="irr.html#merged">
+        <label class="check">question <select name="cq"><option value="">all questions</option>${[...new Set(groups.map((g) => g.q))].map((k) => `<option value="${esc(k)}"${k === prm.cq ? " selected" : ""}>${esc(qlab(k))}</option>`).join("")}</select></label>
+        <label class="check">rule <select name="cr"><option value="">all rules</option>${Object.keys(rules).filter((x) => nRule[x]).map((x) => `<option value="${esc(x)}"${x === prm.cr ? " selected" : ""}>${esc(RL[x] || x)}</option>`).join("")}</select></label>
+        <a href="irr.html#merged">Clear</a>
+      </form>
+      <div class="count">${plural(shown.length, "group")} · ${plural(shown.reduce((n, g) => n + g.items.length, 0), "entry", "entries")}</div>
+      ${dlLine(() => ["irr_merged_answers.csv", ["question_key", "question", "treated_as", "answer_as_entered", "times_entered", "rule"], shown.flatMap((g) => g.items.map((r) => [r.question_key, r.question, r.treated_as, r.answer_as_entered, r.times_entered, r.rule]))], "Download this table (CSV)", "3_deep_coding/irr_pre_resolution_collapsed_answers.csv")}
+      <div class="tablewrap box"><table><thead><tr><th>Question</th><th>Counted as</th><th>Entered as <span class="small">(times entered · rule)</span></th></tr></thead><tbody>
+      ${shown.map((g) => `<tr><td class="small">${esc(qlab(g.q))}</td><td>${g.t === "(nothing named)" ? "<i>nothing named</i>" : esc(g.t)}</td><td><ul class="ents">${g.items.map((r) =>
+        `<li>${r.answer_as_entered === "(left blank)" ? "<i>left blank</i>" : esc(r.answer_as_entered)} <span class="small muted">×${esc(r.times_entered)}</span> ${r.rule ? r.rule.split("; ").map(ruleChip).join("") : '<span class="small muted">as entered</span>'}</li>`).join("")}</ul></td></tr>`).join("")}
+      </tbody></table></div>`;
+  }
+
+  // ================================================================== All codes table
+  function pageCodes() {
+    const mode = P.get("mode") === "codes" ? "codes" : "themes";
+    const cell = (p, q) => { const d = (DEC[p.id] || {})[q.key] || {}, t = themesOf(d), v = mode === "themes" && t.length ? t : items(d.cons);
+      return q.key === "years_list" && YEAR_MARK[p.id] ? v.map((x) => x + YEAR_MARK[p.id]) : v; };
+    const sz = FIG["sok_table.svg"] || [680, 1100];
+    main.innerHTML = `
+      <h1>Codes</h1>
+      <p class="lead">Rows: the ${FINAL.length} final papers (Appendix F order). Columns: the ${QC.length} coded questions. Cells: ${mode === "themes" ? "themes, or the consensus answer where a question has no themes" : "consensus codes as entered, before themes"}.</p>
+      <p class="switch">Show: ${mode === "themes" ? "<b>themes</b>" : `<a href="codes.html">themes</a>`} · ${mode === "codes" ? "<b>consensus codes (before themes)</b>" : `<a href="codes.html?mode=codes">consensus codes (before themes)</a>`}</p>
+      ${dlLine(() => [`all_codes_${mode}.csv`, ["paper_id", "appendix_F_number", "title"].concat(QC.map((q) => q.label)), FINAL.map((p) => [p.id, p.appF, p.title].concat(QC.map((q) => cell(p, q).join("; "))))], "Download this table (CSV)", "3_deep_coding/coding_decisions.csv")}
+      <div class="tablewrap box" id="matrix"><table class="matrix"><thead><tr><th>Paper</th>${QC.map((q) => `<th><a href="${L.q(q.key)}">${esc(q.label)}</a></th>`).join("")}</tr></thead><tbody>
+      ${FINAL.map((p) => `<tr><td>${pchip(p.id)} <span class="small muted">#${esc(p.appF)}</span><div class="small">${esc(p.title)}</div></td>${QC.map((q) => `<td>${cell(p, q).map((x) => `<div>${esc(x)}</div>`).join("") || '<span class="muted">—</span>'}</td>`).join("")}</tr>`).join("")}
+      </tbody></table></div>
+      <h2 id="sok">Summary table (LaTeX)</h2>
+      <p class="lead">The same ${FINAL.length} papers, grouped by type of study, with everything coded as symbols: ● yes, ○ no, – does not apply. Made by <code>scripts/soktable.py</code> from the released CSV files.</p>
+      <p class="dl"><a class="btnlink" href="figures/sok_table.tex" download>${DL_ICON}LaTeX source (.tex)</a><a class="btnlink" href="figures/sok_table.svg" download>${DL_ICON}Rendered table (SVG)</a><a class="btnlink" href="figures/sok_table.csv" download>${DL_ICON}The table as data (CSV)</a>
+        <span class="zoom" role="group" aria-label="Zoom">Zoom <button type="button" data-z="-1" aria-label="Smaller">−</button><span class="zv"></span><button type="button" data-z="1" aria-label="Larger">+</button><button type="button" data-z="fit">Fit</button></span></p>
+      <div class="card sokbox"><img src="figures/sok_table.svg" width="${Math.round(sz[0])}" height="${Math.round(sz[1])}" alt="Summary table of the ${FINAL.length} final papers, grouped by type of study: one row per paper, one column per theme or answer"></div>`;
+    // the LaTeX table's width is in rem, so the Text size buttons scale it as well
+    const box = main.querySelector(".sokbox"), img = box.querySelector("img"), Z = [0.5, 0.6, 0.75, 0.9, 1, 1.15, 1.35, 1.6, 2]; let zi = 4;
+    const apply = (z) => { img.style.width = (sz[0] * 0.11 * z).toFixed(1) + "rem"; main.querySelector(".zv").textContent = Math.round(z * 100) + "%"; };
+    main.querySelectorAll("[data-z]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.z === "fit") { const z = (box.clientWidth - 30) / (sz[0] * 0.11 * rootPx()); apply(z); zi = Z.reduce((best, v, i) => (Math.abs(v - z) < Math.abs(Z[best] - z) ? i : best), 0); return; }
+      zi = Math.min(Z.length - 1, Math.max(0, zi + +b.dataset.z)); apply(Z[zi]); }));
+    apply(Z[zi]);
+  }
+
+  // ================================================================== Who coded
+  function pageCoders() {
+    const c = M.coders || {};
+    const tbl = (h, rows) => `<div class="tablewrap"><table><thead><tr>${h.map((x, i) => `<th${i ? ' class="n"' : ""}>${esc(x)}</th>`).join("")}</tr></thead><tbody>${(rows || []).map((r) => `<tr>${r.map((x, i) => `<td${i ? ' class="n"' : ""}>${esc(i ? fmt(x) : x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const cc = (c.cull_counts || []).slice().sort((a, b) => +b[4] - +a[4]), dc = (c.code_counts || []).slice().sort((a, b) => +b[1] - +a[1]);
+    const cpairs = (c.cull_pairs || []).slice().sort((a, b) => +b[1] - +a[1]), dpairs = (c.code_pairs || []).slice().sort((a, b) => +b[1] - +a[1]);
+    const totVotes = cc.reduce((a, r) => a + +r[4], 0), totCoded = dc.reduce((a, r) => a + +r[1], 0), exa = (G.exa65 || {}).n;
+    main.innerHTML = `
+      <h1>Coders stats</h1>
+      <p class="lead">Pseudonyms Coder A to Coder F, the same in culling and deep coding. Culling: ${fmt(totVotes)} votes by ${cc.length} coders. Deep coding: ${fmt(totCoded)} coder-paper assignments by ${dc.length} coders (two coders per final-corpus paper). Also in <a href="../CODERS.md">CODERS.md</a>.</p>
+      <div class="grid2">
+        <div class="card">${HC ? '<div id="ch_cv" class="chart" style="height:19rem"></div>' : noCharts}</div>
+        <div class="card">${HC ? '<div id="ch_cp" class="chart" style="height:19rem"></div>' : noCharts}</div>
+        <div class="card">${HC ? '<div id="ch_dv" class="chart" style="height:18rem"></div>' : noCharts}</div>
+        <div class="card">${HC ? '<div id="ch_dp" class="chart" style="height:18rem"></div>' : noCharts}</div>
+      </div>
+      <h2 id="ties">How ties were broken</h2>
+      <div class="grid2">
+        <div class="card"><h3>Culling</h3><p>Split votes: revote by the same two coders (<a href="${L.list("split")}">${fmt((G.split || {}).n)} papers</a>). Still split: one coder applied the exclusionary criteria of Table 10 (<a href="${L.list("exa65")}">${exa} papers</a>${c.n_criteria && exa ? `; ${c.n_criteria - exa} other records have a criterion code but were decided by the revote` : ""}).</p></div>
+        <div class="card"><h3>Deep coding</h3><p>Two independent coder records and one negotiated consensus record per paper; a third team member broke ties. ${esc(c.n_relevance_disputes_final)} final-corpus papers: one coder first voted not relevant; the consensus kept the paper (<a href="${L.list("reldispute")}">list</a>).</p></div>
+      </div>
+      <details id="tables"><summary>All counts as tables</summary>
+        <h3>Culling</h3>${tbl(["Coder", "Calibration votes", "Round-1 votes", "Revote votes", "Total"], cc)}${tbl(["Coders who voted on the same paper (round 1)", "Papers"], cpairs)}
+        <p class="dl">Data files: ${fileLink("2_culling/coder_counts.csv")}, ${fileLink("2_culling/coder_pairs.csv")}</p>
+        <h3>Deep coding</h3>${tbl(["Coder", "Papers coded", "Final corpus", "Removed"], dc)}${tbl(["Coder pair", "Papers coded", "Final corpus"], dpairs)}
+        <p class="dl">Data files: ${fileLink("3_deep_coding/coder_counts.csv")}, ${fileLink("3_deep_coding/coder_pairs.csv")}</p>
+      </details>`;
+    if (!HC) return;
+    const col = (title, cats, series, ytitle) => ({ chart: { type: "column" }, title: { text: title }, xAxis: { categories: cats },
+      yAxis: { title: { text: ytitle }, stackLabels: { enabled: true, style: { color: cssVar("--ink", "#1C1C21"), textOutline: "none", fontWeight: "600", fontSize: Math.round(rootPx() * 0.7) + "px" } } },
+      plotOptions: { column: { stacking: "normal", pointPadding: 0.08, groupPadding: 0.12 } }, tooltip: { shared: true }, series });
+    drawChart("ch_cv", () => col("Culling: votes per coder", cc.map((r) => r[0]), [
+      { name: "round 1 (pairs)", data: cc.map((r) => +r[2]), color: PAL[0] }, { name: "calibration (all five)", data: cc.map((r) => +r[1]), color: PAL[5] }, { name: "revote", data: cc.map((r) => +r[3]), color: PAL[1] }], "votes"));
+    drawChart("ch_dv", () => col("Deep coding: papers per coder", dc.map((r) => r[0]), [
+      { name: "final corpus", data: dc.map((r) => +r[2]), color: PAL[2] }, { name: "removed at deep coding", data: dc.map((r) => +r[3]), color: PAL[8] }], "papers"));
+    const heat = (el, title, pairs, coders, unit) => {
+      const idx = Object.fromEntries(coders.map((x, i) => [x, i])), data = [];
+      pairs.forEach(([pair, n]) => { const pp = String(pair).split(" + ").map((s) => s.trim()); if (pp.length === 2 && pp.every((x) => x in idx)) data.push([idx[pp[0]], idx[pp[1]], +n], [idx[pp[1]], idx[pp[0]], +n]); });
+      drawChart(el, () => ({ chart: { type: "heatmap", plotBorderWidth: 0 }, title: { text: title }, xAxis: { categories: coders, opposite: true, lineWidth: 0 }, yAxis: { categories: coders, title: null, reversed: true },
+        colorAxis: { min: 0, minColor: cssVar("--bg", "#F4F4F6"), maxColor: PAL[0] }, legend: { align: "right", layout: "vertical", verticalAlign: "middle", symbolHeight: Math.round(rootPx() * 9) },
+        tooltip: { formatter() { return `<b>${coders[this.point.x]} + ${coders[this.point.y]}</b>: ${fmt(this.point.value)} ${unit}`; } },
+        series: [{ name: unit, borderWidth: 2, borderColor: "#ffffff", nullColor: "transparent", data,
+          dataLabels: { enabled: true, formatter() { return this.point.value ? fmt(this.point.value) : ""; }, style: { color: "contrast", textOutline: "none", fontWeight: "600" } } }] }));
+    };
+    heat("ch_cp", "Culling: coders who voted on the same paper", cpairs, cc.map((r) => r[0]), "papers");
+    heat("ch_dp", "Deep coding: coder pairs", dpairs.map((r) => [r[0], r[1]]), dc.map((r) => r[0]), "papers");
+  }
+
+  // ================================================================== 2023-2024 expansion
+  const XR = X ? rowsOf(X.cols, X.rows) : [];
+  XR.forEach((o) => (o._s = [o.id, o.title, o.doi, o.found].join(" ").toLowerCase()));
+  const XP = X ? Object.fromEntries(X.papers.map((p) => [p.paper_id, p])) : {};
+  const XD = {}; if (X) X.decisions.forEach((r) => { const o = {}; X.dcols.forEach((c, i) => (o[c] = r[i])); (XD[o.pid] = XD[o.pid] || {})[o.q] = o; });
+  function pageExpansion() {
+    if (!X) { main.innerHTML = "<p>No expansion data.</p>"; return; }
+    const XI = M.xinfo || {};
+    const cnt = {}; XR.forEach((o) => { const k = o.final.split(" (")[0]; cnt[k] = (cnt[k] || 0) + 1; });
+    const rel = XR.filter((o) => o.final.startsWith("relevant")).length, full = X.papers.length;
+    const XF = [["", "All papers", () => true], ["rel", "Relevant", (o) => o.final.startsWith("relevant")], ["full", "Fully deep-coded", (o) => !!o.adv],
+      ["nr", "Not relevant", (o) => o.final.startsWith("not relevant")], ["nap", "Not a paper", (o) => o.final === "not a paper"], ["rv", "Went to the revote", (o) => !!o.rvv]];
+    const prm = { xq: (P.get("xq") || "").trim(), xf: XF.some((x) => x[0] === P.get("xf")) ? P.get("xf") : "", page: P.get("page") || "" };
+    const toks = prm.xq.toLowerCase().split(/\s+/).filter(Boolean), pred = XF.find((x) => x[0] === prm.xf)[2];
+    const hit = XR.filter((o) => pred(o) && toks.every((t) => o._s.includes(t)));
+    const pg = pageNo(hit.length, prm.page), shown = hit.slice((pg - 1) * PER, pg * PER);
+    const XHEAD = ["paper_id", "title", "doi", "url", "found_via", "round1_votes", "revote_votes", "round1_outcome", "revote_outcome", "final_culling_decision", "fully_deep_coded"];
+    const xrow = (o) => [o.id, o.title, o.doi, o.url, o.found, o.r1v, o.rvv, o.r1, o.rv, o.final, o.adv];
+    const outKey = (k) => (k.startsWith("relevant") ? "rel" : k.startsWith("not relevant") ? "nr" : k === "not a paper" ? "nap" : "");
+    const stat = (title, big, sub, href) => `<a class="card stat" href="${href}"><span class="small muted">${title}</span><span class="statbig">${big}</span><span class="small">${sub}</span></a>`;
+    main.innerHTML = `
+      <h1>2023-2024 expansion</h1>
+      <p class="lead">Papers published in 2023 and 2024, culled${XI.cull_coders ? " by " + esc(XI.cull_coders.join(", ")) : ""} and deep-coded${XI.code_coders ? " by " + esc(XI.code_coders.join(", ")) : ""} (same pseudonyms as for 2018-2022) with the same Question Set. One difference: papers still split after the revote were excluded (there was no exclusionary-criteria step). Deep coding stopped after ${full} papers; only those are included. Ids start with E. Data: <a href="downloads.html#d-5_expansion_2023_2024">data/5_expansion_2023_2024/</a>.</p>
+      <div class="stats">
+        ${stat("Culled", fmt(XR.length), `records${XI.n_culled_distinct ? ` (${fmt(XI.n_culled_distinct)} distinct papers)` : ""}; title and abstract, two coders each`, "expansion.html#culling")}
+        ${stat("Relevant", fmt(rel), `records${XI.n_relevant_distinct ? ` (${fmt(XI.n_relevant_distinct)} distinct papers; some were pulled twice)` : ""}; both coders, in round 1 or after the revote`, addr("expansion.html", { xf: "rel" }, "#culling"))}
+        ${stat("Fully deep-coded", fmt(full), "two coders and a negotiated consensus record", "#coded")}
+      </div>
+      ${HC ? '<div class="card"><div id="x_c" class="chart" style="height:15rem"></div></div>' : noCharts}
+      <h2 id="coded">Fully deep-coded papers</h2>
+      ${dlLine(() => ["expansion_coded_papers.csv", ["paper_id", "title", "doi", "url", "coders", "coder_relevance_votes", "consensus_date_utc"], X.papers.map((p) => [p.paper_id, p.title, p.doi, p.url, p.coders, p.coder_relevance_votes, p.consensus_date_utc])], "Download this table (CSV)", "5_expansion_2023_2024/coded_papers.csv")}
+      <div class="tablewrap"><table><thead><tr><th>Paper</th><th>Title</th><th>Coders</th></tr></thead><tbody>
+      ${X.papers.map((p) => `<tr class="clickable" data-href="${L.xp(p.paper_id)}"><td>${pchip(p.paper_id, L.xp(p.paper_id), p.title)}</td><td class="ttl">${esc(p.title)}</td><td class="small">${esc(p.coders || "—")}</td></tr>`).join("")}</tbody></table></div>
+      <h2 id="culling">Culling</h2>
+      <form class="controls" method="get" action="expansion.html#culling" role="search">
+        <input type="text" name="xq" value="${esc(prm.xq)}" placeholder="Search titles, DOIs, ids" aria-label="Search expansion papers">
+        <select name="xf" aria-label="Show">${XF.map(([k, l]) => `<option value="${k}"${k === prm.xf ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
+        <input type="submit" value="Search"> <a href="expansion.html#culling">Clear</a>
+      </form>
+      <div class="count">${plural(hit.length, "paper")}</div>
+      ${dlLine(() => ["expansion_culling.csv", XHEAD, hit.map(xrow)], `Download these ${fmt(hit.length)} rows (CSV)`, "5_expansion_2023_2024/culling_decisions.csv")}
+      ${pager("expansion.html", prm, hit.length, "#culling")}
+      <div class="tablewrap"><table><thead><tr><th>Paper</th><th>Title</th><th>Round 1</th><th>Revote</th><th>Decision</th><th>Fully deep-coded</th></tr></thead><tbody>
+      ${shown.map((o) => `<tr${o.adv && XP[o.id] ? ` class="clickable" data-href="${L.xp(o.id)}"` : ""}><td><span class="pchip">${esc(o.id)}</span></td><td class="ttl">${hl(o.title, toks)}<div class="small muted">${esc(o.found)}</div></td><td class="votes">${voteChips(o.r1v)}</td><td class="votes">${voteChips(o.rvv)}</td>
+        <td>${decBadge(o.final)}${decNote(o.final)}</td><td>${o.adv && XP[o.id] ? pchip(o.id, L.xp(o.id), o.title) : '<span class="muted">—</span>'}</td></tr>`).join("")}
+      </tbody></table></div>
+      ${pager("expansion.html", prm, hit.length, "#culling")}`;
+    const ce = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+    drawChart("x_c", () => ({ chart: { type: "bar" }, title: { text: "Culling outcome (log scale)" }, xAxis: { categories: ce.map((e) => e[0]) }, yAxis: { type: "logarithmic", title: { text: "papers" } }, legend: { enabled: false },
+      tooltip: { pointFormat: "<b>{point.y:,.0f}</b> papers<br><span style=\"color:#5a6470\">click for the list</span>" },
+      colors: ce.map(([k]) => (k.startsWith("relevant") ? PAL[2] : k === "not a paper" ? PAL[8] : k.startsWith("not relevant") ? PAL[3] : PAL[5])),
+      plotOptions: { series: { colorByPoint: true, cursor: "pointer", point: { events: { click() { const k = outKey(ce[this.index][0]); location.href = addr("expansion.html", { xf: k }, "#culling"); } } },
+        dataLabels: { enabled: true, format: "{point.y:,.0f}" } } },
+      series: [{ name: "papers", data: ce.map((e) => e[1]) }] }));
+  }
+  function pageXPaper() {
+    const pid = P.get("id") || "", p = XP[pid], c = XR.find((o) => o.id === pid);
+    if (!p && !c) { main.innerHTML = back("expansion.html") + `<p>There is no expansion record "${esc(pid)}".</p>`; return; }
+    const d = XD[pid] || {};
+    const QROWS = QS.filter((q) => d[q.key]);
+    const rows = QROWS.map((q) => { const x = d[q.key];
+      const qcell = `<td><b>${esc(q.label)}</b><div class="small muted">${esc(q.section)}</div></td>`, c1 = `<td class="code">${chip("plain", esc(x.c1))}${showCode(x.c1code)}</td>`, c2 = `<td class="code">${chip("plain", esc(x.c2))}${showCode(x.c2code)}</td>`;
+      if (NOTCODED.has(q.key)) return `<tr class="ncrow">${qcell}${c1}${c2}<td colspan="3">${NC_CHIP}</td></tr>`;
+      return `<tr class="${x.agree === "disagree" ? "dis" : ""}">${qcell}${c1}${c2}<td>${agreeChip(x.agree)}</td><td class="code">${showCode(x.cons)}</td><td class="small">${esc(resLabel(x.how, x.matches && x.matches !== "both coders" ? x.matches : ""))}</td></tr>`; }).join("");
+    main.innerHTML = `${back("expansion.html")}
+      <h1>${esc((p && p.title) || (c && c.title) || pid)}</h1>
+      <p class="tags">${p ? chip("big yes", "fully deep-coded") : ""}${c ? decBadge(c.final) : ""}</p>
+      <dl class="kv"><dt>Paper id</dt><dd>${esc(pid)}</dd>
+        ${c ? `<dt>DOI / URL</dt><dd>${c.doi ? esc(c.doi) + " · " : ""}${urlLink(c.url)}</dd><dt>Culling</dt><dd>${voteChips(c.r1v)}${c.rvv ? ` <span class="small muted">revote</span> ${voteChips(c.rvv)}` : ""}<div class="small muted">${esc(c.final)}</div></dd>` : ""}
+        ${p ? `<dt>Coders</dt><dd>${esc(p.coders || "—")} <span class="small muted">${esc(p.coder_relevance_votes)}</span></dd>` : ""}</dl>
+      ${rows ? `<h2 id="codes">How this paper was coded</h2>
+        ${dlLine(() => [`expansion_codes_${pid}.csv`, DEC_CSV_HEAD.slice(0, 11), QROWS.map((q) => decCsvRow(pid, q.key, d[q.key]).slice(0, 11))], "Download this table (CSV)", "5_expansion_2023_2024/coding_decisions.csv")}
+        <div class="tablewrap box"><table><thead><tr><th>Question</th><th>Coder 1</th><th>Coder 2</th><th>Agreement</th><th>Consensus</th><th>How resolved</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}`;
+  }
+
+  // ================================================================== Downloads
+  function pageDownloads() {
+    const fs = (FILES && FILES.files) || [];
+    const byDir = {}; fs.forEach((f) => { const dir = f.path.includes("/") ? f.path.split("/").slice(0, -1).join("/") : "."; (byDir[dir] = byDir[dir] || []).push(f); });
+    const size = (b) => (b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : b >= 1e3 ? Math.round(b / 1e3) + " KB" : b + " bytes");
+    const dirTitle = { "data/1_initial_corpus": "1. Initial corpus (everything pulled for 2018 to 2022)", "data/2_culling": "2. Culling (title and abstract votes)", "data/3_deep_coding": "3. Deep coding (full-paper codes)",
+      "data/4_thematic_analysis": "4. Thematic analysis (codes to themes)", "data/5_expansion_2023_2024": "5. The 2023-2024 expansion", scripts: "Scripts (Python 3, standard library only)", ".": "Documentation" };
+    main.innerHTML = `
+      <h1>Downloads</h1>
+      <p class="lead">CSV files: UTF-8, comma-separated, with a header row; list-valued codes are JSON arrays. The visualizer is built from these files.</p>
+      ${Object.keys(byDir).sort((a, b) => (a === "." ? 1 : b === "." ? -1 : a.localeCompare(b))).map((dir) => `
+        <h2 id="d-${esc(dir === "." ? "docs" : dir.split("/").pop())}">${esc(dirTitle[dir] || dir)}</h2>
+        <div class="tablewrap"><table><thead><tr><th>File</th><th>What it contains</th><th class="n">Rows</th><th class="n">Size</th></tr></thead><tbody>
+        ${byDir[dir].map((f) => `<tr><td class="nowrap"><a href="../${esc(f.path)}" download><b>${esc(f.path.split("/").pop())}</b></a></td><td class="small">${esc(f.about || "")}</td><td class="n">${f.rows == null ? "" : fmt(f.rows)}</td><td class="n">${size(f.bytes)}</td></tr>`).join("")}
+        </tbody></table></div>`).join("")}`;
+  }
+
+  // ================================================================== Search
+  function pageSearch() {
+    const q = (P.get("q") || "").trim(), box = document.querySelector('#search input[name="q"]'); if (box) box.value = q;
+    const toks = q.toLowerCase().split(/\s+/).filter(Boolean), has = (s) => toks.length && toks.every((t) => String(s).toLowerCase().includes(t));
+    const coded = PAP.filter((p) => has([p.id, p.title, p.authors, p.doi, p.venue].join(" "))), culled = CR.filter((o) => has(o._s));
+    const ques = QS.filter((x) => has([x.label, x.comment, x.key].join(" "))), th = THEMES.filter((x) => has([x[THEME], x.label_in_paper, x.question].join(" "))), cod = MAP.filter((m) => has(m[CODE]));
+    const grp = (id, title, n, body, more) => `<div class="hit-group"><h2 id="${id}">${esc(title)} <span class="muted small">(${fmt(n)})</span></h2>${n ? body : '<p class="muted small">No matches.</p>'}${more || ""}</div>`;
+    main.innerHTML = `<h1>Search${q ? `: “${esc(q)}”` : ""}</h1>
+      <p class="lead">Searched: deep-coded papers, ${fmt(CR.length)} culled papers, ${QS.length} questions, themes, consensus codes. Each coder's codes: <a href="${addr("coding.html", { q })}">coding-table</a>.</p>
+      ${grp("coded", "Deep-coded papers", coded.length, `<div class="plist card">${coded.slice(0, 80).map((p) => `<a href="${L.paper(p.id)}"><span class="pid">${esc(p.id)}</span>${hl(p.title, toks)} ${statusBadge(p.status)}</a>`).join("")}</div>`)}
+      ${grp("culled", "Culled papers", culled.length, `<div class="tablewrap"><table><tbody>${culled.slice(0, 60).map((o) => `<tr class="clickable" data-href="${L.cull(o.id)}"><td>${pchip(o.id, L.cull(o.id), o.title)}</td><td class="ttl">${hl(o.title, toks)}</td><td>${voteChips(o.votes)}</td><td>${decBadge(o.final)}</td></tr>`).join("")}</tbody></table></div>`, culled.length > 60 ? `<p class="small"><a href="${addr("culling.html", { q })}">All ${fmt(culled.length)} in the culling-table →</a></p>` : "")}
+      ${grp("questions", "Questions", ques.length, `<ul class="results">${ques.map((x) => `<li><a href="${L.q(x.key)}"><b>${esc(x.label)}</b></a> <span class="small muted">${esc(x.comment)}</span></li>`).join("")}</ul>`)}
+      ${grp("themes", "Themes", th.length, `<ul class="results">${th.map((x) => `<li>${themeLink(x.question_key, x[THEME])} <span class="small muted">${esc(x.question)} · ${esc(x.n_papers)} papers</span></li>`).join("")}</ul>`)}
+      ${grp("codes", "Consensus codes", cod.length, `<ul class="results">${cod.slice(0, 80).map((m) => `<li><a href="${L.q(m.question_key)}"><code>${esc(m[CODE])}</code></a> → ${esc(m.label_in_paper || m[THEME])} <span class="small muted">${esc(m.question)}</span></li>`).join("")}</ul>`)}`;
+  }
+
+  // ================================================================== start
+  const PAGES = { overview: pageOverview, culling: pageCulling, cullrec: pageCullRecord, list: pageList, coding: pageCoding, paper: pagePaper,
+    themes: pageThemes, question: pageQuestion, irr: pageIRR, codes: pageCodes, coders: pageCoders, expansion: pageExpansion, xpaper: pageXPaper,
+    downloads: pageDownloads, search: pageSearch };
+  const PARENT = { cullrec: "culling", list: "overview", paper: "coding", question: "themes", xpaper: "expansion" };
+  document.querySelectorAll("#menu li").forEach((li) => { const on = li.dataset.page === (PARENT[PAGE] || PAGE); li.classList.toggle("on", on); const a = li.querySelector("a"); if (on && a) a.setAttribute("aria-current", "page"); });
+  tsButtons();
+  // section links: a "#" next to every section heading, and "On this page" on pages with several sections
+  function decorate() {
+    main.querySelectorAll("h2[id], h3[id]").forEach((h) => { if (!h.querySelector(".anchor")) h.insertAdjacentHTML("beforeend", `<a class="anchor" href="#${esc(h.id)}" aria-label="Link to this section">#</a>`); });
+    const h2s = [...main.querySelectorAll("h2[id]")], h1 = main.querySelector("h1");
+    if (h2s.length < 3 || !h1 || main.querySelector(".toc")) return;
+    const label = (h) => { const c = h.cloneNode(true); c.querySelectorAll(".anchor, .muted").forEach((a) => a.remove()); const t = c.textContent.replace(/\s+/g, " ").trim(); return t.length > 48 ? t.slice(0, 45).replace(/\s+\S*$/, "") + " …" : t; };
+    let at = h1; while (at.nextElementSibling && (["P", "DL"].includes(at.nextElementSibling.tagName) && !at.nextElementSibling.classList.contains("dl"))) at = at.nextElementSibling;
+    at.insertAdjacentHTML("afterend", `<nav class="toc" aria-label="On this page"><span class="label">On this page</span>${h2s.map((h) => `<a href="#${esc(h.id)}">${esc(label(h))}</a>`).join("")}</nav>`);
+  }
+  // boxes that scroll inside (long tables, lists, wide figures): a fade and a "Scroll for more" button while there is more
+  function scrollCues(root) {
+    (root || main).querySelectorAll(".tablewrap, .plist, .sankey, .mmwrap, .figwrap, .sokbox").forEach((el) => {
+      if (el.dataset.cue) return;
+      el.dataset.cue = "1";
+      const wrap = document.createElement("div"), cs = getComputedStyle(el);
+      wrap.className = "scrollwrap"; wrap.style.margin = cs.margin; el.style.margin = "0";
+      el.parentNode.insertBefore(wrap, el); wrap.appendChild(el);
+      const mk = (cls, text, label, go) => { const b = document.createElement("button"); b.type = "button"; b.className = "scrollcue " + cls; b.hidden = true;
+        b.textContent = text; b.setAttribute("aria-label", label); b.addEventListener("click", go); wrap.appendChild(b); return b; };
+      const down = mk("down", "Scroll for more ↓", "Scroll down inside this box", () => el.scrollBy({ top: Math.round(el.clientHeight * 0.8), behavior: "smooth" }));
+      const right = mk("right", "Scroll for more →", "Scroll right inside this box", () => el.scrollBy({ left: Math.round(el.clientWidth * 0.8), behavior: "smooth" }));
+      const upd = () => { if (!el.isConnected) return;
+        const y = el.scrollHeight - el.clientHeight - el.scrollTop > 4, x = el.scrollWidth - el.clientWidth - el.scrollLeft > 4;
+        down.hidden = !y; right.hidden = !x; wrap.classList.toggle("more-y", y); wrap.classList.toggle("more-x", x); };
+      el.addEventListener("scroll", upd, { passive: true });
+      if (window.ResizeObserver) { const ro = new ResizeObserver(upd); ro.observe(el); if (el.firstElementChild) ro.observe(el.firstElementChild); }
+      upd(); RESIZE.push(upd); REDRAW.push(upd);
+    });
+  }
+  // the "i" buttons: the explanation shows on hover, on keyboard focus, and on a tap
+  (function tips() {
+    let box = null, cur = null;
+    const show = (b) => {
+      if (!box) { box = document.createElement("div"); box.className = "tipbox"; box.setAttribute("role", "tooltip"); document.body.appendChild(box); }
+      box.textContent = b.dataset.tip; box.hidden = false; cur = b;
+      const r = b.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+      let y = r.bottom + 8; if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 8);
+      box.style.left = Math.round(x) + "px"; box.style.top = Math.round(y) + "px";
+    };
+    const hide = () => { if (box) box.hidden = true; cur = null; };
+    document.addEventListener("mouseover", (e) => { const b = e.target.closest && e.target.closest("[data-tip]"); if (b) { if (b !== cur) show(b); } else if (cur) hide(); });
+    document.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest("[data-tip]"); if (b) show(b); });
+    document.addEventListener("focusout", (e) => { if (e.target.closest && e.target.closest("[data-tip]")) hide(); });
+    document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-tip]");
+      if (b) { e.preventDefault(); e.stopPropagation(); if (cur === b && box && !box.hidden) hide(); else show(b); } else if (cur) hide(); }, true);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    window.addEventListener("scroll", () => { if (cur) hide(); }, { passive: true });
+  })();
+  // remember where the reader was on this page, and go back there when they return to it
+  const scrollKey = () => "y:" + location.pathname + location.search;
+  window.addEventListener("pagehide", () => { try { sessionStorage.setItem(scrollKey(), String(Math.round(window.scrollY))); } catch (e) { /* storage not available */ } });
+  function afterRender() {
+    decorate(); setHdr(); scrollCues(main);
+    const nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+    let y = null; try { y = sessionStorage.getItem(scrollKey()); } catch (e) { y = null; }
+    if ((nav.type === "back_forward" || nav.type === "reload") && y !== null) {
+      requestAnimationFrame(() => { if (Math.abs(window.scrollY - +y) > 2) window.scrollTo(0, +y); });
+    } else if (location.hash.length > 1) {
+      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el) el.scrollIntoView();
+    }
+  }
+  let result;
+  try { result = (PAGES[PAGE] || (() => { main.innerHTML = "<p>Unknown page.</p>"; }))(); }
+  catch (err) { main.innerHTML = `<p>This page could not be built: ${esc(err.message)}</p>`; }
+  Promise.resolve(result).then(afterRender).catch((err) => { main.insertAdjacentHTML("beforeend", `<p>Error: ${esc(err.message)}</p>`); });
+})();

@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1751" viewBox="0 0 1180 1751" role="img" aria-label="Resource used to find companies to audit: codes → themes">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="10" y="22" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:600" fill="#1C1C21">Resource used to find companies to audit: codes → themes</text>
+<text x="10" y="40" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px" fill="#5E5E66">Section 4.2 (text). Left: consensus codes (count = final-corpus papers using that code). Right: theme as counted in the paper (papers counted once per theme).</text>
+<text x="407" y="60" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#5E5E66">Code (as resolved by coders)</text>
+<text x="785" y="60" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#5E5E66">Theme (as reported)</text>
+<path d="M407,70.0 C586.0,70.0 586.0,95.5 765,95.5 L765,239.5 C586.0,239.5 586.0,214.0 407,214.0 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
+<path d="M407,220.0 C586.0,220.0 586.0,239.5 765,239.5 L765,311.5 C586.0,311.5 586.0,292.0 407,292.0 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
+<path d="M407,298.0 C586.0,298.0 586.0,311.5 765,311.5 L765,329.5 C586.0,329.5 586.0,316.0 407,316.0 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
+<path d="M407,325.5 C586.0,325.5 586.0,329.5 765,329.5 L765,338.5 C586.0,338.5 586.0,334.5 407,334.5 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
+<path d="M407,347.5 C586.0,347.5 586.0,338.5 765,338.5 L765,347.5 C586.0,347.5 586.0,356.5 407,356.5 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
+<path d="M407,369.5 C586.0,369.5 586.0,347.5 765,347.5 L765,356.5 C586.0,356.5 586.0,378.5 407,378.5 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
+<path d="M407,392.0 C586.0,392.0 586.0,484.5 765,484.5 L765,520.5 C586.0,520.5 586.0,428.0 407,428.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,439.5 C586.0,439.5 586.0,520.5 765,520.5 L765,547.5 C586.0,547.5 586.0,466.5 407,466.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,474.0 C586.0,474.0 586.0,547.5 765,547.5 L765,565.5 C586.0,565.5 586.0,492.0 407,492.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,504.0 C586.0,504.0 586.0,565.5 765,565.5 L765,583.5 C586.0,583.5 586.0,522.0 407,522.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,534.0 C586.0,534.0 586.0,583.5 765,583.5 L765,601.5 C586.0,601.5 586.0,552.0 407,552.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,561.5 C586.0,561.5 586.0,601.5 765,601.5 L765,610.5 C586.0,610.5 586.0,570.5 407,570.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,583.5 C586.0,583.5 586.0,610.5 765,610.5 L765,619.5 C586.0,619.5 586.0,592.5 407,592.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,605.5 C586.0,605.5 586.0,619.5 765,619.5 L765,628.5 C586.0,628.5 586.0,614.5 407,614.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,627.5 C586.0,627.5 586.0,628.5 765,628.5 L765,637.5 C586.0,637.5 586.0,636.5 407,636.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,663.5 C586.0,663.5 586.0,637.5 765,637.5 L765,646.5 C586.0,646.5 586.0,672.5 407,672.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,699.5 C586.0,699.5 586.0,646.5 765,646.5 L765,655.5 C586.0,655.5 586.0,708.5 407,708.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,721.5 C586.0,721.5 586.0,655.5 765,655.5 L765,664.5 C586.0,664.5 586.0,730.5 407,730.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,750.5 C586.0,750.5 586.0,664.5 765,664.5 L765,673.5 C586.0,673.5 586.0,759.5 407,759.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,776.0 C586.0,776.0 586.0,818.5 765,818.5 L765,881.5 C586.0,881.5 586.0,839.0 407,839.0 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
+<path d="M407,845.0 C586.0,845.0 586.0,881.5 765,881.5 L765,935.5 C586.0,935.5 586.0,899.0 407,899.0 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
+<path d="M407,908.5 C586.0,908.5 586.0,935.5 765,935.5 L765,944.5 C586.0,944.5 586.0,917.5 407,917.5 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
+<path d="M407,937.5 C586.0,937.5 586.0,944.5 765,944.5 L765,953.5 C586.0,953.5 586.0,946.5 407,946.5 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
+<path d="M407,966.5 C586.0,966.5 586.0,953.5 765,953.5 L765,962.5 C586.0,962.5 586.0,975.5 407,975.5 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
+<path d="M407,988.5 C586.0,988.5 586.0,962.5 765,962.5 L765,971.5 C586.0,971.5 586.0,997.5 407,997.5 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1010.5 C586.0,1010.5 586.0,971.5 765,971.5 L765,980.5 C586.0,980.5 586.0,1019.5 407,1019.5 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1029.0 C586.0,1029.0 586.0,1082.0 765,1082.0 L765,1118.0 C586.0,1118.0 586.0,1065.0 407,1065.0 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1072.5 C586.0,1072.5 586.0,1118.0 765,1118.0 L765,1145.0 C586.0,1145.0 586.0,1099.5 407,1099.5 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1107.0 C586.0,1107.0 586.0,1145.0 765,1145.0 L765,1163.0 C586.0,1163.0 586.0,1125.0 407,1125.0 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1131.0 C586.0,1131.0 586.0,1163.0 765,1163.0 L765,1181.0 C586.0,1181.0 586.0,1149.0 407,1149.0 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1155.0 C586.0,1155.0 586.0,1181.0 765,1181.0 L765,1199.0 C586.0,1199.0 586.0,1173.0 407,1173.0 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1182.5 C586.0,1182.5 586.0,1199.0 765,1199.0 L765,1208.0 C586.0,1208.0 586.0,1191.5 407,1191.5 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1204.5 C586.0,1204.5 586.0,1208.0 765,1208.0 L765,1217.0 C586.0,1217.0 586.0,1213.5 407,1213.5 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1233.5 C586.0,1233.5 586.0,1217.0 765,1217.0 L765,1226.0 C586.0,1226.0 586.0,1242.5 407,1242.5 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1262.5 C586.0,1262.5 586.0,1226.0 765,1226.0 L765,1235.0 C586.0,1235.0 586.0,1271.5 407,1271.5 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1284.5 C586.0,1284.5 586.0,1235.0 765,1235.0 L765,1244.0 C586.0,1244.0 586.0,1293.5 407,1293.5 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1304.5 C586.0,1304.5 586.0,1331.0 765,1331.0 L765,1358.0 C586.0,1358.0 586.0,1331.5 407,1331.5 Z" fill="#A5B8C1" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1349.5 C586.0,1349.5 586.0,1358.0 765,1358.0 L765,1367.0 C586.0,1367.0 586.0,1358.5 407,1358.5 Z" fill="#A5B8C1" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1378.5 C586.0,1378.5 586.0,1367.0 765,1367.0 L765,1376.0 C586.0,1376.0 586.0,1387.5 407,1387.5 Z" fill="#A5B8C1" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1400.5 C586.0,1400.5 586.0,1376.0 765,1376.0 L765,1385.0 C586.0,1385.0 586.0,1409.5 407,1409.5 Z" fill="#A5B8C1" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1419.0 C586.0,1419.0 586.0,1419.0 765,1419.0 L765,1455.0 C586.0,1455.0 586.0,1455.0 407,1455.0 Z" fill="#33333A" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1461.0 C586.0,1461.0 586.0,1487.5 765,1487.5 L765,1505.5 C586.0,1505.5 586.0,1479.0 407,1479.0 Z" fill="#59798A" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1488.5 C586.0,1488.5 586.0,1505.5 765,1505.5 L765,1514.5 C586.0,1514.5 586.0,1497.5 407,1497.5 Z" fill="#59798A" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1510.5 C586.0,1510.5 586.0,1514.5 765,1514.5 L765,1523.5 C586.0,1523.5 586.0,1519.5 407,1519.5 Z" fill="#59798A" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1539.5 C586.0,1539.5 586.0,1523.5 765,1523.5 L765,1532.5 C586.0,1532.5 586.0,1548.5 407,1548.5 Z" fill="#59798A" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1568.5 C586.0,1568.5 586.0,1575.0 765,1575.0 L765,1584.0 C586.0,1584.0 586.0,1577.5 407,1577.5 Z" fill="#C3C3C9" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1590.5 C586.0,1590.5 586.0,1584.0 765,1584.0 L765,1593.0 C586.0,1593.0 586.0,1599.5 407,1599.5 Z" fill="#C3C3C9" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1609.0 C586.0,1609.0 586.0,1609.0 765,1609.0 L765,1627.0 C586.0,1627.0 586.0,1627.0 407,1627.0 Z" fill="#CED8DD" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1643.5 C586.0,1643.5 586.0,1643.5 765,1643.5 L765,1652.5 C586.0,1652.5 586.0,1652.5 407,1652.5 Z" fill="#7E7E86" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1672.5 C586.0,1672.5 586.0,1679.5 765,1679.5 L765,1688.5 C586.0,1688.5 586.0,1681.5 407,1681.5 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1694.5 C586.0,1694.5 586.0,1708.5 765,1708.5 L765,1717.5 C586.0,1717.5 586.0,1703.5 407,1703.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<rect x="395" y="70.0" width="12" height="144.0" fill="#5C7E8F"/>
+<text x="389" y="146.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">alexa top sites (16)</text>
+<rect x="395" y="220.0" width="12" height="72.0" fill="#5C7E8F"/>
+<text x="389" y="260.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">tranco (8)</text>
+<rect x="395" y="298.0" width="12" height="18.0" fill="#5C7E8F"/>
+<text x="389" y="311.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">similarweb (2)</text>
+<rect x="395" y="325.5" width="12" height="9.0" fill="#5C7E8F"/>
+<text x="389" y="334.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">alexa top sites (random selection) (1)</text>
+<rect x="395" y="347.5" width="12" height="9.0" fill="#5C7E8F"/>
+<text x="389" y="356.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">alexa website information (1)</text>
+<rect x="395" y="369.5" width="12" height="9.0" fill="#5C7E8F"/>
+<text x="389" y="378.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">quantcast top sites (1)</text>
+<rect x="395" y="392.0" width="12" height="36.0" fill="#5E5E66"/>
+<text x="389" y="400.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">manual (e.g., created a list of `commonly used`</text>
+<text x="389" y="414.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">services, filtering health websites, selected one</text>
+<text x="389" y="428.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">platform) (4)</text>
+<rect x="395" y="439.5" width="12" height="27.0" fill="#5E5E66"/>
+<text x="389" y="450.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">manual (e.g., created a list of &quot;commonly used&quot;</text>
+<text x="389" y="464.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">services) (3)</text>
+<rect x="395" y="474.0" width="12" height="18.0" fill="#5E5E66"/>
+<text x="389" y="487.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">google search (2)</text>
+<rect x="395" y="504.0" width="12" height="18.0" fill="#5E5E66"/>
+<text x="389" y="510.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">manual (e.g., created a list of &#x27;commonly used&#x27;</text>
+<text x="389" y="524.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">services) (2)</text>
+<rect x="395" y="534.0" width="12" height="18.0" fill="#5E5E66"/>
+<text x="389" y="547.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">manual filter (2)</text>
+<rect x="395" y="561.5" width="12" height="9.0" fill="#5E5E66"/>
+<text x="389" y="570.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">baidu (1)</text>
+<rect x="395" y="583.5" width="12" height="9.0" fill="#5E5E66"/>
+<text x="389" y="592.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">covid contact tracing protocols (1)</text>
+<rect x="395" y="605.5" width="12" height="9.0" fill="#5E5E66"/>
+<text x="389" y="614.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">eu information society service providers (1)</text>
+<rect x="395" y="627.5" width="12" height="9.0" fill="#5E5E66"/>
+<text x="389" y="636.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">manual filter (e.g., health websites) (1)</text>
+<rect x="395" y="663.5" width="12" height="9.0" fill="#5E5E66"/>
+<text x="389" y="658.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">manual selection of government units (called lgus)</text>
+<text x="389" y="672.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">focus only on three with updated information system</text>
+<text x="389" y="686.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">strategic plan (1)</text>
+<rect x="395" y="699.5" width="12" height="9.0" fill="#5E5E66"/>
+<text x="389" y="708.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">most commonly used consent management platforms (1)</text>
+<rect x="395" y="721.5" width="12" height="9.0" fill="#5E5E66"/>
+<text x="389" y="730.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">public sector digital services (1)</text>
+<rect x="395" y="750.5" width="12" height="9.0" fill="#5E5E66"/>
+<text x="389" y="752.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">websites in germany using google analytics without ip</text>
+<text x="389" y="766.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">anonymizatin turned on (1)</text>
+<rect x="395" y="776.0" width="12" height="63.0" fill="#49616E"/>
+<text x="389" y="811.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">existing dataset (7)</text>
+<rect x="395" y="845.0" width="12" height="54.0" fill="#49616E"/>
+<text x="389" y="876.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">dataset from previous research (6)</text>
+<rect x="395" y="908.5" width="12" height="9.0" fill="#49616E"/>
+<text x="389" y="917.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">availability (1)</text>
+<rect x="395" y="937.5" width="12" height="9.0" fill="#49616E"/>
+<text x="389" y="939.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">custom (e.g., multi-month dns queries for whole city</text>
+<text x="389" y="953.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">shared by isp) (1)</text>
+<rect x="395" y="966.5" width="12" height="9.0" fill="#49616E"/>
+<text x="389" y="975.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">custom dataset (shared dataset by google) (1)</text>
+<rect x="395" y="988.5" width="12" height="9.0" fill="#49616E"/>
+<text x="389" y="997.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">custom dataset (shared with research group) (1)</text>
+<rect x="395" y="1010.5" width="12" height="9.0" fill="#49616E"/>
+<text x="389" y="1019.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">list from prior work (1)</text>
+<rect x="395" y="1029.0" width="12" height="36.0" fill="#A2A2AA"/>
+<text x="389" y="1051.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">google play apps top list (4)</text>
+<rect x="395" y="1072.5" width="12" height="27.0" fill="#A2A2AA"/>
+<text x="389" y="1083.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">google play keyword search (using top returned</text>
+<text x="389" y="1097.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">results) (3)</text>
+<rect x="395" y="1107.0" width="12" height="18.0" fill="#A2A2AA"/>
+<text x="389" y="1113.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">all apps in store per region (i.e., later filtered)</text>
+<text x="389" y="1127.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">(2)</text>
+<rect x="395" y="1131.0" width="12" height="18.0" fill="#A2A2AA"/>
+<text x="389" y="1144.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">appannie most popular apps (2)</text>
+<rect x="395" y="1155.0" width="12" height="18.0" fill="#A2A2AA"/>
+<text x="389" y="1168.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">google play `designed for families` apps (2)</text>
+<rect x="395" y="1182.5" width="12" height="9.0" fill="#A2A2AA"/>
+<text x="389" y="1191.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">3u (web api top apps) (1)</text>
+<rect x="395" y="1204.5" width="12" height="9.0" fill="#A2A2AA"/>
+<text x="389" y="1213.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">app privacy policies from google play (1)</text>
+<rect x="395" y="1233.5" width="12" height="9.0" fill="#A2A2AA"/>
+<text x="389" y="1235.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">app store keyword search (e.g., used auto-complete to</text>
+<text x="389" y="1249.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">find popular search terms) (1)</text>
+<rect x="395" y="1262.5" width="12" height="9.0" fill="#A2A2AA"/>
+<text x="389" y="1271.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">appbrain (1)</text>
+<rect x="395" y="1284.5" width="12" height="9.0" fill="#A2A2AA"/>
+<text x="389" y="1293.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">google play (random sampling) (1)</text>
+<rect x="395" y="1304.5" width="12" height="27.0" fill="#A5B8C1"/>
+<text x="389" y="1315.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">personal relationship (author had relationship with</text>
+<text x="389" y="1329.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">companies) (3)</text>
+<rect x="395" y="1349.5" width="12" height="9.0" fill="#A5B8C1"/>
+<text x="389" y="1351.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">amazfit bip fitness tracker data stored in nosql</text>
+<text x="389" y="1365.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">database on gadgetbridge running (1)</text>
+<rect x="395" y="1378.5" width="12" height="9.0" fill="#A5B8C1"/>
+<text x="389" y="1387.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">data subjects had used the service before (1)</text>
+<rect x="395" y="1400.5" width="12" height="9.0" fill="#A5B8C1"/>
+<text x="389" y="1409.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">user study participants chose target companies (1)</text>
+<rect x="395" y="1419.0" width="12" height="36.0" fill="#33333A"/>
+<text x="389" y="1441.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">na (4)</text>
+<rect x="395" y="1461.0" width="12" height="18.0" fill="#59798A"/>
+<text x="389" y="1474.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">facebook (2)</text>
+<rect x="395" y="1488.5" width="12" height="9.0" fill="#59798A"/>
+<text x="389" y="1497.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">edx student data (1)</text>
+<rect x="395" y="1510.5" width="12" height="9.0" fill="#59798A"/>
+<text x="389" y="1519.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">linkedin (1)</text>
+<rect x="395" y="1539.5" width="12" height="9.0" fill="#59798A"/>
+<text x="389" y="1541.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">social media postings (urls scraped from posts on</text>
+<text x="389" y="1555.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">reddit and twitter) (1)</text>
+<rect x="395" y="1568.5" width="12" height="9.0" fill="#C3C3C9"/>
+<text x="389" y="1577.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">alexa policies on healthcare skills (1)</text>
+<rect x="395" y="1590.5" width="12" height="9.0" fill="#C3C3C9"/>
+<text x="389" y="1599.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">kids vpa skills with privacy policy or low rating (1)</text>
+<rect x="395" y="1609.0" width="12" height="18.0" fill="#CED8DD"/>
+<text x="389" y="1622.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">app users (2)</text>
+<rect x="395" y="1643.5" width="12" height="9.0" fill="#7E7E86"/>
+<text x="389" y="1645.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">stock exchange companies randomly selected (nyse,</text>
+<text x="389" y="1659.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">nasdaq, amex) (1)</text>
+<rect x="395" y="1672.5" width="12" height="9.0" fill="#5C7E8F"/>
+<text x="389" y="1681.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">bladkongen list (1)</text>
+<rect x="395" y="1694.5" width="12" height="9.0" fill="#5E5E66"/>
+<text x="389" y="1703.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">populast news aggregator (1)</text>
+<rect x="765" y="95.5" width="12" height="261.0" fill="#5C7E8F"/>
+<text x="785" y="223.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Top websites list (e.g., Tranco, Alexa,</text>
+<text x="785" y="237.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Quantcast, SimilarWeb) (28)</text>
+<rect x="765" y="484.5" width="12" height="189.0" fill="#5E5E66"/>
+<text x="785" y="583.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Manual/custom (19)</text>
+<rect x="765" y="818.5" width="12" height="162.0" fill="#49616E"/>
+<text x="785" y="903.5" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Existing dataset (17)</text>
+<rect x="765" y="1082.0" width="12" height="162.0" fill="#A2A2AA"/>
+<text x="785" y="1160.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Top apps list (e.g., Google Play, App</text>
+<text x="785" y="1174.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Annie) (15)</text>
+<rect x="765" y="1331.0" width="12" height="54.0" fill="#A5B8C1"/>
+<text x="785" y="1355.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Authors&#x27; or users&#x27; personal relationship</text>
+<text x="785" y="1369.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">(6)</text>
+<rect x="765" y="1419.0" width="12" height="36.0" fill="#33333A"/>
+<text x="785" y="1441.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">N/A -- the authors did not specify (4)</text>
+<rect x="765" y="1487.5" width="12" height="45.0" fill="#59798A"/>
+<text x="785" y="1500.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Website users posts or personal data</text>
+<text x="785" y="1514.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">(e.g., Facebook, LinkedIn, EdX, Reddit,</text>
+<text x="785" y="1528.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Twitter) (4)</text>
+<rect x="765" y="1575.0" width="12" height="18.0" fill="#C3C3C9"/>
+<text x="785" y="1581.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Alexa skills (virtual personal assistant</text>
+<text x="785" y="1595.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">apps list) (2)</text>
+<rect x="765" y="1609.0" width="12" height="18.0" fill="#CED8DD"/>
+<text x="785" y="1622.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Browser extension users (2)</text>
+<rect x="765" y="1643.5" width="12" height="9.0" fill="#7E7E86"/>
+<text x="785" y="1645.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Companies listed on stock markget (e.g.,</text>
+<text x="785" y="1659.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Nasdaq) (1)</text>
+<rect x="765" y="1679.5" width="12" height="9.0" fill="#5C7E8F"/>
+<text x="785" y="1681.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Magazine aggregator (top magazines list)</text>
+<text x="785" y="1695.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">(1)</text>
+<rect x="765" y="1708.5" width="12" height="9.0" fill="#5E5E66"/>
+<text x="785" y="1717.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">News aggregator (top news list) (1)</text>
+</svg>

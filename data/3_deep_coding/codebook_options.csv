@@ -1,0 +1,1147 @@
+question_key,option_list_in_coding_tool,position,code_option
+conference_list,conference.txt,1,CCS
+conference_list,conference.txt,2,CHI
+conference_list,conference.txt,3,IPR
+conference_list,conference.txt,4,NDSS
+conference_list,conference.txt,5,Oakland
+conference_list,conference.txt,6,PoPETS
+conference_list,conference.txt,7,SOUPS
+conference_list,conference.txt,8,USENIX
+conference_list,conference.txt,9,WPES
+conference_list,conference.txt,10,WWW
+conference_list,conference.txt,11,other
+conference_list,conference.txt,12,icail
+conference_list,conference.txt,13,ubicomp-iswc
+conference_list,conference.txt,14,websci
+conference_list,conference.txt,15,imc
+conference_list,conference.txt,16,acsac
+conference_list,conference.txt,17,lecture notes in informatics
+conference_list,conference.txt,18,data
+conference_list,conference.txt,19,ares
+conference_list,conference.txt,20,iait
+conference_list,conference.txt,21,clsr
+conference_list,conference.txt,22,acm transaction of management information systems
+conference_list,conference.txt,23,nogoodfit
+conference_list,conference.txt,24,eurousec
+conference_list,conference.txt,25,vldb
+conference_list,conference.txt,26,mps
+conference_list,conference.txt,27,idpl
+conference_list,conference.txt,28,international data privacy law
+conference_list,conference.txt,29,--
+conference_list,conference.txt,31,ieee symposium on security and privacy
+conference_list,conference.txt,32,esorics
+conference_list,conference.txt,33,proceedings on privacy enhancing technologies
+conference_list,conference.txt,34,chi extended abstracts
+conference_list,conference.txt,35,sin
+conference_list,conference.txt,36,conpro
+conference_list,conference.txt,37,black hat
+conference_list,conference.txt,38,icemis
+conference_list,conference.txt,39,icws
+conference_list,conference.txt,40,esec/fse
+conference_list,conference.txt,41,asiaccs
+conference_list,conference.txt,42,communications of the acm
+conference_list,conference.txt,43,stast
+conference_list,conference.txt,44,cui iui workshop
+conference_list,conference.txt,45,interact. mob. wearable ubiquitous technol
+conference_list,conference.txt,46,interact. mob wearable ubi tech
+conference_list,conference.txt,47,acm transactions on the web
+conference_list,conference.txt,48,digital government research and practice
+conference_list,conference.txt,49,proceedings of the 21st workshop on privacy in the electronic society
+conference_list,conference.txt,50,icegov
+conference_list,conference.txt,51,nordchi
+conference_list,conference.txt,52,i-com
+conference_list,conference.txt,53,raid
+conference_list,conference.txt,54,internet policy review
+conference_list,conference.txt,55,teem
+years_list,year.txt,1,2018
+years_list,year.txt,2,2019
+years_list,year.txt,3,2020
+years_list,year.txt,4,2021
+years_list,year.txt,5,2022
+years_list,year.txt,6,other
+years_list,year.txt,7,2016
+years_list,year.txt,8,nogoodfit
+years_list,year.txt,9,2017
+legal_expertise_noted_options,legal_expertise.txt,1,yes
+legal_expertise_noted_options,legal_expertise.txt,2,no
+legal_expertise_noted_options,legal_expertise.txt,3,nogoodfit
+main_regulations_list,regulations.txt,1,CPRA
+main_regulations_list,regulations.txt,2,BIPA
+main_regulations_list,regulations.txt,3,COPPA
+main_regulations_list,regulations.txt,4,GDPR
+main_regulations_list,regulations.txt,5,CCPA
+main_regulations_list,regulations.txt,6,E-privacy directive
+main_regulations_list,regulations.txt,7,HIPAA
+main_regulations_list,regulations.txt,8,other
+main_regulations_list,regulations.txt,9,annotated dataset
+main_regulations_list,regulations.txt,10,legal experts
+main_regulations_list,regulations.txt,11,na (paper about whether data ported is accurate (same as submitted data))
+main_regulations_list,regulations.txt,12,policies of platforms (alexa and google)
+main_regulations_list,regulations.txt,13,na
+main_regulations_list,regulations.txt,14,eu directive 95/46/ec (gdpr predecessor)
+main_regulations_list,regulations.txt,15,pci data security standard (dss)
+main_regulations_list,regulations.txt,16,mdr eu medical device regulation
+main_regulations_list,regulations.txt,17,antitrust law
+main_regulations_list,regulations.txt,18,nogoodfit
+main_regulations_list,regulations.txt,19,"na (e.g., studied self-management right like `right to know` found across several regulations)"
+main_regulations_list,regulations.txt,20,right to be forgotten
+main_regulations_list,regulations.txt,21,gambling law in china
+main_regulations_list,regulations.txt,22,ftc act
+main_regulations_list,regulations.txt,27,swiss federal ordinance 161.116
+main_regulations_list,regulations.txt,28,uk digital economy act
+main_regulations_list,regulations.txt,29,data privacy act of the philippines
+main_regulations_list,regulations.txt,30,policies of apple store (on privacy labels)
+main_regulations_list,regulations.txt,31,u.s. title vii
+main_regulations_list,regulations.txt,32,ferpa
+main_regulations_list,regulations.txt,33,e-commerce directive
+main_regulations_list,regulations.txt,34,act against unfair competition (uwg)
+evidence_of_noncompliance_options,evidence_of_noncompliance.txt,1,yes
+evidence_of_noncompliance_options,evidence_of_noncompliance.txt,2,no
+evidence_of_noncompliance_options,evidence_of_noncompliance.txt,3,nogoodfit
+evidence_of_noncompliance_options,evidence_of_noncompliance.txt,4,--
+multiRegulation_paper,multiRegPaper.txt,1,yes
+multiRegulation_paper,multiRegPaper.txt,2,no
+multiRegulation_paper,multiRegPaper.txt,3,nogoodfit
+multiRegulation_paper,multiRegPaper.txt,4,--
+papers_main_conclusion_is,paperConclusion.txt,1,other
+papers_main_conclusion_is,paperConclusion.txt,2,we conclude that this approach could be generalized to other documents in the data supply as a means to improve end-to-end compliance.
+papers_main_conclusion_is,paperConclusion.txt,3,"by using data portability to then obtain a copy of our data, we compare the data held by the controllers with our ground-truth data. we find some inaccuracies in the data, but also that audit can be impeded by insufficient explanations from data controllers."
+papers_main_conclusion_is,paperConclusion.txt,4,"we find that on average the number of third parties dropped by more than 10% after gdpr, but when we examine real users’ browsing histories over a year, we find that there is no material reduction in long-term numbers of third party cookies, suggesting that users are not making use of the choices offered by gdpr for increased privacy."
+papers_main_conclusion_is,paperConclusion.txt,5,the majority of errors on the post-gdpr policies are when the algorithm does not detect the right to data portability.
+papers_main_conclusion_is,paperConclusion.txt,6,"we find that on average the number of third parties dropped by more than 10% after gdpr, but when we examine real users’ browsing histories over a year, we find that there is no material reduction in long-term numbers of third party cookies, suggesting that users are not making use of the choices offered by gdpr for increased privacy. also, among websites which offer users a choice in whether and how they are tracked, accepting the default choices typically ends up storing more cookies on average than on websites which provide a notice of cookies stored but without giving users a choice of which cookies, or those that do not provide a cookie notice at all. we also find that top non-eu websites have fewer cookie notices, suggesting higher levels of tracking when visiting international sites."
+papers_main_conclusion_is,paperConclusion.txt,7,european regulations are likely to impact ats providers in the united states and china more significantly than others.
+papers_main_conclusion_is,paperConclusion.txt,8,"at a high-level, this study provides a new traffic-oriented perspective to understand the domains and organizations related with mobile advertising and tracking (ats) activities and their behavior in the wild. we implemented an automated mechanism to identify ats domains. our technique allowed us to identify many ats domains which operate specifically in the mobile ecosystem and were previously unreported by well-known web-based ats blacklists like easylist and other popular url classifiers. we measured the pervasiveness of the identified atses in the mobile and web platforms. our investigation also shed light on the relationships between different ats vendors by identifying the parent organizations of the services. our privacy policy analysis of the largest organizations revealed the prevalence of intra- and interorganization sharing of user data. finally, we considered how ats-related data (and specifically uid data) flows across borders and the impact of privacy regulations in the european union and united states on atses. we hope that our findings will spark and inform more public discourse and result in stronger regulatory frameworks to protect user privacy."
+papers_main_conclusion_is,paperConclusion.txt,9,"we have developed an elaborate measurement and analysis methodology for quantifying the percentage of tracking flows that terminate within national borders. our analysis reveals that most tracking flows on european union citizens terminate within eu members thus putting them under the full jurisdiction of gdpr and permitting european data protection authorities to conduct full investigations. this is a rather optimistic result when contrasted with what happens in other continents, e.g., south america, that has most of the tracking flows on its citizens terminating in north america."
+papers_main_conclusion_is,paperConclusion.txt,11,"over a span of 15 months, we crafted and submitted for certification 234 amazon alexa skills and 381 google assistant actions that intentionally violate content and privacy policies specified by vpa platforms. surprisingly, we successfully got 234 (100%) policy-violating alexa skills certified and 148 (39%) policy-violating google actions certified. our analysis demonstrates that policy-violating skills exist in the current skills stores, and thus users (children, in particular) are at risk when using vpa services."
+papers_main_conclusion_is,paperConclusion.txt,12,our findings shed the light on the ecosystem of online gambling and help the security community thwart illegal online gambling.
+papers_main_conclusion_is,paperConclusion.txt,13,"we assessed the behaviour of the vendors of 150 smartphone apps and 120 websites that are popular in germany. our deletion requests were fulfilled in 52 to 57 % of the cases and less than half of the data provision requests were answered satisfactorily. further, we observed instances of carelessness: about 20 % of website owners would have disclosed our personal data to impostors. the results indicate that exerting privacy rights that have been introduced two decades ago is still a frustrating endeavour most of the time.<button class=""delete-button"" control-id=""controlid-46"">x</button>"
+papers_main_conclusion_is,paperConclusion.txt,14,"we find that there is an alarming gap between the security standard and its real-world enforcement. none of the 6 pci scanners we tested are fully compliant with the pci scanning guidelines, issuing certificates to merchants that still have major vulnerabilities."
+papers_main_conclusion_is,paperConclusion.txt,15,". our deletion requests were fulfilled in 52 to 57 % of the cases and less than half of the data provision requests were answered satisfactorily. further, we observed instances of carelessness: about 20 % of website owners would have disclosed our personal data to impostors. the results indicate that exerting privacy rights that have been introduced two decades ago is still a frustrating endeavour most of the time."
+papers_main_conclusion_is,paperConclusion.txt,16,"herein, we will identify the ambiguity types in the extracted requirements of mdr. moreover, this paper will present a method to minimize the ambiguities in mdr requirements based on requirement engineering techniques (user story and use case diagram)."
+papers_main_conclusion_is,paperConclusion.txt,17,"this paper focuses on the gdpr ‘right to be forgotten’ and the specific implementation challenges it poses. the research study used two surveys to collect data from both organisations and users. the results show that while organisations are struggling with gdpr and right to be forgotten, there are also positive aspects about its implementation that translate into improved data privacy."
+papers_main_conclusion_is,paperConclusion.txt,18,"this paper proposes the guideline consists of three techniques: tokenization, suppression, and generalization to protect personal data by calculating risk scores from two methods: data classification and data uniqueness."
+papers_main_conclusion_is,paperConclusion.txt,19,"to identify existing policy-violating skills in the current stores (as of july 2020), we manually tested 755 alexa skills under the kids category, and identified 31 problematic skills with policy violations and 34 broken skills."
+papers_main_conclusion_is,paperConclusion.txt,20,the results confirm that 86% of the websites have at least one pci dss violation that should have disqualified them as non-compliant.
+papers_main_conclusion_is,paperConclusion.txt,21,"we discuss the responses to 230 real-world data portability requests, and examine the file formats returned and difficulties in making and interpreting requests. we find variation in file formats, not all of which meet the gdpr requirements, and confusion amongst data controllers about the various gdpr rights."
+papers_main_conclusion_is,paperConclusion.txt,22,"in this paper, we conduct the first comprehensive analysis on illegal online gambling ecosystems that target chinese players. we identify illegal gambling websites from blackhat seo pages and characterize the abuse of third-party online payment, outsourcing customer services, and third-party cloud storage services. we conduct a measurement study on the profit chain of illegal online gambling. we observe that third-party online services involuntarily help miscreants run gambling websites, such as image hosting infrastructures and outsourcing customer services. we also find that third-party online payment channels (e.g., alipay and wechat pay) play a key role in the profit chain of illegal online gambling, which can thus be leveraged to thwart illegal online gambling."
+papers_main_conclusion_is,paperConclusion.txt,23,"in this paper we examined the gdpr’s rtdp by making 230 real-world requests. we found a variety of file formats being returned by data controllers, some of which may not comply with the obligations in article 20, and some confusion between the various rights in the gdpr on the part of data controllers. future work is needed to help both data controllers and data subjects understand and exercise these rights.<button class=""delete-button"" control-id=""controlid-43"">x</button>"
+papers_main_conclusion_is,paperConclusion.txt,24,"we analyzed the personal data the web services provided by finnish public sector bodies deliver to third parties. the current study also gauged how transparently and clearly the privacy policy documents of the studied web services reported the personal data items delivered to third party analytics services. there were several discrepancies between the actual network traffic of the studied web services and the associated privacy policies. although many of the found inconsistencies do not immediately result in serious consequences, practices such as sending out device details and user specific identifiers to analytics services without reporting this in a privacy policy document need to be stopped. there is also a serious need to overcome the unjustified and excessive use of analytics services by public sector web services, and fix incomplete information about analytics in privacy policies. web developers need to improve their awareness of privacy regulations and monitor data their services send out. the personal data that is necessary to share with third parties must be accurately reported to users. at the same time, privacy policy documents with clearer language and less vague expressions are required."
+papers_main_conclusion_is,paperConclusion.txt,25,"in only four of these seven decisions, competition/antitrust authorities actually explored the overlaps of competition and data protection law when it comes to the merger of different en- tities’ datasets, and in all four they appear to dismiss those issues."
+papers_main_conclusion_is,paperConclusion.txt,26,"our analysis found that, for instance, the data processing enabling an individual to represent a my health record owner is compliant with the gdpr. the privacy policy in my health record ensures that a representative can only be assigned with the subject’s explicit consent. in contrast, however, data processing enabling healthcare providers to care for a subject in my health record is not gdpr-compliant. the violation stems from healthcare providers being allowed access to a subject’s medical records by default"
+papers_main_conclusion_is,paperConclusion.txt,27,"our findings show that nearly half (15) of the analyzed web services processed the data in a way that was not consistent with the claims made in the associated privacy policies, or at the very least, the privacy policy document was too vague for the reader to understand what kind of personal data is sent out and who processes it."
+papers_main_conclusion_is,paperConclusion.txt,28,"we use our prototype to illustrate several critical flaws in australia’s my health record policy, including a non-compliance with gdpr that allows healthcare providers to access medical records by default."
+papers_main_conclusion_is,paperConclusion.txt,29,nogoodfit
+papers_main_conclusion_is,paperConclusion.txt,30,"we found that at least one form of tracking occurs on 62% of the websites before interacting with the consent pop-up, and15% of websites include tracking after rejection."
+papers_main_conclusion_is,paperConclusion.txt,31,"over 85% large whois providers (in terms of sponsored eea domains) we study (89 registrars and 54 registries) are now gdpr-compliant, meaning that the whois fields containing personal information are redacted at scale."
+papers_main_conclusion_is,paperConclusion.txt,32,"as discussed, we consider that a site is minimally compliant if it has no optional boxes pre-ticked, if rejection is as easy as acceptance, and if consent is explicit. only 11.8% of sites met these basic requirements. t"
+papers_main_conclusion_is,paperConclusion.txt,33,"our subject access requests were fulfilled in 15 to 53% of the cases, with an unexpected decline between the gdpr enforcement date and the end of our study."
+papers_main_conclusion_is,paperConclusion.txt,34,"there are in total 69 out of the 389 investigated websites (=5+647)/ 17.7% websites that would not be compliant to legal regulations because cookies cannot be rejected, assuming that more than only technically necessary cookies are stored (categories 1 and 2)."
+papers_main_conclusion_is,paperConclusion.txt,35,"althoughwecouldsay,withregardstotheresultsofouranalysis, that the hype around gdpr within the cybersecurity community was “muchadoabout nothing,” we consider it important as it raised many interesting questions and implications."
+papers_main_conclusion_is,paperConclusion.txt,36,"our results suggest that websites do use such modern forms of tracking even before users had the opportunity to register their choice with respect to cookies. to add insult to injury, when users choose to raise their voice and reject all cookies, user tracking only intensifies. as a result, users’ choices play very little role with respect to tracking: we measured that more than 75% of tracking activities happened before users had the opportunity to make a selection in the cookie consent banner, or when users chose to reject all cookies."
+papers_main_conclusion_is,paperConclusion.txt,37,sharing of pd with third-party data controllers is very pronounced in the datasets we tested. more than one-third of all apps we tested sent out pdbefore any users’ interaction.
+papers_main_conclusion_is,paperConclusion.txt,38,"our method detects 1,180 compliance issues in 304 privacy policy documents."
+papers_main_conclusion_is,paperConclusion.txt,39,"we find that gdprizer successfully identifies user information from all the tables in the ground truth, while the existing plugins miss some of the tables."
+papers_main_conclusion_is,paperConclusion.txt,40,"the key findings of this study are alarming as they point to overwhelming evidence of widespread and highly covert user tracking in a range of different children-oriented websites. the majority of the discovered tracking is in direct conflict with both coppa and gdpr, since it is performed without parental consent and by third-party advertising and tracking companies."
+papers_main_conclusion_is,paperConclusion.txt,41,"wefindthat in manycases, we are able to use our rtdp requests to determine the accuracy of the data held, and find that some data are inaccurate. in other cases, we cannot successfully audit, because of insufficient data returned by the controllers (in one case, no data at all), or insufficient metadata or explanation to allow us to interpret the data."
+papers_main_conclusion_is,paperConclusion.txt,42,dark pattern based categories were prevalent among the cookie disclaimers: e.g. (1) more than 85% of the investigated websites providing a cookie disclaimer and giving the option to reject cookies are visually nudging users towards accepting all cookies; (2) only 21.5% of those providing a cookie disclaimer offer a reject-all option with a single click
+papers_main_conclusion_is,paperConclusion.txt,43,user tracking of kids and teens by third-party companies is still very prevalent despite the existing laws that clearly prohibit such practices.
+papers_main_conclusion_is,paperConclusion.txt,44,"our results suggest that the risks are not high, we point out that the hype around gdpr caused substantial development of the sharing platform. the dpia helped in a deeper understanding of risks and their management and is a solid argument for information sharing in cyber security under gdpr."
+papers_main_conclusion_is,paperConclusion.txt,45,"the results of our empirical survey of cmps today illustrates the extent to which illegal practices prevail, with vendors of cmps turning a blind eye to — or worse, incentivising —- clearly illegal configurations of their systems."
+papers_main_conclusion_is,paperConclusion.txt,46,"we discover that the gdpr has a profound impact on whois, with over 85% surveyed large whois providers redacting eea records at scale. surprisingly, over 60% large whois data providers also redact non-eea records. a variety of compliance flaws like incomplete redaction are also identified."
+papers_main_conclusion_is,paperConclusion.txt,47,". we identified two dominant categories of rtbf requests: delisting personal informa- tion found on social media and directory sites; and delisting legal history and professional information reported by news outlets and government pages. our results showed the intent behind these re- quests was nuanced and stemmed in part from variations in regional privacy concerns, local media norms, and government practices. while a majority of urls were requested by private individuals— 84%—we found that politicians and government officials requested to delist 65,933 urls and non-governmental public figures another 74,602 urls. overall, the rtbf can lead to a reshaping of search results for certain individuals, where just 1,000 entities (0.2% of roughly 502,000 requesters) requested to delist over 526,000 urls"
+papers_main_conclusion_is,paperConclusion.txt,48,"we performed an empirical study of 86,163 androidapps to understand the current state of the violation of gdpr’s explicit consent. doing so, we found 24,838 (34.3% of the successfully analyzed) apps sent personal data towards advertisement providers that act as data controllers without the user’s explicit prior consent."
+papers_main_conclusion_is,paperConclusion.txt,49,"in three iterations between 2015 and 2019, we sent subject access requests to vendors of 225 mobile apps popular in germany. throughout the iterations, 19 to 26 % of the vendors were unreachable or did not reply at all. our subject access requests were fulfilled in 15 to 53 % of the cases, with an unexpected decline between the gdpr en- forcement date and the end of our study. the remaining responses exhibit a long list of shortcomings, including severe violations of in- formation security and data protection principles. some responses even contained deceptive and misleading statements (7 to 13 %). further, 9 % of the apps were discontinued and 27 % of the user accounts vanished during our study, mostly without proper noti- fication about the consequences for our personal data."
+papers_main_conclusion_is,paperConclusion.txt,50,"we design a label scheme based on article 13 of gdpr and manually create a corpus of 304 privacy policies. we benchmark our corpus with standard sentence classifiers and thenconductrulebasedcomplianceanalysisbasedon the classification results. our approach successfully detects 1,180 compliance issues in 304 privacy policy documents. we implement our approach into a web-based tool named autocompliance, and conduct a user study with 10 volunteers. the results confirm the usability of autocompliance, which successfully reduces the user reading time by 55%."
+papers_main_conclusion_is,paperConclusion.txt,51,"through this analysis, we found that although the trans- actions most scrutinized by competition authorities broadly correlate with prevalence measures, many transactions that appear relevant using prevalence measures were not the sub- ject of competition scrutiny. this is likely largely due to the revenue share thresholds being not significant enough to trig- ger scrutiny. further, competition authorities have considered third party tracking related harms only in rare instances, i.e. when they could be subsumed within mainstream antitrust analysis. authorities have considered a limited range of cases, such as the ones discussed below, where the data aspects could be framed as questions about the effects of merging two previously separate databases to strengthen the merged en- tity’s market power, or as questions of competitive constraints represented by each of the merging parties’ datasets on the other party.81"
+papers_main_conclusion_is,paperConclusion.txt,52,"during the first half of 2017, around 60 information society service providers were contacted with data subject access requests. eventually, the study confirmed the general suspicion that access rights are by and large not adequately accommodated. the systematic approach did allow for a more granular identification of key issues and broader problematic trends. notably, it uncovered an often-flagrant lack of awareness; organization; motivation; and harmonization."
+papers_main_conclusion_is,paperConclusion.txt,53,"we analysed 385 health related websites that users would visit when searching for doctors in germany, austria, france, belgium, and ireland...we found that at least one form of tracking occurs on 62% of the websites before interacting with the consent pop-up, and15%ofwebsitesincludetrackingafter rejection."
+papers_main_conclusion_is,paperConclusion.txt,54,"eventually, the empirical study confirmed the general suspicion that access rights are by and large not adequately accommodated. the systematic approach did allow for a more granular identification of key issues and broader problematic trends. notably, it uncovered an often-flagrant lack of awareness (of the scope and extent of data protection rules); organization (both technically and organizationally); motivation; and harmonization. indeed, the study demonstrated that the already low number of companies deeming themselves ‘compliant in terms of individuals’ data protection rights’ (24 per cent),may be undeservedly over-confident."
+papers_main_conclusion_is,paperConclusion.txt,55,"smart home privacy policies inform consumers how vendors use their smart home data. we described an empirical study of 596 device privacy policies affecting 2,442 devices, using a data-driven methodology that studies availability, content, and coverage of devices in policies. our findings demonstrate how users’ access to precise and clear privacy policies is hampered by the lack of clear standards of policy delivery, specification, and contextualization to the smart home. the labeled data and insights produced in this work lay the groundwork for future automated analysis of device privacy policies."
+papers_main_conclusion_is,paperConclusion.txt,56,"in this paper, we have explored the different credentials (authentication methods) that are requested by organizations in order to verify the identity of dss under the “right of access”. additionally, different social engineering techniques have been applied to realistically forge these required credentials. as a result, we have demonstrated that a significant number of policies for handling gdpr drs are vulnerable due to either weak authentication mechanisms or the involvement of humans to carry out the processing of the drs . out of 55 examined organizations, 15 have leaked sensitive and personal information from the targeted individuals participating in our experiment, including but not limited to financial transactions, website visit histories and timestamped locations. exercising the “right of access” while impersonating a ds is therefore an appealing attack for criminal adversaries.<button class=""delete-button"" control-id=""controlid-44"">x</button>"
+papers_main_conclusion_is,paperConclusion.txt,57,"for 15 out of the 55 organizations, we were successfully able to impersonate a subject and obtained full access to their personal data."
+papers_main_conclusion_is,paperConclusion.txt,58,"when it comes to user/children tracking by well-known ‘tech giants’, all four addons are likely to provide only limited protection."
+papers_main_conclusion_is,paperConclusion.txt,59,"in our work, we systematically study the installation and conf iguration process of consent pop-ups and their potential effects on the decision making of the website publishers. we make an in-depth analysis of the configuration process from ten services provided by five popular cmp companies and identify common unethical design choices employed. by analysing cmp services on an empty experimental website, we identify manipulation of website publishers towards subscription to the cmps paid plans and then determine that default consent pop-ups often violate the law."
+papers_main_conclusion_is,paperConclusion.txt,60,we observe stark differences between the way requests are handled and what data is disclosed: only 21 out of 38 companies we inquired (55%) disclosed information within the required time and only 13 (34%) companies were able to send us a copy of the data in time.
+papers_main_conclusion_is,paperConclusion.txt,61,"e analyze the gdpr and the eprivacy directive to identify potential legal violations in implementations of cookie banners based on the storage of consent and detect such suspected violations by crawling 1 426 websites that contains tcf banners, found among 28 257 crawled european websites"
+papers_main_conclusion_is,paperConclusion.txt,62,"particularly, device privacy policies are extremely hard to obtain (f1–f5); e.g., we were able to obtain policies that apply to smart home devices for only 48.99% of the studied vendors (f3), with 10.57% not providing privacy policies at all (f1). further, policies do not precisely describe device data (f6, f10, f11), and if they do, the descriptions are often inconsistent with actual state of data potentially collected by vendors (f13–f16)."
+papers_main_conclusion_is,paperConclusion.txt,63,"our work shows that while most companies offer easy ways to access the collected personal data, few disclose all the information they have and some companies create significant obstacles for users to access it."
+papers_main_conclusion_is,paperConclusion.txt,64,"we detect suspected violations, and we find that: 141 websites register positive consent even if the user has not made their choice; 236 websites nudge the users towards accepting consent by pre-selecting options; and 27 websites store a positive consent even if the user has explicitly opted out. performing extensive tests on 560 websites, we find at least one suspected violation in 54% of them."
+papers_main_conclusion_is,paperConclusion.txt,65,"our work has revealed a number of covert distribution channels, the unique characteristics of gambling apps, and the abused fourth-party payment services. at last, we further propose a “guilt-by-association” expansion method to identify new suspicious gambling services, which help us further identify over 140k suspicious gambling domains and over 57k gambling app candidates. our study demonstrates the urgency for detecting and regulating illegal gambling apps."
+papers_main_conclusion_is,paperConclusion.txt,66,"we identify manipulation of website publishers towards subscription to the cmps paid plans and then determine that default consent pop-ups often violate the law. we also show that configuration options may lead to non-compliance, while tracking scanners offered by cmps manipulate publishers. our findings demonstrate the importance of cmps and design space offered to website publishers, and we raise concerns around the privileged position of cmps and their strategies influencing website publishers."
+papers_main_conclusion_is,paperConclusion.txt,67,"our main results show that high-ranking services, which primarily represent incumbents of key online markets, provide significantly larger data export scope and increased import possibilities than their lower-ranking competitors. moreover, they establish more thorough authentication of individuals before export. these first empirical results challenge the theoretical literature on data portability, according to which, it would be expected that incumbents only complied with the minimal possible export scope in order to not lose exclusive consumer data to market competitors free-of-charge. we attribute the practices of incumbents observed in our study to the absence of an infrastructure realizing direct data portability."
+papers_main_conclusion_is,paperConclusion.txt,68,"we further propose a “guilt-by-association” expansion method to identify new suspicious gambling services, which help us further identify over 140k suspicious gambling domains and over 57k gambling app candidates."
+papers_main_conclusion_is,paperConclusion.txt,69,"this paper reveals the potential risk of deploying deep learning models in the task of fraud detection. we propose a fast attack called ifcm to generate large amount of effective adversarial examples, and two novel and more powerful attacks, search-based ais attack and optimization-based r3 attack. we conduct extensive evaluations on a deployed deep fraud detector from taobao, one of the largest e-commerce platforms in the world with large-scale real-world transaction data. results show that (i) our proposed attacks can bypass the deployed detector with a high probability and can successfully degrade the average precision (ap) of the detector from nearly 90% to as low as 20% with slight perturbations. (ii) our proposed attacks significantly outperform the state-of-theart attack methods adapted to the domain of fraud detection, with respect to both the success rate and the degrading of ap of the detector in all testing trials. (iii) our proposed adversarial training with the mixture of adversarial examples from both the l1 and l2 attacks significantly improves the robustness of the model, and pertains the ap of nearly 90% on the unperturbed test data."
+papers_main_conclusion_is,paperConclusion.txt,70,"in this study, we aimed to deepen our understanding of how blockchain sector sees the challenges introduced by the gdpr. we have conducted a data driven study based on a large database of the public communications regarding the gdpr in blockchain context. due to the technical challenges in processing github repositories and forum posts, we have limited our study to top 50 cryptocurrencies with a market size greater than $150 million at the time of this study. it is possible to report that the lack of explicit acknowledgment and warnings to users on the legal challenges introduced by the nature of the blockchain technology still remains the same as reported in [27] one year ago. we could not identify necessary warnings in github repositories even though we had expected to see some in eulas in those repositories. it was the same on forum and blog posts where we could not identify satisfactory communications of blockchain systems and service providers on gdpr with their users. our study also confirms that those systems do not have an active role in the gdpr discussion on twitter. given the immutable and distributed nature of the public blockchain technologies, we keep our call for more research into the interfaces between data protection law and the blockchain technology."
+papers_main_conclusion_is,paperConclusion.txt,71,"our work stands apart from prior research due to our system’s ability to uncover potential privacy issues prevalent in large numbers of children’s apps. given the number of children’s apps and a complex third-party ecosystem, analysis at scale is important to properly understand the privacy landscape. although we cannot know the true number of children’s apps in the play store, we believe that our results are representative, given that the apps that we examined represent the most popular free ones. we believe that this work illustrates the utility of our automated app analysis testbed which, with further development, will have impact on multiple stakeholders. end-users can examine our results to understand the privacy behaviors of the apps they use (or plan to use). developers can use our testing infrastructure to assess how well their apps comply with their privacy policies and regulatory requirements, prior to releasing those apps to the public. finally, regulators can use it to detect deceptive and suspicious activities in the marketplace as part of investigations.<button class=""delete-button"" control-id=""controlid-45"">x</button>"
+papers_main_conclusion_is,paperConclusion.txt,72,"this paper accentuates the degree in which the privacy framework of notice and consent is flawed by analyzing google play store apps and comparing their privacy policies with their behavior. our analysis specifically focuses on highlighting the misrepresentation and lack of information that exists in of apps in the designed for families program, apps that interact with third parties, as well as apps that claim to utilize secure data transmission precautions, ultimately showing the level of carelessness and lack of priority when it comes to protecting consumer privacy."
+papers_main_conclusion_is,paperConclusion.txt,73,"in this paper, we presented new ways to detect and measure affiliate marketing content on youtube and a tool for automatically disclosing this content to users on the platform. we also presented findings from evaluating the tool, adintuition which suggest that the detection techniques are performing reasonably well and that users are able to better identify advertising content with adintuition’s automatic disclosures. based on our findings, we recommend that future studies extend our work to build more robust online automatic ad detection tools to keep users informed about the content they are viewing.<button class=""delete-button"" control-id=""controlid-45"">x</button>"
+papers_main_conclusion_is,paperConclusion.txt,74,"we find that the popularity of online services, as measured by their alexa rank, does not only influence the compliance with data portability legislation or the number of authentication factors required to verify the requester’s identity. it also exerts a significant positive influence on the data scope that services export to individuals and the import possibilities that they offer to them."
+papers_main_conclusion_is,paperConclusion.txt,75,"we f ind that of the 8,030 dff apps (i.e., apps directed at children), 9.1% claim that their apps are not directed at children, while 30.6% claim to have no knowledge that the received data comes from children. in addition, we observe that 10.5% of 68,051 apps share personal identifiers with third-party service providers, yet do not declare any in their privacy policies, and only 22.2% of the apps explicitly name third parties."
+papers_main_conclusion_is,paperConclusion.txt,76,"the verdict is that, with modest changes, most of the privacy policies were able to satisfy many but not all gdpr requirements. the most notable non-compliance of the investigated privacy policies was found when policies fail to indicate compliance with a gdpr requirement, either affirmatively or negatively. consequently, the most notable non-compliance with the gdpr results when an organization lacks transparency and explicit disclosure of their processing and protection of consumer personal information."
+papers_main_conclusion_is,paperConclusion.txt,77,"in this paper, we have hypothesized that the gdpr right of access request may be a point of vulnerability to social engineering attacks. through an experiment encompassing 150 organizations, we demonstrated the real-world viability of such attacks. we find that a large proportion of organizations inadequately verify the originating identity behind right of access requests and that, as a result, deeply sensitive information can be acquired in a repeatable and scalable manner by social engineers. we suggest a number of remediations with a focus on individuals, businesses and lawmakers, to help mitigate these attacks.<button class=""delete-button"" control-id=""controlid-45"">x</button>"
+papers_main_conclusion_is,paperConclusion.txt,78,"during the implementation of the project, a web resource was created that functions as an automated system for checking the compliance of web pages with the gpdr standard. a large analytical part was carried out, including not only project planning, its implementation, but also finding the best ways and comparing them with those already available. several thousand lines of code were written, including both ready-made connected libraries and those functions are not only implemented manually, but also identified breakthrough algorithms for processing. the existing resources were surpassed by adding the necessary checks to their functionality. the technical part was implemented in javascript, react, nodejs, express, flask, emailjs, python. by combining third-party libraries, it was possible to achieve a stable and fully functional program that performs scanning in several directions, from the content of the site to what cookies are collected, where they are transferred, how secure the site is and can withstand attacks and the server hosting it. with sponsors and interested clients, the project could be launched into a commercial environment, improving performance and capabilities."
+papers_main_conclusion_is,paperConclusion.txt,79,"our results show that a majority of services perform data erasures without observable breaches of the provisions of art. 17 gdpr. at 27%, the share of non-compliant services is not negligible; in particular, we observe differences between requests submitted using a dedicated button and formal requests under art. 17 gdpr.<button class=""delete-button"" control-id=""controlid-48"">x</button>"
+papers_main_conclusion_is,paperConclusion.txt,80,"we find that a large proportion of organizations inadequately verify the originating identity behind right of access requests and that, as a result, deeply sensitive information can be acquired in a repeatable and scalable manner by social engineers."
+papers_main_conclusion_is,paperConclusion.txt,81,"when there is non-compliance with the gdpr, it is often in the form of failing to explicitly indicate compliance, which in turn speaks to an organization’s lack of transparency and disclosure regarding their processing and protection of personal information. i"
+papers_main_conclusion_is,paperConclusion.txt,82,"we designed, implemented, and evaluated a tool called adintuition which automatically discloses when youtube videos contain affiliate marketing, a type of social media endorsement."
+papers_main_conclusion_is,paperConclusion.txt,83,"while many websites already had privacy policies, we find that in some countries up to 15.7% of websites added new privacy policies by may 25, 2018, resulting in 84.5% of websites having privacy policies. 72.6% of websites with existing privacy policies updated them close to the date. after may this positive development slowed down noticeably. most visibly, 62.1% of websites in europe now display cookie consent notices, 16% more than in january 2018."
+papers_main_conclusion_is,paperConclusion.txt,84,"based on our automated analysis of 5,855 of the most popular free children’s apps, we found that a majority are potentially in violation of coppa, mainly due to their use of thirdparty sdks."
+papers_main_conclusion_is,paperConclusion.txt,85,"our results show that a majority of services perform data erasures without observable breaches of the provisions of art. 17 gdpr. at 27%, the share of non-compliant services is not negligible; in particular, we observe differences between requests submitted using a dedicated button and formal requests under art. 17 gdpr."
+papers_main_conclusion_is,paperConclusion.txt,86,", it appears that gdpr falls short of its goals due to non-compliance and low-quality responses. participants found their hopes to understand providers’ data practices or harness their owndata unmet."
+papers_main_conclusion_is,paperConclusion.txt,88,"we find that 50.4% of the data controllers that handled the request have flaws in their procedures of identifying users or in their phase of sending the data, exposing users to new threats, even if these data controllers store data in compliance with the gdpr."
+papers_main_conclusion_is,paperConclusion.txt,89,"we find that framing a misconfiguration as a problem of legal compliance can increase remediation rates, especially when the notification is sent as a letter from a legal research group, achieving remediation rates of 76.3% compared to 33.9% for emails sent by computer science researchers warning about a privacy issue."
+papers_main_conclusion_is,paperConclusion.txt,90,this paper presents a new technique (based on static analysis) for checking conformance beandroid  app static venus analysis ⊧ π tween(android) applications and gui policies expressed in a formal specification language...our evaluation shows that venus can uncover malicious applications that perform ad fraud and identify violations of gui design guidelines and gdpr laws.
+papers_main_conclusion_is,paperConclusion.txt,92,"overall, we find that there are thousands of popular websites that are likely to be covered by the ccpa (i.e., non-exempt), but have not implemented dnsmpi links. although we find that dnsmpi adoption is growing over time, the pace of adoption is slow—on the order of 600 websites per month. furthermore, among websites that have adopted dnsmpi links, we observe many that have implemented user interface designs that may hinder californians’ ability to access their ccpa rights, including difficult to read links and geofences that dynamically hide dnsmpi links."
+papers_main_conclusion_is,paperConclusion.txt,93,"our analysis suggests that there has been limited change in the presence of thirdparty tracking in apps, limited changes in ownership and jurisdiction of tracking companies, and that the concentration of tracking capabilities among a few large gatekeeper companies persists. however, significant change might be imminent, due to recent changes by gatekeeper companies."
+papers_main_conclusion_is,paperConclusion.txt,94,"we proposed two variants of policy and architecture languages to specify a set of data protection requirements set in the gdpr. in addition, we proposed dataprove, a tool based on the syntax of our languages’ variants and an automated verification engine to check the conformance between a policy and an architecture."
+papers_main_conclusion_is,paperConclusion.txt,95,"together with a legal scholar, we conclude that cookie respawning with browser fingerprinting lacks legal interpretation under the gdpr and the eprivacy directive, but its use in practice may breach them, thus subjecting it to fines up to 20 million e."
+papers_main_conclusion_is,paperConclusion.txt,96,--
+papers_main_conclusion_is,paperConclusion.txt,97,"the results indicate that, as in the regular web, tracking is prevalent across pornographic sites: 72% of the websites use third-party cookies and 5% leverage advanced user fingerprinting technologies...we find that only 16% of the analyzed websites have an accessible privacy policy and only 4% provide a cookie consent banner."
+papers_main_conclusion_is,paperConclusion.txt,98,"across all studied apps, our study highlights widespread potential violations of us, eu and uk privacy law, including 1) the use of third-party tracking without user consent, 2) the lack of parental consent before sharing personally identifiable information (pii) with third-parties in children’s apps, 3) the non-data-minimising configuration of tracking libraries, 4) the sending of personal data to countries without an adequate level of data protection, and 5) the continued absence of transparency around tracking, partly due to design decisions by apple and google"
+papers_main_conclusion_is,paperConclusion.txt,99,"gdprhas impacted website behavior in a truly global way, both directly and indirectly: usa-based websites behave similarly to eubased ones, while third-party opt-out services reduce the amount of tracking even for websites which do not put any effort in respecting the new law. on the other hand, we find that tracking remains ubiquitous. in particular, we found cookies that can identify users whenvisiting more than 90% of the websites in our dataset—and we also encountered a large number of websites that present deceiving information, making it it very difficult, if at all possible, for users to avoid being tracked."
+papers_main_conclusion_is,paperConclusion.txt,100,"we identify six gdpr anti-patterns that are widely present in the real world. these include storing personal data without a timeline for deletion; reusing personal data indiscriminately; creating black markets for personal data; risk-agnostic data processing; hiding data breaches; and making unexplainable decisions. these anti-patterns highlight how the traditional system design goals of optimizing for performance, cost, and reliability sit at odds with gdpr’s goal of data protection by design and by default."
+papers_main_conclusion_is,paperConclusion.txt,101,"the scytl/swisspost e-voting solution was intended to provide complete verifiability for swiss government elections. we show failures in both individual verifiability and universal verifiability (as defined in swiss federal ordinance 161.116), based on mistaken implementations of cryptographic components. these failures allow for the construction of “proofs” of an accurate election outcome that pass verification though the votes have been manipulated."
+papers_main_conclusion_is,paperConclusion.txt,102,"we use our framework to evaluate a representative set of 11 smart toys. our analysis highlights incomplete/lack of information about data storage practices and legal compliance, and several instances of unnecessary collection of privacy-sensitive information, and the use of over-privileged apps."
+papers_main_conclusion_is,paperConclusion.txt,103,"we complete the paper with a regulatory compliance analysis in the context of the eu gdpr, and newer legal requirements to im- plement verifiable access control mechanisms (e.g., uk’s digital economy act). we find that only 16% of the analyzed websites have an accessible privacy policy and only 4% provide a cookie consent banner."
+papers_main_conclusion_is,paperConclusion.txt,104,. mentioning legal requirements and potential f ines seems to increase the perceived severity of the issue and encourage the site owners to prioritize its resolution.
+papers_main_conclusion_is,paperConclusion.txt,105,"overall, we find that there are thousands of popular websites that are likely to be covered by the ccpa (i.e., non-exempt), but have not implemented dnsmpi links."
+papers_main_conclusion_is,paperConclusion.txt,106,"evaluate the legal compliance of 1,425 respawned cookies and the reasons why this practice is unlawful, regardless of the purposes for which cookies are respawned, as it infringes core gdpr principles."
+papers_main_conclusion_is,paperConclusion.txt,107,"we show that violations are quite common, e.g., 86.36% of them miss disclaimers when providing medical information; 30.23% of them store user physical or mental health data without approval. domain experts believe that the applications’ medical suggestions are often factually-correct but are of poor relevance, and applications should have asked more questions before providing suggestions for over half of the cases."
+papers_main_conclusion_is,paperConclusion.txt,108,"we show that violations are quite common, e.g., 86.36% of them miss disclaimers when providing medical information; 30.23% of them store user physical or mental health data without approval. domain experts believe that the applications’ medical suggestions are often factually-correct but are of poor relevance, and applications should have asked more questions before providing suggestions for over half of the cases"
+papers_main_conclusion_is,paperConclusion.txt,109,"we show that violations are quite common, e.g., 86.36% of them miss disclaimers when providing medical information; 30.23% of them store user physical or mental health data without approval. domain experts believe that the applications’ medical suggestions are often factually-correct but are of poor relevance, and applications should have asked more questions before providing suggestions for over half of the cases. finally, we use our results to discuss possible directions for improvements."
+papers_main_conclusion_is,paperConclusion.txt,110,"given the legal requirements for explicit, informed consent, the vast majority of cookie conent notices we analyzed are likely not compliant with european law"
+papers_main_conclusion_is,paperConclusion.txt,111,": among the 50 apps we inspected, venus reports a total of 18 gdprviolations, and we manually confirmed that 16 of them indeed access private user information without ever displaying a user consent form."
+papers_main_conclusion_is,paperConclusion.txt,112,we find that 19.6% of privacy policy pages are not compliant with the actual regulation.
+papers_main_conclusion_is,paperConclusion.txt,113,"our results demonstrate multiple instances of unnecessary and unjustified information collection, absence of legal compliance and highly over-privileged companion apps."
+papers_main_conclusion_is,paperConclusion.txt,114,violations are quite common
+papers_main_conclusion_is,paperConclusion.txt,115,"using our tool, dataprove, the automated verification returns that padp3t violates some functional properties against pl1."
+papers_main_conclusion_is,paperConclusion.txt,116,we show violations are quite common
+papers_main_conclusion_is,paperConclusion.txt,117,"the web became more transparent at the time gdpr came into force, but there is still a lack of both functional and usable mechanisms for users to consent to or deny processing of their personal data on the internet."
+papers_main_conclusion_is,paperConclusion.txt,118,"we show that violations are quite common, e.g., 86.36% of them miss disclaimers when providing medical information; 30.23% of them store user physical or mental health data without approval. domain experts believe that the applications` medical suggestions are often factually-correct but are of poor relevance, and applications should have asked more questions before providing suggestions for over half of the cases"
+papers_main_conclusion_is,paperConclusion.txt,119,"we show that violations are quite common, e.g., 86.36(percent) of them miss disclaimers when providing medical information---30.23(percent) of them store user physical or mental health data without approval. domain experts believe that the applications` medical suggestions are often factually-correct but are of poor relevance, and applications should have asked more questions before providing suggestions for over half of the casesx"
+papers_main_conclusion_is,paperConclusion.txt,120,"apps widely use third-party tracking without user consent, lack parental consent before sharing pii with thirdparties in children’s apps, share more data with trackers than necessary, and send personal data to countries without an adequate level of data protection.apps widely use third-party tracking without user consent, lack parental consent before sharing pii with thirdparties in children’s apps, share more data with trackers than necessary, and send personal data to countries without an adequate level of data protection."
+papers_main_conclusion_is,paperConclusion.txt,121,"through interviews accompanying these requests and discussions scrutinising returned data, it appears that gdpr falls short of its goals due to non-compliance and low-quality responses"
+papers_main_conclusion_is,paperConclusion.txt,122,"we have shown numerous serious issues with the complete election verifiability process of the svote 2.1 protocol, which open the way for undetectable electoral fraud in the scytlswisspost system."
+papers_main_conclusion_is,paperConclusion.txt,123,"we show that violations are quite common, e.g., 86.36% of them miss disclaimers when providing medical information; 30.23% of them store user physical or mental health data without approval. d"
+papers_main_conclusion_is,paperConclusion.txt,124,". our results show that, even after four years since gdpr went into effect, 68% of websites still fail to comply with at least one requirement of gdpr."
+papers_main_conclusion_is,paperConclusion.txt,125,"our results suggest that ccpa’s mandates for privacy disclosures, as currently implemented, have not yet yielded the level of clarity they were designed to deliver, due to both vagueness and ambiguity in ccpa itself as well as potential non-compliance by businesses in their privacy policies."
+papers_main_conclusion_is,paperConclusion.txt,126,"we study the gdpr to observe how fertility data has been addressed in the law. we conduct an empirical study in which we analyze 30 fertility apps for their privacy notice practices and their actual tracking behaviours. our evaluation confrms that not only the privacy of the user is not respected by these apps through the appropriate measures designed for dealing with ‘special category data’, but also, that the general approach of these popular apps concerning user privacy lacks in obvious directions."
+papers_main_conclusion_is,paperConclusion.txt,127,"we develop a browser extension, called cookieblock, that uses machine learning to enforce gdpr cookie consent at the client. it automatically categorizes cookies by usage purpose using only the information provided in the cookie itself. at a mean validation accuracy of 84.4%, our model attains a prediction quality competitive with expert knowledge in the field. additionally, our approach differs from prior work by not relying on the cooperation of websites themselves. we empirically evaluate cookieblock on a set of 100 randomly sampled websites, on which it filters roughly 90% of the privacy-invasive cookies without significantly impairing website functionality."
+papers_main_conclusion_is,paperConclusion.txt,128,"we then perform a pair of user studies with 4357 unique users (recruited from google ads and amazon mechanical turk) in which we observe how users interact with different opt-out mechanisms and evaluate how the observed implementation choices—exclusive use of links, nudging, and inconvenience factors—affect the rate at which users exercise their right to opt-out of sale."
+papers_main_conclusion_is,paperConclusion.txt,129,"results show that before the enactment of dpa 2012, the lgus under study are not compliant. however, after the passage and the national privacy commission (npc) took action, a significant leap has observed. determinants of compliance, such as deterrence, legitimacy and moral obligation have compelling casual factors why lgus are complying with the law"
+papers_main_conclusion_is,paperConclusion.txt,130,"our results show that, even after four years since gdpr went into effect, 68% of websites still fail to comply with at least one requirement of gdpr."
+papers_main_conclusion_is,paperConclusion.txt,131,"we introduce opt-out easy, a web browser extension designed to present available opt-out choices to users as they browse the web."
+papers_main_conclusion_is,paperConclusion.txt,132,"we then select a subset of 1687 apps across 22 categories from the german app store to conduct a no-touch traffic collection study. we analyse the traffic against a set of 18 honey-data points and a list of known advertisement and tracking domains. at least 276 of these apps violate their privacy label by transmitting data without declaration, showing that the privacy labels’ correctness was not validated during the app approval process. in addition, we evaluate the apps’ adherence to the gdpr in respect of providing a privacy consent form, through collected screenshots, and identify numerous potential violations of the directive."
+papers_main_conclusion_is,paperConclusion.txt,133,"our evaluation confrms that not only the privacy of the user is not respected by these apps through the appropriate measures designed for dealing with ‘special category data’, but also, that the general approach of these popular apps concerning user privacy lacks in obvious directions."
+papers_main_conclusion_is,paperConclusion.txt,134,"to close this research gap, we perform the first large-scale study into consent notices for third-party tracking in android apps to understand the current practices and the current state of gdpr’s consent violations. specifically, we propose a mostly automated and scalable approach to identify the currently implemented consent notices and apply it to a set of 239,381 android apps. as a result, we recognize four widely implemented mechanisms to interact with the consent user interfaces from 13,082 apps. we then develop a tool that automatically detects users’ personal data sent out to the internet with different consent conditions based on the identified mechanisms. doing so, we find 30,160 apps do not even attempt to implement consent notices for sharing users’ personal data with third-party data controllers, which mandate explicit consent under gdpr."
+papers_main_conclusion_is,paperConclusion.txt,135,"from our analysis of 95 privacy policies on popular websites, we found that the level of detail in disclosures was often inconsistent, with many of them obfuscating important information that would be relevant to consumers’ privacy concerns. we also suggest that not all disclosures describe businesses’ data practices at the level of clarity mandated by ccpa regulations."
+papers_main_conclusion_is,paperConclusion.txt,136,the analysis uncovered a variety of strategies or dark patterns that circumvent the intent of gdpr by design.
+papers_main_conclusion_is,paperConclusion.txt,137,"personal data are collected by trackers most often withoutinformingtheuser.informingusers,however, is necessary as per the principles of art. 5 gdpr– regardless of the justification of the collection."
+papers_main_conclusion_is,paperConclusion.txt,138,"we find that despite needing to implement a modest number of changes to storage systems, gdpr compliance results in significant performance overheads."
+papers_main_conclusion_is,paperConclusion.txt,139,"we document the severity of this situation through an analysis of potential gdprviolations in cookie banners in almost 30k websites. we identify six novel violation types, such as incorrect category assignments and misleading expiration times, and we f ind at least one potential violation in a surprising 94.7% of the analyzed websites."
+papers_main_conclusion_is,paperConclusion.txt,140,"we found 30,160 apps do not even attempt to implement consent notices for sharing users’ personal data with third-party data controllers, which mandate explicit consent under gdpr. in contrast, out of 13,082 apps implemented consent notices, we identified 2,688 (20.54%) apps potentially violate at least one of the gdpr consent requirements, such as trying to deceive users into accepting all data sharing or even continuously transmitting data when users have explicitly opted out."
+papers_main_conclusion_is,paperConclusion.txt,141,"through this research we show that most developers lack a good understanding of the data collection behaviors of their own apps, and as a result, often end up violating privacy laws."
+papers_main_conclusion_is,paperConclusion.txt,142,"pursuant to these questions, we conducted an interdisciplinary and empirical study on the top of 150 websites in central europe which resulted in the following contributions: (1) a fine grained classification of paywalls: hard, soft, metered paywall, registration wall, cookie paywalls, and cookie wall, (2) a legal analysis of both cookie walls and paywalls, (3) a quantitative measurement of these practices: 61 of the 2800 websites studied use paywalls (2.72%), and 13 cookie paywalls (0.66%); (4) most cookie paywalls consist of news websites, (5) they do not track visitors prior to interaction, and (6) their prices are within average for newspaper subscription."
+papers_main_conclusion_is,paperConclusion.txt,143,"results show that before the enactment of dpa 2012, the lgus under study are not compliant. however, after the passage and the national privacy commission (npc) took action, a significant leap has observed."
+papers_main_conclusion_is,paperConclusion.txt,144,"we develop an auditing methodology that distinguishes between skew explainable by differences in qualifications from other factors, such as the ad platform’s optimization for engagement or training its algorithms on biased data...confirm skew by gender in ad delivery on facebook, and show that it cannot be justified by differences in qualifications. we fail to find skew in ad delivery on linkedin."
+papers_main_conclusion_is,paperConclusion.txt,145,this paper quantifies the portion of facebook users in the european union (eu) who were labeled with interests linked to potentially sensitive personal data in the period prior to when gdpr went into effect. the results of our study suggest that facebook labels 73% eu users with potential sensitive interests. this corresponds to 40% of the overall eu population. we also estimate that a malicious third party could unveil the identity of facebook users that have been assigned a potentially sensitive interest at a cost as low as e0.015 per user.
+papers_main_conclusion_is,paperConclusion.txt,146,"we find that the vast majority of sites that implement opt-out mechanisms do so with a do not sell link rather than with a privacy banner, and that many of opt-out controls exhibit features such as nudging and inconvenience factors (e.g., fillable forms)....we find that these design elements significantly deter interactions with opt-out mechanisms—including reducing the opt-out rate for users who are uncomfortable with the sale of their information—and that they reduce users’ awareness of their right to opt-out"
+papers_main_conclusion_is,paperConclusion.txt,147,"finally, we checked whether the apps complied with the gdpr, again with sobering results, as numerous apps transmit data that is prohibited under the law without any prior user interaction."
+papers_main_conclusion_is,paperConclusion.txt,148,"we use cookiecheck, a simple tool to automatically verify legislation violations. results depict a shady picture: 49 % of websites do not respect the directive and install profiling cookies before any user’s consent is given"
+papers_main_conclusion_is,paperConclusion.txt,149,in this paper we have presented an analysis of 300 consent notices from a selection of online news outlets. the analysis shows that most of them (297) use dark patterns when eliciting consent from their users.
+papers_main_conclusion_is,paperConclusion.txt,150,". for this, we use cookiecheck, a simple tool to automatically verify legislation violations. results depict a shady picture: 49% of websites do not respect the directive and install profiling cookies before any user’s consent is given."
+papers_main_conclusion_is,paperConclusion.txt,151,a total of 159 (35.3%) websites appear in violation of the gdpr.
+papers_main_conclusion_is,paperConclusion.txt,152,"our new attacks undermine the use kanonymity and other qi-deidentification techniques forgdpr compliance, challenging prevailing european guidance on anonymization [23]."
+papers_main_conclusion_is,paperConclusion.txt,153,"we draw together perspectives and commentary from hci, design, privacy and data protection, and legal research communities, using the language and strategies of “dark patterns” to perform an interaction criticism reading of three diferent types of consent banners."
+papers_main_conclusion_is,paperConclusion.txt,154,"there clearly are organisations that are putting an effort to be transparent about the way they process personal data, while others, whether out of inability or unwillingness, are non-compliant with the basics of the law."
+papers_main_conclusion_is,paperConclusion.txt,155,"second, we provide empirical evidence as to a widespread absence of consent mechanisms to legitimise third-party tracking in 1,297 apps. t"
+papers_main_conclusion_is,paperConclusion.txt,156,"we find that 21.9% of the websites contain potential violations of privacy and unfair competition rules, either in the registration process (17.3%) or email communication (17.7%)."
+papers_main_conclusion_is,paperConclusion.txt,157,"we use linkedin.com to reidentify 3 students in a k-anonymized dataset published by edx (and show thousands are potentially vulnerable), undermining edx’s claimed compliance with the family educational rights and privacy act."
+papers_main_conclusion_is,paperConclusion.txt,158,"we find that most apps engage in third-party tracking, but few obtained consent before doing so, indicating potentially widespread violations of eu and uk privacy law."
+papers_main_conclusion_is,paperConclusion.txt,159,"we analyse the replies to the access requests, as well as the participant's evaluation of them. we find that non-compliance with the law's obligations is widespread. participants were critical of many responses, though they also reported a large variation in quality."
+papers_main_conclusion_is,paperConclusion.txt,160,"wefind14% of patient portals include google analytics, which reveals (at a minimum) the fact that the user visited the health provider website, while 5 portals and 4 telehealth websites contained javascript-based services disclosing phi, including medications and lab results, to third parties."
+papers_main_conclusion_is,paperConclusion.txt,161,"we found that 89% of cookie banners violated applicable laws. in particular, 61% of banners violated the purpose specificity requirement by mentioning vague purposes, including “user experience enhancement”. further, 30% of banners used positive framing, breaching the freely given and informed consent requirements"
+papers_main_conclusion_is,paperConclusion.txt,162,a majority of websites contained at least one third party tracking tool and many leak the fact of treatment and patient identifiers to third parties.
+papers_main_conclusion_is,paperConclusion.txt,163,lmss are very vulnerable to information leaks in front of targeted hacker attacks due to weak gdpr compliance.
+papers_main_conclusion_is,paperConclusion.txt,164,"overall, 53% of all vulnerable organizations in [8] have not yet improved their policies, while an additional 27% of the non-vulnerable organizations have potentially weakened their policy as we were able to gain a significant amount of personal information from our participants."
+papers_main_conclusion_is,paperConclusion.txt,165,"in all cases, we could not get a correct and complete statement of the data storage and processing in time."
+papers_main_conclusion_is,paperConclusion.txt,166,"more specifically, 10 out of 14 spoofed sars were successful and we were able to obtain access to sensitive information."
+papers_main_conclusion_is,paperConclusion.txt,167,"overall, 4.7% of all cookies were set by services outside adequate geolocations and only 7.1% of the visited domains (tld+1) exclusively used tps that are located at adequate geolocations."
+papers_main_conclusion_is,paperConclusion.txt,168,; 34% of the apps gather and send personal information without appropriate consent; and 72% of the apps share data with third parties (including online advertising and analytics services) without mentioning their presence in their privacy policies.
+papers_main_conclusion_is,paperConclusion.txt,169,"the publishers who do not (13%) use free-form texts including ""whatever"",""soundsgood"",and""accept and move on ""that may not qualify as affirmative consent."
+papers_main_conclusion_is,paperConclusion.txt,170,"from a compliance perspective and breach of gdpr these are the main two points that they make: using apis from the ad-tech industry, we quantify the purposes and lawful bases used to justify processing personal data. we find many vendors claiming ‘legitimate interest’, which allows them to process data without the user’s consent. • we address gaps in the literature by measuring the time to complete consent dialogues, highlighting how users incur a significant time cost when opting outusing apis from the ad-tech industry, we quantify the purposes and lawful bases used to justify processing personal data. we find many vendors claiming ‘legitimate interest’, which allows them to process data without the user’s consent. • we address gaps in the literature by measuring the time to complete consent dialogues, highlighting how users incur a significant time cost when opting out.using apis from the ad-tech industry, we quantify the purposes and lawful bases used to justify processing personal data. we find many vendors claiming ‘legitimate interest’, which allows them to process data without the user’s consent. • we address gaps in the literature by measuring the time to complete consent dialogues, highlighting how users incur a significant time cost when opting out.using apis from the ad-tech industry, we quantify the purposes and lawful bases used to justify processing personal data. we find many vendors claiming ‘legitimate interest’, which allows them to process data without the user’s consent. • we address gaps in the literature by measuring the time to complete consent dialogues, highlighting how users incur a significant time cost when opting out."
+papers_main_conclusion_is,paperConclusion.txt,171,"we find a positive trend in complying with the gdpr’s clauses: substantially more companies improved (15.1% for eu policies and 10.66% for global policies, on average) on these metrics compared to those that worsened (10.3% for eu policies and 7.12% for global policies, on average)."
+papers_main_conclusion_is,paperConclusion.txt,172,". here, we demonstrate that 53% of the previously vulnerable organizations have not corrected their policy and an additional 27% of previously non-vulnerable organizations have potentially weakened their policies instead of improving them, thus leaking sensitive personal information to potential adversaries. t"
+papers_main_conclusion_is,paperConclusion.txt,173,"in this analysis, we find evidence for positive changes triggered by the gdpr, with the specificity level improving on average. still, we find the landscape of privacy policies to be in a transitional phase; many policies still do not meet several key gdpr requirements or their improved coverage comes with reduced specificity"
+papers_main_conclusion_is,paperConclusion.txt,174,", we sent several art. 15 and art. 20 gdpr inquiries to manufacturers of implantable cardiologic devices, revealing nonconforming processes and a lack of awareness about patients’ rights and companies’ obligations. this, and the fact that many vulnerabilities are still to be found after many vulnerability disclosures in recent years, present a worrying security state of the whole ecosystem."
+papers_main_conclusion_is,paperConclusion.txt,175,"we analyzed three popular ad networks for mobile apps using two studies, a systematic review of pages with information about ccpa, coppa, and gdpr, and think-aloud sessions with eleven developers. we find that the documentation does not support developers in building apps that are compliant with privacy regulations. privacy information is often buried, hidden under multiple layers, is inconsistent across platforms, filled with legal jargon, and lacks structure."
+papers_main_conclusion_is,paperConclusion.txt,176,"we exhaustively study 46 apps from 43 developers which have a combined 20m installs in the google play store. using a combination of static and dynamic analysis we find that: these apps are on average more permissions-hungry than the top 150 apps in the google play store, and tend to request more dangerous permissions with new releases; 11% of the apps transmit personal data in the clear; 34% of the apps gather and send personal information without appropriate consent; and 72% of the apps share data with third parties (including online advertising and analytics services) without mentioning their presence in their privacy policies."
+papers_main_conclusion_is,paperConclusion.txt,177,"in this paper, we present the results of an empirical study on data exfiltration attacks that are enabled by abusing these so called subject access requests.more specifically, our gdpirate attack is performed by sending subject access requests (as demanded by the gdpr) with spoofed recipient addresses either in the on- or offline realm. our experimental results show that entities accepting and processing offline requests (e.g., letters) perform worse in terms of ensuring that the requesting entity is the correct data subject. the worrying finding is that affected organizations send personal data to unverified requests and therefore leak personal user data. our research demonstrates a novel attack on privacy by abusing a right the gdpr tries to protect."
+papers_main_conclusion_is,paperConclusion.txt,178,"to better reflect the connectedness of third parties, we measured their relations in a model we call third party trees, which reflects an approximation of the loading dependencies of all third parties embedded into a given website. using this concept, we show that including a single third party can lead to subsequent requests from up to eight additional services. f"
+multiMethods_paperFlag,multiMethodsPaper.txt,1,yes
+multiMethods_paperFlag,multiMethodsPaper.txt,2,no
+multiMethods_paperFlag,multiMethodsPaper.txt,3,--
+multiMethods_paperFlag,multiMethodsPaper.txt,4,nogoodfit
+technical_type_of_study,technical_methods_typeOfStudy.txt,1,user study
+technical_type_of_study,technical_methods_typeOfStudy.txt,2,web scrape
+technical_type_of_study,technical_methods_typeOfStudy.txt,3,"self-management request (individual rights request, e.g., right to know)"
+technical_type_of_study,technical_methods_typeOfStudy.txt,4,other
+technical_type_of_study,technical_methods_typeOfStudy.txt,5,document analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,6,dataset comparison [cookie numbers on top 100 websites prior and after gdpr]
+technical_type_of_study,technical_methods_typeOfStudy.txt,7,website analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,8,mobile app measurement
+technical_type_of_study,technical_methods_typeOfStudy.txt,9,adversarial experiment
+technical_type_of_study,technical_methods_typeOfStudy.txt,10,e-commerce web application testbed and scanning tool
+technical_type_of_study,technical_methods_typeOfStudy.txt,11,"na (not really technical, it is about determining the ambiguity in legal terms)"
+technical_type_of_study,technical_methods_typeOfStudy.txt,12,guideline evaluation
+technical_type_of_study,technical_methods_typeOfStudy.txt,13,virtual personal assistant (vpa) analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,14,"mgtoolkit is implemented in python 2.7. the api allows users to instantiate metagraphs, apply metagraph operations, and evaluate results."
+technical_type_of_study,technical_methods_typeOfStudy.txt,15,nogoodfit
+technical_type_of_study,technical_methods_typeOfStudy.txt,16,"software tool evaluation (e.g., sabu which is an intrusion detection collaboration software))"
+technical_type_of_study,technical_methods_typeOfStudy.txt,17,manual dpia analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,18,whois record analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,19,rtbf delisting request analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,20,access requests
+technical_type_of_study,technical_methods_typeOfStudy.txt,22,cookie tracking analysis through firefox web developer tools as well as ernie extension
+technical_type_of_study,technical_methods_typeOfStudy.txt,23,cookinspect
+technical_type_of_study,technical_methods_typeOfStudy.txt,24,web crawl on alexa top sites and semi-automated analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,25,social engineering
+technical_type_of_study,technical_methods_typeOfStudy.txt,26,"tool developed (e.g., tool tells you if website is compliant or not)"
+technical_type_of_study,technical_methods_typeOfStudy.txt,27,survey
+technical_type_of_study,technical_methods_typeOfStudy.txt,28,remediation notification effectiveness analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,29,na (not really technical)
+technical_type_of_study,technical_methods_typeOfStudy.txt,30,cryptographic proofs
+technical_type_of_study,technical_methods_typeOfStudy.txt,31,notification study
+technical_type_of_study,technical_methods_typeOfStudy.txt,32,static and dynamic analysis: (static) information on web pages; (dynamic) interaction to trigger violations
+technical_type_of_study,technical_methods_typeOfStudy.txt,33,static and dynmic analysis: static is information on web pages; dynamic is the interaction to trigger violations
+technical_type_of_study,technical_methods_typeOfStudy.txt,34,static analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,35,static and dynamic analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,36,cnn-based classification model
+technical_type_of_study,technical_methods_typeOfStudy.txt,37,manual privacy policy analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,38,lumen privacy monitor app
+technical_type_of_study,technical_methods_typeOfStudy.txt,39,cookie banners of 30k websites (dataset)
+technical_type_of_study,technical_methods_typeOfStudy.txt,40,browser extension (cookieblock)
+technical_type_of_study,technical_methods_typeOfStudy.txt,41,manual observational studies
+technical_type_of_study,technical_methods_typeOfStudy.txt,42,experiment to test interaction with opt-out mechanisms
+technical_type_of_study,technical_methods_typeOfStudy.txt,43,qualitative research and case study methodology
+technical_type_of_study,technical_methods_typeOfStudy.txt,44,extracting privacy policies
+technical_type_of_study,technical_methods_typeOfStudy.txt,45,identification of opt-out hyperlinks
+technical_type_of_study,technical_methods_typeOfStudy.txt,46,collection of apps and privacy labels of apps provided
+technical_type_of_study,technical_methods_typeOfStudy.txt,47,android app consent management analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,48,cookie consent notices (300)
+technical_type_of_study,technical_methods_typeOfStudy.txt,49,manual analysis of dark patterns
+technical_type_of_study,technical_methods_typeOfStudy.txt,50,advertising platform audit
+technical_type_of_study,technical_methods_typeOfStudy.txt,51,automatic browsing of web pages (custom tool cookiecheck)
+technical_type_of_study,technical_methods_typeOfStudy.txt,52,interaction criticism
+technical_type_of_study,technical_methods_typeOfStudy.txt,53,email analysis
+technical_type_of_study,technical_methods_typeOfStudy.txt,54,deanonymization
+technical_type_of_study,technical_methods_typeOfStudy.txt,55,machine learning classification
+technical_type_of_study,technical_methods_typeOfStudy.txt,56,analyze automated browser crawls recorded by the netograph web measurement platform
+technical_type_of_study,technical_methods_typeOfStudy.txt,57,measurement of cmp based on crawl data
+technical_type_of_study,technical_methods_typeOfStudy.txt,58,think-aloud study (interview)
+technical_type_of_study,technical_methods_typeOfStudy.txt,59,a large-scale measurement
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,1,tranco
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,2,alexa top sites
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,3,prolific
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,4,amazon web turk
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,5,other
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,6,existing dataset
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,7,amazfit bip fitness tracker data stored in nosql database on gadgetbridge running
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,8,app users
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,9,crowd flower
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,10,adwords interest topic detection
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,11,crafting of skills to be certified by platform to test whether the certification measures work according to the policies provided by the platforms
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,12,classifier
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,13,appannie most popular apps
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,14,na
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,15,wording of regulation (mdr)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,16,"executives, managers, chief information officers, security engineers, security architects etc. directly involved in the implementation of gdpr compliance in their organisations"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,17,kids vpa skills with privacy policy or low rating
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,18,personal relationship (author had relationship with companies)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,19,baidu
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,20,public sector digital services
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,21,"they checked if their my health record policy complies with gdpr: development of own policy metagraph and comparison with gdpr metagraph (`we identified gdpr-compliant processing instances by determining inclusive metapaths in the my health record policy. likewise, gdpr violations were identified using non-inclusive metapaths.`)"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,22,"manual (e.g., created a list of `commonly used` services, filtering health websites, selected one platform)"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,23,nogoodfit
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,24,appbrain
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,25,"all apps in store per region (i.e., later filtered)"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,26,google play apps top list
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,27,most commonly used consent management platforms
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,28,corporate dataset (industry authors)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,29,app privacy policies from google play
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,30,eu information society service providers
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,31,smart home platforms
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,32,data subjects had used the service before
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,33,cmps that allowed installation for research purposes
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,34,list from prior work
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,35,"custom (e.g., multi-month dns queries for whole city shared by isp)"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,36,coinmarketcap
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,37,appcensus
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,38,dataset from previous research
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,39,similarweb
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,40,google search
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,41,"stock exchange companies randomly selected (nyse, nasdaq, amex)"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,42,google play `designed for families` apps
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,43,user study participants chose target companies
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,44,websites in germany using google analytics without ip anonymizatin turned on
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,45,google play protect labeled data
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,46,adfraudbench
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,47,manual filter
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,48,"manual (e.g., created a list of 'commonly used' services)"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,49,"manual filter (e.g., health websites)"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,50,covid contact tracing protocols
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,51,--
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,52,3 character search of app stores
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,53,random sampling
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,54,scytl/swisspost e-voting protocol (svote)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,55,smart toys
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,56,wikipedia
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,57,alexa policies on healthcare skills
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,58,formal verification
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,59,"app store keyword search (e.g., used auto-complete to find popular search terms)"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,60,availability
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,61,dataset of privacy policies of most visited websites using uk's ip addresses
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,62,sample of popular websites
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,63,top apps on fertility tracking
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,64,cmps with the highest marketshare worldwide
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,65,top 500 websites
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,66,manual selection of government units (called lgus) focus only on three with updated information system strategic plan
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,67,quantcast top sites
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,68,google play keyword search (using top returned results)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,69,installing android apps
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,70,"androzoo 5,8m app names"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,71,"250,972 apps from google play"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,72,cookie consent notices of 250 new outlets and 50 magazines (language english or scandinavian languages)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,73,"entity showed promise to study (e.g., had an 'updated information systems strategic plan')"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,74,facebook
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,75,linkedin
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,76,google ads
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,77,3u (web api top apps)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,78,custom dataset (shared dataset by google)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,79,populast news aggregator
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,80,bladkongen list
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,81,google play (random sampling)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,82,alexa top sites (random selection)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,83,edx student data
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,84,epic mychart
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,85,custom dataset (shared with research group)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,86,social media postings (urls scraped from posts on reddit and twitter)
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,87,"1,300 cookie banners presented on the most popular english-speaking websites visited by users residing in the eu"
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,88,alexa website information
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,89,cs student mailing list
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,90,social media
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,91,widely used ad networks
+technical_target_resource_generation,technical_methods_targetResourceGeneration.txt,92,apkpure
+technical_tools_used,technical_methods_toolsUsed.txt,1,selenium
+technical_tools_used,technical_methods_toolsUsed.txt,2,email
+technical_tools_used,technical_methods_toolsUsed.txt,3,qualtrics
+technical_tools_used,technical_methods_toolsUsed.txt,4,other
+technical_tools_used,technical_methods_toolsUsed.txt,5,machine learning
+technical_tools_used,technical_methods_toolsUsed.txt,6,email and online form to obtain the data
+technical_tools_used,technical_methods_toolsUsed.txt,7,manual
+technical_tools_used,technical_methods_toolsUsed.txt,8,browser plugin
+technical_tools_used,technical_methods_toolsUsed.txt,9,app (custom)
+technical_tools_used,technical_methods_toolsUsed.txt,10,passive dns replication
+technical_tools_used,technical_methods_toolsUsed.txt,11,geo ip
+technical_tools_used,technical_methods_toolsUsed.txt,12,carfting of skills
+technical_tools_used,technical_methods_toolsUsed.txt,13,application testbed
+technical_tools_used,technical_methods_toolsUsed.txt,14,scanning
+technical_tools_used,technical_methods_toolsUsed.txt,15,na
+technical_tools_used,technical_methods_toolsUsed.txt,16,survey monkey
+technical_tools_used,technical_methods_toolsUsed.txt,17,google chrome’s developer tools
+technical_tools_used,technical_methods_toolsUsed.txt,18,openwpm
+technical_tools_used,technical_methods_toolsUsed.txt,19,nogoodfit
+technical_tools_used,technical_methods_toolsUsed.txt,20,scrapy
+technical_tools_used,technical_methods_toolsUsed.txt,21,puppeteer
+technical_tools_used,technical_methods_toolsUsed.txt,22,consent-o-matic
+technical_tools_used,technical_methods_toolsUsed.txt,23,qual coding
+technical_tools_used,technical_methods_toolsUsed.txt,24,automated website screenshots
+technical_tools_used,technical_methods_toolsUsed.txt,26,recording of data through ernie extension
+technical_tools_used,technical_methods_toolsUsed.txt,27,cookinspect
+technical_tools_used,technical_methods_toolsUsed.txt,28,icp license and svm classifier
+technical_tools_used,technical_methods_toolsUsed.txt,29,"website (e.g., built a website to install software and test it)"
+technical_tools_used,technical_methods_toolsUsed.txt,30,regular expressions
+technical_tools_used,technical_methods_toolsUsed.txt,31,deletion forms
+technical_tools_used,technical_methods_toolsUsed.txt,32,boilerpipe
+technical_tools_used,technical_methods_toolsUsed.txt,33,polyglot
+technical_tools_used,technical_methods_toolsUsed.txt,34,android’s ui/application exerciser monkey
+technical_tools_used,technical_methods_toolsUsed.txt,35,interviews
+technical_tools_used,technical_methods_toolsUsed.txt,36,soscisurvey
+technical_tools_used,technical_methods_toolsUsed.txt,37,manual
+technical_tools_used,technical_methods_toolsUsed.txt,38,custom scripts
+technical_tools_used,technical_methods_toolsUsed.txt,39,static analysis of app code
+technical_tools_used,technical_methods_toolsUsed.txt,40,formal analysis
+technical_tools_used,technical_methods_toolsUsed.txt,41,cryptograpic proofs
+technical_tools_used,technical_methods_toolsUsed.txt,42,androwarn
+technical_tools_used,technical_methods_toolsUsed.txt,43,riskindroid
+technical_tools_used,technical_methods_toolsUsed.txt,44,polisis
+technical_tools_used,technical_methods_toolsUsed.txt,45,custom web crawler
+technical_tools_used,technical_methods_toolsUsed.txt,46,"network analysis (e.g., whether pii is shared from app to a server)"
+technical_tools_used,technical_methods_toolsUsed.txt,47,lumen privacy monitor app
+technical_tools_used,technical_methods_toolsUsed.txt,48,cookieblock
+technical_tools_used,technical_methods_toolsUsed.txt,49,scraping of cookie information
+technical_tools_used,technical_methods_toolsUsed.txt,50,yandex search api
+technical_tools_used,technical_methods_toolsUsed.txt,51,lightbeam (extension)
+technical_tools_used,technical_methods_toolsUsed.txt,52,ghostery (extension)
+technical_tools_used,technical_methods_toolsUsed.txt,53,benchmark (custom)
+technical_tools_used,technical_methods_toolsUsed.txt,54,--
+technical_tools_used,technical_methods_toolsUsed.txt,55,nlp (natural language processing tools)
+technical_tools_used,technical_methods_toolsUsed.txt,56,sdk configuration analysis
+technical_tools_used,technical_methods_toolsUsed.txt,57,disconnect app
+technical_tools_used,technical_methods_toolsUsed.txt,58,custom website
+technical_tools_used,technical_methods_toolsUsed.txt,59,jailbroken device
+technical_tools_used,technical_methods_toolsUsed.txt,60,mitm proxy
+technical_tools_used,technical_methods_toolsUsed.txt,61,blocklists (easylist and privacylist)
+technical_tools_used,technical_methods_toolsUsed.txt,62,honeydata
+technical_tools_used,technical_methods_toolsUsed.txt,63,no-touch collection
+technical_tools_used,technical_methods_toolsUsed.txt,64,discussion with medical experts/students
+technical_tools_used,technical_methods_toolsUsed.txt,65,custom website analysis to extract cookie relevant information
+technical_tools_used,technical_methods_toolsUsed.txt,66,existing classifier from prior work
+technical_tools_used,technical_methods_toolsUsed.txt,67,webpagetest
+technical_tools_used,technical_methods_toolsUsed.txt,68,abstract syntax trees
+technical_tools_used,technical_methods_toolsUsed.txt,69,screen recording
+technical_tools_used,technical_methods_toolsUsed.txt,70,disconnect list
+technical_tools_used,technical_methods_toolsUsed.txt,71,app x-ray
+technical_tools_used,technical_methods_toolsUsed.txt,72,netguard
+technical_tools_used,technical_methods_toolsUsed.txt,73,postal mail
+technical_tools_used,technical_methods_toolsUsed.txt,74,fax
+technical_tools_used,technical_methods_toolsUsed.txt,75,vpn
+technical_tools_used,technical_methods_toolsUsed.txt,76,mcafee smartfilter internet database (content categories)
+technical_tools_used,technical_methods_toolsUsed.txt,77,apkpure
+technical_tools_used,technical_methods_toolsUsed.txt,78,flowdroid
+technical_tools_used,technical_methods_toolsUsed.txt,79,libradar
+technical_tools_used,technical_methods_toolsUsed.txt,80,netograph
+technical_tools_used,technical_methods_toolsUsed.txt,81,waybackpack
+technical_tools_used,technical_methods_toolsUsed.txt,82,postal mal
+technical_tools_used,technical_methods_toolsUsed.txt,83,soot
+technical_tools_used,technical_methods_toolsUsed.txt,84,third party trees
+technical_limitations_noted,technical_limiations_noted.txt,1,yes
+technical_limitations_noted,technical_limiations_noted.txt,2,no
+technical_limitations_noted,technical_limiations_noted.txt,3,--
+technical_limitations_noted,technical_limiations_noted.txt,4,nogoodfit
+technical_limitations_were,technical_limiations_were.txt,1,other
+technical_limitations_were,technical_limiations_were.txt,2,--
+technical_limitations_were,technical_limiations_were.txt,3,standard ml performance disclaimersdid not check consent
+technical_limitations_were,technical_limiations_were.txt,4,"do not know how data is stored (e.g., could be anonymized)"
+technical_limitations_were,technical_limiations_were.txt,5,reliance of external data
+technical_limitations_were,technical_limiations_were.txt,6,statistical classification
+technical_limitations_were,technical_limiations_were.txt,8,`adversarial testing mainly focuses on content policy violations in skills. we do not test advanced features of skills such as the interaction with smart home iot devices and skill connections`
+technical_limitations_were,technical_limiations_were.txt,9,no representative sample
+technical_limitations_were,technical_limiations_were.txt,10,imperfect measurement
+technical_limitations_were,technical_limiations_were.txt,11,costs of the scanners
+technical_limitations_were,technical_limiations_were.txt,12,translation of application to other domains/contexts
+technical_limitations_were,technical_limiations_were.txt,13,manual limits
+technical_limitations_were,technical_limiations_were.txt,14,inability to identify how user data is handled
+technical_limitations_were,technical_limiations_were.txt,15,time of the scrape was different from time of merger
+technical_limitations_were,technical_limiations_were.txt,16,only observed plaintext information being passed
+technical_limitations_were,technical_limiations_were.txt,17,nogoodfit
+technical_limitations_were,technical_limiations_were.txt,18,"limitation in way extension works (e.g., shadow user)"
+technical_limitations_were,technical_limiations_were.txt,19,"simulated users (e.g., used google to search as a user would search, but users might use bing)"
+technical_limitations_were,technical_limiations_were.txt,20,"dataset issues (e.g., limited in scope, bias in data received and analyzed)"
+technical_limitations_were,technical_limiations_were.txt,21,"older software used (e.g., scraper might have missed things)"
+technical_limitations_were,technical_limiations_were.txt,22,"lower bound (e.g., classified one type of activity, but other types of activity not looked for may have fit that classification bucket)"
+technical_limitations_were,technical_limiations_were.txt,23,"forced to use three different methods of uploading data to our chosen service providers, which potentially creates inconsistency."
+technical_limitations_were,technical_limiations_were.txt,24,some websites inaccessible
+technical_limitations_were,technical_limiations_were.txt,25,cmps dynamically rendered; customization may thwart automated identification
+technical_limitations_were,technical_limiations_were.txt,26,whois ecosystem is fragmented; inconsistent data formats; standard ml limitations
+technical_limitations_were,technical_limiations_were.txt,27,inconsistent data request texts; nonstandard user behavior
+technical_limitations_were,technical_limiations_were.txt,28,fingerprinting detection may have missed some scripts
+technical_limitations_were,technical_limiations_were.txt,29,&lt;100% ml accuracy
+technical_limitations_were,technical_limiations_were.txt,30,"&lt;100% ml accuracy, imbalanced data"
+technical_limitations_were,technical_limiations_were.txt,31,imbalanced data
+technical_limitations_were,technical_limiations_were.txt,32,desktop websites
+technical_limitations_were,technical_limiations_were.txt,33,unclear what success looks like (e.g. a complete data access request)
+technical_limitations_were,technical_limiations_were.txt,34,cookie banners of iab europe’s tcf only
+technical_limitations_were,technical_limiations_were.txt,35,errors due to darkpatterns
+technical_limitations_were,technical_limiations_were.txt,36,dataset
+technical_limitations_were,technical_limiations_were.txt,37,scalability
+technical_limitations_were,technical_limiations_were.txt,38,simulation
+technical_limitations_were,technical_limiations_were.txt,39,some file formats unsupported
+technical_limitations_were,technical_limiations_were.txt,40,not all code paths tested
+technical_limitations_were,technical_limiations_were.txt,41,non-representative participants
+technical_limitations_were,technical_limiations_were.txt,42,no evaluation of different hdi interface mechanisms
+technical_limitations_were,technical_limiations_were.txt,43,assisted particpants with access records (not evaluated in the wild)
+technical_limitations_were,technical_limiations_were.txt,44,limited to sites with contact information
+technical_limitations_were,technical_limiations_were.txt,45,standard ml limitations
+technical_limitations_were,technical_limiations_were.txt,46,database schemas may fail to reflect application semantics
+technical_limitations_were,technical_limiations_were.txt,47,data-driven methods for foreign key discovery produce imperfect recall
+technical_limitations_were,technical_limiations_were.txt,48,na
+technical_limitations_were,technical_limiations_were.txt,49,excludes non-english websites
+technical_limitations_were,technical_limiations_were.txt,50,assumes relevant details will pre present client-side and available to scraper
+technical_limitations_were,technical_limiations_were.txt,51,"limited to app code, doesn't test backed server behavior"
+technical_limitations_were,technical_limiations_were.txt,52,stateless crawler might miss some cases
+technical_limitations_were,technical_limiations_were.txt,53,consent banner not tested
+technical_limitations_were,technical_limiations_were.txt,54,anti-crawler defenses deployed on websites
+technical_limitations_were,technical_limiations_were.txt,55,alexa testing interface
+technical_limitations_were,technical_limiations_were.txt,56,limited coverage
+technical_limitations_were,technical_limiations_were.txt,57,accuracy
+technical_limitations_were,technical_limiations_were.txt,58,domain experts consulted but only partially (not for all the cases)
+technical_limitations_were,technical_limiations_were.txt,59,domain expert consulted but only partially
+technical_limitations_were,technical_limiations_were.txt,60,convenience sample
+technical_limitations_were,technical_limiations_were.txt,61,lumen and exodus
+technical_limitations_were,technical_limiations_were.txt,62,biased dataset
+technical_limitations_were,technical_limiations_were.txt,63,no full protection of users by cookieblock
+technical_limitations_were,technical_limiations_were.txt,64,no consideration for adversial websites
+technical_limitations_were,technical_limiations_were.txt,65,us centric websites
+technical_limitations_were,technical_limiations_were.txt,66,language was english
+technical_limitations_were,technical_limiations_were.txt,67,small corpus of websites
+technical_limitations_were,technical_limiations_were.txt,68,jailbroken iphone for app collection
+technical_limitations_were,technical_limiations_were.txt,69,detection of honey data
+technical_limitations_were,technical_limiations_were.txt,70,language
+technical_limitations_were,technical_limiations_were.txt,71,"lower bound (e.g., checks on tracking via static (exodus) and dynamic analysis (lumen) missed some)"
+technical_limitations_were,technical_limiations_were.txt,72,does not include analysis of apps one has to pay for
+technical_limitations_were,technical_limiations_were.txt,73,setting was browsers running on laptops (font size)
+technical_limitations_were,technical_limiations_were.txt,74,analysis from the user that sees it for the first time not repeated use or visitis
+technical_limitations_were,technical_limiations_were.txt,75,no investigation if cookie consents are geo dependent
+technical_limitations_were,technical_limiations_were.txt,76,no optimizations
+technical_limitations_were,technical_limiations_were.txt,77,&lt;100% nlp accuracy
+technical_limitations_were,technical_limiations_were.txt,78,no access to ground truth
+technical_limitations_were,technical_limiations_were.txt,79,none
+technical_limitations_were,technical_limiations_were.txt,80,they say that this is likely a conservative way of measuring compliance due to the choices they made (what counts as a third party cookie)
+technical_limitations_were,technical_limiations_were.txt,81,not a good enough emulation of different devices
+technical_limitations_were,technical_limiations_were.txt,82,"false positives and false negatives (imperfect measurement meant incorrect legal conclusion, but focus is on technical aspect)"
+technical_limitations_were,technical_limiations_were.txt,83,can't view contents of network traffic
+technical_limitations_were,technical_limiations_were.txt,84,lower bound
+technical_limitations_were,technical_limiations_were.txt,85,covid could have impacted results
+technical_limitations_were,technical_limiations_were.txt,86,"lower bound (did not interact with website, but interaction could have triggered more measured behavior)"
+technical_limitations_were,technical_limiations_were.txt,87,"location tested from only one country (europe computer, but not usa and commented on usa law)"
+technical_limitations_were,technical_limiations_were.txt,88,"tool used in scrape is not perfect (e.g., timeouts mean unsuccessful website visits even though website is fine because tool prioritizes speed)"
+technical_limitations_were,technical_limiations_were.txt,89,cannot capture layered privacy policies
+technical_limitations_were,technical_limiations_were.txt,90,errors in automatic selection
+technical_limitations_were,technical_limiations_were.txt,91,only analyzed android-specific documentation
+technical_limitations_were,technical_limiations_were.txt,92,no analysis of companion application
+technical_limitations_were,technical_limiations_were.txt,93,"lower bound (e.g., not all code paths tested)"
+technical_limitations_were,technical_limiations_were.txt,94,incomplete dataset
+technical_limitations_were,technical_limiations_were.txt,95,interaction problems
+legal_pincites,legal_methods_pincites.txt,1,--
+legal_pincites,legal_methods_pincites.txt,2,16 c.f.r. §312.2
+legal_pincites,legal_methods_pincites.txt,3,article 4 (gdpr)
+legal_pincites,legal_methods_pincites.txt,4,article 4(11) (gdpr)
+legal_pincites,legal_methods_pincites.txt,5,article 5 (gdpr)
+legal_pincites,legal_methods_pincites.txt,6,article 5(1)(a) (gdpr)
+legal_pincites,legal_methods_pincites.txt,7,article 5(3) (epd)
+legal_pincites,legal_methods_pincites.txt,8,article 5(3) (gdpr)
+legal_pincites,legal_methods_pincites.txt,9,article 5.2 (gdpr)
+legal_pincites,legal_methods_pincites.txt,10,article 6 (gdpr)
+legal_pincites,legal_methods_pincites.txt,11,article 6(1)(a) (gdpr)
+legal_pincites,legal_methods_pincites.txt,12,article 6(1) (gdpr)
+legal_pincites,legal_methods_pincites.txt,13,article 6; icann temporary specification for gtld registration data
+legal_pincites,legal_methods_pincites.txt,14,article 7 (gdpr)
+legal_pincites,legal_methods_pincites.txt,15,article 7(3) (gdpr)
+legal_pincites,legal_methods_pincites.txt,16,article 7(4) (gdpr)
+legal_pincites,legal_methods_pincites.txt,17,article 8 (gdpr)
+legal_pincites,legal_methods_pincites.txt,18,article 9 (gdpr)
+legal_pincites,legal_methods_pincites.txt,19,article 9(2)(a) (gdpr)
+legal_pincites,legal_methods_pincites.txt,20,article 12 (gdpr)
+legal_pincites,legal_methods_pincites.txt,21,article 13 (gdpr)
+legal_pincites,legal_methods_pincites.txt,22,article 13.1 (gdpr)
+legal_pincites,legal_methods_pincites.txt,23,article 13 1.e (gdpr)
+legal_pincites,legal_methods_pincites.txt,24,article 13(2)(f) (gdpr)
+legal_pincites,legal_methods_pincites.txt,25,article 13.1(a)(b) (gdpr)
+legal_pincites,legal_methods_pincites.txt,26,article 13.1(c) (gdpr)
+legal_pincites,legal_methods_pincites.txt,27,article 13.2(a) (gdpr)
+legal_pincites,legal_methods_pincites.txt,28,article 13.2(b) (gdpr)
+legal_pincites,legal_methods_pincites.txt,29,article 13.2(d) (gpdr)
+legal_pincites,legal_methods_pincites.txt,30,article 14 (gdpr)
+legal_pincites,legal_methods_pincites.txt,31,article 14 1.a (gdpr)
+legal_pincites,legal_methods_pincites.txt,32,article 14 1.c (gdpr)
+legal_pincites,legal_methods_pincites.txt,33,article 14 1.d (gdpr)
+legal_pincites,legal_methods_pincites.txt,34,article 14 1.e (gdpr)
+legal_pincites,legal_methods_pincites.txt,35,article 14 2.a (gdpr)
+legal_pincites,legal_methods_pincites.txt,36,article 14 2.c (gdpr)
+legal_pincites,legal_methods_pincites.txt,37,article 15 (gdpr)
+legal_pincites,legal_methods_pincites.txt,38,article 15-17 (gdpr)
+legal_pincites,legal_methods_pincites.txt,39,article 17 (gdpr)
+legal_pincites,legal_methods_pincites.txt,40,article 20 (gdpr)
+legal_pincites,legal_methods_pincites.txt,41,article 20(1) (gdpr)
+legal_pincites,legal_methods_pincites.txt,42,article 20(2) (gdpr)
+legal_pincites,legal_methods_pincites.txt,43,article 22(1)(4) (gdpr)
+legal_pincites,legal_methods_pincites.txt,44,article 25
+legal_pincites,legal_methods_pincites.txt,45,article 29 (gdpr)
+legal_pincites,legal_methods_pincites.txt,46,article 29 (working party)
+legal_pincites,legal_methods_pincites.txt,47,article 30 (gdpr)
+legal_pincites,legal_methods_pincites.txt,48,article 32 (gdpr)
+legal_pincites,legal_methods_pincites.txt,49,article 35 (gdpr)
+legal_pincites,legal_methods_pincites.txt,50,article 35(3)(b)
+legal_pincites,legal_methods_pincites.txt,51,article 83 (gdpr)
+legal_pincites,legal_methods_pincites.txt,52,articles 4(11) (gdpr)
+legal_pincites,legal_methods_pincites.txt,53,"caselaw (e.g.,  case c-673/17 planet49 [15] gregory conti and edward sobiesk. 2010. malicious gmbh; 2019b. case c-673/17 planet49 gmbh )"
+legal_pincites,legal_methods_pincites.txt,54,ccpa 999.305
+legal_pincites,legal_methods_pincites.txt,55,ccpa 999.308
+legal_pincites,legal_methods_pincites.txt,56,ccpa 1798.110
+legal_pincites,legal_methods_pincites.txt,57,ccpa 1798.115(a)
+legal_pincites,legal_methods_pincites.txt,58,ccpa 1798.120(c)
+legal_pincites,legal_methods_pincites.txt,59,ccpa 1798.140(e)
+legal_pincites,legal_methods_pincites.txt,60,ccpa 1798.140(o)
+legal_pincites,legal_methods_pincites.txt,61,coppa
+legal_pincites,legal_methods_pincites.txt,62,nogoodfit
+legal_pincites,legal_methods_pincites.txt,63,none listed
+legal_pincites,legal_methods_pincites.txt,64,other
+legal_pincites,legal_methods_pincites.txt,65,rbtf
+legal_pincites,legal_methods_pincites.txt,66,"recital 25, eprivacy directive"
+legal_pincites,legal_methods_pincites.txt,67,recital 26; recital 32
+legal_pincites,legal_methods_pincites.txt,68,recital 32 (gdpr)
+legal_pincites,legal_methods_pincites.txt,69,recital 38 (gdpr)
+legal_pincites,legal_methods_pincites.txt,70,recital 38 (gdpr)
+legal_pincites,legal_methods_pincites.txt,71,recital 39 (gdpr)
+legal_pincites,legal_methods_pincites.txt,72,recital 57 (gdpr)
+legal_pincites,legal_methods_pincites.txt,73,recital 60 (gdpr)
+legal_pincites,legal_methods_pincites.txt,74,recital 64 (gdpr)
+legal_pincites,legal_methods_pincites.txt,75,recital 66 (gdpr)icann temporary specification for gtld registration data
+legal_pincites,legal_methods_pincites.txt,76,icann temporary specification for gtld registration data
+legal_pincites,legal_methods_pincites.txt,77,none
+legal_pincites,legal_methods_pincites.txt,79,recital 25
+legal_pincites,legal_methods_pincites.txt,80,recital 66 (edp)
+legal_pincites,legal_methods_pincites.txt,81,section 1798.135
+legal_pincites,legal_methods_pincites.txt,82,na
+legal_pincites,legal_methods_pincites.txt,83,article 5(1)(a)
+legal_pincites,legal_methods_pincites.txt,84,article 6(1)
+legal_pincites,legal_methods_pincites.txt,85,article 32
+legal_pincites,legal_methods_pincites.txt,86,article 9.1
+legal_pincites,legal_methods_pincites.txt,87,article 13
+legal_pincites,legal_methods_pincites.txt,88,161.116
+legal_pincites,legal_methods_pincites.txt,89,ccpa §1798.135(a)(1)
+legal_pincites,legal_methods_pincites.txt,90,ccpa §1798.140(c)(1)
+legal_pincites,legal_methods_pincites.txt,91,11 ca adc §999.306(f)
+legal_pincites,legal_methods_pincites.txt,92,11 ca adc §999.306(a)(2)
+legal_pincites,legal_methods_pincites.txt,93,11 ca adc §999.315(d)
+legal_pincites,legal_methods_pincites.txt,94,11 ca adc §999.315(h)
+legal_pincites,legal_methods_pincites.txt,95,ccpa §1798.140(v)
+legal_pincites,legal_methods_pincites.txt,96,ccpa §178.140(o)(1)
+legal_pincites,legal_methods_pincites.txt,97,ccpa §178.140(t)(1)
+legal_pincites,legal_methods_pincites.txt,98,not applicable
+legal_pincites,legal_methods_pincites.txt,99,article 12 (3) (gdpr)
+legal_pincites,legal_methods_pincites.txt,100,article 12 (2) (gdpr)
+legal_pincites,legal_methods_pincites.txt,101,article 6(1)(a) (gpdr)
+legal_pincites,legal_methods_pincites.txt,102,article 5(1)(b) (gdpr)
+legal_pincites,legal_methods_pincites.txt,103,article 30(1)(b) (gdpr)
+legal_pincites,legal_methods_pincites.txt,104,article 5(1)(e) (gpdr)
+legal_pincites,legal_methods_pincites.txt,105,article 17(1)(a) (gdpr)
+legal_pincites,legal_methods_pincites.txt,106,article 17(1)(e) (gppr)
+legal_pincites,legal_methods_pincites.txt,107,article 45 (1) (gpdr)
+legal_pincites,legal_methods_pincites.txt,108,article 5(3) (edp)
+legal_pincites,legal_methods_pincites.txt,109,"article 29 (working group, gpdr)"
+legal_pincites,legal_methods_pincites.txt,110,161.116 (swiss federal ordinance)
+legal_pincites,legal_methods_pincites.txt,111,article 13 (3) (gdpr)
+legal_pincites,legal_methods_pincites.txt,112,article 13 (1.e) (gdpr)
+legal_pincites,legal_methods_pincites.txt,113,article 13 (1.f) (gdpr)
+legal_pincites,legal_methods_pincites.txt,114,article 13 (1.a) (gdpr)
+legal_pincites,legal_methods_pincites.txt,115,article 13 (1.b) (gdpr)
+legal_pincites,legal_methods_pincites.txt,116,article 14 (1.d) (gdpr)
+legal_pincites,legal_methods_pincites.txt,117,article 14 (1.f) (gdpr)
+legal_pincites,legal_methods_pincites.txt,118,article 14 (5.b) (gdpr)
+legal_pincites,legal_methods_pincites.txt,119,article 14 (2.g) (gdpr)
+legal_pincites,legal_methods_pincites.txt,120,article 14 (2.c) (gdpr)
+legal_pincites,legal_methods_pincites.txt,121,art. 6
+legal_pincites,legal_methods_pincites.txt,122,art. 4
+legal_pincites,legal_methods_pincites.txt,123,art. 7
+legal_pincites,legal_methods_pincites.txt,124,rec 32
+legal_pincites,legal_methods_pincites.txt,125,4(11)
+legal_pincites,legal_methods_pincites.txt,126,5(1)(a)
+legal_pincites,legal_methods_pincites.txt,127,art. 6(1)
+legal_pincites,legal_methods_pincites.txt,128,§999.308(c)(1) (ccpa)
+legal_pincites,legal_methods_pincites.txt,129,§999.308 (c)(3) (ccpa)
+legal_pincites,legal_methods_pincites.txt,130,§999.308 (c)(2) (ccpa)
+legal_pincites,legal_methods_pincites.txt,131,§999.323 (b)(3)b (ccpa)
+legal_pincites,legal_methods_pincites.txt,132,§999.325 (b) (ccpa)
+legal_pincites,legal_methods_pincites.txt,133,§999.325 (f) (ccpa)
+legal_pincites,legal_methods_pincites.txt,134,§999.325 (g) (ccpa)
+legal_pincites,legal_methods_pincites.txt,135,§1798.105(c) (ccpa)
+legal_pincites,legal_methods_pincites.txt,136,§1798.125(b) (ccpa)
+legal_pincites,legal_methods_pincites.txt,137,1798.100. (a) a ccpa
+legal_pincites,legal_methods_pincites.txt,138,article 32 gdpr
+legal_pincites,legal_methods_pincites.txt,139,art. 4(11) gdpr
+legal_pincites,legal_methods_pincites.txt,140,article 5(1)(e) (gdpr)
+legal_pincites,legal_methods_pincites.txt,141,article 13(2)(a) (gdpr)
+legal_pincites,legal_methods_pincites.txt,142,article 21 (gdpr)
+legal_pincites,legal_methods_pincites.txt,143,article 33(3)(a) (gdpr)
+legal_pincites,legal_methods_pincites.txt,144,article (14) (gdpr)
+legal_pincites,legal_methods_pincites.txt,145,article (13) (gdpr)
+legal_pincites,legal_methods_pincites.txt,146,article 15(1) (gdpr)
+legal_pincites,legal_methods_pincites.txt,147,article 22 (gdpr)
+legal_pincites,legal_methods_pincites.txt,148,article 25(2) (gdpr)
+legal_pincites,legal_methods_pincites.txt,149,article 28(3)(c) (gdpr)
+legal_pincites,legal_methods_pincites.txt,150,article 31 (gdpr)
+legal_pincites,legal_methods_pincites.txt,151,article 24 (gdpr)
+legal_pincites,legal_methods_pincites.txt,152,article 28 (gdpr)
+legal_pincites,legal_methods_pincites.txt,153,article 21(3) (gdpr)
+legal_pincites,legal_methods_pincites.txt,154,article 13(1) (gdpr)
+legal_pincites,legal_methods_pincites.txt,155,article (16) (gdpr)
+legal_pincites,legal_methods_pincites.txt,156,article 18(1) (gdpr)
+legal_pincites,legal_methods_pincites.txt,157,artile 17 (gdpr)
+legal_pincites,legal_methods_pincites.txt,158,article 22(3) (gdpr)
+legal_pincites,legal_methods_pincites.txt,159,article 13(3) (gpdr)
+legal_pincites,legal_methods_pincites.txt,160,article (33) (gdpr)
+legal_pincites,legal_methods_pincites.txt,161,article 34 (gdpr)
+legal_pincites,legal_methods_pincites.txt,162,article 25 (gdpr)
+legal_pincites,legal_methods_pincites.txt,163,article 7(2) (gdpr)
+legal_pincites,legal_methods_pincites.txt,164,article 12(1) (gdpr)
+legal_pincites,legal_methods_pincites.txt,165,article 29 (working party) (gdpr)
+legal_pincites,legal_methods_pincites.txt,166,article 9
+legal_pincites,legal_methods_pincites.txt,167,some sections of the eprivacy directive are noted
+legal_pincites,legal_methods_pincites.txt,168,article 29 working party (edp)
+legal_pincites,legal_methods_pincites.txt,169,article 4(1) (gdpr)
+legal_pincites,legal_methods_pincites.txt,170,article 4(2) (gdpr)
+legal_pincites,legal_methods_pincites.txt,171,no
+legal_pincites,legal_methods_pincites.txt,172,recital 42 (gdpr)
+legal_pincites,legal_methods_pincites.txt,173,working party article 29 (gdpr)
+legal_pincites,legal_methods_pincites.txt,174,article 6(1)(f) (gdpr)
+legal_pincites,legal_methods_pincites.txt,175,article 29 working party (gdpr)
+legal_pincites,legal_methods_pincites.txt,176,article 13(1) (edp)
+legal_pincites,legal_methods_pincites.txt,177,article 13(4) (edp)
+legal_pincites,legal_methods_pincites.txt,178,article 4 (e-commerce directive)
+legal_pincites,legal_methods_pincites.txt,179,article 6 (e-commerce directive)
+legal_pincites,legal_methods_pincites.txt,180,section 7 (uwg)
+legal_pincites,legal_methods_pincites.txt,181,article 4(11)
+legal_pincites,legal_methods_pincites.txt,182,article 7
+legal_pincites,legal_methods_pincites.txt,183,article 4
+legal_pincites,legal_methods_pincites.txt,184,article 5(3)
+legal_pincites,legal_methods_pincites.txt,185,article 7(1)
+legal_pincites,legal_methods_pincites.txt,186,article 14
+legal_pincites,legal_methods_pincites.txt,187,article 4(1)
+legal_pincites,legal_methods_pincites.txt,188,article 4(2)
+legal_pincites,legal_methods_pincites.txt,189,45 cfr §160.103
+legal_pincites,legal_methods_pincites.txt,190,45 cfr §164.514
+legal_pincites,legal_methods_pincites.txt,191,article 13(1)(c) (gdpr)
+legal_pincites,legal_methods_pincites.txt,192,recital 58 (gdpr)
+legal_pincites,legal_methods_pincites.txt,193,art 9 gdpr
+legal_pincites,legal_methods_pincites.txt,194,recital 15 (gdpr)
+legal_pincites,legal_methods_pincites.txt,195,recital 156 (gdpr)
+legal_pincites,legal_methods_pincites.txt,196,article 6 (1)(e)-(f) (gdpr)
+legal_pincites,legal_methods_pincites.txt,197,article 12(6) (gdpr)
+legal_pincites,legal_methods_pincites.txt,198,article 12(4) (gdpr)
+legal_pincites,legal_methods_pincites.txt,199,recital 74 (gdpr)
+legal_pincites,legal_methods_pincites.txt,200,article 46(1) (gdpr)
+legal_pincites,legal_methods_pincites.txt,201,article 28(3) (gdpr)
+legal_pincites,legal_methods_pincites.txt,202,article 6(1)(b)-(f) (gdpr)
+legal_pincites,legal_methods_pincites.txt,203,article 6.1a; article 6.1b–f; 6.1d; 7.1 gdpr
+legal_pincites,legal_methods_pincites.txt,204,rec 32 gdpr
+legal_pincites,legal_methods_pincites.txt,205,article 5(1)(b) gdpr
+legal_pincites,legal_methods_pincites.txt,206,articles 4(11) gdpr
+legal_pincites,legal_methods_pincites.txt,207,7(2)(4) gdpr
+legal_pincites,legal_methods_pincites.txt,208,article 6 (1)(a)
+legal_pincites,legal_methods_pincites.txt,209,article 83 (5)(a) gdpr
+legal_pincites,legal_methods_pincites.txt,210,recital 39 gdp
+legal_pincites,legal_methods_pincites.txt,211,(article 5(1)(a) gdpr
+legal_pincites,legal_methods_pincites.txt,212,13(1)(c) (gdpr)
+legal_pincites,legal_methods_pincites.txt,213,14(1)(d) (gdpr)
+legal_pincites,legal_methods_pincites.txt,214,14(1)(e) (gdpr)
+legal_pincites,legal_methods_pincites.txt,215,17(1)(b) (gdpr)
+legal_pincites,legal_methods_pincites.txt,216,15(1)(g) (gdpr)
+legal_pincites,legal_methods_pincites.txt,217,13(3) (gdpr)
+legal_pincites,legal_methods_pincites.txt,218,15(1) (gdpr)
+legal_pincites,legal_methods_pincites.txt,219,article 15 gdpr
+legal_pincites,legal_methods_pincites.txt,220,art. 4(7) gdpr
+legal_pincites,legal_methods_pincites.txt,221,article 13(1) gdpr
+legal_pincites,legal_methods_pincites.txt,222,article 12(1) gdpr
+legal_pincites,legal_methods_pincites.txt,223,article 12 gdpr
+legal_pincites,legal_methods_pincites.txt,224,article 39 gdpr
+legal_pincites,legal_methods_pincites.txt,225,article 6(1)(d)
+legal_pincites,legal_methods_pincites.txt,226,"['article 5(1)(a) (gdpr)', 'recital 39 (gdpr)', 'article 13(1)(c) (gdpr)', 'recital 58 (gdpr)', 'recital 60 (gdpr)', 'article 29 working party (gdpr)']"
+legal_pincites,legal_methods_pincites.txt,227,"['recital 64 (gdpr)', 'article 12(6) (gdpr)', 'article 12(4) (gdpr)']"
+legal_pincites,legal_methods_pincites.txt,228,article 15
+legal_pincites,legal_methods_pincites.txt,229,article 20
+legal_pincites,legal_methods_pincites.txt,230,article 8
+legal_pincites,legal_methods_pincites.txt,231,recital 38
+legal_pincites,legal_methods_pincites.txt,232,article 28 §3 gdpr
+legal_pincites,legal_methods_pincites.txt,233,(article 46 §1 gdpr
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,2,--
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,3,13.1 (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,4,13.1(a)(b) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,5,13.1(c) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,6,13.2(a) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,7,13.2(b) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,8,13.2(d) (gpdr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,9,16 c.f.r. §312.2
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,10,art. 13 and 14
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,11,art. 15
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,12,art. 17
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,13,art. 20 gdpr
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,14,art. 5
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,15,"art. 5.2, 12, 13, 14, 29, 30"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,16,article 13
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,17,article 13 (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,18,article 13(2)(f)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,19,article 14 (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,20,article 15-17
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,21,article 20 (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,22,article 20 gdpr
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,23,article 20 right to data portability
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,24,article 22(1)(4)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,25,article 25
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,26,article 29 (working party)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,27,article 35
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,28,article 35(3)(b)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,29,article 4
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,30,article 4(11) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,31,"article 4, article 6, article 7"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,32,article 5(1)(a)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,33,article 5(1)(a) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,34,article 5(3) (edp)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,35,article 5(3) (epd)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,36,article 5(3) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,37,article 6 (gpdr) (includes scattered subsections)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,38,article 6(1) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,39,article 6(1)(a)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,40,article 6(1)(a) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,41,article 6; icann temporary specification for gtld registration data
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,42,article 7
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,43,article 7(3) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,44,article 7(4) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,45,article 9
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,46,article 9(2)(a)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,47,articles 4(11)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,48,"caselaw (e.g.,  case c-673/17 planet49 [15] gregory conti and edward sobiesk. 2010. malicious gmbh; 2019b. case c-673/17 planet49 gmbh )"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,49,ccpa 1798.110
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,50,ccpa 1798.115(a)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,51,ccpa 1798.120(c)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,52,ccpa 1798.140(e)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,53,ccpa 1798.140(o)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,54,ccpa 999.305
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,55,ccpa 999.308
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,56,"ccpa, section 1798.120(c)"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,57,"ccpa, section 999.308"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,58,gdpr 13 1.a
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,59,gdpr 13 1.c
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,60,gdpr 13 1.e
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,61,gdpr 13 2.a
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,62,gdpr 13 2.b
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,63,gdpr 14 1.a
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,64,gdpr 14 1.c
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,65,gdpr 14 1.d
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,66,gdpr 14 1.e
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,67,gdpr 14 2.a
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,68,gdpr 14 2.c
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,69,gdpr 20.1 and 20.2
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,70,gdpr article 35
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,71,gdpr article 8
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,72,"gdpr, article 13 1.e"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,73,"gdpr, article 13"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,74,"gdpr, article 14"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,75,"gdpr, article 15"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,76,"gdpr, article 32"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,77,"gdpr, recital 38"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,78,na
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,79,na
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,80,no
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,81,nogoodfit
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,82,none
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,83,none listed
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,84,nothing specific mentioned
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,85,other
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,86,rbtf
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,87,"recital 25, eprivacy directive"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,88,recital 26; recital 32
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,89,recital 32 (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,90,recital 38 (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,91,recital 39 (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,92,recital 57 (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,93,recital 60 (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,94,recital 66
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,95,na
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,96,article 20(1) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,97,article 20(2) (gdpr)
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,98,"gdpr, article 5"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,99,"gdpr, article 83"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,100,"gdpr, article 12"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,101,"gdpr, recital 64"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,102,"gdpr, article 17"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,103,"gdpr, article 15"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,104,"gdpr, article 12"
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,105,article 12
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,106,article 6
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,107,coppa
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,108,article 15
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,109,article 17
+legal_pincites (before cleaning),legal_methods_pincites_unclean.txt,111,article 20
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,1,other
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,2,annotated dataset
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,3,legal experts
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,4,na
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,5,"read non-statutory text (e.g., case law)"
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,6,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications"
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,7,nogoodfit
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,8,"literature from within the discipline (e.g., prior papers covering similar topics)"
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,9,templates by data protection authorities and eu institutions
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,10,internal corportae advisory council
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,11,author experts
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,12,guidance by authority
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,13,medical experts (partially)
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,14,medical experts (but only partially)
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,15,medical expert
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,16,"popular press (e.g., blog posts that are not scientific or legally oriented and may be of hit-or-miss quality)"
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,17,not really mentioned
+legal_definition_of_law,legal_methods_definitionOfLawBeingStudied.txt,18,"authors make the assumption that: we assume a violation occurs if the website installs, without prior user consent, any profiling cookie. they even state though implied consent is not taken into consideration"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,1,other
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,2,legal experts
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,3,annotated dataset
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,4,na
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,5,app behavior
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,6,email
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,7,vpa behavior
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,8,website behavior
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,9,"custom translation method (e.g., said `structured` means `csv` or `json`)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,10,document analysis (e.g. reading privacy policies)
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,11,metagraph
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,12,nogoodfit
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,13,"user study (e.g., agreement reached on how sentences relate to a set of labels)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,14,data comparison
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,15,manual categorization of website disclaimers
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,16,manual website analysis
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,17,data protection impact assessment (dpia)
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,18,ml dataset analysis
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,19,internal corporate review process
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,20,manual categorization of legal requirements
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,21,manual review of access request responses
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,22,website vulnerability analysis
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,23,not mentioned
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,24,trackers present in app code
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,25,formal logic comparison of policy conformance
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,26,formal cryptographic proofs
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,27,"presence of something on webpage (e.g., hyperlink to ""do not sell"")"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,28,"time to respond (e.g., receipt of information request in 30 days)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,29,information completion
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,30,app configuration settings
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,31,"users' opinions (e.g., whether a subject access request seemed complete or not to the user)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,32,"presence of information (e.g., providing `illegal` information about a prompt to provide it)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,33,number of tracking running in the background
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,34,"technical consent failures (e.g., mismatches between technical way something worked and statements made in consent)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,35,ad placement statistics
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,36,medical expert
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,37,existence of third party tracker defined by ghostery and disconnect
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,38,privacy policy
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,39,"presence of information (i.e., information leaked in dataset that should not have been leak-able)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,40,"presence of something (e.g., response from right to know ""seemed"" all inclusive or not)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,41,reidentification
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,42,--
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,43,"whether company provided any personal data (custom definition, like location data, and considered illegal) or not (legal)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,44,data format considered not portable (pdf)
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,45,presence of something (if country is on a list or where country is located)
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,46,"presence of something (e.g., shared data over network without consent)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,47,"app behavior matching document (e.g., privacy policy did not say something it should have or app did something not said in privacy policy)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,48,"presence of something (e.g., text that authors felt was needed to create ""affirmative consent"")"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,49,"presence of something in privacy policy (e.g., if pp mentioned categories of personal data collected)"
+legal_application_of_definition_of_law_method,legal_methods_applicationOfDefinitionToTechnicalMethods.txt,50,manual review of ad network documentation
+legal_limitations_noted,legal_limitations_noted.txt,1,yes
+legal_limitations_noted,legal_limitations_noted.txt,2,no
+legal_limitations_noted,legal_limitations_noted.txt,3,--
+legal_limitations_noted,legal_limitations_noted.txt,4,nogoodfit
+legal_limitations_were,legal_limitations_were.txt,1,other
+legal_limitations_were,legal_limitations_were.txt,2,law to technical terms mismatch (how to code a law)
+legal_limitations_were,legal_limitations_were.txt,3,some laws not in force yet
+legal_limitations_were,legal_limitations_were.txt,4,inability to identify when and how user consent was gathered
+legal_limitations_were,legal_limitations_were.txt,5,inability to identify how user data is handled
+legal_limitations_were,legal_limitations_were.txt,6,--
+legal_limitations_were,legal_limitations_were.txt,8,"compliance checked for known existing compliance failures (e.g., reg says no `x` bugs, we didn't test `y` bugs)"
+legal_limitations_were,legal_limitations_were.txt,9,detailed study of documents (e.g. privacy policies) beyond scope of paper
+legal_limitations_were,legal_limitations_were.txt,10,law may not apply
+legal_limitations_were,legal_limitations_were.txt,11,nogoodfit
+legal_limitations_were,legal_limitations_were.txt,12,"inability to know purposes of data collection (e.g., functional reason to collect data)"
+legal_limitations_were,legal_limitations_were.txt,13,"measurement tested non-compliance, but if measurements did not find non-compliance, that does not automatically mean compliant"
+legal_limitations_were,legal_limitations_were.txt,14,compliance of user interface patterns still debated
+legal_limitations_were,legal_limitations_were.txt,15,law does not exactly specify dpia process
+legal_limitations_were,legal_limitations_were.txt,16,law allows consent exceptions not tested
+legal_limitations_were,legal_limitations_were.txt,17,criteria for rtbf deslistings not specific
+legal_limitations_were,legal_limitations_were.txt,18,edge-cases may not constitute noncompliance
+legal_limitations_were,legal_limitations_were.txt,19,"law does not exactly specify legal requirements (e.g., verification of a `right to know` request; dpia process)"
+legal_limitations_were,legal_limitations_were.txt,20,small subset of advertising companies
+legal_limitations_were,legal_limitations_were.txt,21,na
+legal_limitations_were,legal_limitations_were.txt,22,court is yet to consider these terms (not 100% sure what regulation means yet---hedging)
+legal_limitations_were,legal_limitations_were.txt,23,we may understand the law wrongly
+legal_limitations_were,legal_limitations_were.txt,24,unsophisticated attack
+legal_limitations_were,legal_limitations_were.txt,25,law allows exemptions not accounted for
+legal_limitations_were,legal_limitations_were.txt,26,potential bias compairing button click requests to formal requests
+legal_limitations_were,legal_limitations_were.txt,27,not all criteria for compliance checked
+legal_limitations_were,legal_limitations_were.txt,28,"legal definition of ""tracking"" unclear"
+legal_limitations_were,legal_limitations_were.txt,29,all purposes for tracking treated identically
+legal_limitations_were,legal_limitations_were.txt,30,only covers part of law
+legal_limitations_were,legal_limitations_were.txt,31,guessed at whether entities were required to be compliant
+legal_limitations_were,legal_limitations_were.txt,32,stated that other legal exceptions (reasons entity is still compliant) might apply
+legal_limitations_were,legal_limitations_were.txt,33,none because no legal limitations noted
+legal_limitations_were,legal_limitations_were.txt,34,only able to look at current case law and current legal interpretations of statutes
+legal_limitations_were,legal_limitations_were.txt,35,responsibility of platform vs. advertiser unclear
+legal_limitations_were,legal_limitations_were.txt,36,"authors make the assumption that: we assume a violation occurs if the website installs, without prior user consent, any profiling cookie. they even state though implied consent is not taken into consideration"
+legal_limitations_were,legal_limitations_were.txt,37,facts not fully known
+legal_limitations_were,legal_limitations_were.txt,38,lower bound
+legal_limitations_were,legal_limitations_were.txt,39,"inability to read all individual contracts that may exist between parties and, if so, would exempt the 'non-compliant' behavior"
+legal_limitations_were,legal_limitations_were.txt,40,none
+legal_limitations_were,legal_limitations_were.txt,41,eu-based testbed prevents investigation of coppa violations
+legal_limitations_were,legal_limitations_were.txt,42,"location tested from only one country (europe computer, but not usa and commented on usa law)"
+discuss_ethics,discuss_ethics.txt,1,yes
+discuss_ethics,discuss_ethics.txt,2,no
+discuss_ethics,discuss_ethics.txt,3,--
+discuss_ethics,discuss_ethics.txt,4,nogoodfit
+ethics_methods_were,ethics_methods_were.txt,1,other
+ethics_methods_were,ethics_methods_were.txt,2,"ethics approval, irb not human subjects research"
+ethics_methods_were,ethics_methods_were.txt,3,irb involved
+ethics_methods_were,ethics_methods_were.txt,4,consent
+ethics_methods_were,ethics_methods_were.txt,5,information prior to study
+ethics_methods_were,ethics_methods_were.txt,6,data anonymization
+ethics_methods_were,ethics_methods_were.txt,7,--
+ethics_methods_were,ethics_methods_were.txt,8,"ethics approval (irb), strategies to minimze human risk/exposure, removal of content"
+ethics_methods_were,ethics_methods_were.txt,10,fake identities
+ethics_methods_were,ethics_methods_were.txt,11,"short availability of websites, monitoring the log, no generation of traffic [different measures taken]"
+ethics_methods_were,ethics_methods_were.txt,12,na
+ethics_methods_were,ethics_methods_were.txt,13,nogoodfit
+ethics_methods_were,ethics_methods_were.txt,14,disclosure
+ethics_methods_were,ethics_methods_were.txt,15,"authors violating law checked by lawyer (e.g., checked that measurements did not violate a law)"
+ethics_methods_were,ethics_methods_were.txt,16,"anonymous or attempted anonymity when referring to targets (e.g., pseudonym company names("
+ethics_methods_were,ethics_methods_were.txt,17,"no disclosure (e.g., thought employees receive backlash)"
+ethics_methods_were,ethics_methods_were.txt,18,"no authorities contacted (e.g., contacted developers directly to tell them of non-compliance)"
+ethics_methods_were,ethics_methods_were.txt,19,sharing of main purpose of the study with cmps (no deception)
+ethics_methods_were,ethics_methods_were.txt,20,it was just stated that the paper does not entail ethical problems and thus there is no need to further engage with ethical aspects (the authors do reason why that is)
+ethics_methods_were,ethics_methods_were.txt,21,"irb was not sought (e.g. study of companies, not humans)"
+ethics_methods_were,ethics_methods_were.txt,22,irb approval
+ethics_methods_were,ethics_methods_were.txt,23,no falsified documents
+ethics_methods_were,ethics_methods_were.txt,24,responsible disclosure
+ethics_methods_were,ethics_methods_were.txt,25,no naming of individuals or companies
+ethics_methods_were,ethics_methods_were.txt,26,none needed
+ethics_methods_were,ethics_methods_were.txt,27,no contact with other users
+ethics_methods_were,ethics_methods_were.txt,28,no ordering from studied companies
+ethics_methods_were,ethics_methods_were.txt,29,hiding purpose of requests (deception) to ensure unbiased results
+ethics_methods_were,ethics_methods_were.txt,30,"protocol for what to do about ""illegal"" material found (e.g., report it to authorities)"
+ethics_methods_were,ethics_methods_were.txt,31,debriefing
+ethics_methods_were,ethics_methods_were.txt,32,none
+ethics_methods_were,ethics_methods_were.txt,33,no ethics approval or considerations needed to be taken into account according to their university policy
+ethics_methods_were,ethics_methods_were.txt,34,use of standard apis
+ethics_methods_were,ethics_methods_were.txt,35,placement of real job ads
+ethics_methods_were,ethics_methods_were.txt,36,no sharing of dataset
+ethics_methods_were,ethics_methods_were.txt,37,followed target terms of service
+ethics_methods_were,ethics_methods_were.txt,38,"avoided illegal targets (e.g., illegal websites not used)"
+ethics_methods_were,ethics_methods_were.txt,39,encrypted storage
+ethics_methods_were,ethics_methods_were.txt,40,deleted information from testing accounts
+ethics_methods_were,ethics_methods_were.txt,41,used authors' information for identity verification
+ethics_methods_were,ethics_methods_were.txt,42,"consent from real individuals behind malicious, fake actions (e.g., fake sar under someone else's name, but other person consented)"
+ethics_methods_were,ethics_methods_were.txt,43,security guards between real individuals and authors sending fake requests (no communication sharing)
+ethics_methods_were,ethics_methods_were.txt,44,authors own information used (no on leaked except the authors)
+ethics_methods_were,ethics_methods_were.txt,45,small case study
+ethics_methods_were,ethics_methods_were.txt,46,data minimization (non-consented participants' data was collected in small amounts)
+ethics_methods_were,ethics_methods_were.txt,47,no data collected from users
+ethics_methods_were,ethics_methods_were.txt,48,synthetic data
+ethical_limitations_noted,ethical_limitations_noted.txt,1,yes
+ethical_limitations_noted,ethical_limitations_noted.txt,2,no
+ethical_limitations_noted,ethical_limitations_noted.txt,3,--
+ethical_limitations_noted,ethical_limitations_noted.txt,4,nogoodfit
+ethical_limitations_noted,ethical_limitations_noted.txt,5,na
+ethical_limitations_were,ethical_limitations_were.txt,1,other
+ethical_limitations_were,ethical_limitations_were.txt,2,--
+ethical_limitations_were,ethical_limitations_were.txt,4,no consent of recipients of requests but study not possible otherwise
+ethical_limitations_were,ethical_limitations_were.txt,5,especially short timeline of availability of websites
+ethical_limitations_were,ethical_limitations_were.txt,6,nogoodfit
+ethical_limitations_were,ethical_limitations_were.txt,7,cannot reveal urls or delisting verdict justifications
+ethical_limitations_were,ethical_limitations_were.txt,8,simulated environment
+ethical_limitations_were,ethical_limitations_were.txt,9,tool might have ethical implications outside research context
+ethical_limitations_were,ethical_limitations_were.txt,10,access requests cause some work for organisations
+ethical_limitations_were,ethical_limitations_were.txt,11,fake identities violate t&amp;cs
+ethical_limitations_were,ethical_limitations_were.txt,12,no reporting of noncompliance to authorities
+ethical_limitations_were,ethical_limitations_were.txt,13,"notifications may take time, money, stress for website owners"
+ethical_limitations_were,ethical_limitations_were.txt,14,na
+ethical_limitations_were,ethical_limitations_were.txt,15,company contact information incorrect - disclosure emails bounced
+ethical_limitations_were,ethical_limitations_were.txt,16,stress caused from letters acknowledged (didn't do anything)
+ethical_limitations_were,ethical_limitations_were.txt,17,deception (thought it necessary)
+ethical_limitations_were,ethical_limitations_were.txt,18,none
+ethical_limitations_were,ethical_limitations_were.txt,19,"could have submitted falsified government documents, but decided against it because of ethics (that's also illegal)"
+ethical_limitations_were,ethical_limitations_were.txt,20,no consent from participants recruited through google ads
+ethical_limitations_were,ethical_limitations_were.txt,21,no consent
+ethical_limitations_were,ethical_limitations_were.txt,22,they kept the names of the dc anonym because they feared that if they did not improve their policies that these dcs could be subject to criminal abuse
+ethical_limitations_were,ethical_limitations_were.txt,23,no cs irb at authors' universities

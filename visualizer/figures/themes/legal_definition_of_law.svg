@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1130" viewBox="0 0 1180 1130" role="img" aria-label="Resources used to define law: codes → themes">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="10" y="22" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:600" fill="#1C1C21">Resources used to define law: codes → themes</text>
+<text x="10" y="40" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px" fill="#5E5E66">Section 4.3 (text). Left: consensus codes (count = final-corpus papers using that code). Right: theme as counted in the paper (papers counted once per theme).</text>
+<text x="407" y="60" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#5E5E66">Code (as resolved by coders)</text>
+<text x="785" y="60" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#5E5E66">Theme (as reported)</text>
+<path d="M407,70.0 C586.0,70.0 586.0,70.0 765,70.0 L765,421.0 C586.0,421.0 586.0,421.0 407,421.0 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
+<path d="M407,427.0 C586.0,427.0 586.0,434.5 765,434.5 L765,605.5 C586.0,605.5 586.0,598.0 407,598.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,604.0 C586.0,604.0 586.0,605.5 765,605.5 L765,704.5 C586.0,704.5 586.0,703.0 407,703.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,710.5 C586.0,710.5 586.0,704.5 765,704.5 L765,731.5 C586.0,731.5 586.0,737.5 407,737.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
+<path d="M407,745.0 C586.0,745.0 586.0,745.0 765,745.0 L765,880.0 C586.0,880.0 586.0,880.0 407,880.0 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
+<path d="M407,886.0 C586.0,886.0 586.0,892.5 765,892.5 L765,964.5 C586.0,964.5 586.0,958.0 407,958.0 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,967.5 C586.0,967.5 586.0,964.5 765,964.5 L765,973.5 C586.0,973.5 586.0,976.5 407,976.5 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
+<path d="M407,986.0 C586.0,986.0 586.0,986.0 765,986.0 L765,1022.0 C586.0,1022.0 586.0,1022.0 407,1022.0 Z" fill="#A5B8C1" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1041.0 C586.0,1041.0 586.0,1041.0 765,1041.0 L765,1059.0 C586.0,1059.0 586.0,1059.0 407,1059.0 Z" fill="#33333A" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1081.5 C586.0,1081.5 586.0,1081.5 765,1081.5 L765,1090.5 C586.0,1090.5 586.0,1090.5 407,1090.5 Z" fill="#59798A" fill-opacity="0.34" stroke="none"/>
+<rect x="395" y="70.0" width="12" height="351.0" fill="#5C7E8F"/>
+<text x="389" y="235.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">not mentioned; authors themselves but on a high level</text>
+<text x="389" y="249.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">using terms like purpose, consent without further</text>
+<text x="389" y="263.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">clarifications (39)</text>
+<rect x="395" y="427.0" width="12" height="171.0" fill="#5E5E66"/>
+<text x="389" y="516.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">guidance by authority (19)</text>
+<rect x="395" y="604.0" width="12" height="99.0" fill="#5E5E66"/>
+<text x="389" y="657.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">read non-statutory text (e.g., case law) (11)</text>
+<rect x="395" y="710.5" width="12" height="27.0" fill="#5E5E66"/>
+<text x="389" y="721.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">templates by data protection authorities and eu</text>
+<text x="389" y="735.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">institutions (3)</text>
+<rect x="395" y="745.0" width="12" height="135.0" fill="#49616E"/>
+<text x="389" y="816.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">legal experts (15)</text>
+<rect x="395" y="886.0" width="12" height="72.0" fill="#A2A2AA"/>
+<text x="389" y="919.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">literature from within the discipline (e.g., prior</text>
+<text x="389" y="933.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">papers covering similar topics) (8)</text>
+<rect x="395" y="967.5" width="12" height="9.0" fill="#A2A2AA"/>
+<text x="389" y="976.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">annotated dataset (1)</text>
+<rect x="395" y="986.0" width="12" height="36.0" fill="#A5B8C1"/>
+<text x="389" y="1008.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">author experts (4)</text>
+<rect x="395" y="1041.0" width="12" height="18.0" fill="#33333A"/>
+<text x="389" y="1040.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">popular press (e.g., blog posts that are not</text>
+<text x="389" y="1054.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">scientific or legally oriented and may be of</text>
+<text x="389" y="1068.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">hit-or-miss quality) (2)</text>
+<rect x="395" y="1081.5" width="12" height="9.0" fill="#59798A"/>
+<text x="389" y="1090.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">medical experts (but only partially) (1)</text>
+<rect x="765" y="70.0" width="12" height="351.0" fill="#5C7E8F"/>
+<text x="785" y="249.5" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Not mentioned (39)</text>
+<rect x="765" y="434.5" width="12" height="297.0" fill="#5E5E66"/>
+<text x="785" y="580.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Guidance or opinion by an authority or</text>
+<text x="785" y="594.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">court on the regulation (27)</text>
+<rect x="765" y="745.0" width="12" height="135.0" fill="#49616E"/>
+<text x="785" y="816.5" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">External legal experts (15)</text>
+<rect x="765" y="892.5" width="12" height="81.0" fill="#A2A2AA"/>
+<text x="785" y="923.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Literature or data from prior work (e.g.,</text>
+<text x="785" y="937.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">prior work&#x27;s legal interpretation,</text>
+<text x="785" y="951.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">existing dataset) (9)</text>
+<rect x="765" y="986.0" width="12" height="36.0" fill="#A5B8C1"/>
+<text x="785" y="1001.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Authors themselves -- with reference to</text>
+<text x="785" y="1015.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">legal expertise by one or more authors (4)</text>
+<rect x="765" y="1041.0" width="12" height="18.0" fill="#33333A"/>
+<text x="785" y="1054.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Popular press (e.g., blog posts) (2)</text>
+<rect x="765" y="1081.5" width="12" height="9.0" fill="#59798A"/>
+<text x="785" y="1090.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">External domain experts (1)</text>
+</svg>

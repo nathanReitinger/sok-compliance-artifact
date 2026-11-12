@@ -1,0 +1,24 @@
+question_key,section,question,answer_type,n_papers_compared,krippendorff_alpha
+conference_list,General,Conference,"free text, one value",73,0.971
+years_list,General,Year,"free text, one value",73,0.983
+legal_expertise_noted_options,General,Legal Expertise,yes-no,73,0.770
+main_regulations_list,General,Primary law being studied,"free text, list",73,0.696
+evidence_of_noncompliance_options,General,Evidence of non-compliance,yes-no,73,0.489
+multiRegulation_paper,General,Multi-law paper,yes-no,73,0.473
+multiMethods_paperFlag,General,Partially relevant,yes-no,73,0.202
+technical_type_of_study,Technical,Technical type of study,"free text, list",73,0.214
+technical_target_resource_generation,Technical,Resource used to find companies to audit,"free text, list",73,0.323
+technical_tools_used,Technical,Tools used to assess compliance,"free text, list",73,0.223
+technical_limitations_noted,Technical,Technical limitations noted,yes-no,73,0.384
+technical_limitations_were,Technical,Technical limitations were,"free text, list",73,0.119
+legal_pincites,Legal,Pincite used,"free text, list",73,0.232
+legal_definition_of_law,Legal,Resources used to define law,"free text, list",73,0.171
+legal_application_of_definition_of_law_method,Legal,Method for law-to-technical translation,"free text, list",73,0.170
+legal_limitations_noted,Legal,Were legal limitations noted,yes-no,73,0.199
+legal_limitations_were,Legal,Legal limitations were,"free text, list",73,0.102
+discuss_ethics,Ethics,Did this paper discuss ethics,yes-no,73,0.716
+ethics_methods_were,Ethics,Methods used to address ethics,"free text, list",73,0.381
+ethical_limitations_noted,Ethics,Ethical limitations noted,yes-no,73,0.560
+ethical_limitations_were,Ethics,Ethical limitations were,"free text, list",73,0.311
+ALL,,"all 21 compared questions, pooled",,73,0.399
+include,Relevance,Include (each deep coder's relevance vote),yes-no,126,0.668

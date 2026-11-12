@@ -1,0 +1,23 @@
+question_key,section,question (Table 2),values,comment (Table 2),coded
+conference_list,General,Conference,[free text],Conference name (short-hand),yes
+years_list,General,Year,[free text],Year of publication (noted by conference),yes
+legal_expertise_noted_options,General,Legal Expertise,Yes–No,Legal expertise noted in author block,yes
+main_regulations_list,General,Primary law being studied,[free text],Law the paper focused on overall,yes
+evidence_of_noncompliance_options,General,Evidence of non-compliance,Yes–No,Did the paper find any evidence of non-compliance,yes
+multiRegulation_paper,General,Multi-law paper,Yes–No,Did the paper study more than one law,yes
+papers_main_conclusion_is,General,Paper’s primary conclusion,[free text],Use a quote from the paper,"no (quotation recorded for reference; not coded, not negotiated, not in any statistic)"
+multiMethods_paperFlag,General,Partially relevant,Yes–No,Only portions of the research meet our qualifying criteria,yes
+technical_type_of_study,Technical,Technical type of study,[free text],Broad category of methodology,yes
+technical_target_resource_generation,Technical,Resource used to find companies to audit,[free text],How did the authors pick which entities to measure,yes
+technical_tools_used,Technical,Tools used to assess compliance,[free text],High-level tools used,yes
+technical_limitations_noted,Technical,Technical limitations noted,Yes–No,What technical limitations impacted compliance,yes
+technical_limitations_were,Technical,Technical limitations were,[free text],List multiple if several were mentioned,yes
+legal_pincites,Legal,Pincite used,[free text],Substantive focus on specific law,yes
+legal_definition_of_law,Legal,Resources used to define law,[free text],Resources used to understand what law means,yes
+legal_application_of_definition_of_law_method,Legal,Method for law-to-technical translation,[free text],Operationalization of law to measure-able quantity,yes
+legal_limitations_noted,Legal,Were legal limitations noted,Yes–No,Paper noted legal limitation impacting compliance,yes
+legal_limitations_were,Legal,Legal limitations were,[free text],List multiple if several were mentioned,yes
+discuss_ethics,Ethics,Did this paper discuss ethics,Yes–No,Any consideration of ethics,yes
+ethics_methods_were,Ethics,Methods used to address ethics,[free text],List multiple if several were used,yes
+ethical_limitations_noted,Ethics,Ethical limitations noted,Yes–No,Authors noted unaddressed ethical concerns,yes
+ethical_limitations_were,Ethics,Ethical limitations were,[free text],List multiple if several were used,yes

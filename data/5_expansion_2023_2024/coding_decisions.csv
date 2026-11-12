@@ -1,0 +1,287 @@
+paper_id,question_key,coder_1,coder_1_code,coder_2,coder_2_code,agreement,consensus_code,how_resolved,consensus_matches
+E5,conference_list,Coder D,WWW,Coder A,WWW,agree,WWW,agreed,
+E5,years_list,Coder D,2024,Coder A,2024,agree,2024,agreed,
+E5,legal_expertise_noted_options,Coder D,no,Coder A,no,agree,no,agreed,
+E5,main_regulations_list,Coder D,GDPR,Coder A,GDPR,agree,GDPR,agreed,
+E5,evidence_of_noncompliance_options,Coder D,yes,Coder A,yes,agree,yes,agreed,
+E5,multiRegulation_paper,Coder D,no,Coder A,no,agree,no,agreed,
+E5,papers_main_conclusion_is,Coder D,"After analyzing all privacy policies of European skills, we found that GDPR noncompliance issues exist in 67% of European skills.",Coder A,"Surprisingly, we find that 67% of the privacy policies fail to comply with GDPR and don’t provide necessary GDPR-related information. For 1,187 skills with data collection behaviors, we observe that 603 skills (50.8%) don’t provide a complete privacy policy and 1,128 skills (95%) have GDPR noncompliance issues in their privacy policies. Meanwhile, we find that the GDPR has a positive influence on European privacy policies.",n/a (not coded),disagree-pending,n/a (not coded),
+E5,multiMethods_paperFlag,Coder D,yes,Coder A,no,disagree,no,consensus = one coder's answer,Coder A
+E5,technical_type_of_study,Coder D,document analysis,Coder A,alexa skills dataset,disagree,document analysis,consensus = one coder's answer,Coder D
+E5,technical_target_resource_generation,Coder D,"all apps in store per region (i.e., later filtered)",Coder A,full alexa skill set,disagree,full alexa skill set,consensus = one coder's answer,Coder A
+E5,technical_tools_used,Coder D,machine learning,Coder A,scrape,disagree,machine learning,consensus = one coder's answer,Coder D
+E5,technical_limitations_noted,Coder D,yes,Coder A,yes,agree,yes,agreed,
+E5,technical_limitations_were,Coder D,&lt;100% ml accuracy,Coder A,iteration limitation in dynamic testing,disagree,&lt;100% ml accuracy,consensus = one coder's answer,Coder D
+E5,legal_pincites,Coder D,"[""13.1"", ""13.2(a)"", ""13.1(c)"", ""13.1(a)-(b)"", ""13.2(b)"", ""13.2(d)""]",Coder A,"[""Art. 13.1"", ""Art. 13.2 GDPR""]",disagree,"['13.1', '13.2(a)', '13.1(c)', '13.1(a)-(b)', '13.2(b)', '13.2(d)']",consensus = revised answer,
+E5,legal_definition_of_law,Coder D,annotated dataset,Coder A,annotated dataset,agree,annotated dataset,agreed,
+E5,legal_application_of_definition_of_law_method,Coder D,"document analysis (e.g. reading privacy policies)<button class=""delete-button"" control-id=""controlid-47"">x</button>",Coder A,annotated dataset,disagree,document analysis (e.g. reading privacy policies),consensus = revised answer,
+E5,legal_limitations_noted,Coder D,no,Coder A,yes,disagree,yes,consensus = one coder's answer,Coder A
+E5,legal_limitations_were,Coder D,,Coder A,more annotators (but more to improve the ML),disagree,more annotators (but more to improve the ml),consensus = one coder's answer,Coder A
+E5,discuss_ethics,Coder D,no,Coder A,no,agree,no,agreed,
+E5,ethics_methods_were,Coder D,,Coder A,--,agree,,agreed,
+E5,ethical_limitations_noted,Coder D,--,Coder A,--,agree,--,agreed,
+E5,ethical_limitations_were,Coder D,,Coder A,,agree,,agreed,
+E6,conference_list,Coder A,International Conference on Software Engineering (ICSE),Coder E,ICSE,disagree,ICSE,consensus = one coder's answer,Coder E
+E6,years_list,Coder A,2024,Coder E,2024,agree,2024,agreed,
+E6,legal_expertise_noted_options,Coder A,no,Coder E,no,agree,no,agreed,
+E6,main_regulations_list,Coder A,CCPA,Coder E,CCPA,agree,CCPA,agreed,
+E6,evidence_of_noncompliance_options,Coder A,yes,Coder E,yes,agree,yes,agreed,
+E6,multiRegulation_paper,Coder A,yes,Coder E,yes,agree,yes,agreed,
+E6,papers_main_conclusion_is,Coder A,"We also discover and analyze possible miscreants leading to the violations, e.g., consent management providers that return wrong consent data.",Coder E,we revealed multiple previously unknown compliance problems under both TCF v2.1 and USP,n/a (not coded),disagree-pending,n/a (not coded),
+E6,multiMethods_paperFlag,Coder A,no,Coder E,no,agree,no,agreed,
+E6,technical_type_of_study,Coder A,web scrape,Coder E,website analysis,disagree,"[""other"", ""website analysis""]",consensus = revised answer,
+E6,technical_target_resource_generation,Coder A,tranco,Coder E,tranco,agree,tranco,agreed,
+E6,technical_tools_used,Coder A,selenium,Coder E,manual,disagree,manual,consensus = one coder's answer,Coder E
+E6,technical_limitations_noted,Coder A,yes,Coder E,yes,agree,yes,agreed,
+E6,technical_limitations_were,Coder A,imperfect measurement,Coder E,imperfect measurement,agree,imperfect measurement,agreed,
+E6,legal_pincites,Coder A,na,Coder E,"[""CIV 1798.135.(a)(1)"", ""CPA 1798.135.(a)(5)"", ""Article 14 GDPR""]",disagree,"['CIV 1798.135.(a)(1)', 'CPA 1798.135.(a)(5)', 'Article 14 GDPR']",consensus = revised answer,
+E6,legal_definition_of_law,Coder A,not mentioned,Coder E,authors,disagree,"[""other"", ""authors""]",consensus = revised answer,
+E6,legal_application_of_definition_of_law_method,Coder A,not mentioned,Coder E,website behavior,disagree,website behavior,consensus = one coder's answer,Coder E
+E6,legal_limitations_noted,Coder A,no,Coder E,yes,disagree,yes,consensus = one coder's answer,Coder E
+E6,legal_limitations_were,Coder A,,Coder E,"we may understand the law wrongly<button class=""delete-button"" control-id=""controlid-51"">x</button>",disagree,we may understand the law wrongly,consensus = revised answer,
+E6,discuss_ethics,Coder A,no,Coder E,no,agree,no,agreed,
+E6,ethics_methods_were,Coder A,--,Coder E,--,agree,--,agreed,
+E6,ethical_limitations_noted,Coder A,--,Coder E,--,agree,--,agreed,
+E6,ethical_limitations_were,Coder A,,Coder E,,agree,,agreed,
+E52,conference_list,Coder A,CCS,Coder D,CCS,agree,CCS,agreed,
+E52,years_list,Coder A,2024,Coder D,2024,agree,2024,agreed,
+E52,legal_expertise_noted_options,Coder A,no,Coder D,no,agree,no,agreed,
+E52,main_regulations_list,Coder A,`Right to be informed` but based on own interpretation,Coder D,GDPR,disagree,`right to be informed` but based on own interpretation,consensus = one coder's answer,Coder A
+E52,evidence_of_noncompliance_options,Coder A,yes,Coder D,yes,agree,yes,agreed,
+E52,multiRegulation_paper,Coder A,no,Coder D,no,agree,no,agreed,
+E52,papers_main_conclusion_is,Coder A,7.10% of user data collection behaviors lack RPNs,Coder D,"Wesystematically analyze RPN practices across 4,656 mobile apps in the wild. Our analysis highlighted the gaps between law requirements and RPN practices adopted by app developers.",n/a (not coded),disagree-pending,n/a (not coded),
+E52,multiMethods_paperFlag,Coder A,no,Coder D,yes,disagree,no,consensus = one coder's answer,Coder A
+E52,technical_type_of_study,Coder A,RPN detector,Coder D,document analysis,disagree,document analysis,consensus = one coder's answer,Coder D
+E52,technical_target_resource_generation,Coder A,random selection of 100 apps,Coder D,apptopia (popular apps on App Store),disagree,apptopia (App Store like) plus random subsection,consensus = revised answer,
+E52,technical_tools_used,Coder A,app (custom),Coder D,"[""Droidbot"", ""Frida"", ""MitMProxy""]",disagree,"[""other"", ""['Droidbot', 'Frida', 'MitMProxy']""]",consensus = revised answer,
+E52,technical_limitations_noted,Coder A,yes,Coder D,yes,agree,yes,agreed,
+E52,technical_limitations_were,Coder A,imperfect measurement,Coder D,&lt;100% ml accuracy,disagree,&lt;100% ml accuracy,consensus = one coder's answer,Coder D
+E52,legal_pincites,Coder A,not really applicable,Coder D,Article 13,disagree,not applicable,consensus = revised answer,
+E52,legal_definition_of_law,Coder A,not mentioned,Coder D,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications",disagree,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications",consensus = one coder's answer,Coder D
+E52,legal_application_of_definition_of_law_method,Coder A,not mentioned,Coder D,app behavior,disagree,app behavior,consensus = one coder's answer,Coder D
+E52,legal_limitations_noted,Coder A,no,Coder D,yes,disagree,yes,consensus = one coder's answer,Coder D
+E52,legal_limitations_were,Coder A,,Coder D,"[""not all laws studied, only one law"", ""ignored some parts of the law""]",disagree,"['not all laws studied, only one law', 'ignored some parts of the law']",consensus = revised answer,
+E52,discuss_ethics,Coder A,yes,Coder D,yes,agree,yes,agreed,
+E52,ethics_methods_were,Coder A,monitors network requests only are analyzed,Coder D,"irb approval<button class=""delete-button"" control-id=""controlid-50"">x</button>",disagree,irb approval,consensus = revised answer,
+E52,ethical_limitations_noted,Coder A,no,Coder D,no,agree,no,agreed,
+E52,ethical_limitations_were,Coder A,,Coder D,,agree,,agreed,
+E139,conference_list,Coder A,CSCW,Coder D,CHI,disagree,other,consensus = revised answer,
+E139,years_list,Coder A,2024,Coder D,2024,agree,2024,agreed,
+E139,legal_expertise_noted_options,Coder A,no,Coder D,no,agree,no,agreed,
+E139,main_regulations_list,Coder A,PIPL (Personal Information Protection Law China),Coder D,pipl (personal information protection law china),agree,pipl (personal information protection law china),agreed,
+E139,evidence_of_noncompliance_options,Coder A,yes,Coder D,yes,agree,yes,agreed,
+E139,multiRegulation_paper,Coder A,no,Coder D,no,agree,no,agreed,
+E139,papers_main_conclusion_is,Coder A,"Although users identified some non-compliant activities like app eavesdropping, issues related to individual consent proved challenging. Surprisingly, over half of the interviewees believed that the government could access their personal data without explicit consent.",Coder D,"Theresearch revealed various instances of non-compliance in post-PIPL privacy policies, especially concerning inadequate risk assessments for sensitive data.",n/a (not coded),disagree-pending,n/a (not coded),
+E139,multiMethods_paperFlag,Coder A,no,Coder D,yes,disagree,yes,consensus = one coder's answer,Coder D
+E139,technical_type_of_study,Coder A,privacy policy evaluation manual,Coder D,document analysis,disagree,document analysis,consensus = one coder's answer,Coder D
+E139,technical_target_resource_generation,Coder A,48th Statistical Report on China’s Internet Development resource and then ranked platforms manually,Coder D,48th statistical report on china’s internet development resource and then ranked platforms manually,agree,48th statistical report on china’s internet development resource and then ranked platforms manually,agreed,
+E139,technical_tools_used,Coder A,manual,Coder D,open coding,disagree,open coding,consensus = one coder's answer,Coder D
+E139,technical_limitations_noted,Coder A,yes,Coder D,yes,agree,yes,agreed,
+E139,technical_limitations_were,Coder A,participants bias and understanding,Coder D,"dataset issues (e.g., limited in scope, bias in data received and analyzed)",disagree,"dataset issues (e.g., limited in scope, bias in data received and analyzed)",consensus = one coder's answer,Coder D
+E139,legal_pincites,Coder A,Not mentioned as pincites but structure of the law,Coder D,"[""article 15"", ""article 24"", ""article 28"", ""article 31"", ""article 6"", ""article 13"", ""article 4""]",disagree,"['article 15', 'article 24', 'article 28', 'article 31', 'article 6', 'article 13', 'article 4']",consensus = revised answer,
+E139,legal_definition_of_law,Coder A,"[""authors"", ""interviewees""]",Coder D,author experts,disagree,author experts,consensus = one coder's answer,Coder D
+E139,legal_application_of_definition_of_law_method,Coder A,manual categorization of legal requirements,Coder D,not mentioned,disagree,manual categorization of legal requirements,consensus = one coder's answer,Coder A
+E139,legal_limitations_noted,Coder A,no,Coder D,no,agree,no,agreed,
+E139,legal_limitations_were,Coder A,,Coder D,--,agree,,agreed,
+E139,discuss_ethics,Coder A,no,Coder D,no,agree,no,agreed,
+E139,ethics_methods_were,Coder A,,Coder D,--,agree,,agreed,
+E139,ethical_limitations_noted,Coder A,--,Coder D,--,agree,--,agreed,
+E139,ethical_limitations_were,Coder A,,Coder D,,agree,,agreed,
+E161,conference_list,Coder E,ACM Transactions on the Web,Coder D,acm transactions on the web,agree,acm transactions on the web,agreed,
+E161,years_list,Coder E,2023,Coder D,2023,agree,2023,agreed,
+E161,legal_expertise_noted_options,Coder E,no,Coder D,no,agree,no,agreed,
+E161,main_regulations_list,Coder E,GDPR,Coder D,GDPR,agree,GDPR,agreed,
+E161,evidence_of_noncompliance_options,Coder E,yes,Coder D,yes,agree,yes,agreed,
+E161,multiRegulation_paper,Coder E,no,Coder D,no,agree,no,agreed,
+E161,papers_main_conclusion_is,Coder E,we observe that many websites do not comply with the General Data Protection Regulation directives when it comes to their use of web storage.,Coder D,"many websites do not comply with the GDPR directives when it comes to their use of web storage; in particular, we identify several violations to the consent and transparency dimensions of GDPR.",n/a (not coded),disagree-pending,n/a (not coded),
+E161,multiMethods_paperFlag,Coder E,no,Coder D,no,agree,no,agreed,
+E161,technical_type_of_study,Coder E,document analysis,Coder D,document analysis,agree,document analysis,agreed,
+E161,technical_target_resource_generation,Coder E,tranco,Coder D,tranco,agree,tranco,agreed,
+E161,technical_tools_used,Coder E,keyword search,Coder D,puppeteer,disagree,keyword search,consensus = one coder's answer,Coder E
+E161,technical_limitations_noted,Coder E,yes,Coder D,no,disagree,yes,consensus = one coder's answer,Coder E
+E161,technical_limitations_were,Coder E,imperfect measurement,Coder D,--,disagree,imperfect measurement,consensus = one coder's answer,Coder E
+E161,legal_pincites,Coder E,"[""Article 6 GDPR"", ""Article 12 GDPR""]",Coder D,"[""article 6"", ""article 4"", ""article 12"", ""article 13""]",disagree,"[""article 6"", ""article 4"", ""article 12"", ""article 13""]",consensus = one coder's answer,Coder D
+E161,legal_definition_of_law,Coder E,literature from the law,Coder D,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications",disagree,"literature from within the discipline (e.g., prior papers covering similar topics)",consensus = revised answer,
+E161,legal_application_of_definition_of_law_method,Coder E,"document analysis (e.g. reading privacy policies)<button class=""delete-button"" control-id=""controlid-47"">x</button>",Coder D,"presence of something in privacy policy (e.g., if pp mentioned categories of personal data collected)",disagree,document analysis (e.g. reading privacy policies),consensus = revised answer,
+E161,legal_limitations_noted,Coder E,no,Coder D,no,agree,no,agreed,
+E161,legal_limitations_were,Coder E,,Coder D,,agree,,agreed,
+E161,discuss_ethics,Coder E,no,Coder D,no,agree,no,agreed,
+E161,ethics_methods_were,Coder E,,Coder D,,agree,,agreed,
+E161,ethical_limitations_noted,Coder E,--,Coder D,--,agree,--,agreed,
+E161,ethical_limitations_were,Coder E,,Coder D,,agree,,agreed,
+E258,conference_list,Coder A,IEEE/ACM International Conference on Automated Software Engineering,Coder D,ase,disagree,ASE,consensus = one coder's answer,Coder D
+E258,years_list,Coder A,2022,Coder D,2022,agree,2022,agreed,
+E258,legal_expertise_noted_options,Coder A,no,Coder D,no,agree,no,agreed,
+E258,main_regulations_list,Coder A,GDPR,Coder D,GDPR,agree,GDPR,agreed,
+E258,evidence_of_noncompliance_options,Coder A,yes,Coder D,yes,agree,yes,agreed,
+E258,multiRegulation_paper,Coder A,no,Coder D,no,agree,no,agreed,
+E258,papers_main_conclusion_is,Coder A,"Our findings reveal the prevalent weak/partial privacy compliance in the browser extension ecosystem, which is further linked to the user’s increasingly-concerned issue of personal data abuse",Coder D,"We reveal that the privacypreserving measures enforced by the Chrome Extension Store are plausibly insufficient, as we observe a significant level of inconsistency between PPS and data collection practices.",n/a (not coded),disagree-pending,n/a (not coded),
+E258,multiMethods_paperFlag,Coder A,yes,Coder D,no,disagree,yes,consensus = one coder's answer,Coder A
+E258,technical_type_of_study,Coder A,"[""Automatic annotation of privacy policies through BERT model trained on PrivAud-100 corpus"", ""source code analysis""]",Coder D,browser extension analysis,disagree,browser extension analysis,consensus = one coder's answer,Coder D
+E258,technical_target_resource_generation,Coder A,PrivAud-100 corpus constructed by randomly selecting 100 privacy policies from Chrome extensions,Coder D,"custom (e.g., multi-month dns queries for whole city shared by isp)",disagree,"custom (e.g., multi-month dns queries for whole city shared by isp)",consensus = one coder's answer,Coder D
+E258,technical_tools_used,Coder A,manual,Coder D,machine learning,disagree,"[""machine learning"", ""manual""]",consensus = both coders' answers combined,
+E258,technical_limitations_noted,Coder A,yes,Coder D,yes,agree,yes,agreed,
+E258,technical_limitations_were,Coder A,&lt;100% ml accuracy,Coder D,&lt;100% ml accuracy,agree,&lt;100% ml accuracy,agreed,
+E258,legal_pincites,Coder A,NA,Coder D,article 13,disagree,article 13,consensus = one coder's answer,Coder D
+E258,legal_definition_of_law,Coder A,not mentioned,Coder D,annotated dataset,disagree,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications",consensus = revised answer,
+E258,legal_application_of_definition_of_law_method,Coder A,not mentioned,Coder D,annotated dataset,disagree,not mentioned,consensus = one coder's answer,Coder A
+E258,legal_limitations_noted,Coder A,yes,Coder D,yes,agree,yes,agreed,
+E258,legal_limitations_were,Coder A,not really a legal limitation but noted that they only focused on GDPR,Coder D,inability to identify how user data is handled,disagree,inability to identify how user data is handled,consensus = one coder's answer,Coder D
+E258,discuss_ethics,Coder A,no,Coder D,no,agree,no,agreed,
+E258,ethics_methods_were,Coder A,,Coder D,--,agree,,agreed,
+E258,ethical_limitations_noted,Coder A,--,Coder D,--,agree,--,agreed,
+E258,ethical_limitations_were,Coder A,,Coder D,,agree,,agreed,
+E3095,conference_list,Coder E,CCS,Coder D,CCS,agree,CCS,agreed,
+E3095,years_list,Coder E,2023,Coder D,2023,agree,2023,agreed,
+E3095,legal_expertise_noted_options,Coder E,no,Coder D,no,agree,no,agreed,
+E3095,main_regulations_list,Coder E,GDPR,Coder D,GDPR,agree,GDPR,agreed,
+E3095,evidence_of_noncompliance_options,Coder E,yes,Coder D,yes,agree,yes,agreed,
+E3095,multiRegulation_paper,Coder E,no,Coder D,no,agree,no,agreed,
+E3095,papers_main_conclusion_is,Coder E,"PolicyChecker identified 163,068 (79.2%) privacy policies containing data collection statements; therefore, such policies are regulated by GDPR requirements. However, the majority (99.3%) of them failed to achieve the GDPR-completeness with at least one unsatisfied requirement; 98.1% of them had at least one unsatisfied mandatory requirement, while 73.0% of them had at least one unsatisfied if-applicable requirement logic chain.",Coder D,"the majority (99.3%) of them failed to achieve the GDPR-completeness with at least one unsatisfied requirement; 98.1% of them had at least one unsatisfied mandatory requirement, while 73.0% of them had at least one unsatisfied if-applicable requirement logic chain.",n/a (not coded),disagree-pending,n/a (not coded),
+E3095,multiMethods_paperFlag,Coder E,no,Coder D,no,agree,no,agreed,
+E3095,technical_type_of_study,Coder E,document analysis,Coder D,document analysis,agree,document analysis,agreed,
+E3095,technical_target_resource_generation,Coder E,app privacy policies from google play,Coder D,"androzoo 5,8m app names",disagree,app privacy policies from google play,consensus = one coder's answer,Coder E
+E3095,technical_tools_used,Coder E,rule-based semantic approach,Coder D,manual,disagree,rule-based semantic approach,consensus = one coder's answer,Coder E
+E3095,technical_limitations_noted,Coder E,yes,Coder D,yes,agree,yes,agreed,
+E3095,technical_limitations_were,Coder E,imperfect measurement,Coder D,ambiguity not captured or addressed,disagree,imperfect measurement,consensus = one coder's answer,Coder E
+E3095,legal_pincites,Coder E,"[""Article 13 GDPR"", ""Article 14 GDPR""]",Coder D,"[""article 13"", ""article 14"", ""article 4"", ""article 5""]",disagree,"[""article 13"", ""article 14"", ""article 4"", ""article 5""]",consensus = one coder's answer,Coder D
+E3095,legal_definition_of_law,Coder E,authors,Coder D,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications",disagree,"authors themselves but on a high level using terms like purpose, consent without further clarifications",consensus = revised answer,
+E3095,legal_application_of_definition_of_law_method,Coder E,"document analysis (e.g. reading privacy policies)<button class=""delete-button"" control-id=""controlid-47"">x</button>",Coder D,document analysis (e.g. reading privacy policies),disagree,document analysis (e.g. reading privacy policies),consensus = one coder's answer,Coder D
+E3095,legal_limitations_noted,Coder E,no,Coder D,no,agree,no,agreed,
+E3095,legal_limitations_were,Coder E,,Coder D,,agree,,agreed,
+E3095,discuss_ethics,Coder E,no,Coder D,no,agree,no,agreed,
+E3095,ethics_methods_were,Coder E,,Coder D,,agree,,agreed,
+E3095,ethical_limitations_noted,Coder E,--,Coder D,--,agree,--,agreed,
+E3095,ethical_limitations_were,Coder E,,Coder D,,agree,,agreed,
+E3236,conference_list,Coder A,NDSS,Coder D,NDSS,agree,NDSS,agreed,
+E3236,years_list,Coder A,2023,Coder D,2023,agree,2023,agreed,
+E3236,legal_expertise_noted_options,Coder A,no,Coder D,no,agree,no,agreed,
+E3236,main_regulations_list,Coder A,GDPR,Coder D,GDPR,agree,GDPR,agreed,
+E3236,evidence_of_noncompliance_options,Coder A,yes,Coder D,yes,agree,yes,agreed,
+E3236,multiRegulation_paper,Coder A,no,Coder D,no,agree,no,agreed,
+E3236,papers_main_conclusion_is,Coder A,"To investigate the current surface of the marketplace, we perform a measurement analysis which shows that 368 plugins violate data deletion regulations, meaning plugins do not provide any functionalities to erase user information from the website.",Coder D,"368 plugins violate data deletion regulations, meaning plugins do not provide any functionalities to erase user information from the website.",n/a (not coded),disagree-pending,n/a (not coded),
+E3236,multiMethods_paperFlag,Coder A,no,Coder D,no,agree,no,agreed,
+E3236,technical_type_of_study,Coder A,"tool developed (e.g., tool tells you if website is compliant or not)",Coder D,document analysis,disagree,document analysis,consensus = one coder's answer,Coder D
+E3236,technical_target_resource_generation,Coder A,wordpress plugins,Coder D,most popular Wordpress plugins,disagree,most popular Wordpress plugins,consensus = one coder's answer,Coder D
+E3236,technical_tools_used,Coder A,browser plugin,Coder D,policyLint,disagree,policyLint,consensus = one coder's answer,Coder D
+E3236,technical_limitations_noted,Coder A,yes,Coder D,yes,agree,yes,agreed,
+E3236,technical_limitations_were,Coder A,&lt;100% ml accuracy,Coder D,"dataset issues (e.g., limited in scope, bias in data received and analyzed)",disagree,"dataset issues (e.g., limited in scope, bias in data received and analyzed)",consensus = one coder's answer,Coder D
+E3236,legal_pincites,Coder A,na,Coder D,"[""article 17"", ""article 15"", ""article 28"", ""article 32""]",disagree,"['article 17', 'article 15', 'article 28', 'article 32']",consensus = revised answer,
+E3236,legal_definition_of_law,Coder A,not mentioned,Coder D,popular press,disagree,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications",consensus = revised answer,
+E3236,legal_application_of_definition_of_law_method,Coder A,not mentioned,Coder D,Wordpress behavior,disagree,Wordpress behavior,consensus = one coder's answer,Coder D
+E3236,legal_limitations_noted,Coder A,no,Coder D,yes,disagree,yes,consensus = one coder's answer,Coder D
+E3236,legal_limitations_were,Coder A,,Coder D,law allows consent exceptions not tested,disagree,law allows consent exceptions not tested,consensus = one coder's answer,Coder D
+E3236,discuss_ethics,Coder A,no,Coder D,yes,disagree,yes,consensus = one coder's answer,Coder D
+E3236,ethics_methods_were,Coder A,--,Coder D,"responsible disclosure<button class=""delete-button"" control-id=""controlid-55"">x</button>",disagree,responsible disclosurex,consensus = revised answer,
+E3236,ethical_limitations_noted,Coder A,--,Coder D,no,disagree,no,consensus = one coder's answer,Coder D
+E3236,ethical_limitations_were,Coder A,,Coder D,,agree,,agreed,
+E3628,conference_list,Coder A,SOUPS,Coder D,USENIX,disagree,USENIX,consensus = one coder's answer,Coder D
+E3628,years_list,Coder A,2023,Coder D,2023,agree,2023,agreed,
+E3628,legal_expertise_noted_options,Coder A,no,Coder D,no,agree,no,agreed,
+E3628,main_regulations_list,Coder A,noGoodFit,Coder D,GDPR,disagree,GDPR,consensus = one coder's answer,Coder D
+E3628,evidence_of_noncompliance_options,Coder A,noGoodFit,Coder D,yes,disagree,yes,consensus = one coder's answer,Coder D
+E3628,multiRegulation_paper,Coder A,noGoodFit,Coder D,no,disagree,no,consensus = one coder's answer,Coder D
+E3628,papers_main_conclusion_is,Coder A,noGoodFit,Coder D,Our study shows that IoT data exposure is pervasive in the wild,n/a (not coded),disagree-pending,n/a (not coded),
+E3628,multiMethods_paperFlag,Coder A,noGoodFit,Coder D,no,disagree,no,consensus = one coder's answer,Coder D
+E3628,technical_type_of_study,Coder A,noGoodFit,Coder D,document analysis,disagree,document analysis,consensus = one coder's answer,Coder D
+E3628,technical_target_resource_generation,Coder A,noGoodFit,Coder D,top apps (iotlineup.com),disagree,"[""other"", ""top apps (iotlineup.com)""]",consensus = revised answer,
+E3628,technical_tools_used,Coder A,noGoodFit,Coder D,"[""flowDroid"", ""static analysis and dynamic analysis""]",disagree,"[""other"", ""['flowDroid', 'static analysis and dynamic analysis']""]",consensus = revised answer,
+E3628,technical_limitations_noted,Coder A,noGoodFit,Coder D,yes,disagree,yes,consensus = one coder's answer,Coder D
+E3628,technical_limitations_were,Coder A,noGoodFit,Coder D,&lt;100% ml accuracy,disagree,&lt;100% ml accuracy,consensus = one coder's answer,Coder D
+E3628,legal_pincites,Coder A,noGoodFit,Coder D,article 4,disagree,art. 4,consensus = revised answer,
+E3628,legal_definition_of_law,Coder A,noGoodFit,Coder D,not mentioned,disagree,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications",consensus = revised answer,
+E3628,legal_application_of_definition_of_law_method,Coder A,noGoodFit,Coder D,app behavior,disagree,app behavior,consensus = one coder's answer,Coder D
+E3628,legal_limitations_noted,Coder A,noGoodFit,Coder D,no,disagree,no,consensus = one coder's answer,Coder D
+E3628,legal_limitations_were,Coder A,noGoodFit,Coder D,--,disagree,"[""other"", ""na""]",consensus = revised answer,
+E3628,discuss_ethics,Coder A,noGoodFit,Coder D,yes,disagree,yes,consensus = one coder's answer,Coder D
+E3628,ethics_methods_were,Coder A,noGoodFit,Coder D,irb involved,disagree,irb involved,consensus = one coder's answer,Coder D
+E3628,ethical_limitations_noted,Coder A,noGoodFit,Coder D,no,disagree,no,consensus = one coder's answer,Coder D
+E3628,ethical_limitations_were,Coder A,noGoodFit,Coder D,,disagree,na,consensus = one coder's answer,Coder D
+E5516,conference_list,Coder A,PoPETS,Coder E,PoPETS,agree,PoPETS,agreed,
+E5516,years_list,Coder A,2024,Coder E,2024,agree,2024,agreed,
+E5516,legal_expertise_noted_options,Coder A,no,Coder E,no,agree,no,agreed,
+E5516,main_regulations_list,Coder A,GDPR,Coder E,CCPA,disagree,GDPR,consensus = one coder's answer,Coder A
+E5516,evidence_of_noncompliance_options,Coder A,yes,Coder E,yes,agree,yes,agreed,
+E5516,multiRegulation_paper,Coder A,no,Coder E,yes,disagree,no,consensus = one coder's answer,Coder A
+E5516,papers_main_conclusion_is,Coder A,"We study the landscape of privacy policy quality among Alexa skills. Our findings reveal that the current status of privacy policy quality remains concerning. Our work should raise an alert to VPA app developers, and encourage store operators to take actions for quality assurance.",Coder E,Our work reveals a concerning state of current VPA privacy policy quality and raises an alert to the VPA app developers.,n/a (not coded),disagree-pending,n/a (not coded),
+E5516,multiMethods_paperFlag,Coder A,no,Coder E,yes,disagree,yes,consensus = one coder's answer,Coder E
+E5516,technical_type_of_study,Coder A,document analysis,Coder E,document analysis,agree,document analysis,agreed,
+E5516,technical_target_resource_generation,Coder A,alexa skil store,Coder E,alexa skil store,agree,alexa skil store,agreed,
+E5516,technical_tools_used,Coder A,machine learning,Coder E,wayback machine,disagree,wayback machine,consensus = one coder's answer,Coder E
+E5516,technical_limitations_noted,Coder A,yes,Coder E,yes,agree,yes,agreed,
+E5516,technical_limitations_were,Coder A,dataset,Coder E,"dataset issues (e.g., limited in scope, bias in data received and analyzed)",disagree,"dataset issues (e.g., limited in scope, bias in data received and analyzed)",consensus = one coder's answer,Coder E
+E5516,legal_pincites,Coder A,Art. 18 GDPR,Coder E,"[""GDPR Art. 12"", ""GDPR Art. 13""]",disagree,"[""article 12"", ""article 13""]",consensus = revised answer,
+E5516,legal_definition_of_law,Coder A,"guidance by authority<button class=""delete-button"" control-id=""controlid-55"">x</button>",Coder E,authors,disagree,"authors, and guidance by authority",consensus = revised answer,
+E5516,legal_application_of_definition_of_law_method,Coder A,not mentioned,Coder E,ml dataset analysis,disagree,ml dataset analysis,consensus = one coder's answer,Coder E
+E5516,legal_limitations_noted,Coder A,no,Coder E,no,agree,no,agreed,
+E5516,legal_limitations_were,Coder A,,Coder E,,agree,,agreed,
+E5516,discuss_ethics,Coder A,yes,Coder E,yes,agree,yes,agreed,
+E5516,ethics_methods_were,Coder A,the study was guided by an ethics committee,Coder E,the study was guided by an ethics committee,agree,the study was guided by an ethics committee,agreed,
+E5516,ethical_limitations_noted,Coder A,no,Coder E,no,agree,no,agreed,
+E5516,ethical_limitations_were,Coder A,,Coder E,,agree,,agreed,
+E6290,conference_list,Coder D,USENIX,Coder A,USENIX,agree,USENIX,agreed,
+E6290,years_list,Coder D,2024,Coder A,2024,agree,2024,agreed,
+E6290,legal_expertise_noted_options,Coder D,no,Coder A,no,agree,no,agreed,
+E6290,main_regulations_list,Coder D,GDPR,Coder A,GDPR,agree,GDPR,agreed,
+E6290,evidence_of_noncompliance_options,Coder D,yes,Coder A,yes,agree,yes,agreed,
+E6290,multiRegulation_paper,Coder D,no,Coder A,no,agree,no,agreed,
+E6290,papers_main_conclusion_is,Coder D,"56.7% of cookie notices do not include an option to opt out of consent, that more than 65.4% of websites with an optout option collect users’ data despite explicit negative consent, and that 73.4% of websites do so even when users do not interact with the cookie notice.",Coder A,"We also provide a more general view of the overall compliance picture using a set of 97k websites popular in the EU. We report, in particular, that 65.4% of websites offering a cookie rejection option likely collect user data despite explicit negative consent",n/a (not coded),disagree-pending,n/a (not coded),
+E6290,multiMethods_paperFlag,Coder D,no,Coder A,no,agree,no,agreed,
+E6290,technical_type_of_study,Coder D,"tool developed (e.g., tool tells you if website is compliant or not)",Coder A,cookie consent notices (300),disagree,"tool developed (e.g., tool tells you if website is compliant or not)",consensus = one coder's answer,Coder D
+E6290,technical_target_resource_generation,Coder D,CrUX,Coder A,websites from Chrome User Experience Report,disagree,websites from chrome user experience report,consensus = one coder's answer,Coder A
+E6290,technical_tools_used,Coder D,consent-o-matic,Coder A,nlp (natural language processing tools),disagree,consent-o-matic,consensus = one coder's answer,Coder D
+E6290,technical_limitations_noted,Coder D,yes,Coder A,yes,agree,yes,agreed,
+E6290,technical_limitations_were,Coder D,anti-crawler defenses deployed on websites,Coder A,&lt;100% ml accuracy,disagree,"[""&lt;100% ml accuracy"", ""anti-crawler defenses deployed on websites""]",consensus = both coders' answers combined,
+E6290,legal_pincites,Coder D,"[""article 6"", ""article 6(1)(b)"", ""article 5(3)"", ""article (6)(1)(f)"", ""article 4(11)""]",Coder A,NA,disagree,"[""article 6"", ""article 6(1)(b)"", ""article 5(3)"", ""article (6)(1)(f)"", ""article 4(11)""]",consensus = one coder's answer,Coder D
+E6290,legal_definition_of_law,Coder D,"read non-statutory text (e.g., case law)",Coder A,authors,disagree,"read non-statutory text (e.g., case law)",consensus = one coder's answer,Coder D
+E6290,legal_application_of_definition_of_law_method,Coder D,website behavior,Coder A,ml dataset analysis,disagree,website behavior,consensus = one coder's answer,Coder D
+E6290,legal_limitations_noted,Coder D,yes,Coder A,no,disagree,yes,consensus = one coder's answer,Coder D
+E6290,legal_limitations_were,Coder D,law may not apply,Coder A,,disagree,law may not apply,consensus = one coder's answer,Coder D
+E6290,discuss_ethics,Coder D,yes,Coder A,yes,agree,yes,agreed,
+E6290,ethics_methods_were,Coder D,it was just stated that the paper does not entail ethical problems and thus there is no need to further engage with ethical aspects (the authors do reason why that is),Coder A,ethics committee does not require ethics approval for crawling as no involvement of human subjects,disagree,ethics committee does not require ethics approval for crawling as no involvement of human subjects,consensus = one coder's answer,Coder A
+E6290,ethical_limitations_noted,Coder D,no,Coder A,no,agree,no,agreed,
+E6290,ethical_limitations_were,Coder D,,Coder A,,agree,,agreed,
+E6559,conference_list,Coder D,USENIX,Coder A,USENIX,agree,USENIX,agreed,
+E6559,years_list,Coder D,2024,Coder A,2024,agree,2024,agreed,
+E6559,legal_expertise_noted_options,Coder D,no,Coder A,no,agree,no,agreed,
+E6559,main_regulations_list,Coder D,CCPA,Coder A,CCPA,agree,CCPA,agreed,
+E6559,evidence_of_noncompliance_options,Coder D,yes,Coder A,yes,agree,yes,agreed,
+E6559,multiRegulation_paper,Coder D,yes,Coder A,yes,agree,yes,agreed,
+E6559,papers_main_conclusion_is,Coder D,"our study reveals that manywrapperSDKsdonotaccuratelyconveyprivacy configurations to the SDKstheyencapsulate,resulting in compliance risks.",Coder A,"PICOSCANautomaticallyanalyzesthecodeofboth apps and SDKstodetectpractices that potentially invade user privacy. Applying PICOSCAN to 65mostpopular PICO SDKs and over 48,000 GooglePlayapps, weuncoveredsignificant privacy risks in today’s Android ecosystem. A large number of them fail to correctly utilize privacy APIs as prescribed, and even when these APIs are used, they often do not align with user privacy preferences. Moreover, our study reveals that manywrapperSDKsdonotaccuratelyconveyprivacy configurations to the SDKstheyencapsulate,resulting in compliance risks. Our findings expose systematic failures in the design, implementation, and usage of PICO SDKs, highlighting the urgent need for moreeffective solutions to enhance the privacy assuranceofAndroidapps",n/a (not coded),disagree-pending,n/a (not coded),
+E6559,multiMethods_paperFlag,Coder D,no,Coder A,no,agree,no,agreed,
+E6559,technical_type_of_study,Coder D,a large-scale measurement,Coder A,analsyis of SDKs and privacy configurations of these (PiCo),disagree,SDK large-scale measurement,consensus = revised answer,
+E6559,technical_target_resource_generation,Coder D,"androzoo 5,8m app names",Coder A,65 PiCo SDKs,disagree,"androzoo 5,8m app names",consensus = one coder's answer,Coder D
+E6559,technical_tools_used,Coder D,dynamic analysis,Coder A,65 PiCo SDKs,disagree,dynamic analysis,consensus = one coder's answer,Coder D
+E6559,technical_limitations_noted,Coder D,yes,Coder A,yes,agree,yes,agreed,
+E6559,technical_limitations_were,Coder D,"false positives and false negatives (imperfect measurement meant incorrect legal conclusion, but focus is on technical aspect)",Coder A,false negatives,disagree,"false positives and false negatives (imperfect measurement meant incorrect legal conclusion, but focus is on technical aspect)",consensus = one coder's answer,Coder D
+E6559,legal_pincites,Coder D,none,Coder A,no,disagree,none,consensus = one coder's answer,Coder D
+E6559,legal_definition_of_law,Coder D,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications",Coder A,authors,disagree,"authors themselves but on a high level using terms like purpose, consent without further clarifications",consensus = revised answer,
+E6559,legal_application_of_definition_of_law_method,Coder D,"presence of something (e.g., app used law-related term like 'consent')",Coder A,not mentioned,disagree,"presence of something (e.g., app used law-related term like 'consent')",consensus = one coder's answer,Coder D
+E6559,legal_limitations_noted,Coder D,yes,Coder A,no,disagree,yes,consensus = one coder's answer,Coder D
+E6559,legal_limitations_were,Coder D,"['not all laws studied, only one law', 'ignored some parts of the law']",Coder A,,disagree,"[""not all laws studied, only one law"", ""ignored some parts of the law""]",consensus = revised answer,
+E6559,discuss_ethics,Coder D,yes,Coder A,no,disagree,yes,consensus = one coder's answer,Coder D
+E6559,ethics_methods_were,Coder D,responsible disclosure,Coder A,--,disagree,responsible disclosure,consensus = one coder's answer,Coder D
+E6559,ethical_limitations_noted,Coder D,no,Coder A,--,disagree,no,consensus = one coder's answer,Coder D
+E6559,ethical_limitations_were,Coder D,,Coder A,,agree,,agreed,
+E7090,conference_list,Coder E,IPR,Coder D,noGoodFit,disagree,IPR,consensus = one coder's answer,Coder E
+E7090,years_list,Coder E,2024,Coder D,noGoodFit,disagree,2024,consensus = one coder's answer,Coder E
+E7090,legal_expertise_noted_options,Coder E,no,Coder D,noGoodFit,disagree,no,consensus = one coder's answer,Coder E
+E7090,main_regulations_list,Coder E,EU Strengthened Code of Practice on Disinformation,Coder D,noGoodFit,disagree,EU Strengthened Code of Practice on Disinformation,consensus = one coder's answer,Coder E
+E7090,evidence_of_noncompliance_options,Coder E,yes,Coder D,noGoodFit,disagree,yes,consensus = one coder's answer,Coder E
+E7090,multiRegulation_paper,Coder E,no,Coder D,noGoodFit,disagree,no,consensus = one coder's answer,Coder E
+E7090,papers_main_conclusion_is,Coder E,"nalysing the platform baseline reports published in early 2023, we find that, overall, platforms are only partly compliant with the Code. Qualitative information provided by platforms often lack detail and/or relevance. Reported quantitative data is, in several cases, missing, incomplete, or not robust. We point out claims by platforms that are doubtful or have been proven wrong in the past, and highlight avenues for future research and investigations.",Coder D,noGoodFit,n/a (not coded),disagree-pending,n/a (not coded),
+E7090,multiMethods_paperFlag,Coder E,no,Coder D,noGoodFit,disagree,no,consensus = one coder's answer,Coder E
+E7090,technical_type_of_study,Coder E,document analysis,Coder D,noGoodFit,disagree,document analysis,consensus = one coder's answer,Coder E
+E7090,technical_target_resource_generation,Coder E,"manual (e.g., created a list of ""commonly used"" services)",Coder D,noGoodFit,disagree,"manual (e.g., created a list of `commonly used` services, filtering health websites, selected one platform)",consensus = revised answer,
+E7090,technical_tools_used,Coder E,manual,Coder D,noGoodFit,disagree,manual,consensus = one coder's answer,Coder E
+E7090,technical_limitations_noted,Coder E,yes,Coder D,noGoodFit,disagree,yes,consensus = one coder's answer,Coder E
+E7090,technical_limitations_were,Coder E,dataset,Coder D,noGoodFit,disagree,incomplete dataset,consensus = revised answer,
+E7090,legal_pincites,Coder E,none,Coder D,noGoodFit,disagree,none,consensus = one coder's answer,Coder E
+E7090,legal_definition_of_law,Coder E,authors,Coder D,noGoodFit,disagree,"authors themselves but on a high level using terms like purpose, consent without further clarifications",consensus = revised answer,
+E7090,legal_application_of_definition_of_law_method,Coder E,"document analysis (e.g. reading privacy policies)<button class=""delete-button"" control-id=""controlid-47"">x</button>",Coder D,noGoodFit,disagree,document analysis (e.g. reading privacy policies),consensus = revised answer,
+E7090,legal_limitations_noted,Coder E,no,Coder D,noGoodFit,disagree,no,consensus = one coder's answer,Coder E
+E7090,legal_limitations_were,Coder E,--,Coder D,noGoodFit,disagree,none,consensus = one coder's answer,Coder E
+E7090,discuss_ethics,Coder E,no,Coder D,noGoodFit,disagree,no,consensus = one coder's answer,Coder E
+E7090,ethics_methods_were,Coder E,--,Coder D,noGoodFit,disagree,none,consensus = one coder's answer,Coder E
+E7090,ethical_limitations_noted,Coder E,--,Coder D,noGoodFit,disagree,none,consensus = one coder's answer,Coder E
+E7090,ethical_limitations_were,Coder E,,Coder D,noGoodFit,disagree,none,consensus = one coder's answer,Coder E
