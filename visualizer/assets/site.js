@@ -149,7 +149,21 @@
   setHdr(); window.addEventListener("resize", setHdr);
 
   // ---------------------------------------------------------------- downloads: this table as CSV (the rows shown), and the full released file
-  const DLMAP = {}; let dlN = 0;
+  const DLMAP = {}, DLPATH = {}; let dlN = 0;
+  // The Anonymous GitHub website runs these pages in a sandbox that cannot save files: there, every file link goes to the
+  // repository view of the file (it has a download button), and "Download this table" says so.
+  const SANDBOX = (() => { try { return window.origin === "null"; } catch (x) { return false; } })();
+  const repoView = (href) => { try { const u = new URL(href, location.href), m = /^\/w\/([^/]+)\/(.*)$/.exec(u.pathname); return m ? `${u.origin}/r/${m[1]}/${m[2]}` : ""; } catch (x) { return ""; } };
+  if (SANDBOX) ["mousedown", "touchstart", "focusin", "keydown"].forEach((t) => document.addEventListener(t, (e) => {
+    const a = e.target.closest && e.target.closest("a[download]"); if (!a) return;
+    const v = repoView(a.getAttribute("href")); if (v) { a.removeAttribute("download"); a.setAttribute("href", v); }
+  }, { capture: true, passive: true }));
+  const dlBlocked = (b, path) => {
+    const p = b.closest(".dl"); if (!p) return;
+    let n = p.nextElementSibling; if (!n || !n.classList.contains("dlnote")) { n = document.createElement("p"); n.className = "note dlnote"; p.after(n); }
+    const full = repoView("../data/" + (path || ""));
+    n.innerHTML = `This website view cannot save files (Anonymous GitHub turns downloads off here). ${path ? `The full file, with a download button: <a href="${esc(full)}">${esc(path.split("/").pop())}</a>.` : `The data files, with download buttons: <a href="${esc(full)}">data/</a>.`}`;
+  };
   const DL_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5M4.6 6.9 8 10.3l3.4-3.4M2.5 13.75h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const csvCell = (v) => { const s = String(v ?? ""); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   function saveCSV(name, header, rows) {
@@ -162,11 +176,12 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("button[data-dl]");
     if (!b || !DLMAP[b.dataset.dl]) return;
+    if (SANDBOX) { dlBlocked(b, DLPATH[b.dataset.dl]); return; }
     const [name, header, rows] = DLMAP[b.dataset.dl](); saveCSV(name, header, rows);
   });
   const fileLink = (path) => `<a href="../data/${path}" download>${esc(path.split("/").pop())}</a>`;
   function dlLine(make, label, path) {
-    const id = "dl" + dlN++; DLMAP[id] = make;
+    const id = "dl" + dlN++; DLMAP[id] = make; DLPATH[id] = path || "";
     return `<p class="dl"><button type="button" data-dl="${id}">${DL_ICON}${esc(label || "Download this table (CSV)")}</button>${path ? `<span>Full data file: ${fileLink(path)}</span>` : ""}</p>`;
   }
   const figImg = (file, alt, cls) => { const s = FIG[file] || []; return `<img class="${cls || "fig"}" src="figures/${esc(file)}"${s.length ? ` width="${Math.round(s[0])}" height="${Math.round(s[1])}"` : ""} alt="${esc(alt)}">`; };
@@ -427,7 +442,7 @@
   const FLOWPAL = M.flowpal && M.flowpal.length ? M.flowpal : [{ key: "site", name: "Site colors", colors: PAL }];
   const FP_KEY = "sok-compliance-visualizer-flow-colors";
   let fpKey = FLOWPAL[0].key;
-  try { const v = localStorage.getItem(FP_KEY); if (FLOWPAL.some((x) => x.key === v)) fpKey = v; } catch (x) { /* storage not available */ }
+  { const u = UI.state().fp; if (FLOWPAL.some((x) => x.key === u)) fpKey = u; else try { const v = localStorage.getItem(FP_KEY); if (FLOWPAL.some((x) => x.key === v)) fpKey = v; } catch (x) { /* storage not available */ } }
   const flowColors = () => (FLOWPAL.find((x) => x.key === fpKey) || FLOWPAL[0]).colors;
   const flowSvg = (key) => `figures/themes/${fpKey === FLOWPAL[0].key ? "" : fpKey + "/"}${key}.svg`;      // the figure file in these colors
   const FLOWS = [];
@@ -436,7 +451,7 @@
     const b = e.target.closest && e.target.closest("button[data-fpal]");
     if (!b || b.dataset.fpal === fpKey) return;
     fpKey = b.dataset.fpal;
-    try { localStorage.setItem(FP_KEY, fpKey); } catch (x) { /* storage not available */ }
+    UI.set({ fp: fpKey === FLOWPAL[0].key ? "" : fpKey }); try { localStorage.setItem(FP_KEY, fpKey); } catch (x) { /* storage not available */ }
     document.querySelectorAll("button[data-fpal]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.fpal === fpKey)));
     document.querySelectorAll("a[data-flowsvg]").forEach((a) => a.setAttribute("href", flowSvg(a.dataset.flowsvg)));
     FLOWS.forEach((f) => f());
@@ -958,14 +973,17 @@
       // image) so that its papers are links (each to its DOI or URL)
       const box = main.querySelector(".sokbox"), Z = [0.5, 0.6, 0.75, 0.9, 1, 1.15, 1.35, 1.6, 2]; let zi = 4, fig = box.querySelector("img");
       const apply = (z) => { fig.style.width = (sz[0] * 0.11 * z).toFixed(1) + "rem"; fig.style.height = "auto"; main.querySelector(".zv").textContent = Math.round(z * 100) + "%"; };
-      fetch("figures/sok_table.svg").then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status)))).then((t) => {
+      const useSvg = (t) => {
         const holder = box.querySelector(".soksvg"); holder.innerHTML = t;
         const svg = holder.querySelector("svg"); if (!svg) return;
         svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `Summary table of the ${FINAL.length} final papers; each paper links to its DOI or URL`);
         svg.removeAttribute("width"); svg.removeAttribute("height");
         svg.querySelectorAll("a").forEach((a) => { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); });
         fig = svg; apply(Z[zi]);
-      }).catch(() => { /* the image stays: the table without links */ });
+      };
+      // the SVG text comes in a script (the Anonymous GitHub website refuses fetch); until then, or without it, the image stays
+      if (window.SOK_SVG) useSvg(window.SOK_SVG);
+      else { const sc = document.createElement("script"); sc.src = "data/soktable.js" + (M.sokv ? "?v=" + M.sokv : ""); sc.onload = () => { if (window.SOK_SVG) useSvg(window.SOK_SVG); }; document.head.appendChild(sc); }
       main.querySelectorAll("[data-z]").forEach((b) => b.addEventListener("click", () => {
         if (b.dataset.z === "fit") { const z = (box.clientWidth - 30) / (sz[0] * 0.11 * rootPx()); apply(z); zi = Z.reduce((best, v, i) => (Math.abs(v - z) < Math.abs(Z[best] - z) ? i : best), 0); return; }
         zi = Math.min(Z.length - 1, Math.max(0, zi + +b.dataset.z)); apply(Z[zi]); }));

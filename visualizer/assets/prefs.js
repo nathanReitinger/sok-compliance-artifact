@@ -1,7 +1,7 @@
 /* The reader's settings: text size, theme and font (the controls at the top right of every page), applied before the
    page is drawn. They are kept in this browser only, in three places, so that they stick from page to page and into new
    tabs everywhere: in localStorage; in the tab's window.name; and in the address of every link on these pages
-   (?ui=<size>.<theme>.<font>). The Anonymous GitHub website serves these pages in a sandbox where storage is blocked,
+   (?ui=<size>.<theme>.<font>[.<flow colors>]). The Anonymous GitHub website serves these pages in a sandbox where storage is blocked,
    and some browsers clear window.name there. Nothing is sent anywhere.
    The theme and font names are those of theme.py (THEMES, FONTS); assets/font-<name>.css holds a font, loaded when chosen.
    A private view can add fonts by setting window.UI_EXTRA_FONTS = [[key, label], ...] (and window.UI_LOCAL_AUTO, the
@@ -16,25 +16,25 @@ window.UI_PREFS = (function () {
   var OWN_CSS = { caslon: 1, garamond: 1, alegreya: 1, inter: 1 };
   var FONT_V = "ed9cbe0379";
   var KEY = "sok-compliance-visualizer-ui-1", OLD_KEY = "sok-compliance-visualizer-text-size-2", TAG = "sokui:";
-  var DEF = { ts: DEF_TS, th: "light", fn: "auto" };
+  var DEF = { ts: DEF_TS, th: "light", fn: "auto", fp: "" };
   var root = document.documentElement;
   function known(list, v) { for (var i = 0; i < list.length; i++) if (list[i][0] === v) return true; return false; }
   function parse(s) {
-    var m = /^(\d+)\.([a-z0-9]+)\.([a-z0-9]+)$/.exec(s || "");
+    var m = /^(\d+)\.([a-z0-9]+)\.([a-z0-9]+)(?:\.([a-z0-9-]+))?$/.exec(s || "");
     if (!m) return null;
     var ts = parseInt(m[1], 10);
     if (!(ts >= 0 && ts < STEPS.length)) return null;
-    return { ts: ts, th: known(THEMES, m[2]) ? m[2] : DEF.th, fn: known(FONTS, m[3]) ? m[3] : DEF.fn };   // e.g. a private font
+    return { ts: ts, th: known(THEMES, m[2]) ? m[2] : DEF.th, fn: known(FONTS, m[3]) ? m[3] : DEF.fn, fp: m[4] || "" };   // e.g. a private font
   }
-  function code(s) { return s.ts + "." + s.th + "." + s.fn; }
+  function code(s) { return s.ts + "." + s.th + "." + s.fn + (s.fp ? "." + s.fp : ""); }
   var state = null;
   try {
     state = parse(window.localStorage.getItem(KEY));
-    if (!state) { var old = parseInt(window.localStorage.getItem(OLD_KEY), 10); if (old >= 0 && old < STEPS.length) state = { ts: old, th: DEF.th, fn: DEF.fn }; }
+    if (!state) { var old = parseInt(window.localStorage.getItem(OLD_KEY), 10); if (old >= 0 && old < STEPS.length) state = { ts: old, th: DEF.th, fn: DEF.fn, fp: DEF.fp }; }
   } catch (e) { /* storage blocked */ }
   if (!state) { var n = /^sokui:(.+)$/.exec(window.name || ""); if (n) state = parse(n[1]); }
   if (!state) { var q = /(?:^|[?&])ui=([^&#]*)/.exec(location.search); if (q) state = parse(decodeURIComponent(q[1])); }
-  if (!state) state = { ts: DEF.ts, th: DEF.th, fn: DEF.fn };
+  if (!state) state = { ts: DEF.ts, th: DEF.th, fn: DEF.fn, fp: DEF.fp };
 
   function fontOf(s) { return s.fn !== "auto" ? s.fn : (window.UI_LOCAL_AUTO || THEME_FONT[s.th] || "serif"); }
   function apply() {
@@ -90,7 +90,7 @@ window.UI_PREFS = (function () {
   save();
   return {
     steps: STEPS, def: DEF_TS, themes: THEMES, fonts: FONTS,
-    state: function () { return { ts: state.ts, th: state.th, fn: state.fn }; },
+    state: function () { return { ts: state.ts, th: state.th, fn: state.fn, fp: state.fp }; },
     font: function () { return fontOf(state); }, themeFont: function (th) { return window.UI_LOCAL_AUTO || THEME_FONT[th] || "serif"; },
     set: set, url: url,
   };
