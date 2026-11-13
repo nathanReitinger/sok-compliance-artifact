@@ -20,7 +20,7 @@ vote (one of two records of a duplicated paper, whose other record carries the o
 "not a paper"), and the 12 records whose two round-1 votes came from the same coder (10 voted "not relevant" twice, 2
 "not a paper" twice).
 
-| Coders | Papers |
+| Coders | Records |
 |---|---|
 | Coder B + Coder D | 3135 |
 | Coder D + Coder E | 2230 |

@@ -10,7 +10,7 @@ here are `E<id>` (a separate numbering from the 2018–2022 `C<id>` ids).
 
 ## Numbers
 
-| Step | Papers |
+| Step | Records |
 |---|---|
 | Culled (title + abstract, two coders each) | 7,172 records (6,953 distinct papers) |
 | Relevant in round 1 (both coders) | 66 |
@@ -30,7 +30,7 @@ two coders re-voted and two equal revote votes decided the paper.
 
 | File | Content |
 |---|---|
-| `culling_decisions.csv` | all 7,172 papers: title, DOI/URL, abstract, source, round-1 votes, revote votes, decision, decision path, and whether the paper was fully deep-coded (`fully_deep_coded`) |
+| `culling_decisions.csv` | all 7,172 records (6,953 distinct papers): title, DOI/URL, abstract, source, round-1 votes, revote votes, decision, decision path, and whether the paper was fully deep-coded (`fully_deep_coded`) |
 | `culling_votes_raw.csv` | every vote (14,528) with coder and date |
 | `coded_papers.csv` | the 13 fully deep-coded papers: title, DOI/URL, coders, relevance votes, consensus date |
 | `coding_decisions.csv` | for each of the 13 papers and question: both coders' codes, agreement, consensus code, how it was resolved, and whose code the consensus adopted (coder comments are not released) |

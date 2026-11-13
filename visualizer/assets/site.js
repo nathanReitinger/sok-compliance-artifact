@@ -687,7 +687,7 @@
   // ================================================================== coding-table, disagreements: every paper and question where the two coders differed
   const HOW_KIND = { "consensus = one coder's answer": "one", "consensus = both coders' answers combined": "both", "consensus = revised answer": "revised",
     "left unresolved (field not used in analysis)": "open", "no consensus record": "none" };
-  const HOW_OPT = [["one", "consensus = one coder's answer"], ["both", "both answers combined"], ["revised", "revised in negotiation"],
+  const HOW_OPT = [["one", "agreed with one coder"], ["both", "both answers combined"], ["revised", "revised in negotiation"],
     ["open", "left unresolved (field not used in analysis)"], ["none", "no consensus record (paper removed before negotiation)"]];
   function codingDisagreements(prm, pred, toks, SF) {
     const qord = new Map(QS.map((q, i) => [q.key, i])), all = [];
@@ -1078,7 +1078,7 @@
         series: [{ name: unit, borderWidth: 2, borderColor: "#ffffff", nullColor: "transparent", data,
           dataLabels: { enabled: true, formatter() { return this.point.value ? fmt(this.point.value) : ""; }, style: { color: "contrast", textOutline: "none", fontWeight: "600" } } }] }));
     };
-    heat("ch_cp", "Culling: coders who voted on the same paper", cpairs, cc.map((r) => r[0]), "papers");
+    heat("ch_cp", "Culling: coders who voted on the same paper", cpairs, cc.map((r) => r[0]), "records");
     heat("ch_dp", "Deep coding: coder pairs", dpairs.map((r) => [r[0], r[1]]), dc.map((r) => r[0]), "papers");
   }
 
@@ -1130,12 +1130,12 @@
       </tbody></table></div>
       ${pager("expansion.html", prm, hit.length, "#culling")}`;
     const ce = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
-    drawChart("x_c", () => ({ chart: { type: "bar" }, title: { text: "Culling outcome (log scale)" }, xAxis: { categories: ce.map((e) => e[0]) }, yAxis: { type: "logarithmic", title: { text: "papers" } }, legend: { enabled: false },
-      tooltip: { pointFormat: "<b>{point.y:,.0f}</b> papers<br><span style=\"color:#5a6470\">click for the list</span>" },
+    drawChart("x_c", () => ({ chart: { type: "bar" }, title: { text: "Culling outcome (log scale)" }, xAxis: { categories: ce.map((e) => e[0]) }, yAxis: { type: "logarithmic", title: { text: "records" } }, legend: { enabled: false },
+      tooltip: { pointFormat: "<b>{point.y:,.0f}</b> records<br><span style=\"color:#5a6470\">click for the list</span>" },
       colors: ce.map(([k]) => (k.startsWith("relevant") ? PAL[2] : k === "not a paper" ? PAL[8] : k.startsWith("not relevant") ? PAL[3] : PAL[5])),
       plotOptions: { series: { colorByPoint: true, cursor: "pointer", point: { events: { click() { const k = outKey(ce[this.index][0]); location.href = addr("expansion.html", { xf: k }, "#culling"); } } },
         dataLabels: { enabled: true, format: "{point.y:,.0f}" } } },
-      series: [{ name: "papers", data: ce.map((e) => e[1]) }] }));
+      series: [{ name: "records", data: ce.map((e) => e[1]) }] }));
   }
   function pageXPaper() {
     const pid = P.get("id") || "", p = XP[pid], c = XR.find((o) => o.id === pid);
