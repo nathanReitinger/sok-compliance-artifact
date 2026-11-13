@@ -970,13 +970,13 @@
       <div class="card sokbox"><div class="soksvg"><img src="figures/sok_table.svg" width="${Math.round(sz[0])}" height="${Math.round(sz[1])}" alt="Summary table of the ${FINAL.length} final papers, grouped by type of study: one row per paper, one column per theme or answer"></div></div>`;
     const mount = () => {
       // the LaTeX table's width is in rem, so the Text size buttons scale it as well; it is drawn into the page (not as an
-      // image) so that its papers are links (each to its DOI or URL)
+      // image) so that its papers are links (each to the paper's landing page)
       const box = main.querySelector(".sokbox"), Z = [0.5, 0.6, 0.75, 0.9, 1, 1.15, 1.35, 1.6, 2]; let zi = 4, fig = box.querySelector("img");
       const apply = (z) => { fig.style.width = (sz[0] * 0.11 * z).toFixed(1) + "rem"; fig.style.height = "auto"; main.querySelector(".zv").textContent = Math.round(z * 100) + "%"; };
       const useSvg = (t) => {
         const holder = box.querySelector(".soksvg"); holder.innerHTML = t;
         const svg = holder.querySelector("svg"); if (!svg) return;
-        svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `Summary table of the ${FINAL.length} final papers; each paper links to its DOI or URL`);
+        svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `Summary table of the ${FINAL.length} final papers; each paper links to the paper's page at its publisher or venue`);
         svg.removeAttribute("width"); svg.removeAttribute("height");
         svg.querySelectorAll("a").forEach((a) => { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); });
         fig = svg; apply(Z[zi]);

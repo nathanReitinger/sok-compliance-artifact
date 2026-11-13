@@ -3001,7 +3001,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='-66.02242' y='319.774053' height='7.970112' width='32.478213' fill='#f2f2f2'/>
 <text class='soktable-f5' x='-54.764634' y='325.353107'>2022</text>
 <rect x='-33.544207' y='319.774053' height='7.970112' width='104.544938' fill='#f2f2f2'/>
-<a xlink:href='https://www.usenix.org/system/files/sec22-manandhar.pdf' xlink:title='https://www.usenix.org/system/files/sec22-manandhar.pdf'>
+<a xlink:href='https://www.usenix.org/conference/usenixsecurity22/presentation/manandhar' xlink:title='https://www.usenix.org/conference/usenixsecurity22/presentation/manandhar'>
 <text class='soktable-f5' x='-32.747193' y='325.353107' fill='#1f4e8c'>Manandhar<tspan x='.755179'>et</tspan><tspan x='7.53376'>al.</tspan><tspan x='16.055803'>[103]</tspan></text>
 </a>
 <rect x='71.00073' y='319.774053' height='7.970112' width='42.709833' fill='#f2f2f2'/>
@@ -3518,7 +3518,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='543.905104' y='361.01927' height='9.71362' width='67.282344' fill='#e3e3e3'/>
 <rect x='-66.02242' y='370.73289' height='.298791' width='677.209868'/>
 <text class='soktable-f5' x='-54.764634' y='378.702957'>2016*</text>
-<a xlink:href='https://dl.gi.de/server/api/core/bitstreams/7a6df3c6-473d-495d-acc4-3b187f2994ee/content' xlink:title='https://dl.gi.de/server/api/core/bitstreams/7a6df3c6-473d-495d-acc4-3b187f2994ee/content'>
+<a xlink:href='https://arxiv.org/abs/1602.01804' xlink:title='https://arxiv.org/abs/1602.01804'>
 <text class='soktable-f5' x='-32.747193' y='378.702957' fill='#1f4e8c'>Her<tspan x='-22.119057'>r</tspan><tspan x='-19.657288'>mann</tspan><tspan x='-2.417935'>and</tspan><tspan x='9.395766'>Lindemann</tspan><tspan x='42.905108'>[72]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='378.702957'>LNI</text>
@@ -3562,7 +3562,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='-66.02242' y='381.094015' height='7.970112' width='32.478213' fill='#f2f2f2'/>
 <text class='soktable-f5' x='-54.764634' y='386.673069'>2018</text>
 <rect x='-33.544207' y='381.094015' height='7.970112' width='104.544938' fill='#f2f2f2'/>
-<a xlink:href='https://academic.oup.com/idpl/article-abstract/8/1/4/4922871' xlink:title='https://academic.oup.com/idpl/article-abstract/8/1/4/4922871'>
+<a xlink:href='https://doi.org/10.1093/idpl/ipy001' xlink:title='https://doi.org/10.1093/idpl/ipy001'>
 <text class='soktable-f5' x='-32.747193' y='386.673069' fill='#1f4e8c'>A<tspan x='-27.921296'>usloos</tspan><tspan x='-8.35268'>and</tspan><tspan x='3.46102'>De</tspan><tspan x='11.383307'>witte</tspan><tspan x='27.074466'>[15]</tspan></text>
 </a>
 <rect x='71.00073' y='381.094015' height='7.970112' width='42.709833' fill='#f2f2f2'/>
@@ -3883,7 +3883,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='593.489289' y='402.613293' fill='#737373'>–</text>
 <rect x='599.087756' y='397.034239' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='402.613293'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='410.583405'>2019</tspan></text>
-<a xlink:href='https://www.springerprofessional.de/en/gdpirated-stealing-personal-information-on-and-offline/17173000' xlink:title='https://www.springerprofessional.de/en/gdpirated-stealing-personal-information-on-and-offline/17173000'>
+<a xlink:href='https://doi.org/10.1007/978-3-030-29962-0_18' xlink:title='https://doi.org/10.1007/978-3-030-29962-0_18'>
 <text class='soktable-f5' x='-32.747193' y='410.583405' fill='#1f4e8c'>Cagnazzo<tspan x='-3.505843'>et</tspan><tspan x='3.272739'>al.</tspan><tspan x='11.794782'>[30]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='410.583405'>ESORICS</text>
@@ -4069,7 +4069,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='412.974463' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f4' x='602.079619' y='418.553517'></text>
 <text class='soktable-f5' x='-54.764634' y='426.523629'>2019</text>
-<a xlink:href='https://i.blackhat.com/USA-19/Thursday/us-19-Pavur-GDPArrrrr-Using-Privacy-Laws-To-Steal-Identities-wp.pdf' xlink:title='https://i.blackhat.com/USA-19/Thursday/us-19-Pavur-GDPArrrrr-Using-Privacy-Laws-To-Steal-Identities-wp.pdf'>
+<a xlink:href='https://arxiv.org/abs/1912.00731' xlink:title='https://arxiv.org/abs/1912.00731'>
 <text class='soktable-f5' x='-32.747193' y='426.523629' fill='#1f4e8c'>P<tspan x='-29.009227'>a</tspan><tspan x='-26.122059'>vur</tspan><tspan x='-15.082456'>and</tspan><tspan x='-3.268756'>Kner</tspan><tspan x='10.846305'>r</tspan><tspan x='14.912059'>[128]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='426.523629'>Blac<tspan x='84.441318'>k</tspan><tspan x='89.671704'>Hat</tspan></text>
@@ -5406,7 +5406,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='546.025433' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f4' x='602.079619' y='551.604487' fill='#8c8c8c'></text>
 <text class='soktable-f5' x='-54.764634' y='559.574599'>2021</text>
-<a xlink:href='https://www.usenix.org/system/files/soups2021-kollnig.pdf' xlink:title='https://www.usenix.org/system/files/soups2021-kollnig.pdf'>
+<a xlink:href='https://www.usenix.org/conference/soups2021/presentation/kollnig' xlink:title='https://www.usenix.org/conference/soups2021/presentation/kollnig'>
 <text class='soktable-f5' x='-32.747193' y='559.574599' fill='#1f4e8c'>K<tspan x='-27.921296'>ollnig</tspan><tspan x='-9.900875'>et</tspan><tspan x='-3.122294'>al.</tspan><tspan x='5.399749'>[88]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='559.574599'>SOUPS</text>
@@ -5584,7 +5584,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='593.489289' y='567.544711' fill='#737373'>–</text>
 <rect x='599.087756' y='561.965657' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='567.544711'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='575.514824'>2021</tspan></text>
-<a xlink:href='https://www.usenix.org/system/files/sec21-nguyen.pdf' xlink:title='https://www.usenix.org/system/files/sec21-nguyen.pdf'>
+<a xlink:href='https://www.usenix.org/conference/usenixsecurity21/presentation/nguyen' xlink:title='https://www.usenix.org/conference/usenixsecurity21/presentation/nguyen'>
 <text class='soktable-f5' x='-32.747193' y='575.514824' fill='#1f4e8c'>Nguy<tspan x='-17.495397'>en</tspan><tspan x='-9.168621'>et</tspan><tspan x='-2.390039'>al.</tspan><tspan x='6.132004'>[117]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='575.514824'>USENIX<tspan x='99.107336'>Sec.</tspan></text>
@@ -7445,7 +7445,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='-66.02242' y='799.275392' height='7.970112' width='32.478213' fill='#f2f2f2'/>
 <text class='soktable-f5' x='-54.764634' y='804.854446'>2021</text>
 <rect x='-33.544207' y='799.275392' height='7.970112' width='104.544938' fill='#f2f2f2'/>
-<a xlink:href='https://doi.org/10.14722/ndss.2021.23134' xlink:title='https://doi.org/10.14722/ndss.2021.23134'>
+<a xlink:href='https://www.ndss-symposium.org/ndss-paper/from-whois-to-whowas-a-large-scale-measurement-study-of-domain-registration-privacy-under-the-gdpr/' xlink:title='https://www.ndss-symposium.org/ndss-paper/from-whois-to-whowas-a-large-scale-measurement-study-of-domain-registration-privacy-under-the-gdpr/'>
 <text class='soktable-f5' x='-32.747193' y='804.854446' fill='#1f4e8c'>Lu<tspan x='-23.255785'>et</tspan><tspan x='-16.477204'>al.</tspan><tspan x='-7.955161'>[97]</tspan></text>
 </a>
 <rect x='71.00073' y='799.275392' height='7.970112' width='42.709833' fill='#f2f2f2'/>

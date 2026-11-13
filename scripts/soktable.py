@@ -25,7 +25,7 @@ table size and the checks of every count against theme_counts.csv; differences a
 
 The data are never changed. A few names are corrected for display only (NAME_FIX, DISPLAY below; the returned
 dict lists them under display_fixes), and long column labels are shortened (HEADER; the paper's own label stays in
-the column's label_in_paper and is listed in the notes).
+the column's label_in_paper and is listed in the notes). Each paper links to its landing page (LANDING below).
 
 As a script:   python3 -I soktable.py [--repo REPO_ROOT] [--out DIR]          (DIR defaults to ./out)
 builds into DIR, writes DIR/matrix.json (the returned dict) and the review previews DIR/sok_table.pdf and
@@ -406,6 +406,22 @@ OTHER_METHODS = "Other types of study"
 # year marks: * a seed paper published before the 2018-2022 window; dagger: coded 2017, published 2018
 # (C9222 appeared in the STAST 2017 proceedings, published by ACM in 2018: https://dl.acm.org/doi/proceedings/10.1145/3167996)
 PUBLISHED_LATER = {"C9222": 2018}
+# Links (all 84 checked on 2026-11-13): a paper's row links to the paper's landing page, the page of the publisher or
+# venue with its abstract and PDF (and, at USENIX and NDSS, its slides and video), not to the PDF itself. That is
+# https://doi.org/<doi> when the paper has a DOI, else its url (coded_papers.csv, from the paper's bibliography);
+# LANDING replaces that link where it leads straight to a PDF or to a reseller. Two links stay PDFs because the venue
+# has no page per paper: C5623 (NDSS 2018; its DOI leads to the PDF) and S13 (ConPro 2019). The data are not changed.
+LANDING = {
+    "C5483": "https://www.ndss-symposium.org/ndss-paper/from-whois-to-whowas-a-large-scale-measurement-study-of-"
+             "domain-registration-privacy-under-the-gdpr/",                     # its DOI leads to the PDF
+    "C6196": "https://www.usenix.org/conference/soups2021/presentation/kollnig",            # url: the PDF
+    "C6493": "https://www.usenix.org/conference/usenixsecurity22/presentation/manandhar",   # url: the PDF
+    "C6666": "https://www.usenix.org/conference/usenixsecurity21/presentation/nguyen",      # url: the PDF
+    "S3": "https://arxiv.org/abs/1602.01804",      # cited as arXiv:1602.01804; url: a PDF download (GI Digital Library)
+    "S7": "https://doi.org/10.1007/978-3-030-29962-0_18",  # ESORICS 2019 chapter; url: a reseller (springerprofessional.de)
+    "S8": "https://arxiv.org/abs/1912.00731",      # cited as arXiv:1912.00731; url: the Black Hat white paper (PDF)
+    "S11": "https://doi.org/10.1093/idpl/ipy001",  # International Data Privacy Law 8(1); url: the same OUP page
+}
 
 
 def make_rows(papers, dec, warnings, fixes):
@@ -450,7 +466,7 @@ def make_rows(papers, dec, warnings, fixes):
         rank = next((i for i, (t, _l) in enumerate(METHOD_GROUPS) if t in types), len(METHOD_GROUPS))
         mark = "*" if (pid.startswith("S") and year is not None and year < 2018) else ("\u2020" if pid in PUBLISHED_LATER else "")
         doi = (p.get("doi") or "").strip()
-        link = f"https://doi.org/{doi}" if doi else (p.get("url") or "").strip()
+        link = LANDING.get(pid) or (f"https://doi.org/{doi}" if doi else (p.get("url") or "").strip())
         if not link:
             warnings.append(f"{pid}: no DOI or URL; the row is not linked")
         rows.append({
@@ -463,6 +479,8 @@ def make_rows(papers, dec, warnings, fixes):
             "venue": "/".join(s or v for s, v in zip(short, venues)), "venue_name": "; ".join(full),
             "venue_code": vcode, "appendix_F_number": p["appendix_F_number"].strip(),
         })
+    for pid in sorted(set(LANDING) - {r["paper_id"] for r in rows}):
+        warnings.append(f"{pid}: has a LANDING link but is not in the final corpus")
     known = sorted({r["year"] for r in rows if r["year"] is not None})
     lo = known[0] if known else None
     for r in rows:
@@ -699,7 +717,7 @@ MACROS = r"""\providecommand\sokY{\CIRCLE}% yes / the paper has this theme
 \providecommand\sokN{\textcolor{black!45}{\Circle}}% no / the paper does not have it (the question applies)
 \providecommand\sokNA{\textcolor{black!55}{\textendash}}% the question does not apply to the paper
 \providecolor{soklink}{HTML}{1F4E8C}% the color of the linked papers
-\providecommand\sokLink[2]{\href{#1}{\textcolor{soklink}{#2}}}% a paper, linked to its DOI (or its URL); needs hyperref
+\providecommand\sokLink[2]{\href{#1}{\textcolor{soklink}{#2}}}% a paper, linked to its landing page; needs hyperref
 \providecommand\sokIn{\phantom{xxx}}% indent of the paper rows under the heading of their group
 \providecommand\sokZ{\rowcolor{black!5}}% light stripe on every second row of a group
 \providecommand\sokNoZ{\cellcolor{white}}% keeps the year column free of stripes
@@ -795,7 +813,7 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
     w("% Using it in a paper (pdflatex or latex):")
     w("%  1. Preamble: \\usepackage[T1]{fontenc}, \\usepackage{array,booktabs,multirow,graphicx,xcolor,colortbl},")
     w("%     \\usepackage[nointegrals]{wasysym} (for \\CIRCLE and \\Circle), \\usepackage{hyperref} (the papers are")
-    w("%     links to their DOI or URL), and the lines between BEGIN MACROS and")
+    w("%     links to their landing pages), and the lines between BEGIN MACROS and")
     w("%     END MACROS below; restyle the symbols, stripes, separators and struts there.")
     w("%  2. " + (size_note or "The tabular is taller than a text block, so it needs"))
     w("%     a float page of its own, scaled to the text height (tested with IEEEtran and acmart sigconf):")
@@ -1050,7 +1068,7 @@ def build(repo_root: pathlib.Path, out_dir: pathlib.Path) -> dict:
     return {
         "columns": columns,
         "rows": [{k: r[k] for k in ("paper_id", "label", "reference", "year", "year_group", "venue", "venue_name",
-                                    "venue_code", "appendix_F_number")} for r in rows],
+                                    "venue_code", "appendix_F_number", "link")} for r in rows],
         "matrix": matrix,
         "size_pt": {"tabular": {"width": round(size[0], 2), "height": round(size[1] + size[2], 2)} if size else None,
                     "svg": {"width": float(m.group(1)), "height": float(m.group(2)),
