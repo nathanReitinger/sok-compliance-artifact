@@ -3,20 +3,20 @@
    tabs everywhere: in localStorage; in the tab's window.name; and in the address of every link on these pages
    (?ui=<size>.<theme>.<font>[.<flow colors>]). The Anonymous GitHub website serves these pages in a sandbox where storage is blocked,
    and some browsers clear window.name there. Nothing is sent anywhere.
-   The theme and font names are those of theme.py (THEMES, FONTS); assets/font-<name>.css holds a font, loaded when chosen.
-   A private view can add fonts by setting window.UI_EXTRA_FONTS = [[key, label], ...] (and window.UI_LOCAL_AUTO, the
-   font that "Theme's font" then means) before this script. */
+   The theme and font names are those of theme.py (THEMES, FONTS). YaleNew, the default font, is in site.css; each other
+   font is in assets/font-<name>.css, loaded when chosen. A private view can add fonts by setting
+   window.UI_EXTRA_FONTS = [[key, label], ...] before this script. An address from before 2026-11-13 may say "auto" (the
+   theme's font, then); it now means the default font. */
 window.UI_PREFS = (function () {
   "use strict";
   var STEPS = [68.75, 75, 81.25, 87.5, 93.75, 106.25, 118.75, 131.25, 143.75, 162.5], DEF_TS = 6;
   var THEMES = [["light", "Light"], ["paper", "Paper"], ["dark", "Dark"], ["night", "Night"], ["glass", "Glass"], ["contrast", "High contrast"]];
-  var FONTS = [["auto", "Theme's font"], ["serif", "Source Serif 4"], ["caslon", "Libre Caslon Text"], ["garamond", "EB Garamond"],
+  var FONTS = [["yalenew", "YaleNew"], ["serif", "Source Serif 4"], ["caslon", "Libre Caslon Text"], ["garamond", "EB Garamond"],
     ["alegreya", "Alegreya"], ["inter", "Inter"]].concat(window.UI_EXTRA_FONTS || []);
-  var THEME_FONT = { light: "serif", paper: "caslon", dark: "serif", night: "inter", glass: "inter", contrast: "inter" };
-  var OWN_CSS = { caslon: 1, garamond: 1, alegreya: 1, inter: 1 };
-  var FONT_V = "ed9cbe0379";
+  var OWN_CSS = { serif: 1, caslon: 1, garamond: 1, alegreya: 1, inter: 1 };
+  var FONT_V = "9bbb09bda6";
   var KEY = "sok-compliance-visualizer-ui-1", OLD_KEY = "sok-compliance-visualizer-text-size-2", TAG = "sokui:";
-  var DEF = { ts: DEF_TS, th: "light", fn: "auto", fp: "" };
+  var DEF = { ts: DEF_TS, th: "light", fn: "yalenew", fp: "" };
   var root = document.documentElement;
   function known(list, v) { for (var i = 0; i < list.length; i++) if (list[i][0] === v) return true; return false; }
   function parse(s) {
@@ -36,7 +36,7 @@ window.UI_PREFS = (function () {
   if (!state) { var q = /(?:^|[?&])ui=([^&#]*)/.exec(location.search); if (q) state = parse(decodeURIComponent(q[1])); }
   if (!state) state = { ts: DEF.ts, th: DEF.th, fn: DEF.fn, fp: DEF.fp };
 
-  function fontOf(s) { return s.fn !== "auto" ? s.fn : (window.UI_LOCAL_AUTO || THEME_FONT[s.th] || "serif"); }
+  function fontOf(s) { return s.fn; }
   function apply() {
     root.style.fontSize = state.ts === DEF_TS ? "" : STEPS[state.ts] + "%";
     if (state.th === "light") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", state.th);
@@ -91,7 +91,7 @@ window.UI_PREFS = (function () {
   return {
     steps: STEPS, def: DEF_TS, themes: THEMES, fonts: FONTS,
     state: function () { return { ts: state.ts, th: state.th, fn: state.fn, fp: state.fp }; },
-    font: function () { return fontOf(state); }, themeFont: function (th) { return window.UI_LOCAL_AUTO || THEME_FONT[th] || "serif"; },
+    font: function () { return fontOf(state); }, themeFont: function () { return DEF.fn; },
     set: set, url: url,
   };
 })();

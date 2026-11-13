@@ -55,8 +55,9 @@
 :root[data-theme="night"] :is(.figsurface, .chart, .sankey, .mmwrap, .sokbox, .figwrap, img.fig, img.fig1img) { --bg: #F0F3F5; --panel: #FFFFFF; --soft: #E1E7EB; --line: #D4DDE2; --line-2: #A2A2A2; --ink: #1C1C21; --muted: #5E5E66; --accent: #59798A; --accent-ink: #49616E; --accent-fill: #5C7E8F; --accent-soft: #EBF0F2; --mark: #DBE3E6; --on-accent: #FFFFFF; --on-ink: #FFFFFF; --yes: #1D6A42; --yes-soft: #E1F1E7; --no: #8B352E; --no-soft: #F7E6E3; --nap: #5D6670; --nap-soft: #EAEDF0; --split: #84570A; --split-soft: #FBEED3; --row-dis: #FDF6E6; --row-nc: #F7F8FA; --row-alt: #F6F8F9; --row-alt-head: #E9EEF1; --shadow-c: rgba(20, 30, 45, 0.08); --fig-bg: #F6F8FB; color-scheme: light; color: var(--ink); background: #F6F8FB; border-radius: 6px; }
 
 /* reader fonts: <html data-font="..."> */
+:root[data-font="yalenew"] { --font-text: "YaleNew", Georgia, "Times New Roman", serif; }
 :root[data-font="serif"] { --font-text: "Source Serif 4", Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; }
-:root[data-font="caslon"] { --font-text: "Libre Caslon Text", "Source Serif 4", Georgia, serif; }
-:root[data-font="garamond"] { --font-text: "EB Garamond", "Source Serif 4", Georgia, serif; }
-:root[data-font="alegreya"] { --font-text: "Alegreya", "Source Serif 4", Georgia, serif; }
+:root[data-font="caslon"] { --font-text: "Libre Caslon Text", "YaleNew", Georgia, serif; }
+:root[data-font="garamond"] { --font-text: "EB Garamond", "YaleNew", Georgia, serif; }
+:root[data-font="alegreya"] { --font-text: "Alegreya", "YaleNew", Georgia, serif; }
 :root[data-font="inter"] { --font-text: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }

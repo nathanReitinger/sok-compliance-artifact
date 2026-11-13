@@ -236,7 +236,7 @@
   const noCharts = '<p class="small muted">(The chart needs the Highcharts files in visualizer/assets/highcharts/.)</p>';
 
   // ---------------------------------------------------------------- the reader's settings (top right; kept by assets/prefs.js)
-  const UI = window.UI_PREFS || { steps: [118.75], def: 0, themes: [], fonts: [], state: () => ({ ts: 0, th: "light", fn: "auto" }), set: () => {}, url: (h) => h, font: () => "serif", themeFont: () => "serif" };
+  const UI = window.UI_PREFS || { steps: [118.75], def: 0, themes: [], fonts: [], state: () => ({ ts: 0, th: "light", fn: "yalenew" }), set: () => {}, url: (h) => h, font: () => "yalenew", themeFont: () => "yalenew" };
   const TS = { steps: UI.steps, def: UI.def };
   let tsIdx = UI.state().ts;
   const tsButtons = () => document.querySelectorAll("button[data-textsize]").forEach((b) => { b.disabled = Number(b.dataset.textsize) < 0 ? tsIdx <= 0 : tsIdx >= TS.steps.length - 1; });
@@ -249,10 +249,9 @@
     if (i === tsIdx) return;
     keepScroll(() => { tsIdx = i; UI.set({ ts: i }); tsButtons(); });
   });
-  const fontLabel = (k) => ((UI.fonts.find((f) => f[0] === k) || [k, k])[1]);
   const uiMenus = () => document.querySelectorAll("select[data-ui]").forEach((sel) => {
     const st = UI.state(), k = sel.dataset.ui, list = k === "th" ? UI.themes : UI.fonts;
-    sel.innerHTML = list.map(([v, l]) => `<option value="${v}"${st[k] === v ? " selected" : ""}>${esc(k === "fn" && v === "auto" ? `${l} (${fontLabel(UI.themeFont(st.th))})` : l)}</option>`).join("");
+    sel.innerHTML = list.map(([v, l]) => `<option value="${v}"${st[k] === v ? " selected" : ""}>${esc(l)}</option>`).join("");
   });
   document.addEventListener("change", (e) => {
     const sel = e.target.closest && e.target.closest("select[data-ui]");
@@ -978,7 +977,9 @@
         const svg = holder.querySelector("svg"); if (!svg) return;
         svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `Summary table of the ${FINAL.length} final papers; each paper links to the paper's page at its publisher or venue`);
         svg.removeAttribute("width"); svg.removeAttribute("height");
-        svg.querySelectorAll("a").forEach((a) => { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); });
+        // a new tab opened from the Anonymous GitHub website inherits its sandbox (no cookies, no storage), which can break
+        // a publisher's page; there a paper opens in this tab, as every other outside link of the site does
+        svg.querySelectorAll("a").forEach((a) => { if (!SANDBOX) a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); });
         fig = svg; apply(Z[zi]);
       };
       // the SVG text comes in a script (the Anonymous GitHub website refuses fetch); until then, or without it, the image stays
