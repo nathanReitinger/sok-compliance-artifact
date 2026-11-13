@@ -63,8 +63,6 @@ General,main_regulations_list,Primary law being studied,PCI Data Security Standa
 General,main_regulations_list,Primary law being studied,Swiss Federal Ordinance 161.116,"[""swiss federal ordinance 161.116""]",1,1,"[""Federal Chancellery Ordinance on Electronic Voting 161.116 (Switzerland)""]"
 General,main_regulations_list,Primary law being studied,U.S. Title VII,"[""u.s. title vii""]",1,1,"[""Title VII (US)""]"
 General,main_regulations_list,Primary law being studied,UK digital economy act,"[""uk digital economy act""]",1,1,"[""Digital Economy Act (UK)""]"
-General,main_regulations_list,Primary law being studied,policies of Apple store (on privacy labels),,0,1,
-General,main_regulations_list,Primary law being studied,policies of platforms (Alexa and Google),,0,1,
 General,evidence_of_noncompliance_options,Evidence of non-compliance,yes,,81,82,
 General,evidence_of_noncompliance_options,Evidence of non-compliance,no,,3,5,
 General,multiRegulation_paper,Multi-law paper,no,,62,71,
@@ -96,29 +94,6 @@ Technical,technical_type_of_study,Technical type of study,qualitative research a
 Technical,technical_type_of_study,Technical type of study,Remediation notification effectiveness analysis,"[""remediation notification effectiveness analysis""]",1,1,"[""User study (qualitative or quantitative)""]"
 Technical,technical_type_of_study,Technical type of study,static and dynamic analysis: (static) information on web pages; (dynamic) interaction to trigger violations,,1,1,"[""Static or dynamic analysis""]"
 Technical,technical_type_of_study,Technical type of study,Virtual Personal Assistant (VPA) analysis,"[""virtual personal assistant (vpa) analysis""]",1,1,"[""Virtual Personal Assistant analysis""]"
-Technical,technical_type_of_study,Technical type of study,dataset comparison [cookie numbers on top 100 websites prior and after GDPR],"[""dataset comparison [cookie numbers on top 100 websites prior and after gdpr]""]",0,2,
-Technical,technical_type_of_study,Technical type of study,manual analysis of dark patterns,,0,2,
-Technical,technical_type_of_study,Technical type of study,manual privacy policy analysis,,0,2,
-Technical,technical_type_of_study,Technical type of study,web crawl on Alexa top sites and semi-automated analysis,"[""web crawl on alexa top sites and semi-automated analysis""]",0,2,
-Technical,technical_type_of_study,Technical type of study,a large-scale measurement,,0,1,
-Technical,technical_type_of_study,Technical type of study,analyze automated browser crawls recorded by the Netograph web measurement platform,,0,1,
-Technical,technical_type_of_study,Technical type of study,automatic browsing of web pages (custom tool Cookiecheck),,0,1,
-Technical,technical_type_of_study,Technical type of study,browser extension (CookieBlock),,0,1,
-Technical,technical_type_of_study,Technical type of study,CNN-based classification model,,0,1,
-Technical,technical_type_of_study,Technical type of study,collection of apps and privacy labels of apps provided,,0,1,
-Technical,technical_type_of_study,Technical type of study,cookie banners of 30k websites (dataset),,0,1,
-Technical,technical_type_of_study,Technical type of study,cookie consent notices (300),,0,1,
-Technical,technical_type_of_study,Technical type of study,cookie tracking analysis through Firefox web developer tools as well as Ernie extension,,0,1,
-Technical,technical_type_of_study,Technical type of study,Cookinspect,,0,1,
-Technical,technical_type_of_study,Technical type of study,e-commerce web application testbed and scanning tool,,0,1,
-Technical,technical_type_of_study,Technical type of study,experiment to test interaction with opt-out mechanisms,,0,1,
-Technical,technical_type_of_study,Technical type of study,extracting privacy policies,,0,1,
-Technical,technical_type_of_study,Technical type of study,Lumen Privacy Monitor app,,0,1,
-Technical,technical_type_of_study,Technical type of study,machine learning classification,,0,1,
-Technical,technical_type_of_study,Technical type of study,manual observational studies,,0,1,
-Technical,technical_type_of_study,Technical type of study,measurement of CMP based on crawl data,,0,1,
-Technical,technical_type_of_study,Technical type of study,"MGtoolkit is implemented in Python 2.7. The API allows users to instantiate metagraphs, apply metagraph operations, and evaluate results.","[""mgtoolkit is implemented in python 2.7. the api allows users to instantiate metagraphs, apply metagraph operations, and evaluate results.""]",0,1,
-Technical,technical_type_of_study,Technical type of study,notification study,,0,1,
 Technical,technical_target_resource_generation,Resource used to find companies to audit,alexa top sites,"[""alexa top sites (random selection)""]",17,19,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]"
 Technical,technical_target_resource_generation,Resource used to find companies to audit,"manual (e.g., created a list of `commonly used` services)","[""manual (e.g., created a list of `commonly used` services, filtering health websites, selected one platform)"", ""manual (e.g., created a list of \""commonly used\"" services)"", ""manual (e.g., created a list of 'commonly used' services)"", ""manual"", ""manual (selected one platform)""]",8,14,"[""Manual/custom""]"
 Technical,technical_target_resource_generation,Resource used to find companies to audit,tranco,,8,8,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]"
@@ -165,35 +140,6 @@ Technical,technical_target_resource_generation,Resource used to find companies t
 Technical,technical_target_resource_generation,Resource used to find companies to audit,user study participants chose target companies,,1,1,"[""Authors' or users' personal relationship""]"
 Technical,technical_target_resource_generation,Resource used to find companies to audit,websites in Germany using Google Analytics without IP anonymizatin turned on,"[""websites in germany using google analytics without ip anonymizatin turned on""]",1,1,"[""Manual/custom""]"
 Technical,technical_target_resource_generation,Resource used to find companies to audit,Baidu,,1,0,"[""Manual/custom""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,amazon web turk,,0,2,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,random sampling,,0,2,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,sample of popular websites,,0,2,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"1,300 cookie banners presented on the most popular English-speaking websites visited by users residing in the EU",,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"250,972 apps from Google Play",,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,3 character search of app stores,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,AdFraudBench,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"AndroZoo 5,8M app names",,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,APKPure,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,AppCensus,"[""appcensus""]",0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,classifier,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,CMPs that allowed installation for research purposes,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,CMPs with the highest marketshare worldwide,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,cookie consent notices of 250 new outlets and 50 magazines (language English or Scandinavian languages),,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,crafting of skills to be certified by platform to test whether the certification measures work according to the policies provided by the platforms,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,dataset of privacy policies of most visited websites using UK's IP addresses,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"entity showed promise to study (e.g., had an 'updated information systems strategic plan')",,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,Epic MyChart,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,formal verification,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,Google Ads,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,Google Play Protect labeled data,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,installing android apps,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,Scytl/SwissPost e-voting protocol (sVote),,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,smart home platforms,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,smart toys,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"they checked if their My Health Record policy complies with GDPR: development of own policy metagraph and comparison with GDPR metagraph (`We identified GDPR-compliant processing instances by determining inclusive metapaths in the My Health Record policy. Likewise, GDPR violations were identified using non-inclusive metapaths.`)",,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,top 500 websites,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,top apps on fertility tracking,,0,1,
-Technical,technical_target_resource_generation,Resource used to find companies to audit,wikipedia,,0,1,
 Technical,technical_tools_used,Tools used to assess compliance,manual,,30,36,"[""Manual effort noted explicitely""]"
 Technical,technical_tools_used,Tools used to assess compliance,machine learning,,11,14,"[""ML/NLP tools""]"
 Technical,technical_tools_used,Tools used to assess compliance,email,,8,11,"[""Electronic communications with targets (e.g., email or online form submissions)""]"
@@ -256,18 +202,6 @@ Technical,technical_tools_used,Tools used to assess compliance,webpagetest,,1,1,
 Technical,technical_tools_used,Tools used to assess compliance,yandex search API,"[""yandex search api""]",1,1,"[""yandex search api""]"
 Technical,technical_tools_used,Tools used to assess compliance,discussion with medical experts/students,,1,0,"[""Qualitative coding""]"
 Technical,technical_tools_used,Tools used to assess compliance,soot,,1,0,"[""soot""]"
-Technical,technical_tools_used,Tools used to assess compliance,Custom scripts,"[""custom scripts""]",0,3,
-Technical,technical_tools_used,Tools used to assess compliance,scraping of cookie information,,0,2,
-Technical,technical_tools_used,Tools used to assess compliance,Abstract Syntax Trees,,0,1,
-Technical,technical_tools_used,Tools used to assess compliance,automated website screenshots,,0,1,
-Technical,technical_tools_used,Tools used to assess compliance,carfting of skills,,0,1,
-Technical,technical_tools_used,Tools used to assess compliance,CookieBlock,,0,1,
-Technical,technical_tools_used,Tools used to assess compliance,cookinspect,,0,1,
-Technical,technical_tools_used,Tools used to assess compliance,custom website analysis to extract cookie relevant information,,0,1,
-Technical,technical_tools_used,Tools used to assess compliance,icp license and svm classifier,,0,1,
-Technical,technical_tools_used,Tools used to assess compliance,recording of data through Ernie extension,,0,1,
-Technical,technical_tools_used,Tools used to assess compliance,scanning,,0,1,
-Technical,technical_tools_used,Tools used to assess compliance,third party trees,,0,1,
 Technical,technical_limitations_noted,Technical limitations noted,yes,,61,64,
 Technical,technical_limitations_noted,Technical limitations noted,no,,23,40,
 Technical,technical_limitations_were,Technical limitations were,"dataset issues (e.g., limited in scope, bias in data received and analyzed)","[""dataset""]",28,27,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
@@ -324,32 +258,6 @@ Technical,technical_limitations_were,Technical limitations were,unclear what suc
 Technical,technical_limitations_were,Technical limitations were,data-driven methods for foreign key discovery produce imperfect recall,,1,0,"[""Imperfect ML/NLP performance metrics""]"
 Technical,technical_limitations_were,Technical limitations were,database schemas may fail to reflect application semantics,,1,0,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]"
 Technical,technical_limitations_were,Technical limitations were,standard ML limitations,,1,0,"[""Imperfect ML/NLP performance metrics""]"
-Technical,technical_limitations_were,Technical limitations were,accuracy,,0,3,
-Technical,technical_limitations_were,Technical limitations were,"<100% ML Accuracy, imbalanced data","[""<100% ml accuracy, imbalanced data""]",0,2,
-Technical,technical_limitations_were,Technical limitations were,biased dataset,,0,2,
-Technical,technical_limitations_were,Technical limitations were,`adversarial testing mainly focuses on content policy violations in skills. We do not test advanced features of skills such as the interaction with smart home IoT devices and skill connections`,,0,1,
-Technical,technical_limitations_were,Technical limitations were,analysis from the user that sees it for the first time not repeated use or visitis,,0,1,
-Technical,technical_limitations_were,Technical limitations were,cookie banners of IAB Europe’s TCF only,"[""cookie banners of iab europe’s tcf only""]",0,1,
-Technical,technical_limitations_were,Technical limitations were,costs of the scanners,,0,1,
-Technical,technical_limitations_were,Technical limitations were,detection of honey data,,0,1,
-Technical,technical_limitations_were,Technical limitations were,did not check consent,,0,1,
-Technical,technical_limitations_were,Technical limitations were,does not include analysis of apps one has to pay for,,0,1,
-Technical,technical_limitations_were,Technical limitations were,errors due to darkpatterns,,0,1,
-Technical,technical_limitations_were,Technical limitations were,errors in automatic selection,,0,1,
-Technical,technical_limitations_were,Technical limitations were,fingerprinting detection may have missed some scripts,,0,1,
-Technical,technical_limitations_were,Technical limitations were,incomplete dataset,,0,1,
-Technical,technical_limitations_were,Technical limitations were,interaction problems,,0,1,
-Technical,technical_limitations_were,Technical limitations were,jailbroken iPhone for app collection,,0,1,
-Technical,technical_limitations_were,Technical limitations were,"location tested from only one country (Europe computer, but not USA and commented on USA law)",,0,1,
-Technical,technical_limitations_were,Technical limitations were,no consideration for adversial websites,,0,1,
-Technical,technical_limitations_were,Technical limitations were,no full protection of users by cookieblock,,0,1,
-Technical,technical_limitations_were,Technical limitations were,no investigation if cookie consents are geo dependent,,0,1,
-Technical,technical_limitations_were,Technical limitations were,not a good enough emulation of different devices,,0,1,
-Technical,technical_limitations_were,Technical limitations were,scalability,,0,1,
-Technical,technical_limitations_were,Technical limitations were,Standard ML performance disclaimers,,0,1,
-Technical,technical_limitations_were,Technical limitations were,they say that this is likely a conservative way of measuring compliance due to the choices they made (what counts as a third party cookie),,0,1,
-Technical,technical_limitations_were,Technical limitations were,translation of application to other domains/contexts,,0,1,
-Technical,technical_limitations_were,Technical limitations were,WHOiS ecosystem is fragmented; inconsistent data formats; standard ML limitations,,0,1,
 Legal,legal_pincites,Pincite used,Art. 5(3) ePrivacy Directive,"[""article 5 (3) (epd)"", ""article 5(3) (EDP)"", ""article 5 (3) (gdpr)"", ""Article 5(3) (ePD)"", ""Article 5(3)"", ""Article 5(3) (eDP)"", ""Article 5(3) (GDPR)"", ""article 5(3) (GDPR)""]",8,8,
 Legal,legal_pincites,Pincite used,Recital 32 GDPR,"[""recital 32 (gdpr)"", ""recital 32 (GDPR)"", ""Rec 32"", ""rec 32 gdpr"", ""Recital 32 (GDPR)""]",8,7,
 Legal,legal_pincites,Pincite used,Art. 15 GDPR,"[""article 15 (gdpr)"", ""article 15"", ""article 15 (GDPR)"", ""GDPR, Article 15"", ""Art. 15"", ""Article 15 (GDPR)"", ""Article 15 GDPR""]",7,10,
@@ -471,39 +379,6 @@ Legal,legal_pincites,Pincite used,Art. 6(1)(b) GDPR,"[""article 6 (1)(b) (gdpr)"
 Legal,legal_pincites,Pincite used,Art. 6(1)(c) GDPR,"[""article 6 (1)(c) (gdpr)""]",1,0,
 Legal,legal_pincites,Pincite used,Art. 6(1)(e) GDPR,"[""article 6 (1)(e) (gdpr)""]",1,0,
 Legal,legal_pincites,Pincite used,Recital 66 ePrivacy Directive,"[""recital 66 (epd)""]",1,0,
-Legal,legal_pincites,Pincite used,Art. 4 GDPR,"[""art. 4"", ""Article 4"", ""article 4""]",0,4,
-Legal,legal_pincites,Pincite used,Art. 16 GDPR,"[""article (16) (GDPR)""]",0,2,
-Legal,legal_pincites,Pincite used,Art. 30 GDPR,"[""article 30 (GDPR)""]",0,2,
-Legal,legal_pincites,Pincite used,Art. 7(1) GDPR,"[""Article 7(1)""]",0,2,
-Legal,legal_pincites,Pincite used,Art. 18(1) GDPR,"[""article 18(1) (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 21(3) GDPR,"[""article 21(3) (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 22 GDPR,"[""article 22 (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 22(3) GDPR,"[""article 22(3) (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 24 GDPR,"[""article 24 (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 25(2) GDPR,"[""article 25(2) (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 28 GDPR,"[""article 28 (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 28(3)(c) GDPR,"[""article 28(3)(c) (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 29 GDPR,,0,1,
-Legal,legal_pincites,Pincite used,Art. 31 GDPR,"[""article 31 (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 33 GDPR,"[""article (33) (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 33(3)(a) GDPR,"[""article 33(3)(a) (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 34 GDPR,"[""article 34 (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 39 GDPR,"[""Article 39 GDPR""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 4(7) GDPR,,0,1,
-Legal,legal_pincites,Pincite used,Art. 5(2) GDPR,,0,1,
-Legal,legal_pincites,Pincite used,Art. 6(1)(b)-(f) GDPR,"[""article 6(1)(b)-(f) (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 6(1)(e)-(f) GDPR,"[""article 6 (1)(e)-(f) (GDPR)""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 7(2)(4) GDPR,"[""7(2)(4) GDPR""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 83 GDPR,"[""GDPR, Article 83""]",0,1,
-Legal,legal_pincites,Pincite used,Art. 83(5)(a) GDPR,"[""Article 83 (5)(a) GDPR""]",0,1,
-Legal,legal_pincites,Pincite used,COPPA,,0,1,
-Legal,legal_pincites,Pincite used,Recital 26 GDPR,,0,1,
-Legal,legal_pincites,Pincite used,Recital 66 GDPR,"[""recital 66""]",0,1,
-Legal,legal_pincites,Pincite used,some sections of the ePrivacy directive are noted,,0,1,
-Legal,legal_pincites,Pincite used,§ 1798.100(a)(a) CCPA,"[""1798.100. (a) A CCPA""]",0,1,
-Legal,legal_pincites,Pincite used,§ 1798.135 CCPA,"[""Section 1798.135""]",0,1,
-Legal,legal_pincites,Pincite used,§ 999.308(c)(1) CCPA,"[""§999.308(c)(1) (CCPA)""]",0,1,
-Legal,legal_pincites,Pincite used,§ 999.308(c)(3) CCPA,"[""§999.308 (c)(3) (CCPA)""]",0,1,
 Legal,legal_definition_of_law,Resources used to define law,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications","[""not really mentioned""]",27,37,"[""Not mentioned""]"
 Legal,legal_definition_of_law,Resources used to define law,guidance by authority,,19,20,"[""Guidance or opinion by an authority or court on the regulation""]"
 Legal,legal_definition_of_law,Resources used to define law,legal experts,,15,15,"[""External legal experts""]"
@@ -516,7 +391,6 @@ Legal,legal_definition_of_law,Resources used to define law,"popular press (e.g.,
 Legal,legal_definition_of_law,Resources used to define law,annotated dataset,,1,1,"[""Literature or data from prior work (e.g., prior work's legal interpretation, existing dataset)""]"
 Legal,legal_definition_of_law,Resources used to define law,medical experts (but only partially),,1,1,"[""External domain experts""]"
 Legal,legal_definition_of_law,Resources used to define law,NA (paper about whether data ported is accurate (same as submitted data)),"[""na (paper about whether data ported is accurate (same as submitted data))""]",1,1,"[""Not mentioned""]"
-Legal,legal_definition_of_law,Resources used to define law,"authors make the assumption that: We assume a violation occurs if the website installs, without prior user consent, any profiling cookie. they even state though implied consent is not taken into consideration",,0,1,
 Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,website behavior,,15,19,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
 Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"custom translation method (e.g., said `structured` means `csv` or `json`)","[""custom translation method (e.g., said \""structured\"" means \""csv\"" or \""json\"")""]",15,16,"[""Author created their own legal-to-technical definition (e.g., right to portability requires csv or json)""]"
 Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,app behavior,,9,12,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
@@ -559,8 +433,6 @@ Legal,legal_application_of_definition_of_law_method,Method for law-to-technical 
 Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,VPA behavior,"[""vpa behavior""]",1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
 Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,medical expert,,1,0,"[""Medical opinion""]"
 Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,website vulnerability analysis,,1,0,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,existence of third party tracker defined by Ghostery and Disconnect,,0,1,
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,reidentification,,0,1,
 Legal,legal_limitations_noted,Were legal limitations noted,no,,45,70,
 Legal,legal_limitations_noted,Were legal limitations noted,yes,,39,40,
 Legal,legal_limitations_were,Legal limitations were,court is yet to consider these terms (not 100% sure what regulation means yet---hedging),,7,8,"[""Court or authority has not yet considered or defined terms exactly""]"
@@ -591,10 +463,6 @@ Legal,legal_limitations_were,Legal limitations were,Responsibility of platform v
 Legal,legal_limitations_were,Legal limitations were,unsophisticated attack,,1,1,"[""Targeted entity may be non-compliant in other ways""]"
 Legal,legal_limitations_were,Legal limitations were,we may understand the law wrongly,,1,1,"[""Non-legal interpretation of legal instruments""]"
 Legal,legal_limitations_were,Legal limitations were,"location tested from only one country (Europe computer, but not USA and commented on USA law)",,1,0,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Legal,legal_limitations_were,Legal limitations were,law allows consent exceptions not tested,,0,2,
-Legal,legal_limitations_were,Legal limitations were,EU-based testbed prevents investigation of COPPA violations,,0,1,
-Legal,legal_limitations_were,Legal limitations were,Not all criteria for compliance checked,,0,1,
-Legal,legal_limitations_were,Legal limitations were,small subset of advertising companies,,0,1,
 Ethics,discuss_ethics,Did this paper discuss ethics,no,,50,57,
 Ethics,discuss_ethics,Did this paper discuss ethics,yes,,34,37,
 Ethics,ethics_methods_were,Methods used to address ethics,IRB approval,"[""irb approval""]",7,9,"[""IRB, institutional guidance, or ethics committee involved""]"
@@ -641,8 +509,6 @@ Ethics,ethics_methods_were,Methods used to address ethics,disclosure (sharing pu
 Ethics,ethics_methods_were,Methods used to address ethics,disclosure (sharing results with company),,1,0,"[""Responsible disclosure (informing entity of non-compliance)""]"
 Ethics,ethics_methods_were,Methods used to address ethics,"removal of content (`personal data that we unintentionally received from the organizations regarding unrelated individuals, were immediately removed after taking note of the event`)","[""removal of content (`personal data that we unintentionally received from the organizations regarding unrelated individuals, were immediately removed after taking note of the event`""]",1,0,"[""Minimization of data used or collected in study""]"
 Ethics,ethics_methods_were,Methods used to address ethics,strategies to minimze human risk/exposure,,1,0,"[""Steps taken to minimize human risk or exposure""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"ethics approval (irb), strategies to minimze human risk/exposure, removal of content",,0,4,
-Ethics,ethics_methods_were,Methods used to address ethics,none needed,,0,2,
 Ethics,ethical_limitations_noted,Ethical limitations noted,no,,26,30,
 Ethics,ethical_limitations_noted,Ethical limitations noted,yes,,11,16,
 Ethics,ethical_limitations_were,Ethical limitations were,no consent of recipients of requests but study not possible otherwise,,3,4,"[""No consent obtained (e.g., deception deemed necessary), but noted desirability of consent""]"
@@ -655,9 +521,3 @@ Ethics,ethical_limitations_were,Ethical limitations were,no consent,,1,1,"[""No 
 Ethics,ethical_limitations_were,Ethical limitations were,No consent from participants recruited through Google Ads,"[""no consent from participants recruited through google ads""]",1,1,"[""No consent obtained (e.g., deception deemed necessary), but noted desirability of consent""]"
 Ethics,ethical_limitations_were,Ethical limitations were,No CS IRB at authors' universities,"[""no cs irb at authors' universities""]",1,1,"[""No IRB review, but none available at researchers' institution""]"
 Ethics,ethical_limitations_were,Ethical limitations were,"notifications may take time, money, stress for website owners",,1,1,"[""Research caused stress or additional work for targeted organizations, but unavoidable""]"
-Ethics,ethical_limitations_were,Ethical limitations were,especially short timeline of availability of websites,,0,1,
-Ethics,ethical_limitations_were,Ethical limitations were,no reporting of noncompliance to authorities,,0,1,
-Ethics,ethical_limitations_were,Ethical limitations were,simulated environment,,0,1,
-Ethics,ethical_limitations_were,Ethical limitations were,stress caused from letters acknowledged (didn't do anything),,0,1,
-Ethics,ethical_limitations_were,Ethical limitations were,they kept the names of the DC anonym because they feared that if they did not improve their policies that these DCs could be subject to criminal abuse,,0,1,
-Ethics,ethical_limitations_were,Ethical limitations were,tool might have ethical implications outside research context,,0,1,

@@ -30,10 +30,11 @@ one); the other 9 were removed before coding. 6 papers were used to develop the 
   and position (the text of the few annotation comments is not released).
 * **`codebook_options.csv`** — the codebook as offered in the coding tool: for every question, the list of codes coders
   could pick from, which grew during open coding as coders added new codes (in the order they were added).
-* **`codebook.csv`** — the codebook as used: every code the coders entered for each coded question on the 84 final
-  papers (both coders' records and the consensus record), one row per code; wordings of the same code merged (case,
-  spelling, notation, a venue's name and abbreviation), with the other wordings, the papers whose consensus has the code,
-  the papers where a coder entered it, and the themes it was counted under. Made by `scripts/codebook.py`.
+* **`codebook.csv`** — the codebook as used: every code of the consensus records of the 84 final papers, for each coded
+  question, one row per code; the wordings of the same code merged, the coders' own included (case, spelling, notation,
+  a venue's name and abbreviation), with the other wordings, the papers whose consensus has the code, the papers where a
+  coder entered it, and the themes it was counted under. A code that only one coder entered and no consensus kept is
+  not listed. Made by `scripts/codebook.py`.
 * **`coder_counts.csv`, `coder_pairs.csv`** — papers coded per coder and per coder pair (see also [`../../CODERS.md`](../../CODERS.md)).
 
 Coder comments are not released: the coders' negotiation notes, reading notes, notes on exclusions and the coding

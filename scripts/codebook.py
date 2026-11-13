@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-The codebook as it was used: every code the coders entered for each coded question of the Question Set (Table 2) on
-the 84 final-corpus papers, both coders' records and the consensus record, from the released CSVs (Python 3, standard
-library only):
+The codebook as it was used: every code of the consensus records of the 84 final-corpus papers, for each coded
+question of the Question Set (Table 2), with the wordings of both coders' own records merged into it; from the released
+CSVs (Python 3, standard library only):
 
     python3 scripts/codebook.py      # writes data/3_deep_coding/codebook.csv
 
 One code, several wordings: entries that write the same code differently are one code (case and spacing, punctuation,
 plurals, misspellings, characters the coding tool stored as HTML codes, the notation of a legal provision, a venue's
 abbreviation and its full name, a code with or without its example text; the rules of compute_agreement.py, RULES).
-The CCPA and the CPRA stay two codes (the paper counts them together, as CCPA/CPRA). Not codes: noGoodFit (a coder's
-vote that the paper is not relevant), the coding tool's marker "other", and answers that name nothing ("", "--", "na",
-"none", ...), except where the paper's thematic analysis counts such an answer under a theme (for example "na" under
-"N/A -- the authors did not specify").
+The CCPA and the CPRA stay two codes (the paper counts them together, as CCPA/CPRA). Not listed: a code that a coder
+entered but no consensus record kept; noGoodFit (a coder's vote that the paper is not relevant), the coding tool's
+marker "other", and answers that name nothing ("", "--", "na", "none", ...), except where the paper's thematic analysis
+counts such an answer under a theme (for example "na" under "N/A -- the authors did not specify").
 
 Themes: for the questions with themes (data/4_thematic_analysis/theme_counts.csv) the themes the paper counts the code
 under, and for Primary law the law as the paper groups it; from code_to_theme_mapping.csv, or, for a wording the mapping
@@ -185,6 +185,7 @@ def build(root=None):
         for x in found:
             th[x] = (th[x] & reported[k]) if k in reported else th[x] if themed else set()
         found = [x for x in found if not x.startswith("none:") or th[x]]     # a placeholder only where it is counted
+        found = [x for x in found if by_cons[x]]   # only the codes of the consensus records (not one coder's alone)
         kept = set(found)
         NO_CODE[k] = sum(1 for r in rows if not (cons_keys[r["paper_id"]] & kept))
         yes_no = "Yes" in q.get("values", "")
