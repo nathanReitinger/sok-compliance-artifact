@@ -3,7 +3,7 @@
 Pre-resolution inter-rater agreement (IRR) of the deep coding: the two coders' answers BEFORE disagreements were
 resolved in negotiation, computed from the released CSVs (Python 3, standard library only):
 
-    python3 scripts/compute_agreement.py      # prints a summary and rewrites the two irr_pre_resolution_*.csv files
+    python3 scripts/compute_agreement.py      # prints a summary and rewrites the three irr_pre_resolution_*.csv files
 
 One statistic is reported: Krippendorff's alpha with the MASI set distance (Passonneau 2006).
   * Coders often entered several codes for one question (a list), and two coders can match on one code but not on
@@ -27,7 +27,9 @@ Scope: the final-corpus papers that both coders coded (11 of the 84 final papers
 and are left out) and the 21 coded questions (a blank answer is compared as 'nothing named'). Not included: the paper's
 primary-conclusion quote (recorded for reference, not coded).
 Outputs: per question; all questions pooled (each question's chance disagreement computed from its own answers); the
-two deep coders' relevance ("include") votes on every paper they both voted on; and the list of merged answers.
+two deep coders' relevance ("include") votes on every paper they both voted on; the list of merged answers; and each
+compared paper's two answers per question as they were compared (after the merging; a list of several answers is a
+JSON array, an answer that names nothing is "(nothing named)").
 """
 from __future__ import annotations
 
@@ -404,6 +406,7 @@ def collapse(q, qtext, rows, themes=None):
 
     units = [(pid, keyset(a), keyset(b)) for pid, a, b in rows]
     out = []
+    shown = dict(label)                        # the text each merged answer is shown as (one per key)
 
     def add(treated, raw, n, rules):
         out.append(dict(question_key=q, question=qtext, treated_as=treated, answer_as_entered=raw, times_entered=n,
@@ -432,7 +435,7 @@ def collapse(q, qtext, rows, themes=None):
         nb = sum((not keyset_raw(a)) + (not keyset_raw(b)) for _pid, a, b in rows)
         if nb:
             add(blank, "(an answer that names nothing: blank, or only placeholders)", nb, {"meaning"})
-    return units, out
+    return units, out, shown
 
 
 # ---------------------------------------------------------------- deep coding
@@ -447,6 +450,7 @@ def coding():
     compared = final - one_coder
     dec = [r for r in read("data/3_deep_coding/coding_decisions.csv") if r["paper_id"] in compared]
     rows_q = defaultdict(list)          # q -> [(pid, answer 1, answer 2)] as entered
+    who = {}                            # (pid, q) -> (coder 1, coder 2)
     mismatch = 0
     for r in dec:
         q = r["question_key"]
@@ -454,11 +458,12 @@ def coding():
         if q in EXCLUDED_QUESTIONS or not coded or r["agreement"] not in ("agree", "disagree"):
             continue
         rows_q[q].append((r["paper_id"], r["coder_1_code"], r["coder_2_code"]))
+        who[(r["paper_id"], q)] = (r["coder_1"], r["coder_2"])
         if (norm_set(r["coder_1_code"]) == norm_set(r["coder_2_code"])) != (r["agreement"] == "agree"):
             mismatch += 1
-    per_q, collapsed, now_same, themes = {}, [], 0, themes_of_codes()
+    per_q, shown_q, collapsed, now_same, themes = {}, {}, [], 0, themes_of_codes()
     for q, rows in rows_q.items():
-        per_q[q], listed = collapse(q, qinfo[q]["question (Table 2)"], rows, themes)
+        per_q[q], listed, shown_q[q] = collapse(q, qinfo[q]["question (Table 2)"], rows, themes)
         collapsed += listed
         now_same += sum(1 for (_p, a, b), (_p2, ka, kb) in zip(rows, per_q[q]) if norm_set(a) != norm_set(b) and ka == kb)
     qrows, de_q, tot_do, tot_de = [], {}, 0.0, 0.0
@@ -474,6 +479,21 @@ def coding():
         qrows.append(dict(question_key=q, section=qinfo[q]["section"], question=qinfo[q]["question (Table 2)"], answer_type=kind,
                           n_papers_compared=len(us), krippendorff_alpha=r3(kripp_alpha([[a, b] for _, a, b in us]))))
     n_used = sum(1 for r in qrows if r["krippendorff_alpha"] != "")
+    compared_rows = []                  # each compared paper's two answers, as compared (after the merging)
+
+    def as_text(keys, lab):
+        names = sorted({lab[k] for k in keys}, key=lambda t: (t.casefold(), t))
+        return "(nothing named)" if not names else names[0] if len(names) == 1 else json.dumps(names, ensure_ascii=False)
+
+    def pid_order(pid):
+        return re.sub(r"\d+", "", pid), int(re.sub(r"\D", "", pid) or 0)
+    for r in qrows:
+        q = r["question_key"]
+        for pid, ka, kb in sorted(per_q.get(q, []), key=lambda u: pid_order(u[0])):
+            c1, c2 = who[(pid, q)]
+            compared_rows.append(dict(question_key=q, question=r["question"], paper_id=pid, coder_1=c1,
+                                      coder_1_answer=as_text(ka, shown_q[q]), coder_2=c2,
+                                      coder_2_answer=as_text(kb, shown_q[q])))
     overall = dict(question_key="ALL", section="", question=f"all {n_used} compared questions, pooled", answer_type="",
                    n_papers_compared=len({pid for v in per_q.values() for pid, _a, _b in v}),
                    krippendorff_alpha=r3(1 - tot_do / tot_de if tot_de else None))
@@ -488,7 +508,7 @@ def coding():
             inc.append(list(v.values()))
     include = dict(question_key="include", section="Relevance", question="Include (each deep coder's relevance vote)", answer_type="yes-no",
                    n_papers_compared=len(inc), krippendorff_alpha=r3(kripp_alpha(inc)))
-    return qrows + [overall, include], mismatch, collapsed, now_same, len(compared), len(one_coder)
+    return qrows + [overall, include], mismatch, collapsed, now_same, len(compared), len(one_coder), compared_rows
 
 
 def write(rel, rows, fields=None):
@@ -502,10 +522,12 @@ def main(root=None, quiet=False):
     global ROOT
     if root:
         ROOT = Path(root)
-    q, mismatch, collapsed, now_same, n_compared, n_one = coding()
+    q, mismatch, collapsed, now_same, n_compared, n_one, compared = coding()
     write("data/3_deep_coding/irr_pre_resolution_by_question.csv", q)
     write("data/3_deep_coding/irr_pre_resolution_collapsed_answers.csv", collapsed,
           ["question_key", "question", "treated_as", "answer_as_entered", "times_entered", "rule"])
+    write("data/3_deep_coding/irr_pre_resolution_compared_answers.csv", compared,
+          ["question_key", "question", "paper_id", "coder_1", "coder_1_answer", "coder_2", "coder_2_answer"])
     if not quiet:
         print(f"Pre-resolution IRR, deep coding: Krippendorff's alpha (MASI distance), one value per question over the "
               f"{n_compared} final papers both coders coded ({n_one} final papers had a not-relevant vote by one coder)")
@@ -513,7 +535,7 @@ def main(root=None, quiet=False):
             print(f"  {r['question'][:52]:<52} n={str(r['n_papers_compared']):<5} alpha={r['krippendorff_alpha']}")
         print(f"  merged answers: {len(collapsed)} entries listed; {now_same} paper-question pairs differ only in how "
               f"the same answer was written")
-        print("  written: data/3_deep_coding/irr_pre_resolution_by_question.csv, _collapsed_answers.csv")
+        print("  written: data/3_deep_coding/irr_pre_resolution_by_question.csv, _collapsed_answers.csv, _compared_answers.csv")
         if mismatch:
             print(f"  note: {mismatch} rows where the light normalization and the release's 'agreement' column differ")
     return q, mismatch, collapsed

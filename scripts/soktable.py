@@ -677,8 +677,9 @@ MACROS = r"""\providecommand\sokY{\CIRCLE}% yes / the paper has this theme
 \providecommand\sokBase[1]{{\tiny\textit{n}\,=\,#1}}% papers the columns under it apply to (if not all)
 \providecommand\sokZ{\rowcolor{black!5}}% light stripe on every second row of a group
 \providecommand\sokNoZ{\cellcolor{white}}% keeps the year column free of stripes
-\providecommand\sokSep{\color{black!30}\vrule width .3pt}% between questions
-\providecommand\sokSecSep{\color{black!70}\vrule width .4pt}% between sections
+\providecommand\sokGap{\cellcolor{white}}% the white gap column between two questions (it interrupts the stripes)
+\providecommand\sokBrk{\cellcolor{black!22}}% the grey column after the General and the Technical columns
+\providecommand\sokSecSep{\color{black!70}\vrule width .4pt}% between the Legal and the Ethics columns
 \providecommand\sokTop{\rule{0pt}{1.1em}}% space under a rule (the rules have no booktabs padding)
 \providecommand\sokBot{\rule[-.5em]{0pt}{0pt}}% space above a rule
 \providecommand\sokH[1]{\makebox[0pt][l]{\rotatebox{45}{\rule[-.22em]{0pt}{.72em}\,#1}}}% column label, tilted 45 degrees
@@ -695,10 +696,25 @@ PREAMBLE = r"""\documentclass[border=6pt]{standalone}
 \usepackage[nointegrals]{wasysym}"""
 
 
+# the white gap between two questions of a section, and the grey column after these sections (widths in pt, each plus
+# \tabcolsep on both sides)
+GAP_PT, BREAK_PT = 2.4, 3.0
+BREAK_AFTER = ("General", "Technical")
+TABCOLSEP_PT = 0.8
+
+
 def slot_list(sections):
-    """All tabular columns from left to right: year, paper, then the columns of the sections."""
-    return ([{"kind": "year", "group": "", "section": ""}, {"kind": "paper", "group": "", "section": ""}]
-            + all_columns(sections))
+    """All tabular columns from left to right: year, paper, then the columns of the sections, with a gap column
+    between two questions of a section and a grey column after each section of BREAK_AFTER."""
+    out = [{"kind": "year", "group": "", "section": ""}, {"kind": "paper", "group": "", "section": ""}]
+    for si, sec in enumerate(sections):
+        for gi, g in enumerate(sec["groups"]):
+            if gi:
+                out.append({"kind": "gap", "group": "", "section": sec["name"]})
+            out += g["columns"]
+        if sec["name"] in BREAK_AFTER and si + 1 < len(sections):
+            out.append({"kind": "brk", "group": "", "section": ""})
+    return out
 
 
 def column_spec(slots):
@@ -706,18 +722,20 @@ def column_spec(slots):
     # booktabs rules then end exactly where the stripes end
     spec = []
     for i, s in enumerate(slots):
+        if s["kind"] in ("gap", "brk"):
+            spec.append(r"p{%.1fpt}" % (GAP_PT if s["kind"] == "gap" else BREAK_PT))
+            continue
         spec.append({"year": r"l<{\hspace{3pt}}", "paper": r"l<{\hspace{4pt}}",
                      "text": r"l<{\hspace{2pt}}"}.get(s["kind"], "c"))
-        if s["section"] and i + 1 < len(slots):
-            nxt = slots[i + 1]
-            if nxt["section"] != s["section"]:
-                spec.append(r"!{\sokSecSep}")
-            elif nxt["group"] != s["group"]:
-                spec.append(r"!{\sokSep}")
+        nxt = slots[i + 1] if i + 1 < len(slots) else None
+        if s["section"] and nxt and nxt["kind"] not in ("gap", "brk") and nxt["section"] != s["section"]:
+            spec.append(r"!{\sokSecSep}")           # a section boundary without a grey column
     # the labels lean right over the last columns: leave room for them (about 3.4pt per character at \scriptsize,
-    # times cos 45; less the width of the columns to the label's right, 8.6pt each)
-    over = max([0] + [len(s.get("label", "")) * 3.4 * 0.7071 - (len(slots) - 1 - i) * 8.6
-                      for i, s in enumerate(slots) if s["kind"] not in ("year", "paper", "text")])
+    # times cos 45; less the width of the columns to the label's right: 8.6pt each, the gaps and grey columns less)
+    def width(x):
+        return {"gap": GAP_PT, "brk": BREAK_PT}.get(x["kind"], 8.6 - 2 * TABCOLSEP_PT) + 2 * TABCOLSEP_PT
+    over = max([0] + [len(s.get("label", "")) * 3.4 * 0.7071 - sum(width(x) for x in slots[i + 1:])
+                      for i, s in enumerate(slots) if s["kind"] not in ("year", "paper", "text", "gap", "brk")])
     return "".join(spec) + (r"@{\hspace{%.0fpt}}" % (over + 4) if over > 0 else "")
 
 
@@ -770,48 +788,68 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
     w(r"\scriptsize\setlength\tabcolsep{.8pt}%")
     w(r"\begin{tabular}{" + column_spec(slots) + "}")
     w(r"\toprule")
-    # header 1: sections
-    cells, rules, pos = ["", ""], [], 3
-    for sec in sections:
-        n = sum(len(g["columns"]) for g in sec["groups"])
-        cells.append(r"\multicolumn{%d}{c}{\textbf{%s}}" % (n, tex(sec["name"])))
-        rules.append(r"\cmidrule(lr){%d-%d}" % (pos, pos + n - 1))
-        pos += n
+    # the header rows and the body: one cell per slot; a gap column stays empty (white); a grey column is grey from
+    # the first group of papers to the summary rows (not in the header rows: the tilted labels lean over it)
+    def runs(pred_same):
+        """slots[2:] as runs of consecutive slots that belong together: [(first index, last index + 1)]"""
+        out, i = [], 2
+        while i < len(slots):
+            j = i + 1
+            if slots[i]["kind"] not in ("gap", "brk"):
+                while j < len(slots) and slots[j]["kind"] not in ("gap", "brk") and pred_same(slots[i], slots[j]):
+                    j += 1
+            out.append((i, j))
+            i = j
+        return out
+
+    def filler(_s):
+        return ""
+    # header 1: sections (a section's span includes its gap columns)
+    cells, rules, i = ["", ""], [], 2
+    while i < len(slots):
+        if slots[i]["kind"] == "brk":
+            cells.append("")
+            i += 1
+            continue
+        j = i
+        while j < len(slots) and slots[j]["kind"] != "brk" and slots[j]["section"] == slots[i]["section"]:
+            j += 1
+        cells.append(r"\multicolumn{%d}{c}{\textbf{%s}}" % (j - i, tex(slots[i]["section"])))
+        rules.append(r"\cmidrule(lr){%d-%d}" % (i + 1, j))
+        i = j
     w(" & ".join(cells) + r" \\" + "".join(rules))
     # header 2: questions with several columns (no separators in the header rows above the labels)
-    cells, rules, pos = ["", ""], [], 3
-    for sec in sections:
-        for g in sec["groups"]:
-            n = len(g["columns"])
-            if g["label"] and n > 1:
-                cells.append(r"\multicolumn{%d}{c}{%s}" % (n, tex(g["label"])))
-                rules.append(r"\cmidrule(lr){%d-%d}" % (pos, pos + n - 1))
-            else:
-                cells += [r"\multicolumn{1}{%s}{}" % ("l" if c["kind"] == "text" else "c") for c in g["columns"]]
-            pos += n
+    glabel = {g["id"]: g["label"] for sec in sections for g in sec["groups"]}
+    cells, rules = ["", ""], []
+    for i, j in runs(lambda a, b: a["group"] == b["group"]):
+        s0 = slots[i]
+        if s0["kind"] in ("gap", "brk"):
+            cells.append(filler(s0))
+        elif glabel.get(s0["group"]) and j - i > 1:
+            cells.append(r"\multicolumn{%d}{c}{%s}" % (j - i, tex(glabel[s0["group"]])))
+            rules.append(r"\cmidrule(lr){%d-%d}" % (i + 1, j))
+        else:
+            cells += [r"\multicolumn{1}{%s}{}" % ("l" if c["kind"] == "text" else "c") for c in slots[i:j]]
     w(" & ".join(cells) + r" \\" + "".join(rules))
     # header 3: the papers the columns apply to, where that is not all papers (runs inside a group)
     cells, any_base = ["", ""], False
-    for sec in sections:
-        for g in sec["groups"]:
-            cs, i = g["columns"], 0
-            while i < len(cs):
-                d = cs[i].get("den")
-                if cs[i]["kind"] != "text" and d is not None and d != n_papers:
-                    j = i
-                    while j < len(cs) and cs[j].get("den") == d:
-                        j += 1
-                    cells.append(r"\multicolumn{%d}{c}{\sokBase{%d}}" % (j - i, d))
-                    any_base, i = True, j
-                else:
-                    cells.append(r"\multicolumn{1}{%s}{}" % ("l" if cs[i]["kind"] == "text" else "c"))
-                    i += 1
+    for i, j in runs(lambda a, b: a["group"] == b["group"] and a.get("den") == b.get("den")):
+        s0, d = slots[i], slots[i].get("den")
+        if s0["kind"] in ("gap", "brk"):
+            cells.append(filler(s0))
+        elif s0["kind"] != "text" and d is not None and d != n_papers:
+            cells.append(r"\multicolumn{%d}{c}{\sokBase{%d}}" % (j - i, d))
+            any_base = True
+        else:
+            cells += [r"\multicolumn{1}{%s}{}" % ("l" if c["kind"] == "text" else "c") for c in slots[i:j]]
     if any_base:
         w(" & ".join(cells) + r" \\")
     # header 4: rotated column labels
     cells = ["Year", "Paper"]
     for s in slots[2:]:
-        if s["kind"] == "text":
+        if s["kind"] in ("gap", "brk"):
+            cells.append(filler(s))
+        elif s["kind"] == "text":
             cells.append(tex(s["label"]))
         else:
             cells.append(r"\multicolumn{1}{c}{\sokH{%s}}" % tex(s["label"]))      # no separators through the labels
@@ -819,28 +857,46 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
     w(r"\specialrule{\lightrulewidth}{0pt}{0pt}")
     # body: groups by type of study
     sym = {"Y": r"\sokY", "N": r"\sokN", "NA": r"\sokNA"}
+    brks = [k for k, s_ in enumerate(slots) if s_["kind"] == "brk"]
+    bounds = [0] + [b for k in brks for b in (k, k + 1)] + [len(slots)]
     groups = []
     for r in rows:
         if not groups or groups[-1][0] != r["method"]:
             groups.append((r["method"], []))
         groups[-1][1].append(r)
-    for gi, (glabel, members) in enumerate(groups):
+    for gi, (glabel_, members) in enumerate(groups):
         w(r"\specialrule{\cmidrulewidth}{0pt}{0pt}" if gi else "%")
-        w(r"\sokG{%d}{%s~(%d)}\\" % (len(slots), tex(glabel), len(members)))
+        # the heading row of the group: its label over the columns up to the first grey column; the grey columns go on
+        parts = []
+        for k in range(0, len(bounds) - 1):
+            a, b = bounds[k], bounds[k + 1]
+            if b - a == 1 and slots[a]["kind"] == "brk":
+                parts.append(r"\sokBrk")
+            elif not parts:
+                parts.append(r"\sokG{%d}{%s~(%d)}" % (b - a, tex(glabel_), len(members)))
+            else:
+                parts.append(r"\multicolumn{%d}{l}{}" % (b - a))
+        w("&".join(parts) + r"\\")
         w(r"\specialrule{\cmidrulewidth}{0pt}{0pt}")
         for i, r in enumerate(members):
             striped = i % 2 == 1
             struts = (r"\sokTop{}" if i == 0 else "") + (r"\sokBot{}" if i == len(members) - 1 else "")
-            year = (str(r["year"]) if r["year"] is not None else "?") + {"*": "*", "\u2020": r"\textdagger"}.get(r["year_mark"], "")
+            year = (str(r["year"]) if r["year"] is not None else "?") + {"*": "*", "†": r"\textdagger"}.get(r["year_mark"], "")
             cells = [struts + year, r["label_tex"]]
             for s_ in slots[2:]:
-                cells.append(tex(r["venue"]) if s_["kind"] == "text" else sym[r["cells"][s_["key"]]])
+                if s_["kind"] == "gap":
+                    cells.append(r"\sokGap")
+                elif s_["kind"] == "brk":
+                    cells.append(r"\sokBrk")
+                else:
+                    cells.append(tex(r["venue"]) if s_["kind"] == "text" else sym[r["cells"][s_["key"]]])
             w((r"\sokZ" if striped else "") + "&".join(cells) + r"\\")
     # summary rows
     w(r"\specialrule{\lightrulewidth}{0pt}{0pt}")
     for name, field in ((r"\sokTop Papers", "n"), (r"\sokBot\%", "pct")):
-        cells = [r"\multicolumn{3}{l!{\sokSep}}{%s}" % name]
-        cells += [r"\sokS{%d}" % s[field] for s in slots[3:]]
+        cells = [r"\multicolumn{3}{l}{%s}" % name]
+        cells += [(r"\sokBrk" if s["kind"] == "brk" else "") if s["kind"] in ("gap", "brk") else r"\sokS{%d}" % s[field]
+                  for s in slots[3:]]
         w(" & ".join(cells) + r" \\")
     w(r"\specialrule{\heavyrulewidth}{0pt}{0pt}")
     w(r"\end{tabular}%")

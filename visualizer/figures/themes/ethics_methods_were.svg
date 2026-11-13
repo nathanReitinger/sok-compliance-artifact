@@ -4,201 +4,201 @@
 <text x="10" y="40" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px" fill="#5E5E66">Table 7. Left: consensus codes (count = final-corpus papers using that code). Right: theme as counted in the paper (papers counted once per theme).</text>
 <text x="407" y="60" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#5E5E66">Code (as resolved by coders)</text>
 <text x="785" y="60" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#5E5E66">Theme (as reported)</text>
-<path d="M407,70.0 C586.0,70.0 586.0,109.5 765,109.5 L765,172.5 C586.0,172.5 586.0,133.0 407,133.0 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
-<path d="M407,139.0 C586.0,139.0 586.0,172.5 765,172.5 L765,190.5 C586.0,190.5 586.0,157.0 407,157.0 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
-<path d="M407,163.0 C586.0,163.0 586.0,190.5 765,190.5 L765,208.5 C586.0,208.5 586.0,181.0 407,181.0 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
-<path d="M407,190.5 C586.0,190.5 586.0,208.5 765,208.5 L765,217.5 C586.0,217.5 586.0,199.5 407,199.5 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
-<path d="M407,212.5 C586.0,212.5 586.0,217.5 765,217.5 L765,226.5 C586.0,226.5 586.0,221.5 407,221.5 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
-<path d="M407,248.5 C586.0,248.5 586.0,226.5 765,226.5 L765,235.5 C586.0,235.5 586.0,257.5 407,257.5 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
-<path d="M407,281.0 C586.0,281.0 586.0,307.0 765,307.0 L765,352.0 C586.0,352.0 586.0,326.0 407,326.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
-<path d="M407,332.0 C586.0,332.0 586.0,352.0 765,352.0 L765,397.0 C586.0,397.0 586.0,377.0 407,377.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
-<path d="M407,384.5 C586.0,384.5 586.0,397.0 765,397.0 L765,424.0 C586.0,424.0 586.0,411.5 407,411.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
-<path d="M407,425.0 C586.0,425.0 586.0,424.0 765,424.0 L765,442.0 C586.0,442.0 586.0,443.0 407,443.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
-<path d="M407,455.0 C586.0,455.0 586.0,442.0 765,442.0 L765,460.0 C586.0,460.0 586.0,473.0 407,473.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
-<path d="M407,482.5 C586.0,482.5 586.0,460.0 765,460.0 L765,469.0 C586.0,469.0 586.0,491.5 407,491.5 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
-<path d="M407,501.0 C586.0,501.0 586.0,514.0 765,514.0 L765,577.0 C586.0,577.0 586.0,564.0 407,564.0 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
-<path d="M407,573.5 C586.0,573.5 586.0,577.0 765,577.0 L765,586.0 C586.0,586.0 586.0,582.5 407,582.5 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
-<path d="M407,595.5 C586.0,595.5 586.0,586.0 765,586.0 L765,595.0 C586.0,595.0 586.0,604.5 407,604.5 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
-<path d="M407,620.5 C586.0,620.5 586.0,629.5 765,629.5 L765,674.5 C586.0,674.5 586.0,665.5 407,665.5 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
-<path d="M407,684.0 C586.0,684.0 586.0,674.5 765,674.5 L765,692.5 C586.0,692.5 586.0,702.0 407,702.0 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
-<path d="M407,714.0 C586.0,714.0 586.0,741.0 765,741.0 L765,777.0 C586.0,777.0 586.0,750.0 407,750.0 Z" fill="#A5B8C1" fill-opacity="0.34" stroke="none"/>
-<path d="M407,773.5 C586.0,773.5 586.0,777.0 765,777.0 L765,786.0 C586.0,786.0 586.0,782.5 407,782.5 Z" fill="#A5B8C1" fill-opacity="0.34" stroke="none"/>
-<path d="M407,809.5 C586.0,809.5 586.0,786.0 765,786.0 L765,795.0 C586.0,795.0 586.0,818.5 407,818.5 Z" fill="#A5B8C1" fill-opacity="0.34" stroke="none"/>
-<path d="M407,828.0 C586.0,828.0 586.0,861.5 765,861.5 L765,897.5 C586.0,897.5 586.0,864.0 407,864.0 Z" fill="#33333A" fill-opacity="0.34" stroke="none"/>
-<path d="M407,880.5 C586.0,880.5 586.0,897.5 765,897.5 L765,906.5 C586.0,906.5 586.0,889.5 407,889.5 Z" fill="#33333A" fill-opacity="0.34" stroke="none"/>
-<path d="M407,909.5 C586.0,909.5 586.0,906.5 765,906.5 L765,915.5 C586.0,915.5 586.0,918.5 407,918.5 Z" fill="#33333A" fill-opacity="0.34" stroke="none"/>
-<path d="M407,938.5 C586.0,938.5 586.0,915.5 765,915.5 L765,924.5 C586.0,924.5 586.0,947.5 407,947.5 Z" fill="#33333A" fill-opacity="0.34" stroke="none"/>
-<path d="M407,974.5 C586.0,974.5 586.0,1021.5 765,1021.5 L765,1030.5 C586.0,1030.5 586.0,983.5 407,983.5 Z" fill="#59798A" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1003.5 C586.0,1003.5 586.0,1030.5 765,1030.5 L765,1039.5 C586.0,1039.5 586.0,1012.5 407,1012.5 Z" fill="#59798A" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1025.5 C586.0,1025.5 586.0,1039.5 765,1039.5 L765,1048.5 C586.0,1048.5 586.0,1034.5 407,1034.5 Z" fill="#59798A" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1068.5 C586.0,1068.5 586.0,1048.5 765,1048.5 L765,1057.5 C586.0,1057.5 586.0,1077.5 407,1077.5 Z" fill="#59798A" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1111.5 C586.0,1111.5 586.0,1057.5 765,1057.5 L765,1066.5 C586.0,1066.5 586.0,1120.5 407,1120.5 Z" fill="#59798A" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1136.0 C586.0,1136.0 586.0,1156.0 765,1156.0 L765,1174.0 C586.0,1174.0 586.0,1154.0 407,1154.0 Z" fill="#C3C3C9" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1176.5 C586.0,1176.5 586.0,1174.0 765,1174.0 L765,1183.0 C586.0,1183.0 586.0,1185.5 407,1185.5 Z" fill="#C3C3C9" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1205.5 C586.0,1205.5 586.0,1183.0 765,1183.0 L765,1192.0 C586.0,1192.0 586.0,1214.5 407,1214.5 Z" fill="#C3C3C9" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1227.5 C586.0,1227.5 586.0,1254.0 765,1254.0 L765,1263.0 C586.0,1263.0 586.0,1236.5 407,1236.5 Z" fill="#CED8DD" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1249.5 C586.0,1249.5 586.0,1263.0 765,1263.0 L765,1272.0 C586.0,1272.0 586.0,1258.5 407,1258.5 Z" fill="#CED8DD" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1278.5 C586.0,1278.5 586.0,1272.0 765,1272.0 L765,1281.0 C586.0,1281.0 586.0,1287.5 407,1287.5 Z" fill="#CED8DD" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1307.5 C586.0,1307.5 586.0,1281.0 765,1281.0 L765,1290.0 C586.0,1290.0 586.0,1316.5 407,1316.5 Z" fill="#CED8DD" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1326.0 C586.0,1326.0 586.0,1326.0 765,1326.0 L765,1353.0 C586.0,1353.0 586.0,1353.0 407,1353.0 Z" fill="#7E7E86" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1359.0 C586.0,1359.0 586.0,1365.5 765,1365.5 L765,1383.5 C586.0,1383.5 586.0,1377.0 407,1377.0 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1386.5 C586.0,1386.5 586.0,1383.5 765,1383.5 L765,1392.5 C586.0,1392.5 586.0,1395.5 407,1395.5 Z" fill="#5C7E8F" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1405.0 C586.0,1405.0 586.0,1414.0 765,1414.0 L765,1432.0 C586.0,1432.0 586.0,1423.0 407,1423.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1435.0 C586.0,1435.0 586.0,1432.0 765,1432.0 L765,1450.0 C586.0,1450.0 586.0,1453.0 407,1453.0 Z" fill="#5E5E66" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1471.0 C586.0,1471.0 586.0,1471.0 765,1471.0 L765,1489.0 C586.0,1489.0 586.0,1489.0 407,1489.0 Z" fill="#49616E" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1511.5 C586.0,1511.5 586.0,1525.0 765,1525.0 L765,1534.0 C586.0,1534.0 586.0,1520.5 407,1520.5 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1547.5 C586.0,1547.5 586.0,1534.0 765,1534.0 L765,1543.0 C586.0,1543.0 586.0,1556.5 407,1556.5 Z" fill="#A2A2AA" fill-opacity="0.34" stroke="none"/>
-<path d="M407,1576.5 C586.0,1576.5 586.0,1576.5 765,1576.5 L765,1585.5 C586.0,1585.5 586.0,1585.5 407,1585.5 Z" fill="#A5B8C1" fill-opacity="0.34" stroke="none"/>
-<rect x="395" y="70.0" width="12" height="63.0" fill="#5C7E8F"/>
+<path d="M407,70.0 C586.0,70.0 586.0,109.5 765,109.5 L765,172.5 C586.0,172.5 586.0,133.0 407,133.0 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,139.0 C586.0,139.0 586.0,172.5 765,172.5 L765,190.5 C586.0,190.5 586.0,157.0 407,157.0 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,163.0 C586.0,163.0 586.0,190.5 765,190.5 L765,208.5 C586.0,208.5 586.0,181.0 407,181.0 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,190.5 C586.0,190.5 586.0,208.5 765,208.5 L765,217.5 C586.0,217.5 586.0,199.5 407,199.5 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,212.5 C586.0,212.5 586.0,217.5 765,217.5 L765,226.5 C586.0,226.5 586.0,221.5 407,221.5 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,248.5 C586.0,248.5 586.0,226.5 765,226.5 L765,235.5 C586.0,235.5 586.0,257.5 407,257.5 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,281.0 C586.0,281.0 586.0,307.0 765,307.0 L765,352.0 C586.0,352.0 586.0,326.0 407,326.0 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,332.0 C586.0,332.0 586.0,352.0 765,352.0 L765,397.0 C586.0,397.0 586.0,377.0 407,377.0 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,384.5 C586.0,384.5 586.0,397.0 765,397.0 L765,424.0 C586.0,424.0 586.0,411.5 407,411.5 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,425.0 C586.0,425.0 586.0,424.0 765,424.0 L765,442.0 C586.0,442.0 586.0,443.0 407,443.0 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,455.0 C586.0,455.0 586.0,442.0 765,442.0 L765,460.0 C586.0,460.0 586.0,473.0 407,473.0 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,482.5 C586.0,482.5 586.0,460.0 765,460.0 L765,469.0 C586.0,469.0 586.0,491.5 407,491.5 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,501.0 C586.0,501.0 586.0,514.0 765,514.0 L765,577.0 C586.0,577.0 586.0,564.0 407,564.0 Z" fill="#CC79A7" fill-opacity="0.34" stroke="none"/>
+<path d="M407,573.5 C586.0,573.5 586.0,577.0 765,577.0 L765,586.0 C586.0,586.0 586.0,582.5 407,582.5 Z" fill="#CC79A7" fill-opacity="0.34" stroke="none"/>
+<path d="M407,595.5 C586.0,595.5 586.0,586.0 765,586.0 L765,595.0 C586.0,595.0 586.0,604.5 407,604.5 Z" fill="#CC79A7" fill-opacity="0.34" stroke="none"/>
+<path d="M407,620.5 C586.0,620.5 586.0,629.5 765,629.5 L765,674.5 C586.0,674.5 586.0,665.5 407,665.5 Z" fill="#D55E00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,684.0 C586.0,684.0 586.0,674.5 765,674.5 L765,692.5 C586.0,692.5 586.0,702.0 407,702.0 Z" fill="#D55E00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,714.0 C586.0,714.0 586.0,741.0 765,741.0 L765,777.0 C586.0,777.0 586.0,750.0 407,750.0 Z" fill="#56B4E9" fill-opacity="0.34" stroke="none"/>
+<path d="M407,773.5 C586.0,773.5 586.0,777.0 765,777.0 L765,786.0 C586.0,786.0 586.0,782.5 407,782.5 Z" fill="#56B4E9" fill-opacity="0.34" stroke="none"/>
+<path d="M407,809.5 C586.0,809.5 586.0,786.0 765,786.0 L765,795.0 C586.0,795.0 586.0,818.5 407,818.5 Z" fill="#56B4E9" fill-opacity="0.34" stroke="none"/>
+<path d="M407,828.0 C586.0,828.0 586.0,861.5 765,861.5 L765,897.5 C586.0,897.5 586.0,864.0 407,864.0 Z" fill="#009E73" fill-opacity="0.34" stroke="none"/>
+<path d="M407,880.5 C586.0,880.5 586.0,897.5 765,897.5 L765,906.5 C586.0,906.5 586.0,889.5 407,889.5 Z" fill="#009E73" fill-opacity="0.34" stroke="none"/>
+<path d="M407,909.5 C586.0,909.5 586.0,906.5 765,906.5 L765,915.5 C586.0,915.5 586.0,918.5 407,918.5 Z" fill="#009E73" fill-opacity="0.34" stroke="none"/>
+<path d="M407,938.5 C586.0,938.5 586.0,915.5 765,915.5 L765,924.5 C586.0,924.5 586.0,947.5 407,947.5 Z" fill="#009E73" fill-opacity="0.34" stroke="none"/>
+<path d="M407,974.5 C586.0,974.5 586.0,1021.5 765,1021.5 L765,1030.5 C586.0,1030.5 586.0,983.5 407,983.5 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1003.5 C586.0,1003.5 586.0,1030.5 765,1030.5 L765,1039.5 C586.0,1039.5 586.0,1012.5 407,1012.5 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1025.5 C586.0,1025.5 586.0,1039.5 765,1039.5 L765,1048.5 C586.0,1048.5 586.0,1034.5 407,1034.5 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1068.5 C586.0,1068.5 586.0,1048.5 765,1048.5 L765,1057.5 C586.0,1057.5 586.0,1077.5 407,1077.5 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1111.5 C586.0,1111.5 586.0,1057.5 765,1057.5 L765,1066.5 C586.0,1066.5 586.0,1120.5 407,1120.5 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1136.0 C586.0,1136.0 586.0,1156.0 765,1156.0 L765,1174.0 C586.0,1174.0 586.0,1154.0 407,1154.0 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1176.5 C586.0,1176.5 586.0,1174.0 765,1174.0 L765,1183.0 C586.0,1183.0 586.0,1185.5 407,1185.5 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1205.5 C586.0,1205.5 586.0,1183.0 765,1183.0 L765,1192.0 C586.0,1192.0 586.0,1214.5 407,1214.5 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1227.5 C586.0,1227.5 586.0,1254.0 765,1254.0 L765,1263.0 C586.0,1263.0 586.0,1236.5 407,1236.5 Z" fill="#CC79A7" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1249.5 C586.0,1249.5 586.0,1263.0 765,1263.0 L765,1272.0 C586.0,1272.0 586.0,1258.5 407,1258.5 Z" fill="#CC79A7" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1278.5 C586.0,1278.5 586.0,1272.0 765,1272.0 L765,1281.0 C586.0,1281.0 586.0,1287.5 407,1287.5 Z" fill="#CC79A7" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1307.5 C586.0,1307.5 586.0,1281.0 765,1281.0 L765,1290.0 C586.0,1290.0 586.0,1316.5 407,1316.5 Z" fill="#CC79A7" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1326.0 C586.0,1326.0 586.0,1326.0 765,1326.0 L765,1353.0 C586.0,1353.0 586.0,1353.0 407,1353.0 Z" fill="#D55E00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1359.0 C586.0,1359.0 586.0,1365.5 765,1365.5 L765,1383.5 C586.0,1383.5 586.0,1377.0 407,1377.0 Z" fill="#56B4E9" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1386.5 C586.0,1386.5 586.0,1383.5 765,1383.5 L765,1392.5 C586.0,1392.5 586.0,1395.5 407,1395.5 Z" fill="#56B4E9" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1405.0 C586.0,1405.0 586.0,1414.0 765,1414.0 L765,1432.0 C586.0,1432.0 586.0,1423.0 407,1423.0 Z" fill="#009E73" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1435.0 C586.0,1435.0 586.0,1432.0 765,1432.0 L765,1450.0 C586.0,1450.0 586.0,1453.0 407,1453.0 Z" fill="#009E73" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1471.0 C586.0,1471.0 586.0,1471.0 765,1471.0 L765,1489.0 C586.0,1489.0 586.0,1489.0 407,1489.0 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1511.5 C586.0,1511.5 586.0,1525.0 765,1525.0 L765,1534.0 C586.0,1534.0 586.0,1520.5 407,1520.5 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1547.5 C586.0,1547.5 586.0,1534.0 765,1534.0 L765,1543.0 C586.0,1543.0 586.0,1556.5 407,1556.5 Z" fill="#E69F00" fill-opacity="0.34" stroke="none"/>
+<path d="M407,1576.5 C586.0,1576.5 586.0,1576.5 765,1576.5 L765,1585.5 C586.0,1585.5 586.0,1585.5 407,1585.5 Z" fill="#CC79A7" fill-opacity="0.34" stroke="none"/>
+<rect x="395" y="70.0" width="12" height="63.0" fill="#0072B2"/>
 <text x="389" y="105.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">irb approval (7)</text>
-<rect x="395" y="139.0" width="12" height="18.0" fill="#5C7E8F"/>
+<rect x="395" y="139.0" width="12" height="18.0" fill="#0072B2"/>
 <text x="389" y="152.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">ethics approval (irb) (2)</text>
-<rect x="395" y="163.0" width="12" height="18.0" fill="#5C7E8F"/>
+<rect x="395" y="163.0" width="12" height="18.0" fill="#0072B2"/>
 <text x="389" y="176.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">ethics approval, irb not human subjects research (2)</text>
-<rect x="395" y="190.5" width="12" height="9.0" fill="#5C7E8F"/>
+<rect x="395" y="190.5" width="12" height="9.0" fill="#0072B2"/>
 <text x="389" y="199.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">Ethics approval (1)</text>
-<rect x="395" y="212.5" width="12" height="9.0" fill="#5C7E8F"/>
+<rect x="395" y="212.5" width="12" height="9.0" fill="#0072B2"/>
 <text x="389" y="221.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">irb involved (1)</text>
-<rect x="395" y="248.5" width="12" height="9.0" fill="#5C7E8F"/>
+<rect x="395" y="248.5" width="12" height="9.0" fill="#0072B2"/>
 <text x="389" y="243.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">no ethics approval or considerations needed to be</text>
 <text x="389" y="257.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">taken into account according to their university</text>
 <text x="389" y="271.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">policy (1)</text>
-<rect x="395" y="281.0" width="12" height="45.0" fill="#5E5E66"/>
+<rect x="395" y="281.0" width="12" height="45.0" fill="#E69F00"/>
 <text x="389" y="300.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">no authorities contacted (e.g., contacted developers</text>
 <text x="389" y="314.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">directly to tell them of non-compliance) (5)</text>
-<rect x="395" y="332.0" width="12" height="45.0" fill="#5E5E66"/>
+<rect x="395" y="332.0" width="12" height="45.0" fill="#E69F00"/>
 <text x="389" y="358.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">no naming of individuals or companies (5)</text>
-<rect x="395" y="384.5" width="12" height="27.0" fill="#5E5E66"/>
+<rect x="395" y="384.5" width="12" height="27.0" fill="#E69F00"/>
 <text x="389" y="395.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">anonymous or attempted anonymity when referring to</text>
 <text x="389" y="409.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">targets (e.g., pseudonym company names( (3)</text>
-<rect x="395" y="425.0" width="12" height="18.0" fill="#5E5E66"/>
+<rect x="395" y="425.0" width="12" height="18.0" fill="#E69F00"/>
 <text x="389" y="431.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">no disclosure (e.g., thought employees receive</text>
 <text x="389" y="445.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">backlash) (2)</text>
-<rect x="395" y="455.0" width="12" height="18.0" fill="#5E5E66"/>
+<rect x="395" y="455.0" width="12" height="18.0" fill="#E69F00"/>
 <text x="389" y="468.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">no sharing of dataset (2)</text>
-<rect x="395" y="482.5" width="12" height="9.0" fill="#5E5E66"/>
+<rect x="395" y="482.5" width="12" height="9.0" fill="#E69F00"/>
 <text x="389" y="491.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">data anonymization (1)</text>
-<rect x="395" y="501.0" width="12" height="63.0" fill="#49616E"/>
+<rect x="395" y="501.0" width="12" height="63.0" fill="#CC79A7"/>
 <text x="389" y="536.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">responsible disclosure (7)</text>
-<rect x="395" y="573.5" width="12" height="9.0" fill="#49616E"/>
+<rect x="395" y="573.5" width="12" height="9.0" fill="#CC79A7"/>
 <text x="389" y="582.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">disclosure (1)</text>
-<rect x="395" y="595.5" width="12" height="9.0" fill="#49616E"/>
+<rect x="395" y="595.5" width="12" height="9.0" fill="#CC79A7"/>
 <text x="389" y="604.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">disclosure (sharing results with company) (1)</text>
-<rect x="395" y="620.5" width="12" height="45.0" fill="#A2A2AA"/>
+<rect x="395" y="620.5" width="12" height="45.0" fill="#D55E00"/>
 <text x="389" y="626.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">it was just stated that the paper does not entail</text>
 <text x="389" y="640.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">ethical problems and thus there is no need to further</text>
 <text x="389" y="654.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">engage with ethical aspects (the authors do reason why</text>
 <text x="389" y="668.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">that is) (5)</text>
-<rect x="395" y="684.0" width="12" height="18.0" fill="#A2A2AA"/>
+<rect x="395" y="684.0" width="12" height="18.0" fill="#D55E00"/>
 <text x="389" y="690.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">irb was not sought (e.g. study of companies, not</text>
 <text x="389" y="704.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">humans) (2)</text>
-<rect x="395" y="714.0" width="12" height="36.0" fill="#A5B8C1"/>
+<rect x="395" y="714.0" width="12" height="36.0" fill="#56B4E9"/>
 <text x="389" y="736.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">fake identities (4)</text>
-<rect x="395" y="773.5" width="12" height="9.0" fill="#A5B8C1"/>
+<rect x="395" y="773.5" width="12" height="9.0" fill="#56B4E9"/>
 <text x="389" y="768.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">consent from real individuals behind malicious, fake</text>
 <text x="389" y="782.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">actions (e.g., fake sar under someone else&#x27;s name, but</text>
 <text x="389" y="796.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">other person consented) (1)</text>
-<rect x="395" y="809.5" width="12" height="9.0" fill="#A5B8C1"/>
+<rect x="395" y="809.5" width="12" height="9.0" fill="#56B4E9"/>
 <text x="389" y="818.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">synthetic data (1)</text>
-<rect x="395" y="828.0" width="12" height="36.0" fill="#33333A"/>
+<rect x="395" y="828.0" width="12" height="36.0" fill="#009E73"/>
 <text x="389" y="850.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">no falsified documents (4)</text>
-<rect x="395" y="880.5" width="12" height="9.0" fill="#33333A"/>
+<rect x="395" y="880.5" width="12" height="9.0" fill="#009E73"/>
 <text x="389" y="882.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">avoided illegal targets (e.g., illegal websites not</text>
 <text x="389" y="896.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">used) (1)</text>
-<rect x="395" y="909.5" width="12" height="9.0" fill="#33333A"/>
+<rect x="395" y="909.5" width="12" height="9.0" fill="#009E73"/>
 <text x="389" y="918.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">followed target terms of service (1)</text>
-<rect x="395" y="938.5" width="12" height="9.0" fill="#33333A"/>
+<rect x="395" y="938.5" width="12" height="9.0" fill="#009E73"/>
 <text x="389" y="940.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">protocol for what to do about &quot;illegal&quot; material found</text>
 <text x="389" y="954.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">(e.g., report it to authorities) (1)</text>
-<rect x="395" y="974.5" width="12" height="9.0" fill="#59798A"/>
+<rect x="395" y="974.5" width="12" height="9.0" fill="#0072B2"/>
 <text x="389" y="976.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">data minimization (non-consented participants&#x27; data</text>
 <text x="389" y="990.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">was collected in small amounts) (1)</text>
-<rect x="395" y="1003.5" width="12" height="9.0" fill="#59798A"/>
+<rect x="395" y="1003.5" width="12" height="9.0" fill="#0072B2"/>
 <text x="389" y="1012.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">deleted information from testing accounts (1)</text>
-<rect x="395" y="1025.5" width="12" height="9.0" fill="#59798A"/>
+<rect x="395" y="1025.5" width="12" height="9.0" fill="#0072B2"/>
 <text x="389" y="1034.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">no data collected from users (1)</text>
-<rect x="395" y="1068.5" width="12" height="9.0" fill="#59798A"/>
+<rect x="395" y="1068.5" width="12" height="9.0" fill="#0072B2"/>
 <text x="389" y="1056.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">removal of content (`personal data that we</text>
 <text x="389" y="1070.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">unintentionally received from the organizations</text>
 <text x="389" y="1084.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">regarding unrelated individuals, were immediately</text>
 <text x="389" y="1098.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">removed after taking note of the event` (1)</text>
-<rect x="395" y="1111.5" width="12" height="9.0" fill="#59798A"/>
+<rect x="395" y="1111.5" width="12" height="9.0" fill="#0072B2"/>
 <text x="389" y="1120.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">small case study (1)</text>
-<rect x="395" y="1136.0" width="12" height="18.0" fill="#C3C3C9"/>
+<rect x="395" y="1136.0" width="12" height="18.0" fill="#E69F00"/>
 <text x="389" y="1142.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">authors own information used (no on leaked except the</text>
 <text x="389" y="1156.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">authors) (2)</text>
-<rect x="395" y="1176.5" width="12" height="9.0" fill="#C3C3C9"/>
+<rect x="395" y="1176.5" width="12" height="9.0" fill="#E69F00"/>
 <text x="389" y="1178.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">information prior to study (authors own info being</text>
 <text x="389" y="1192.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">asked for) (1)</text>
-<rect x="395" y="1205.5" width="12" height="9.0" fill="#C3C3C9"/>
+<rect x="395" y="1205.5" width="12" height="9.0" fill="#E69F00"/>
 <text x="389" y="1207.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">used authors&#x27; information for identity verification</text>
 <text x="389" y="1221.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">(1)</text>
-<rect x="395" y="1227.5" width="12" height="9.0" fill="#CED8DD"/>
+<rect x="395" y="1227.5" width="12" height="9.0" fill="#CC79A7"/>
 <text x="389" y="1236.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">no contact with other users (1)</text>
-<rect x="395" y="1249.5" width="12" height="9.0" fill="#CED8DD"/>
+<rect x="395" y="1249.5" width="12" height="9.0" fill="#CC79A7"/>
 <text x="389" y="1258.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">placement of real job ads (1)</text>
-<rect x="395" y="1278.5" width="12" height="9.0" fill="#CED8DD"/>
+<rect x="395" y="1278.5" width="12" height="9.0" fill="#CC79A7"/>
 <text x="389" y="1280.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">short availability of websites, monitoring the log, no</text>
 <text x="389" y="1294.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">generation of traffic [different measures taken] (1)</text>
-<rect x="395" y="1307.5" width="12" height="9.0" fill="#CED8DD"/>
+<rect x="395" y="1307.5" width="12" height="9.0" fill="#CC79A7"/>
 <text x="389" y="1316.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">strategies to minimze human risk/exposure (1)</text>
-<rect x="395" y="1326.0" width="12" height="27.0" fill="#7E7E86"/>
+<rect x="395" y="1326.0" width="12" height="27.0" fill="#D55E00"/>
 <text x="389" y="1343.5" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">consent (3)</text>
-<rect x="395" y="1359.0" width="12" height="18.0" fill="#5C7E8F"/>
+<rect x="395" y="1359.0" width="12" height="18.0" fill="#56B4E9"/>
 <text x="389" y="1372.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">no ordering from studied companies (2)</text>
-<rect x="395" y="1386.5" width="12" height="9.0" fill="#5C7E8F"/>
+<rect x="395" y="1386.5" width="12" height="9.0" fill="#56B4E9"/>
 <text x="389" y="1395.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">use of standard apis (1)</text>
-<rect x="395" y="1405.0" width="12" height="18.0" fill="#5E5E66"/>
+<rect x="395" y="1405.0" width="12" height="18.0" fill="#009E73"/>
 <text x="389" y="1418.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">encrypted storage (2)</text>
-<rect x="395" y="1435.0" width="12" height="18.0" fill="#5E5E66"/>
+<rect x="395" y="1435.0" width="12" height="18.0" fill="#009E73"/>
 <text x="389" y="1441.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">security guards between real individuals and authors</text>
 <text x="389" y="1455.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">sending fake requests (no communication sharing) (2)</text>
-<rect x="395" y="1471.0" width="12" height="18.0" fill="#49616E"/>
+<rect x="395" y="1471.0" width="12" height="18.0" fill="#0072B2"/>
 <text x="389" y="1477.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">authors violating law checked by lawyer (e.g., checked</text>
 <text x="389" y="1491.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">that measurements did not violate a law) (2)</text>
-<rect x="395" y="1511.5" width="12" height="9.0" fill="#A2A2AA"/>
+<rect x="395" y="1511.5" width="12" height="9.0" fill="#E69F00"/>
 <text x="389" y="1513.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">disclosure (sharing purpose of study with targeted</text>
 <text x="389" y="1527.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">entity) (1)</text>
-<rect x="395" y="1547.5" width="12" height="9.0" fill="#A2A2AA"/>
+<rect x="395" y="1547.5" width="12" height="9.0" fill="#E69F00"/>
 <text x="389" y="1549.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">sharing of main purpose of the study with cmps (no</text>
 <text x="389" y="1563.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">deception) (1)</text>
-<rect x="395" y="1576.5" width="12" height="9.0" fill="#A5B8C1"/>
+<rect x="395" y="1576.5" width="12" height="9.0" fill="#CC79A7"/>
 <text x="389" y="1585.0" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px" fill="#1C1C21">debriefing (1)</text>
-<rect x="765" y="109.5" width="12" height="126.0" fill="#5C7E8F"/>
+<rect x="765" y="109.5" width="12" height="126.0" fill="#0072B2"/>
 <text x="785" y="169.5" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">IRB, institutional guidance, or ethics</text>
 <text x="785" y="183.5" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">committee (14)</text>
-<rect x="765" y="307.0" width="12" height="162.0" fill="#5E5E66"/>
+<rect x="765" y="307.0" width="12" height="162.0" fill="#E69F00"/>
 <text x="785" y="385.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Targeted entities’ information kept</text>
 <text x="785" y="399.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">private (10)</text>
-<rect x="765" y="514.0" width="12" height="81.0" fill="#49616E"/>
+<rect x="765" y="514.0" width="12" height="81.0" fill="#CC79A7"/>
 <text x="785" y="551.5" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Coordinated disclosure of non-compliance</text>
 <text x="785" y="565.5" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">(9)</text>
-<rect x="765" y="629.5" width="12" height="63.0" fill="#A2A2AA"/>
+<rect x="765" y="629.5" width="12" height="63.0" fill="#D55E00"/>
 <text x="785" y="665.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Ethics review unnecessary (7)</text>
-<rect x="765" y="741.0" width="12" height="54.0" fill="#A5B8C1"/>
+<rect x="765" y="741.0" width="12" height="54.0" fill="#56B4E9"/>
 <text x="785" y="772.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Fictitious accounts or data used (6)</text>
-<rect x="765" y="861.5" width="12" height="63.0" fill="#33333A"/>
+<rect x="765" y="861.5" width="12" height="63.0" fill="#009E73"/>
 <text x="785" y="890.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">No breaking laws (e.g., no falsified</text>
 <text x="785" y="904.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">documents) (6)</text>
-<rect x="765" y="1021.5" width="12" height="45.0" fill="#59798A"/>
+<rect x="765" y="1021.5" width="12" height="45.0" fill="#0072B2"/>
 <text x="785" y="1048.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Minimization of data used or collected (5)</text>
-<rect x="765" y="1156.0" width="12" height="36.0" fill="#C3C3C9"/>
+<rect x="765" y="1156.0" width="12" height="36.0" fill="#E69F00"/>
 <text x="785" y="1178.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Authors’ own accounts or data used (4)</text>
-<rect x="765" y="1254.0" width="12" height="36.0" fill="#CED8DD"/>
+<rect x="765" y="1254.0" width="12" height="36.0" fill="#CC79A7"/>
 <text x="785" y="1269.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Steps taken to minimize human risk or</text>
 <text x="785" y="1283.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">exposure (4)</text>
-<rect x="765" y="1326.0" width="12" height="27.0" fill="#7E7E86"/>
+<rect x="765" y="1326.0" width="12" height="27.0" fill="#D55E00"/>
 <text x="785" y="1343.5" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Consent (3)</text>
-<rect x="765" y="1365.5" width="12" height="27.0" fill="#5C7E8F"/>
+<rect x="765" y="1365.5" width="12" height="27.0" fill="#56B4E9"/>
 <text x="785" y="1376.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Ensuring study does not deviate from</text>
 <text x="785" y="1390.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">standard workflow of company (3)</text>
-<rect x="765" y="1414.0" width="12" height="36.0" fill="#5E5E66"/>
+<rect x="765" y="1414.0" width="12" height="36.0" fill="#009E73"/>
 <text x="785" y="1429.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Secure data handling practices (e.g.,</text>
 <text x="785" y="1443.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">encryption) (3)</text>
-<rect x="765" y="1471.0" width="12" height="18.0" fill="#49616E"/>
+<rect x="765" y="1471.0" width="12" height="18.0" fill="#0072B2"/>
 <text x="785" y="1484.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Legal review of study (2)</text>
-<rect x="765" y="1525.0" width="12" height="18.0" fill="#A2A2AA"/>
+<rect x="765" y="1525.0" width="12" height="18.0" fill="#E69F00"/>
 <text x="785" y="1538.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Preemptively sharing purpose of study (2)</text>
-<rect x="765" y="1576.5" width="12" height="9.0" fill="#A5B8C1"/>
+<rect x="765" y="1576.5" width="12" height="9.0" fill="#CC79A7"/>
 <text x="785" y="1585.0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#1C1C21">Debriefing about study purpose (1)</text>
 </svg>
