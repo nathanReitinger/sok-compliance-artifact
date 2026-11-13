@@ -228,7 +228,7 @@
     if (i === tsIdx) return;
     const doc = document.documentElement, room = () => Math.max(1, doc.scrollHeight - window.innerHeight), at = window.scrollY / room();
     tsIdx = i; doc.style.fontSize = i === TS.def ? "" : TS.steps[i] + "%";
-    try { localStorage.setItem(TS.key, String(i)); } catch (x) { /* storage not available */ }
+    if (TS.save) TS.save(i); else { try { localStorage.setItem(TS.key, String(i)); } catch (x) { /* storage not available */ } }
     tsButtons(); setHdr(); redrawGraphics();
     window.scrollTo(0, Math.round(at * room()));
   });

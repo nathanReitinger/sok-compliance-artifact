@@ -4,7 +4,7 @@ Web pages for browsing all of the data in this repository. Nothing is loaded fro
 fonts, trackers or CDNs): the pages read the data in `visualizer/data/`, which is generated from the CSV files in
 `../data/`, draw their charts with a bundled copy of [Highcharts](https://www.highcharts.com)
 (`assets/highcharts/`, used under the Highcharts non-commercial license), and set their text in Source Serif 4
-(`assets/fonts/`, SIL Open Font License, see `assets/fonts/OFL.txt`).
+(embedded in `assets/site.css`, SIL Open Font License, see `assets/fonts/OFL.txt`).
 
 ## How to open it
 
