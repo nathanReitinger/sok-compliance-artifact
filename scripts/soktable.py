@@ -703,12 +703,13 @@ MACROS = r"""\providecommand\sokY{\CIRCLE}% yes / the paper has this theme
 \providecommand\sokIn{\phantom{xxx}}% indent of the paper rows under the heading of their group
 \providecommand\sokZ{\rowcolor{black!5}}% light stripe on every second row of a group
 \providecommand\sokNoZ{\cellcolor{white}}% keeps the year column free of stripes
-\providecommand\sokGap{\cellcolor{white}}% the white gap column between two questions (it interrupts the stripes)
+\providecommand\sokGap{\cellcolor{white}}% a white gap column (not used at present)
+\providecommand\sokSep{\color{black!45}\vrule width .5pt}% between two questions of a section
 \providecommand\sokBrk{\cellcolor{black!22}}% the grey column between two sections (General, Technical, Legal, Ethics)
 \providecommand\sokSecSep{\color{black!70}\vrule width .4pt}% between two sections without a grey column (none at present)
 \providecommand\sokTop{\rule{0pt}{1.1em}}% space under a rule (the rules have no booktabs padding)
 \providecommand\sokBot{\rule[-.5em]{0pt}{0pt}}% space above a rule
-\providecommand\sokH[1]{\makebox[0pt][l]{\rotatebox{45}{\rule[-.22em]{0pt}{.72em}\,#1}}}% column label, tilted 45 degrees
+\providecommand\sokH[1]{\rotatebox{90}{\,#1\,}}% column label, upright (read from the bottom up)
 \providecommand\sokG[3]{\rowcolor{black!11}\multicolumn{#1}{l}{\rule{0pt}{1.05em}\textbf{#2}~(\textit{n}\,=\,#3)}}% heading row of a group of papers
 \providecommand\sokNote[1]{\textsuperscript{\smash{#1}}}% note mark on a column label
 """
@@ -723,21 +724,19 @@ PREAMBLE = r"""\documentclass[border=6pt]{standalone}
 \usepackage[hidelinks]{hyperref}"""
 
 
-# the white gap between two questions of a section, and the grey column after these sections (widths in pt, each plus
-# \tabcolsep on both sides)
+# the grey column between two sections (width in pt, plus \tabcolsep on both sides); inside a section the columns are
+# side by side, a thin rule (\sokSep) between two questions
 GAP_PT, BREAK_PT = 6.0, 8.0
 BREAK_AFTER = ("General", "Technical", "Legal")
 TABCOLSEP_PT = 0.8
 
 
 def slot_list(sections):
-    """All tabular columns from left to right: year, paper, then the columns of the sections, with a gap column
-    between two questions of a section and a grey column after each section of BREAK_AFTER."""
+    """All tabular columns from left to right: year, paper, then the columns of the sections, with a grey column after
+    each section of BREAK_AFTER."""
     out = [{"kind": "year", "group": "", "section": ""}, {"kind": "paper", "group": "", "section": ""}]
     for si, sec in enumerate(sections):
-        for gi, g in enumerate(sec["groups"]):
-            if gi:
-                out.append({"kind": "gap", "group": "", "section": sec["name"]})
+        for g in sec["groups"]:
             out += g["columns"]
         if sec["name"] in BREAK_AFTER and si + 1 < len(sections):
             out.append({"kind": "brk", "group": "", "section": ""})
@@ -755,15 +754,18 @@ def column_spec(slots):
         spec.append({"year": r"l<{\hspace{3pt}}", "paper": r"l<{\hspace{4pt}}",
                      "text": r"l<{\hspace{2pt}}"}.get(s["kind"], "c"))
         nxt = slots[i + 1] if i + 1 < len(slots) else None
-        if s["section"] and nxt and nxt["kind"] not in ("gap", "brk") and nxt["section"] != s["section"]:
-            spec.append(r"!{\sokSecSep}")           # a section boundary without a grey column
+        if s["section"] and nxt and nxt["kind"] not in ("gap", "brk"):
+            if nxt["section"] != s["section"]:
+                spec.append(r"!{\sokSecSep}")       # a section boundary without a grey column
+            elif nxt["group"] != s["group"]:
+                spec.append(r"!{\sokSep}")          # the next question of the section
     return "".join(spec) + label_room(slots)
 
 
 def label_room(slots):
-    """The space after the last column: the labels lean right over the last columns (about 3.4pt per character at
-    \scriptsize, times cos 45; less the width of the columns to the label's right: 8.6pt each, gaps and grey columns
-    less). The last label's cell repeats it, or that label would be centered over the extra space."""
+    """The space after the last column for labels that lean over the last columns: none, the labels are upright."""
+    return ""
+
     def width(x):
         return {"gap": GAP_PT, "brk": BREAK_PT}.get(x["kind"], 8.6 - 2 * TABCOLSEP_PT) + 2 * TABCOLSEP_PT
     over = max([0] + [len(s.get("label", "")) * 3.4 * 0.7071 - sum(width(x) for x in slots[i + 1:])
@@ -822,7 +824,7 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
     w(r"\begin{tabular}{" + column_spec(slots) + "}")
     w(r"\toprule")
     # the header rows and the body: one cell per slot; a gap column stays empty (white); a grey column is grey from
-    # the first group of papers to the summary rows (not in the header rows: the tilted labels lean over it)
+    # the first group of papers to the bottom rule (not in the header rows)
     def runs(pred_same):
         """slots[2:] as runs of consecutive slots that belong together: [(first index, last index + 1)]"""
         out, i = [], 2
@@ -870,7 +872,7 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
         if s["kind"] in ("gap", "brk"):
             cells.append(filler(s))
         elif s["kind"] == "text":
-            cells.append(tex(s["label"]))
+            cells.append(r"\multicolumn{1}{l}{%s}" % tex(s["label"]))             # no separator through the labels
         else:                                                                     # no separators through the labels
             cells.append(r"\multicolumn{1}{c%s}{\sokH{%s}}" % (tail if k == len(slots) - 1 else "", tex(s["label"])))
     w(" & ".join(cells) + r" \\")
