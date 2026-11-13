@@ -704,8 +704,8 @@ MACROS = r"""\providecommand\sokY{\CIRCLE}% yes / the paper has this theme
 \providecommand\sokZ{\rowcolor{black!5}}% light stripe on every second row of a group
 \providecommand\sokNoZ{\cellcolor{white}}% keeps the year column free of stripes
 \providecommand\sokGap{\cellcolor{white}}% the white gap column between two questions (it interrupts the stripes)
-\providecommand\sokBrk{\cellcolor{black!22}}% the grey column after the General and the Technical columns
-\providecommand\sokSecSep{\color{black!70}\vrule width .4pt}% between the Legal and the Ethics columns
+\providecommand\sokBrk{\cellcolor{black!22}}% the grey column between two sections (General, Technical, Legal, Ethics)
+\providecommand\sokSecSep{\color{black!70}\vrule width .4pt}% between two sections without a grey column (none at present)
 \providecommand\sokTop{\rule{0pt}{1.1em}}% space under a rule (the rules have no booktabs padding)
 \providecommand\sokBot{\rule[-.5em]{0pt}{0pt}}% space above a rule
 \providecommand\sokH[1]{\makebox[0pt][l]{\rotatebox{45}{\rule[-.22em]{0pt}{.72em}\,#1}}}% column label, tilted 45 degrees
@@ -725,8 +725,8 @@ PREAMBLE = r"""\documentclass[border=6pt]{standalone}
 
 # the white gap between two questions of a section, and the grey column after these sections (widths in pt, each plus
 # \tabcolsep on both sides)
-GAP_PT, BREAK_PT = 2.4, 3.0
-BREAK_AFTER = ("General", "Technical")
+GAP_PT, BREAK_PT = 6.0, 8.0
+BREAK_AFTER = ("General", "Technical", "Legal")
 TABCOLSEP_PT = 0.8
 
 

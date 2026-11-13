@@ -1,523 +1,523 @@
-section,question_key,question,code,also_entered_as,papers_consensus,papers_coders,themes
-General,conference_list,Conference,PoPETS,"[""Proceedings on Privacy Enhancing Technologies""]",15,15,
-General,conference_list,Conference,WPES,"[""Proceedings of the 21st Workshop on Privacy in the Electronic Society""]",7,7,
-General,conference_list,Conference,USENIX Sec.,"[""USENIX"", ""usenix""]",6,7,
-General,conference_list,Conference,CCS,,5,5,
-General,conference_list,Conference,CHI,,5,5,
-General,conference_list,Conference,WWW,"[""www""]",5,5,
-General,conference_list,Conference,ARES,"[""ares""]",4,4,
-General,conference_list,Conference,NDSS,,3,3,
-General,conference_list,Conference,ESORICS,"[""esorics""]",2,2,
-General,conference_list,Conference,IMC,"[""imc""]",2,2,
-General,conference_list,Conference,S&P,"[""ieee symposium on security and privacy"", ""Oakland"", ""IEEE symposium on security and privacy""]",2,2,
-General,conference_list,Conference,SOUPS,,2,2,
-General,conference_list,Conference,TMIS,"[""acm transaction of management information systems"", ""ACM Transaction of Management Information Systems""]",2,2,
-General,conference_list,Conference,UbiComp,"[""ubicomp-iswc""]",2,2,
-General,conference_list,Conference,VLDB,"[""vldb""]",2,2,
-General,conference_list,Conference,LNI,"[""Lecture Notes in Informatics"", ""lecture notes in informatics""]",1,2,
-General,conference_list,Conference,ACSAC,"[""acsac""]",1,1,
-General,conference_list,Conference,Black Hat,"[""black hat""]",1,1,
-General,conference_list,Conference,CLSR,"[""clsr""]",1,1,
-General,conference_list,Conference,ConPro,"[""conpro""]",1,1,
-General,conference_list,Conference,ESEC/FSE,"[""esec/fse""]",1,1,
-General,conference_list,Conference,EuroUSEC,"[""eurousec""]",1,1,
-General,conference_list,Conference,ICAIL,"[""icail""]",1,1,
-General,conference_list,Conference,ICEGOV,"[""icegov""]",1,1,
-General,conference_list,Conference,ICWS,"[""icws""]",1,1,
-General,conference_list,Conference,IDPL,"[""idpl"", ""International Data Privacy Law""]",1,1,
-General,conference_list,Conference,IMWUT,"[""interact. mob. wearable ubiquitous technol""]",1,1,
-General,conference_list,Conference,IPR,"[""Internet Policy Review""]",1,1,
-General,conference_list,Conference,MPS,"[""mps""]",1,1,
-General,conference_list,Conference,MuC,"[""i-com""]",1,1,
-General,conference_list,Conference,NordiCHI,"[""NordCHI"", ""nordchi""]",1,1,
-General,conference_list,Conference,RAID,"[""raid""]",1,1,
-General,conference_list,Conference,STAST,"[""stast""]",1,1,
-General,conference_list,Conference,TEEM,"[""teem""]",1,1,
-General,conference_list,Conference,WebSci,,1,1,
-General,years_list,Year,2022,,21,21,
-General,years_list,Year,2021,,20,20,
-General,years_list,Year,2020,,18,18,
-General,years_list,Year,2019,,15,15,
-General,years_list,Year,2018,,8,9,
-General,years_list,Year,2016,,1,1,
-General,years_list,Year,2017,,1,1,
-General,legal_expertise_noted_options,Legal Expertise,no,,73,75,
-General,legal_expertise_noted_options,Legal Expertise,yes,,11,13,
-General,main_regulations_list,Primary law being studied,GDPR,,65,67,"[""GDPR (EU)""]"
-General,main_regulations_list,Primary law being studied,E-privacy directive,,13,16,"[""ePrivacy Directive (EU)""]"
-General,main_regulations_list,Primary law being studied,COPPA,,10,11,"[""COPPA (US)""]"
-General,main_regulations_list,Primary law being studied,CCPA,,8,10,"[""CCPA/CPRA (US)""]"
-General,main_regulations_list,Primary law being studied,HIPAA,,2,2,"[""HIPAA (US)""]"
-General,main_regulations_list,Primary law being studied,FTC Act,"[""ftc act""]",1,2,"[""Federal Trade Commission Act of 1914 (US)""]"
-General,main_regulations_list,Primary law being studied,gambling law in China,"[""gambling law in china""]",1,2,"[""Studies an area of law, not just one statute/regulation""]"
-General,main_regulations_list,Primary law being studied,act against unfair competition (UWG),"[""act against unfair competition (uwg)""]",1,1,"[""UWG (Germany)""]"
-General,main_regulations_list,Primary law being studied,antitrust law,,1,1,"[""Studies an area of law, not just one statute/regulation""]"
-General,main_regulations_list,Primary law being studied,CPRA,,1,1,"[""CCPA/CPRA (US)""]"
-General,main_regulations_list,Primary law being studied,data privacy act of the philippines,,1,1,"[""DPA (Philippines)""]"
-General,main_regulations_list,Primary law being studied,e-commerce directive,,1,1,"[""ECD (UK)""]"
-General,main_regulations_list,Primary law being studied,EU Directive 95/46/EC (GDPR predecessor),"[""eu directive 95/46/ec (gdpr predecessor)""]",1,1,"[""Data Protection Directive (EU)""]"
-General,main_regulations_list,Primary law being studied,FERPA,"[""ferpa""]",1,1,"[""FERPA (US)""]"
-General,main_regulations_list,Primary law being studied,NA,"[""na""]",1,1,"[""Studies an area of law, not just one statute/regulation""]"
-General,main_regulations_list,Primary law being studied,"na (e.g., studied self-management right like `right to know` found across several regulations)",,1,1,"[""Studies an area of law, not just one statute/regulation""]"
-General,main_regulations_list,Primary law being studied,PCI Data Security Standard (DSS),"[""pci data security standard (dss)""]",1,1,"[""PCI Data Security Standard (Global)""]"
-General,main_regulations_list,Primary law being studied,Swiss Federal Ordinance 161.116,"[""swiss federal ordinance 161.116""]",1,1,"[""Federal Chancellery Ordinance on Electronic Voting 161.116 (Switzerland)""]"
-General,main_regulations_list,Primary law being studied,U.S. Title VII,"[""u.s. title vii""]",1,1,"[""Title VII (US)""]"
-General,main_regulations_list,Primary law being studied,UK digital economy act,"[""uk digital economy act""]",1,1,"[""Digital Economy Act (UK)""]"
-General,evidence_of_noncompliance_options,Evidence of non-compliance,yes,,81,82,
-General,evidence_of_noncompliance_options,Evidence of non-compliance,no,,3,5,
-General,multiRegulation_paper,Multi-law paper,no,,62,71,
-General,multiRegulation_paper,Multi-law paper,yes,,22,26,
-General,multiMethods_paperFlag,Partially relevant,no,,46,70,
-General,multiMethods_paperFlag,Partially relevant,yes,,38,39,
-Technical,technical_type_of_study,Technical type of study,web scrape,,27,29,"[""Website analysis""]"
-Technical,technical_type_of_study,Technical type of study,document analysis,,20,23,"[""Document analysis (e.g., privacy policy text)""]"
-Technical,technical_type_of_study,Technical type of study,"self-management request (individual rights request, e.g., right to know)",,15,16,"[""Self-management request (e.g., access)""]"
-Technical,technical_type_of_study,Technical type of study,"tool developed (e.g., tool tells you if website is compliant or not)",,15,15,"[""Tool developed (e.g., automated compliance check)""]"
-Technical,technical_type_of_study,Technical type of study,mobile app measurement,,11,13,"[""Mobile app analysis""]"
-Technical,technical_type_of_study,Technical type of study,Website analysis,"[""website analysis""]",10,14,"[""Website analysis""]"
-Technical,technical_type_of_study,Technical type of study,user study,,7,9,"[""User study (qualitative or quantitative)""]"
-Technical,technical_type_of_study,Technical type of study,"software tool evaluation (e.g., SABU which is an intrusion detection collaboration software)","[""software tool evaluation (e.g., sabu which is an intrusion detection collaboration software))"", ""software tool evaluation (e.g., SABU which is an intrusion detection collaboration software))""]",3,6,"[""Software tool analysis""]"
-Technical,technical_type_of_study,Technical type of study,access requests,,2,13,"[""Self-management request (e.g., access)""]"
-Technical,technical_type_of_study,Technical type of study,social engineering,,2,2,"[""Adversarial experiment""]"
-Technical,technical_type_of_study,Technical type of study,WHOIS record analysis,"[""whois record analysis""]",2,2,"[""Custom resource analysis (e.g., WHOIS records)""]"
-Technical,technical_type_of_study,Technical type of study,adversarial experiment,,1,2,"[""Adversarial experiment""]"
-Technical,technical_type_of_study,Technical type of study,android app consent management analysis,,1,2,"[""Mobile app analysis""]"
-Technical,technical_type_of_study,Technical type of study,Cryptographic proofs,"[""cryptographic proofs"", ""cryptograpic proofs""]",1,2,"[""Theory-based proofs""]"
-Technical,technical_type_of_study,Technical type of study,static analysis,,1,2,"[""Static or dynamic analysis""]"
-Technical,technical_type_of_study,Technical type of study,survey,,1,2,"[""User study (qualitative or quantitative)""]"
-Technical,technical_type_of_study,Technical type of study,advertising platform audit,,1,1,"[""Website analysis""]"
-Technical,technical_type_of_study,Technical type of study,deanonymization,,1,1,"[""Re-identification attack""]"
-Technical,technical_type_of_study,Technical type of study,email analysis,,1,1,"[""Document analysis (e.g., privacy policy text)""]"
-Technical,technical_type_of_study,Technical type of study,interaction criticism,,1,1,"[""Document analysis (e.g., privacy policy text)""]"
-Technical,technical_type_of_study,Technical type of study,manual DPIA analysis,"[""manual dpia analysis""]",1,1,"[""Custom resource analysis (e.g., WHOIS records)""]"
-Technical,technical_type_of_study,Technical type of study,qualitative research and case study methodology,,1,1,"[""User study (qualitative or quantitative)""]"
-Technical,technical_type_of_study,Technical type of study,Remediation notification effectiveness analysis,"[""remediation notification effectiveness analysis""]",1,1,"[""User study (qualitative or quantitative)""]"
-Technical,technical_type_of_study,Technical type of study,static and dynamic analysis: (static) information on web pages; (dynamic) interaction to trigger violations,,1,1,"[""Static or dynamic analysis""]"
-Technical,technical_type_of_study,Technical type of study,Virtual Personal Assistant (VPA) analysis,"[""virtual personal assistant (vpa) analysis""]",1,1,"[""Virtual Personal Assistant analysis""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,alexa top sites,"[""alexa top sites (random selection)""]",17,19,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"manual (e.g., created a list of `commonly used` services)","[""manual (e.g., created a list of `commonly used` services, filtering health websites, selected one platform)"", ""manual (e.g., created a list of \""commonly used\"" services)"", ""manual (e.g., created a list of 'commonly used' services)"", ""manual"", ""manual (selected one platform)""]",8,14,"[""Manual/custom""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,tranco,,8,8,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,existing dataset,,7,6,"[""Existing dataset""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,dataset from previous research,,6,6,"[""Existing dataset""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,NA,"[""na""]",4,9,"[""N/A -- the authors did not specify""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,google play apps top list,,4,5,"[""Top apps list (e.g., Google Play, App Annie)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"manual filter (e.g., health websites)","[""manual filter""]",3,4,"[""Manual/custom""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,google play keyword search (using top returned results),,3,3,"[""Top apps list (e.g., Google Play, App Annie)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,personal relationship (author had relationship with companies),,3,3,"[""Authors' or users' personal relationship""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"all apps in store per region (i.e., later filtered)",,2,3,"[""Top apps list (e.g., Google Play, App Annie)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,app users,,2,2,"[""Browser extension users""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,AppAnnie most popular apps,"[""appannie most popular apps""]",2,2,"[""Top apps list (e.g., Google Play, App Annie)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,Facebook,"[""facebook""]",2,2,"[""Website users posts or personal data (e.g., Facebook, LinkedIn, EdX, Reddit, Twitter)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,Google Play `Designed for families` apps,"[""google play `designed for families` apps""]",2,2,"[""Top apps list (e.g., Google Play, App Annie)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,google search,,2,2,"[""Manual/custom""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,SimilarWeb,"[""similarweb""]",2,2,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,custom dataset (shared with research group),"[""custom dataset (shared dataset by Google)""]",2,1,"[""Existing dataset""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,App privacy policies from Google Play,"[""app privacy policies from google play""]",1,2,"[""Top apps list (e.g., Google Play, App Annie)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,availability,,1,2,"[""Existing dataset""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,data subjects had used the service before,,1,2,"[""Authors' or users' personal relationship""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,3u (web API top apps),"[""3u (web api top apps)""]",1,1,"[""Top apps list (e.g., Google Play, App Annie)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,alexa policies on healthcare skills,,1,1,"[""Alexa skills (virtual personal assistant apps list)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,alexa website information,,1,1,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,Amazfit Bip fitness tracker data stored in NoSQL database on Gadgetbridge running,"[""amazfit bip fitness tracker data stored in nosql database on gadgetbridge running""]",1,1,"[""Authors' or users' personal relationship""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"app store keyword search (e.g., used auto-complete to find popular search terms)",,1,1,"[""Top apps list (e.g., Google Play, App Annie)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,appBrain,"[""appbrain""]",1,1,"[""Top apps list (e.g., Google Play, App Annie)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,bladkongen list,,1,1,"[""Magazine aggregator (top magazines list)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,covid contact tracing protocols,,1,1,"[""Manual/custom""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"custom (e.g., multi-month DNS queries for whole city shared by ISP)","[""custom (e.g., multi-month dns queries for whole city shared by isp)""]",1,1,"[""Existing dataset""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,EdX student data,"[""edx student data""]",1,1,"[""Website users posts or personal data (e.g., Facebook, LinkedIn, EdX, Reddit, Twitter)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,EU information society service providers,"[""eu information society service providers""]",1,1,"[""Manual/custom""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,google play (random sampling),,1,1,"[""Top apps list (e.g., Google Play, App Annie)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,kids VPA skills with privacy policy or low rating,"[""kids vpa skills with privacy policy or low rating""]",1,1,"[""Alexa skills (virtual personal assistant apps list)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,LinkedIn,"[""linkedin""]",1,1,"[""Website users posts or personal data (e.g., Facebook, LinkedIn, EdX, Reddit, Twitter)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,list from prior work,,1,1,"[""Existing dataset""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,manual selection of government units (called lgus) focus only on three with updated information system strategic plan,,1,1,"[""Manual/custom""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,most commonly used consent management platforms,,1,1,"[""Manual/custom""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,populast news aggregator,,1,1,"[""News aggregator (top news list)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,public sector digital services,,1,1,"[""Manual/custom""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,quantcast top sites,,1,1,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,social media postings (URLs scraped from posts on Reddit and Twitter),"[""social media postings (urls scraped from posts on reddit and twitter)""]",1,1,"[""Website users posts or personal data (e.g., Facebook, LinkedIn, EdX, Reddit, Twitter)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,"stock exchange companies randomly selected (nyse, nasdaq, amex)",,1,1,"[""Companies listed on stock markget (e.g., Nasdaq)""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,user study participants chose target companies,,1,1,"[""Authors' or users' personal relationship""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,websites in Germany using Google Analytics without IP anonymizatin turned on,"[""websites in germany using google analytics without ip anonymizatin turned on""]",1,1,"[""Manual/custom""]"
-Technical,technical_target_resource_generation,Resource used to find companies to audit,Baidu,,1,0,"[""Manual/custom""]"
-Technical,technical_tools_used,Tools used to assess compliance,manual,,30,36,"[""Manual effort noted explicitely""]"
-Technical,technical_tools_used,Tools used to assess compliance,machine learning,,11,14,"[""ML/NLP tools""]"
-Technical,technical_tools_used,Tools used to assess compliance,email,,8,11,"[""Electronic communications with targets (e.g., email or online form submissions)""]"
-Technical,technical_tools_used,Tools used to assess compliance,qual coding,,8,9,"[""Qualitative coding""]"
-Technical,technical_tools_used,Tools used to assess compliance,app (custom),,7,8,"[""Mobile app or custom testing environment created""]"
-Technical,technical_tools_used,Tools used to assess compliance,OpenWPM,"[""openwpm"", ""openWPM""]",6,8,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]"
-Technical,technical_tools_used,Tools used to assess compliance,selenium,,6,7,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]"
-Technical,technical_tools_used,Tools used to assess compliance,"network analysis (e.g., whether PII is shared from app to a server)","[""network analysis (e.g., whether pii is shared from app to a server)""]",6,6,"[""Network analysis tools""]"
-Technical,technical_tools_used,Tools used to assess compliance,email and online form to obtain the data,,5,9,"[""Electronic communications with targets (e.g., email or online form submissions)""]"
-Technical,technical_tools_used,Tools used to assess compliance,static analysis of app code,,4,4,"[""static analysis of app code""]"
-Technical,technical_tools_used,Tools used to assess compliance,na,,3,6,"[""N/A -- the authors did not specify""]"
-Technical,technical_tools_used,Tools used to assess compliance,application testbed,,3,5,"[""Mobile app or custom testing environment created""]"
-Technical,technical_tools_used,Tools used to assess compliance,browser plugin,,3,4,"[""Browser extension (e.g., lightbeam, ghostery)""]"
-Technical,technical_tools_used,Tools used to assess compliance,custom web crawler,,3,4,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]"
-Technical,technical_tools_used,Tools used to assess compliance,postal mail,"[""postal mal""]",3,3,"[""Postal mail""]"
-Technical,technical_tools_used,Tools used to assess compliance,interviews,,2,4,"[""Qualitative coding""]"
-Technical,technical_tools_used,Tools used to assess compliance,Google Chrome’s Developer Tools,"[""google chrome’s developer tools""]",2,3,"[""google chrome’s developer tools""]"
-Technical,technical_tools_used,Tools used to assess compliance,Android’s UI/Application Exerciser Monkey,"[""android’s ui/application exerciser monkey""]",2,2,"[""android’s ui/application exerciser monkey""]"
-Technical,technical_tools_used,Tools used to assess compliance,benchmark (custom),,2,2,"[""benchmark (custom)""]"
-Technical,technical_tools_used,Tools used to assess compliance,blocklists (easylist and privacylist),,2,2,"[""Blocklists (easylist and privacylist)""]"
-Technical,technical_tools_used,Tools used to assess compliance,consent-O-matic,"[""consent-o-matic""]",2,2,"[""consent-o-matic""]"
-Technical,technical_tools_used,Tools used to assess compliance,Lumen Privacy Monitor app,"[""lumen privacy monitor app""]",2,2,"[""lumen privacy monitor app""]"
-Technical,technical_tools_used,Tools used to assess compliance,regular expressions,,2,2,"[""regular expressions""]"
-Technical,technical_tools_used,Tools used to assess compliance,scrapy,,2,2,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]"
-Technical,technical_tools_used,Tools used to assess compliance,"website (e.g., built a website to install software and test it)",,1,2,"[""Author-created website""]"
-Technical,technical_tools_used,Tools used to assess compliance,androwarn,,1,1,"[""androwarn""]"
-Technical,technical_tools_used,Tools used to assess compliance,APKPure,"[""apkpure""]",1,1,"[""apkpure""]"
-Technical,technical_tools_used,Tools used to assess compliance,app x-ray,,1,1,"[""app x-ray""]"
-Technical,technical_tools_used,Tools used to assess compliance,boilerpipe,,1,1,"[""boilerpipe""]"
-Technical,technical_tools_used,Tools used to assess compliance,cryptographic proofs,"[""cryptograpic proofs""]",1,1,"[""cryptograpic proofs""]"
-Technical,technical_tools_used,Tools used to assess compliance,custom website,,1,1,"[""Author-created website""]"
-Technical,technical_tools_used,Tools used to assess compliance,deletion forms,,1,1,"[""deletion forms""]"
-Technical,technical_tools_used,Tools used to assess compliance,Disconnect app,"[""disconnect app""]",1,1,"[""disconnect app""]"
-Technical,technical_tools_used,Tools used to assess compliance,disconnect list,,1,1,"[""Blocklists (easylist and privacylist)""]"
-Technical,technical_tools_used,Tools used to assess compliance,existing classifier from prior work,,1,1,"[""existing classifier from prior work""]"
-Technical,technical_tools_used,Tools used to assess compliance,fax,,1,1,"[""Fax machine""]"
-Technical,technical_tools_used,Tools used to assess compliance,flowdroid,,1,1,"[""flowdroid""]"
-Technical,technical_tools_used,Tools used to assess compliance,formal analysis,,1,1,"[""formal analysis""]"
-Technical,technical_tools_used,Tools used to assess compliance,ghostery (extension),,1,1,"[""Browser extension (e.g., lightbeam, ghostery)""]"
-Technical,technical_tools_used,Tools used to assess compliance,honeydata,,1,1,"[""honeydata""]"
-Technical,technical_tools_used,Tools used to assess compliance,jailbroken device,,1,1,"[""jailbroken device""]"
-Technical,technical_tools_used,Tools used to assess compliance,libradar,,1,1,"[""libradar""]"
-Technical,technical_tools_used,Tools used to assess compliance,lightbeam (extension),,1,1,"[""Browser extension (e.g., lightbeam, ghostery)""]"
-Technical,technical_tools_used,Tools used to assess compliance,mcAfee smartfilter internet database (content categories),"[""mcafee smartfilter internet database (content categories)""]",1,1,"[""mcafee smartfilter internet database (content categories)""]"
-Technical,technical_tools_used,Tools used to assess compliance,MITM proxy,"[""mitm proxy""]",1,1,"[""mitm proxy""]"
-Technical,technical_tools_used,Tools used to assess compliance,netguard,,1,1,"[""Network analysis tools""]"
-Technical,technical_tools_used,Tools used to assess compliance,Netograph,"[""netograph""]",1,1,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]"
-Technical,technical_tools_used,Tools used to assess compliance,NLP (natural language processing tools),"[""nlp (natural language processing tools)""]",1,1,"[""ML/NLP tools""]"
-Technical,technical_tools_used,Tools used to assess compliance,no-touch collection,,1,1,"[""no-touch collection""]"
-Technical,technical_tools_used,Tools used to assess compliance,polisis,,1,1,"[""polisis""]"
-Technical,technical_tools_used,Tools used to assess compliance,polyglot,,1,1,"[""polyglot""]"
-Technical,technical_tools_used,Tools used to assess compliance,puppeteer,,1,1,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]"
-Technical,technical_tools_used,Tools used to assess compliance,RiskInDroid,"[""riskindroid""]",1,1,"[""riskindroid""]"
-Technical,technical_tools_used,Tools used to assess compliance,screen recording,,1,1,"[""screen recording""]"
-Technical,technical_tools_used,Tools used to assess compliance,SDK configuration analysis,"[""sdk configuration analysis""]",1,1,"[""sdk configuration analysis""]"
-Technical,technical_tools_used,Tools used to assess compliance,soscisurvey,,1,1,"[""soscisurvey""]"
-Technical,technical_tools_used,Tools used to assess compliance,VPN,"[""vpn""]",1,1,"[""vpn""]"
-Technical,technical_tools_used,Tools used to assess compliance,waybackpack,,1,1,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]"
-Technical,technical_tools_used,Tools used to assess compliance,webpagetest,,1,1,"[""webpagetest""]"
-Technical,technical_tools_used,Tools used to assess compliance,yandex search API,"[""yandex search api""]",1,1,"[""yandex search api""]"
-Technical,technical_tools_used,Tools used to assess compliance,discussion with medical experts/students,,1,0,"[""Qualitative coding""]"
-Technical,technical_tools_used,Tools used to assess compliance,soot,,1,0,"[""soot""]"
-Technical,technical_limitations_noted,Technical limitations noted,yes,,61,64,
-Technical,technical_limitations_noted,Technical limitations noted,no,,23,40,
-Technical,technical_limitations_were,Technical limitations were,"dataset issues (e.g., limited in scope, bias in data received and analyzed)","[""dataset""]",28,27,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,imperfect measurement,,12,14,"[""False negatives and false positives in results due to imperfect measurement technique""]"
-Technical,technical_limitations_were,Technical limitations were,"lower bound (e.g., classified one type of activity, but other types of activity not looked for may have fit that classification bucket)","[""lower bound (e.g., checks on tracking via static (exodus) and dynamic analysis (lumen) missed some)"", ""lower bound"", ""lower bound (did not interact with website, but interaction could have triggered more measured behavior)"", ""lower bound (e.g., not all code paths tested)""]",11,12,"[""Lower bound identified, but not upper (e.g., no fewer than n targets non-compliant)""]"
-Technical,technical_limitations_were,Technical limitations were,no representative sample,,5,6,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,anti-crawler defenses deployed on websites,,5,5,"[""Anti-audit techniques may have impacted results (e.g., web scraping study noted anti-crawler effects)""]"
-Technical,technical_limitations_were,Technical limitations were,<100% ML Accuracy,"[""<100% ml accuracy""]",5,4,"[""Imperfect ML/NLP performance metrics""]"
-Technical,technical_limitations_were,Technical limitations were,manual limits,,4,5,"[""Manual limits (e.g., hard to scale due to manual effort required)""]"
-Technical,technical_limitations_were,Technical limitations were,not all code paths tested,,3,5,"[""Lower bound identified, but not upper (e.g., no fewer than n targets non-compliant)""]"
-Technical,technical_limitations_were,Technical limitations were,"do not know how data is stored (e.g., could be anonymized)",,3,4,"[""Unsure how data used by targeted entity""]"
-Technical,technical_limitations_were,Technical limitations were,excludes non-english websites,,2,2,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,inability to identify how user data is handled,,2,2,"[""Unsure how data used by targeted entity""]"
-Technical,technical_limitations_were,Technical limitations were,No access to ground truth,"[""no access to ground truth""]",2,2,"[""Ground truth unknown (e.g., unsure what a complete data access request is)""]"
-Technical,technical_limitations_were,Technical limitations were,non-representative participants,,2,2,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,only observed plaintext information being passed,,2,2,"[""Lower bound identified, but not upper (e.g., no fewer than n targets non-compliant)""]"
-Technical,technical_limitations_were,Technical limitations were,imbalanced data,,2,0,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,limited coverage,,1,6,"[""False negatives and false positives in results due to imperfect measurement technique""]"
-Technical,technical_limitations_were,Technical limitations were,convenience sample,,1,3,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,language,,1,2,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,<100% NLP accuracy,"[""<100% nlp accuracy""]",1,1,"[""Imperfect ML/NLP performance metrics""]"
-Technical,technical_limitations_were,Technical limitations were,alexa testing interface,,1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]"
-Technical,technical_limitations_were,Technical limitations were,assisted particpants with access records (not evaluated in the wild),,1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]"
-Technical,technical_limitations_were,Technical limitations were,assumes relevant details will pre present client-side and available to scraper,,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]"
-Technical,technical_limitations_were,Technical limitations were,can't view contents of network traffic,,1,1,"[""Unsure how data used by targeted entity""]"
-Technical,technical_limitations_were,Technical limitations were,cannot capture layered privacy policies,,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]"
-Technical,technical_limitations_were,Technical limitations were,CMPs dynamically rendered; customization may thwart automated identification,"[""cmps dynamically rendered; customization may thwart automated identification""]",1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]"
-Technical,technical_limitations_were,Technical limitations were,consent banner not tested,,1,1,"[""False negatives and false positives in results due to imperfect measurement technique""]"
-Technical,technical_limitations_were,Technical limitations were,COVID could have impacted results,"[""covid could have impacted results""]",1,1,"[""Current events may have normal operations (e.g., COVID impacted business operations)""]"
-Technical,technical_limitations_were,Technical limitations were,desktop websites,,1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]"
-Technical,technical_limitations_were,Technical limitations were,domain expert consulted but only partially,"[""domain experts consulted but only partially (not for all the cases)""]",1,1,"[""Manual limits (e.g., hard to scale due to manual effort required)""]"
-Technical,technical_limitations_were,Technical limitations were,"false positives and false negatives (imperfect measurement meant incorrect legal conclusion, but focus is on technical aspect)",,1,1,"[""False negatives and false positives in results due to imperfect measurement technique""]"
-Technical,technical_limitations_were,Technical limitations were,"forced to use three different methods of uploading data to our chosen service providers, which potentially creates inconsistency.",,1,1,"[""False negatives and false positives in results due to imperfect measurement technique""]"
-Technical,technical_limitations_were,Technical limitations were,Inconsistent data request texts; nonstandard user behavior,"[""inconsistent data request texts; nonstandard user behavior""]",1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]"
-Technical,technical_limitations_were,Technical limitations were,"limitation in way extension works (e.g., shadow user)",,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]"
-Technical,technical_limitations_were,Technical limitations were,limited to sites with contact information,,1,1,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,Lumen and exodus,"[""lumen and exodus""]",1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]"
-Technical,technical_limitations_were,Technical limitations were,No analysis of companion application,"[""no analysis of companion application""]",1,1,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,no evaluation of different HDI interface mechanisms,"[""no evaluation of different hdi interface mechanisms""]",1,1,"[""Unstudied factors may have impacted results""]"
-Technical,technical_limitations_were,Technical limitations were,no optimizations,,1,1,"[""No optimizations implemented""]"
-Technical,technical_limitations_were,Technical limitations were,"older software used (e.g., scraper might have missed things)",,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]"
-Technical,technical_limitations_were,Technical limitations were,reliance of external data,,1,1,"[""Unverified external data used""]"
-Technical,technical_limitations_were,Technical limitations were,setting was browsers running on laptops (font size),,1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]"
-Technical,technical_limitations_were,Technical limitations were,"simulated users (e.g., used Google to search as a user would search, but users might use Bing)","[""simulated users (e.g., used google to search as a user would search, but users might use bing)""]",1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]"
-Technical,technical_limitations_were,Technical limitations were,simulation,,1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]"
-Technical,technical_limitations_were,Technical limitations were,small corpus of websites,,1,1,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,some file formats unsupported,,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]"
-Technical,technical_limitations_were,Technical limitations were,some websites inaccessible,,1,1,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]"
-Technical,technical_limitations_were,Technical limitations were,stateless crawler might miss some cases,,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]"
-Technical,technical_limitations_were,Technical limitations were,statistical classification,,1,1,"[""False negatives and false positives in results due to imperfect measurement technique""]"
-Technical,technical_limitations_were,Technical limitations were,time of the scrape was different from time of merger,,1,1,"[""False negatives and false positives in results due to imperfect measurement technique""]"
-Technical,technical_limitations_were,Technical limitations were,"tool used in scrape is not perfect (e.g., timeouts mean unsuccessful website visits even though website is fine because tool prioritizes speed)",,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]"
-Technical,technical_limitations_were,Technical limitations were,unclear what success looks like (e.g. a complete data access request),,1,1,"[""Ground truth unknown (e.g., unsure what a complete data access request is)""]"
-Technical,technical_limitations_were,Technical limitations were,data-driven methods for foreign key discovery produce imperfect recall,,1,0,"[""Imperfect ML/NLP performance metrics""]"
-Technical,technical_limitations_were,Technical limitations were,database schemas may fail to reflect application semantics,,1,0,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]"
-Technical,technical_limitations_were,Technical limitations were,standard ML limitations,,1,0,"[""Imperfect ML/NLP performance metrics""]"
-Legal,legal_pincites,Pincite used,Art. 5(3) ePrivacy Directive,"[""article 5 (3) (epd)"", ""article 5(3) (EDP)"", ""article 5 (3) (gdpr)"", ""Article 5(3) (ePD)"", ""Article 5(3)"", ""Article 5(3) (eDP)"", ""Article 5(3) (GDPR)"", ""article 5(3) (GDPR)""]",8,8,
-Legal,legal_pincites,Pincite used,Recital 32 GDPR,"[""recital 32 (gdpr)"", ""recital 32 (GDPR)"", ""Rec 32"", ""rec 32 gdpr"", ""Recital 32 (GDPR)""]",8,7,
-Legal,legal_pincites,Pincite used,Art. 15 GDPR,"[""article 15 (gdpr)"", ""article 15"", ""article 15 (GDPR)"", ""GDPR, Article 15"", ""Art. 15"", ""Article 15 (GDPR)"", ""Article 15 GDPR""]",7,10,
-Legal,legal_pincites,Pincite used,Art. 4(11) GDPR,"[""article 4 (11) (gdpr)"", ""article 4(11) (GDPR)"", ""Article 4(11) (GDPR)"", ""4(11)"", ""Article 4(11)"", ""Articles 4(11)"", ""Articles 4(11) gdpr""]",7,9,
-Legal,legal_pincites,Pincite used,Article 29 Working Party,"[""article 29 (gdpr, working party)"", ""article 29 working party (GDPR)"", ""article 29 (working group, GPDR)"", ""article 29 (working party)"", ""article 29 (working party) (GDPR)"", ""article 29 working party (EDP)"", ""working party article 29 (GDPR)""]",6,7,
-Legal,legal_pincites,Pincite used,Art. 6 GDPR,"[""article 6 (gdpr)"", ""Article 6 (GDPR)"", ""Art. 6"", ""Article 6"", ""article 6 (GDPR)"", ""Article 6 (GPDR) (includes scattered subsections)""]",5,7,
-Legal,legal_pincites,Pincite used,Art. 13(1)(c) GDPR,"[""article 13 (1)(c) (gdpr)"", ""13(1)(c) (GDPR)"", ""13.1(c) (GDPR)"", ""article 13(1)(c) (GDPR)"", ""GDPR 13 1.c"", ""gdpr 13 1.c""]",4,5,
-Legal,legal_pincites,Pincite used,Art. 6(1) GDPR,"[""article 6 (1) (gdpr)"", ""Article 6(1)"", ""Article 6(1) (GDPR)"", ""Art. 6(1)"", ""article 6(1) (GDPR)""]",4,5,
-Legal,legal_pincites,Pincite used,Art. 12 GDPR,"[""article 12 (gdpr)"", ""GDPR, Article 12"", ""Article 12"", ""article 12"", ""article 12 (GDPR)"", ""Article 12 GDPR""]",3,7,
-Legal,legal_pincites,Pincite used,Art. 7 GDPR,"[""article 7 (GDPR)"", ""article 7 (gdpr)"", ""article 7"", ""Art. 7"", ""Article 7""]",3,7,
-Legal,legal_pincites,Pincite used,Art. 20 GDPR,"[""article 20 (gdpr)"", ""article 20"", ""Article 20 (GDPR)"", ""article 20 (GDPR)"", ""Article 20 GDPR"", ""Article 20 right to data portability""]",3,6,
-Legal,legal_pincites,Pincite used,Art. 5(1)(a) GDPR,"[""article 5 (1)(a) (gdpr)"", ""Article 5(1)(a)"", ""Article 5(1)(a) (GDPR)"", ""(Article 5(1)(a) GDPR"", ""5(1)(a)"", ""article 5(1)(a) (GDPR)""]",3,5,
-Legal,legal_pincites,Pincite used,Art. 6(1)(a) GDPR,"[""article 6 (1)(a) (gdpr)"", ""Article 6 (1)(a)"", ""Article 6(1)(a)"", ""Article 6(1)(a) (GDPR)"", ""article 6(1)(a) (GDPR)"", ""Article 6(1)(a) (GPDR)""]",3,5,
-Legal,legal_pincites,Pincite used,Art. 13(2)(a) GDPR,"[""article 13 (2)(a) (gdpr)"", ""article 13(2)(a) (GDPR)"", ""13.2(a) (GDPR)"", ""GDPR 13 2.a""]",3,4,
-Legal,legal_pincites,Pincite used,Art. 32 GDPR,"[""article 32 (gdpr)"", ""article 32 (GDPR)"", ""Article 32"", ""Article 32 GDPR"", ""GDPR, Article 32""]",3,4,
-Legal,legal_pincites,Pincite used,Art. 7(3) GDPR,"[""article 7 (3) (gdpr)"", ""article 7(3) (GDPR)"", ""Article 7(3) (GDPR)""]",3,4,
-Legal,legal_pincites,Pincite used,Art. 13(1)(e) GDPR,"[""article 13 (1)(e) (gdpr)"", ""article 13 (1.e) (GDPR)"", ""GDPR 13 1.e"", ""GDPR, Article 13 1.e""]",3,3,
-Legal,legal_pincites,Pincite used,Art. 14(1)(d) GDPR,"[""article 14 (1)(d) (gdpr)"", ""14(1)(d) (GDPR)"", ""article 14 (1.d) (GDPR)"", ""GDPR 14 1.d""]",3,3,
-Legal,legal_pincites,Pincite used,Art. 7(2) GDPR,"[""article 7 (2) (gdpr)"", ""article 7(2) (GDPR)""]",3,3,
-Legal,legal_pincites,Pincite used,Art. 13 GDPR,"[""Article 13"", ""article 13 (gdpr)"", ""article (13) (GDPR)"", ""Article 13 (GDPR)"", ""GDPR, Article 13""]",2,6,
-Legal,legal_pincites,Pincite used,Art. 13(3) GDPR,"[""article 13 (3) (gdpr)"", ""13(3) (GDPR)"", ""article 13 (3) (GDPR)"", ""article 13(3) (GPDR)""]",2,3,
-Legal,legal_pincites,Pincite used,Art. 17 GDPR,"[""article 17 (gdpr)"", ""article 17"", ""artile 17 (GDPR)"", ""GDPR, Article 17""]",2,3,
-Legal,legal_pincites,Pincite used,Art. 35 GDPR,"[""article 35 (gdpr)"", ""article 35"", ""Article 35 (GDPR)"", ""GDPR Article 35""]",2,3,
-Legal,legal_pincites,Pincite used,Art. 5 GDPR,"[""article 5 (GDPR)"", ""article 5 (gdpr)"", ""GDPR, Article 5""]",2,3,
-Legal,legal_pincites,Pincite used,Art. 9 GDPR,"[""Article 9"", ""article 9 (gdpr)"", ""article 9 (GDPR)""]",2,3,
-Legal,legal_pincites,Pincite used,Art. 13(1)(a) GDPR,"[""article 13 (1)(a) (gdpr)"", ""article 13 (1.a) (GDPR)"", ""GDPR 13 1.a""]",2,2,
-Legal,legal_pincites,Pincite used,Art. 13(2)(b) GDPR,"[""article 13 (2)(b) (gdpr)"", ""13.2(b) (GDPR)"", ""GDPR 13 2.b""]",2,2,
-Legal,legal_pincites,Pincite used,Art. 14(1)(e) GDPR,"[""article 14 (1)(e) (gdpr)"", ""14(1)(e) (GDPR)"", ""GDPR 14 1.e""]",2,2,
-Legal,legal_pincites,Pincite used,Art. 14(2)(c) GDPR,"[""article 14 (2)(c) (gdpr)"", ""article 14 (2.c) (GDPR)"", ""GDPR 14 2.c""]",2,2,
-Legal,legal_pincites,Pincite used,Art. 20(1) GDPR,"[""article 20 (1) (gdpr)"", ""Article 20(1) (GDPR)""]",2,2,
-Legal,legal_pincites,Pincite used,Art. 20(2) GDPR,"[""article 20 (2) (gdpr)"", ""Article 20(2) (GDPR)""]",2,2,
-Legal,legal_pincites,Pincite used,Art. 7(4) GDPR,"[""article 7 (4) (gdpr)"", ""Article 7(4) (GDPR)"", ""article 7(4) (GDPR)""]",2,2,
-Legal,legal_pincites,Pincite used,Recital 38 GDPR,"[""recital 38 (gdpr)"", ""GDPR, Recital 38"", ""recital 38"", ""Recital 38 (GDPR)"", ""recital 38 (GDPR)""]",2,2,
-Legal,legal_pincites,Pincite used,Recital 39 GDPR,"[""recital 39 (gdpr)"", ""Recital 39 (GDPR)"", ""recital 39 (GDPR)"", ""Recital 39 GDP""]",2,2,
-Legal,legal_pincites,Pincite used,Recital 60 GDPR,"[""recital 60 (gdpr)"", ""Recital 60 (GDPR)"", ""recital 60 (GDPR)""]",2,2,
-Legal,legal_pincites,Pincite used,Art. 6(1)(f) GDPR,"[""article 6 (1)(f) (gdpr)"", ""article 6(1)(f) (GDPR)""]",2,1,
-Legal,legal_pincites,Pincite used,Art. 14 GDPR,"[""article (14) (GDPR)"", ""Article 14"", ""Article 14 (GDPR)"", ""article 14 (gdpr)"", ""GDPR, Article 14""]",1,4,
-Legal,legal_pincites,Pincite used,Art. 13(1) GDPR,"[""13.1 (GDPR)"", ""article 13 (1) (gdpr)"", ""article 13(1) (GDPR)"", ""Article 13(1) GDPR""]",1,3,
-Legal,legal_pincites,Pincite used,Art. 5(1)(b) GDPR,"[""article 5 (1)(b) (gdpr)"", ""Article 5(1)(b) (GDPR)"", ""article 5(1)(b) (GDPR)"", ""Article 5(1)(b) GDPR""]",1,3,
-Legal,legal_pincites,Pincite used,Art. 12(1) GDPR,"[""article 12 (1) (gdpr)"", ""article 12(1) (GDPR)"", ""Article 12(1) GDPR""]",1,2,
-Legal,legal_pincites,Pincite used,Art. 15(1) GDPR,"[""15(1) (GDPR)"", ""article 15 (1) (gdpr)"", ""article 15(1) (GDPR)""]",1,2,
-Legal,legal_pincites,Pincite used,Art. 21 GDPR,"[""article 21 (GDPR)"", ""article 21 (gdpr)""]",1,2,
-Legal,legal_pincites,Pincite used,Art. 25 GDPR,"[""Article 25"", ""article 25 (GDPR)"", ""article 25 (gdpr)""]",1,2,
-Legal,legal_pincites,Pincite used,Art. 5(1)(e) GDPR,"[""article 5(1)(e) (GDPR)"", ""article 5 (1)(e) (gdpr)"", ""Article 5(1)(e) (GPDR)""]",1,2,
-Legal,legal_pincites,Pincite used,Art. 8 GDPR,"[""article 8"", ""article 8 (GDPR)"", ""article 8 (gdpr)"", ""GDPR Article 8""]",1,2,
-Legal,legal_pincites,Pincite used,Recital 64 GDPR,"[""GDPR, Recital 64"", ""recital 64 (GDPR)"", ""recital 64 (gdpr)""]",1,2,
-Legal,legal_pincites,Pincite used,16 CFR § 312.2,"[""16 C.F.R. §312.2"", ""title 16 312.2 (cfr)""]",1,1,
-Legal,legal_pincites,Pincite used,45 CFR § 160.103,"[""45 CFR §160.103"", ""title 45 160.103 (cfr)""]",1,1,
-Legal,legal_pincites,Pincite used,45 CFR § 164.514,"[""45 CFR §164.514"", ""title 45 164.514 (cfr)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 12(2) GDPR,"[""Article 12 (2) (GDPR)"", ""article 12 (2) (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 12(3) GDPR,"[""Article 12 (3) (GDPR)"", ""article 12 (3) (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 12(4) GDPR,"[""article 12 (4) (gdpr)"", ""article 12(4) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 12(6) GDPR,"[""article 12 (6) (gdpr)"", ""article 12(6) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 13(1) ePrivacy Directive,"[""article 13 (1) (epd)"", ""article 13(1) (EDP)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 13(1)(a)(b) GDPR,"[""13.1(a)(b) (GDPR)"", ""article 13 (1)(a)(b) (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 13(1)(b) GDPR,"[""article 13 (1)(b) (gdpr)"", ""article 13 (1.b) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 13(1)(f) GDPR,"[""article 13 (1)(f) (gdpr)"", ""article 13 (1.f) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 13(2)(d) GDPR,"[""13.2(d) (GPDR)"", ""article 13 (2)(d) (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 13(2)(f) GDPR,"[""article 13 (2)(f) (gdpr)"", ""Article 13(2)(f)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 13(4) ePrivacy Directive,"[""article 13 (4) (epd)"", ""article 13(4) (EDP)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 14(1)(a) GDPR,"[""article 14 (1)(a) (gdpr)"", ""GDPR 14 1.a""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 14(1)(c) GDPR,"[""article 14 (1)(c) (gdpr)"", ""GDPR 14 1.c""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 14(1)(f) GDPR,"[""article 14 (1)(f) (gdpr)"", ""article 14 (1.f) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 14(2)(a) GDPR,"[""artcile 14 (2)(a) (gdpr)"", ""GDPR 14 2.a""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 14(2)(g) GDPR,"[""article 14 (2)(g) (gdpr)"", ""article 14 (2.g) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 14(5)(b) GDPR,"[""article 14 (5)(b) (gdpr)"", ""article 14 (5.b) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 15(1)(g) GDPR,"[""15(1)(g) (GDPR)"", ""article 15 (1)(g) (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 17(1)(a) GDPR,"[""article 17 (1)(a) (gdpr)"", ""Article 17(1)(a) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 17(1)(b) GDPR,"[""17(1)(b) (GDPR)"", ""article 17 (1)(b) (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 17(1)(e) GDPR,"[""article 17 (1)(e) (gdpr)"", ""Article 17(1)(e) (GPPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 22(1)(4) GDPR,"[""article 22 (1)(4) (gdpr)"", ""Article 22(1)(4)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 28(3) GDPR,"[""article 28 (3) (gdpr)"", ""Article 28 §3 GDPR"", ""article 28(3) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 30(1)(b) GDPR,"[""article 30 (1)(b) (gdpr)"", ""Article 30(1)(b) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 35(3)(b) GDPR,"[""article 35 (3)(b) (gdpr)"", ""Article 35(3)(b)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 4 e-Commerce Directive,"[""article 4 (e-commerce directive)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 4(1) GDPR,"[""article 4 (1) (gdpr)"", ""Article 4(1)"", ""article 4(1) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 4(2) GDPR,"[""article 4 (2) (gdpr)"", ""Article 4(2)"", ""article 4(2) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 45(1) GDPR,"[""article 45 (1) (gdpr)"", ""Article 45 (1) (GPDR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 46(1) GDPR,"[""(Article 46 §1 GDPR"", ""article 46 (1) (gdpr)"", ""article 46(1) (GDPR)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 6 e-Commerce Directive,"[""article 6 (e-commerce directive)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 6(1)(d) GDPR,"[""article 6 (1)(d) (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 9(1) GDPR,"[""article 9 (1) (gdpr)"", ""Article 9.1""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 9(2)(a) GDPR,"[""article 9 (2)(a) (gdpr)"", ""Article 9(2)(a)""]",1,1,
-Legal,legal_pincites,Pincite used,"caselaw (e.g., Case C-673/17 Planet49 [15] Gregory Conti and Edward Sobiesk. 2010. Malicious GmbH; 2019b. Case C-673/17 Planet49 GmbH )","[""caselaw (e.g., case c-673/17 planet49 [15] gregory conti and edward sobiesk. 2010. malicious gmbh; 2019b. case c-673/17 planet49 gmbh )""]",1,1,
-Legal,legal_pincites,Pincite used,ICANN Temporary Specification for gTLD Registration Data,,1,1,
-Legal,legal_pincites,Pincite used,Recital 15 GDPR,"[""recital 15 (GDPR)"", ""recital 15 (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Recital 156 GDPR,"[""recital 156 (GDPR)"", ""recital 156 (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Recital 25 ePrivacy Directive,"[""recital 25 (e-Privacy Directive; Directive on the Privacy and Electronic Communications Directive)"", ""Recital 25, ePrivacy Directive""]",1,1,
-Legal,legal_pincites,Pincite used,Recital 42 GDPR,"[""recital 42 (GDPR)"", ""recital 42 (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Recital 57 GDPR,"[""Recital 57 (GDPR)"", ""recital 57 (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Recital 58 GDPR,"[""recital 58 (GDPR)"", ""recital 58 (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Recital 74 GDPR,"[""recital 74 (GDPR)"", ""recital 74 (gdpr)""]",1,1,
-Legal,legal_pincites,Pincite used,Swiss Federal Ordinance 161.116,"[""161.116"", ""section 161.116 (Swiss Federal Ordinance)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.105(c) CCPA,"[""section 1798.105(c) (ccpa)"", ""§1798.105(c) (CCPA)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.110 CCPA,"[""CCPA 1798.110"", ""section 1798.110 (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.115(a) CCPA,"[""CCPA 1798.115(a)"", ""section 1798.115 (a) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.120(c) CCPA,"[""CCPA 1798.120(c)"", ""CCPA, Section 1798.120(c)"", ""section 1798.120 (c) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.125(b) CCPA,"[""section 1798.125(b) (ccpa)"", ""§1798.125(b) (CCPA)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.135(a)(1) CCPA,"[""CCPA §1798.135(a)(1)"", ""section 1798.135 (a)(1) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.140(c)(1) CCPA,"[""CCPA §1798.140(c)(1)"", ""section 1798.140 (c)(1) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.140(e) CCPA,"[""CCPA 1798.140(e)"", ""section 1798.140 (e) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.140(o) CCPA,"[""CCPA 1798.140(o)"", ""section 1798.140 (o) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.140(o)(1) CCPA,"[""CCPA §178.140(o)(1)"", ""section 178.140 (o)(1) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.140(t)(1) CCPA,"[""CCPA §178.140(t)(1)"", ""section 178.140 (t)(1) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 1798.140(v) CCPA,"[""CCPA §1798.140(v)"", ""section 1798.140 (v) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 7 UWG,"[""section 7 (act against unfair competition (uwg))"", ""section 7 (UWG)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.305 CCPA,"[""CCPA 999.305"", ""section 999.305 (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.306(a)(2) CCPA,"[""11 CA ADC §999.306(a)(2)"", ""section 999.306 (a)(2) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.306(f) CCPA,"[""11 CA ADC §999.306(f)"", ""section 999.306 (f) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.308 CCPA,"[""CCPA 999.308"", ""CCPA, Section 999.308"", ""section 999.308 (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.308(c)(2) CCPA,"[""section 999.308 (c)(2) (ccpa)"", ""§999.308 (c)(2) (CCPA)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.315(d) CCPA,"[""11 CA ADC §999.315(d)"", ""section 999.315 (d) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.315(h) CCPA,"[""11 CA ADC §999.315(h)"", ""section 999.315 (h) (ccpa)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.323(b)(3)(b) CCPA,"[""section 999.323 (b)(3)(b) (ccpa)"", ""§999.323 (b)(3)b (CCPA)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.325(b) CCPA,"[""section 999.325 (b) (ccpa)"", ""§999.325 (b) (CCPA)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.325(f) CCPA,"[""section 999.325 (f) (ccpa)"", ""§999.325 (f) (CCPA)""]",1,1,
-Legal,legal_pincites,Pincite used,§ 999.325(g) CCPA,"[""section 999.325 (g) (ccpa)"", ""§999.325 (g) (CCPA)""]",1,1,
-Legal,legal_pincites,Pincite used,Art. 6(1)(b) GDPR,"[""article 6 (1)(b) (gdpr)""]",1,0,
-Legal,legal_pincites,Pincite used,Art. 6(1)(c) GDPR,"[""article 6 (1)(c) (gdpr)""]",1,0,
-Legal,legal_pincites,Pincite used,Art. 6(1)(e) GDPR,"[""article 6 (1)(e) (gdpr)""]",1,0,
-Legal,legal_pincites,Pincite used,Recital 66 ePrivacy Directive,"[""recital 66 (epd)""]",1,0,
-Legal,legal_definition_of_law,Resources used to define law,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications","[""not really mentioned""]",27,37,"[""Not mentioned""]"
-Legal,legal_definition_of_law,Resources used to define law,guidance by authority,,19,20,"[""Guidance or opinion by an authority or court on the regulation""]"
-Legal,legal_definition_of_law,Resources used to define law,legal experts,,15,15,"[""External legal experts""]"
-Legal,legal_definition_of_law,Resources used to define law,na,,12,33,"[""Not mentioned""]"
-Legal,legal_definition_of_law,Resources used to define law,"read non-statutory text (e.g., case law)",,11,15,"[""Guidance or opinion by an authority or court on the regulation""]"
-Legal,legal_definition_of_law,Resources used to define law,"literature from within the discipline (e.g., prior papers covering similar topics)",,8,14,"[""Literature or data from prior work (e.g., prior work's legal interpretation, existing dataset)""]"
-Legal,legal_definition_of_law,Resources used to define law,author experts,,4,9,"[""Authors themselves -- with reference to legal expertise by one or more authors""]"
-Legal,legal_definition_of_law,Resources used to define law,templates by data protection authorities and EU institutions,"[""templates by data protection authorities and eu institutions""]",3,3,"[""Guidance or opinion by an authority or court on the regulation""]"
-Legal,legal_definition_of_law,Resources used to define law,"popular press (e.g., blog posts that are not scientific or legally oriented and may be of hit-or-miss quality)",,2,2,"[""Popular press (e.g., blog posts)""]"
-Legal,legal_definition_of_law,Resources used to define law,annotated dataset,,1,1,"[""Literature or data from prior work (e.g., prior work's legal interpretation, existing dataset)""]"
-Legal,legal_definition_of_law,Resources used to define law,medical experts (but only partially),,1,1,"[""External domain experts""]"
-Legal,legal_definition_of_law,Resources used to define law,NA (paper about whether data ported is accurate (same as submitted data)),"[""na (paper about whether data ported is accurate (same as submitted data))""]",1,1,"[""Not mentioned""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,website behavior,,15,19,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"custom translation method (e.g., said `structured` means `csv` or `json`)","[""custom translation method (e.g., said \""structured\"" means \""csv\"" or \""json\"")""]",15,16,"[""Author created their own legal-to-technical definition (e.g., right to portability requires csv or json)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,app behavior,,9,12,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,document analysis (e.g. reading privacy policies),,8,9,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,legal experts,,7,10,"[""Legal opinion""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,NA,"[""na""]",4,22,"[""N/A -- the authors did not specify""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,manual review of access request responses,,4,8,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"time to respond (e.g., receipt of information request in 30 days)",,4,4,"[""Timing (e.g., failing or adhering to legal time limits)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,Manual categorization of legal requirements,"[""manual categorization of legal requirements""]",3,6,"[""Author created their own legal-to-technical definition (e.g., right to portability requires csv or json)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,manual website analysis,,3,6,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of something on webpage (e.g., hyperlink to ""do not sell"")",,3,4,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,data comparison,,2,4,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,ML dataset analysis,"[""ml dataset analysis""]",2,4,"[""Application of a tool, software, or analytical template (e.g., qual. coding, ML classifier, impact assessment)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,annotated dataset,,2,3,"[""Application of a tool, software, or analytical template (e.g., qual. coding, ML classifier, impact assessment)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of information (e.g., providing `illegal` information about a prompt to provide it)","[""presence of information (i.e., information leaked in dataset that should not have been leak-able)""]",2,3,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,Ad placement statistics,"[""ad placement statistics""]",2,2,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,manual categorization of website disclaimers,,2,2,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,number of tracking running in the background,,2,2,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of something (e.g., response from right to know ""seemed"" all inclusive or not)",,2,2,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"whether company provided any personal data (custom definition, like location data, and considered illegal) or not (legal)",,2,2,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,email,,1,5,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,not mentioned,,1,5,"[""N/A -- the authors did not specify""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"app behavior matching document (e.g., privacy policy did not say something it should have or app did something not said in privacy policy)",,1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,app configuration settings,,1,1,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,data format considered not portable (PDF),"[""data format considered not portable (pdf)""]",1,1,"[""Author created their own legal-to-technical definition (e.g., right to portability requires csv or json)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,data protection impact assessment (DPIA),"[""data protection impact assessment (dpia)""]",1,1,"[""Application of a tool, software, or analytical template (e.g., qual. coding, ML classifier, impact assessment)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,formal cryptographic proofs,,1,1,"[""Formal logic, proof, or graph""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,formal logic comparison of policy conformance,,1,1,"[""Formal logic, proof, or graph""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,information completion,,1,1,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,metagraph,,1,1,"[""Formal logic, proof, or graph""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of something (e.g., shared data over network without consent)",,1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of something (e.g., text that authors felt was needed to create ""affirmative consent"")",,1,1,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,presence of something (if country is on a list or where country is located),,1,1,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of something in privacy policy (e.g., if PP mentioned categories of personal data collected)","[""presence of something in privacy policy (e.g., if pp mentioned categories of personal data collected)""]",1,1,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,privacy policy,,1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"technical consent failures (e.g., mismatches between technical way something worked and statements made in consent)",,1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,trackers present in app code,,1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"user study (e.g., agreement reached on how sentences relate to a set of labels)",,1,1,"[""User opinion (e.g., whether a subject access request seemed complete to a user)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"users' opinions (e.g., whether a subject access request seemed complete or not to the user)",,1,1,"[""User opinion (e.g., whether a subject access request seemed complete to a user)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,VPA behavior,"[""vpa behavior""]",1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,medical expert,,1,0,"[""Medical opinion""]"
-Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,website vulnerability analysis,,1,0,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]"
-Legal,legal_limitations_noted,Were legal limitations noted,no,,45,70,
-Legal,legal_limitations_noted,Were legal limitations noted,yes,,39,40,
-Legal,legal_limitations_were,Legal limitations were,court is yet to consider these terms (not 100% sure what regulation means yet---hedging),,7,8,"[""Court or authority has not yet considered or defined terms exactly""]"
-Legal,legal_limitations_were,Legal limitations were,"inability to know purposes of data collection (e.g., functional reason to collect data)",,6,6,"[""Unsure of how data actually processed by targeted entity""]"
-Legal,legal_limitations_were,Legal limitations were,law to technical terms mismatch (how to code a law),,5,5,"[""Court or authority has not yet considered or defined terms exactly""]"
-Legal,legal_limitations_were,Legal limitations were,inability to identify how user data is handled,,4,5,"[""Unsure of how data actually processed by targeted entity""]"
-Legal,legal_limitations_were,Legal limitations were,"law does not exactly specify legal requirements (e.g., verification of a `right to know` request; DPIA process)","[""law does not exactly specify legal requirements (e.g., verification of a `right to know` request; dpia process)"", ""law does not exactly specify legal requirements (e.g., verification of a \""right to know\"" request; DPIA process)""]",3,3,"[""Court or authority has not yet considered or defined terms exactly""]"
-Legal,legal_limitations_were,Legal limitations were,some laws not in force yet,,2,3,"[""Law studied is not in force (e.g., grace period)""]"
-Legal,legal_limitations_were,Legal limitations were,compliance of user interface patterns still debated,,2,2,"[""Court or authority has not yet considered or defined terms exactly""]"
-Legal,legal_limitations_were,Legal limitations were,detailed study of documents (e.g. privacy policies) beyond scope of paper,,2,2,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Legal,legal_limitations_were,Legal limitations were,inability to identify when and how user consent was gathered,,2,2,"[""Unsure of how data actually processed by targeted entity""]"
-Legal,legal_limitations_were,Legal limitations were,law allows exemptions not accounted for,,2,2,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Legal,legal_limitations_were,Legal limitations were,stated that other legal exceptions (reasons entity is still compliant) might apply,,1,2,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Legal,legal_limitations_were,Legal limitations were,"authors make the assumption that: We assume a violation occurs if the website installs, without prior user consent, any profiling cookie. they even state though implied consent is not taken into consideration","[""authors make the assumption that: we assume a violation occurs if the website installs, without prior user consent, any profiling cookie. they even state though implied consent is not taken into consideration""]",1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Legal,legal_limitations_were,Legal limitations were,"compliance checked for known existing compliance failures (e.g., reg says no ""x"" bugs, we didn't test ""y"" bugs)","[""compliance checked for known existing compliance failures (e.g., reg says no `x` bugs, we didn't test `y` bugs)""]",1,1,"[""Targeted entity may be non-compliant in other ways""]"
-Legal,legal_limitations_were,Legal limitations were,Edge-cases may not constitute noncompliance,"[""edge-cases may not constitute noncompliance""]",1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Legal,legal_limitations_were,Legal limitations were,facts not fully known,,1,1,"[""Unsure of how data actually processed by targeted entity""]"
-Legal,legal_limitations_were,Legal limitations were,guessed at whether entities were required to be compliant,,1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Legal,legal_limitations_were,Legal limitations were,"inability to read all individual contracts that may exist between parties and, if so, would exempt the 'non-compliant' behavior",,1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Legal,legal_limitations_were,Legal limitations were,Law does not exactly specify DPIA process,"[""law does not exactly specify dpia process""]",1,1,"[""Court or authority has not yet considered or defined terms exactly""]"
-Legal,legal_limitations_were,Legal limitations were,law may not apply,,1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Legal,legal_limitations_were,Legal limitations were,lower bound,,1,1,"[""Targeted entity may be non-compliant in other ways""]"
-Legal,legal_limitations_were,Legal limitations were,"measurement tested non-compliance, but if measurements did not find non-compliance, that does not automatically mean compliant",,1,1,"[""False negatives (e.g., targeted entity might not be compliant even if study found compliance)""]"
-Legal,legal_limitations_were,Legal limitations were,only able to look at current case law and current legal interpretations of statutes,,1,1,"[""Results based on current law and law might change""]"
-Legal,legal_limitations_were,Legal limitations were,only covers part of law,,1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Legal,legal_limitations_were,Legal limitations were,potential bias compairing button click requests to formal requests,,1,1,"[""Biases in comparing multiple methods to fulfill law (filling out form versus sending letter)""]"
-Legal,legal_limitations_were,Legal limitations were,Responsibility of platform vs. advertiser unclear,"[""responsibility of platform vs. advertiser unclear""]",1,1,"[""Who non-compliant entity is is unclear (multiple parties could have violated the law)""]"
-Legal,legal_limitations_were,Legal limitations were,unsophisticated attack,,1,1,"[""Targeted entity may be non-compliant in other ways""]"
-Legal,legal_limitations_were,Legal limitations were,we may understand the law wrongly,,1,1,"[""Non-legal interpretation of legal instruments""]"
-Legal,legal_limitations_were,Legal limitations were,"location tested from only one country (Europe computer, but not USA and commented on USA law)",,1,0,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]"
-Ethics,discuss_ethics,Did this paper discuss ethics,no,,50,57,
-Ethics,discuss_ethics,Did this paper discuss ethics,yes,,34,37,
-Ethics,ethics_methods_were,Methods used to address ethics,IRB approval,"[""irb approval""]",7,9,"[""IRB, institutional guidance, or ethics committee involved""]"
-Ethics,ethics_methods_were,Methods used to address ethics,responsible disclosure,,7,6,"[""Responsible disclosure (informing entity of non-compliance)""]"
-Ethics,ethics_methods_were,Methods used to address ethics,no naming of individuals or companies,,5,6,"[""Targeted entities' information kept private""]"
-Ethics,ethics_methods_were,Methods used to address ethics,it was just stated that the paper does not entail ethical problems and thus there is no need to further engage with ethical aspects (the authors do reason why that is),,5,5,"[""IRB/ethics dismissed as unnecessary""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"no authorities contacted (e.g., contacted developers directly to tell them of non-compliance)",,5,5,"[""Targeted entities' information kept private""]"
-Ethics,ethics_methods_were,Methods used to address ethics,fake identities,,4,5,"[""Fictitious accounts or data used""]"
-Ethics,ethics_methods_were,Methods used to address ethics,no falsified documents,,4,4,"[""Refrain from breaking laws or terms of use (e.g., no use of falsified documents)""]"
-Ethics,ethics_methods_were,Methods used to address ethics,consent,,3,8,"[""Consent""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"anonymous or attempted anonymity when referring to targets (e.g., pseudonym company names)","[""anonymous or attempted anonymity when referring to targets (e.g., pseudonym company names("", ""anonymous are attempted anonymity when referring to targets (e.g., pseudonym company names(""]",3,3,"[""Targeted entities' information kept private""]"
-Ethics,ethics_methods_were,Methods used to address ethics,Ethics approval,"[""ethics approval (irb)""]",3,1,"[""IRB, institutional guidance, or ethics committee involved""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"ethics approval, irb not human subjects research","[""IRB not human subjects research""]",2,4,"[""IRB, institutional guidance, or ethics committee involved""]"
-Ethics,ethics_methods_were,Methods used to address ethics,authors own information used (no on leaked except the authors),,2,2,"[""Authors' own accounts or data used""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"authors violating law checked by lawyer (e.g., checked that measurements did not violate a law)",,2,2,"[""Legal review of study to ensure no illegal methods in use""]"
-Ethics,ethics_methods_were,Methods used to address ethics,encrypted storage,,2,2,"[""Secure data handling practices observed (e.g., encryption)""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"IRB was not sought (e.g. study of companies, not humans)","[""irb was not sought (e.g. study of companies, not humans)""]",2,2,"[""IRB/ethics dismissed as unnecessary""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"No disclosure (e.g., thought employees receive backlash)","[""no disclosure (e.g., thought employees receive backlash)""]",2,2,"[""Targeted entities' information kept private""]"
-Ethics,ethics_methods_were,Methods used to address ethics,no ordering from studied companies,,2,2,"[""Ensuring study does not deviate from standard workflow of company""]"
-Ethics,ethics_methods_were,Methods used to address ethics,no sharing of dataset,,2,2,"[""Targeted entities' information kept private""]"
-Ethics,ethics_methods_were,Methods used to address ethics,security guards between real individuals and authors sending fake requests (no communication sharing),,2,2,"[""Secure data handling practices observed (e.g., encryption)""]"
-Ethics,ethics_methods_were,Methods used to address ethics,disclosure,,1,7,"[""Responsible disclosure (informing entity of non-compliance)""]"
-Ethics,ethics_methods_were,Methods used to address ethics,IRB involved,"[""irb involved""]",1,3,"[""IRB, institutional guidance, or ethics committee involved""]"
-Ethics,ethics_methods_were,Methods used to address ethics,data anonymization,,1,2,"[""Targeted entities' information kept private""]"
-Ethics,ethics_methods_were,Methods used to address ethics,debriefing,,1,2,"[""Debriefing (informing entity of purposes of study)""]"
-Ethics,ethics_methods_were,Methods used to address ethics,no ethics approval or considerations needed to be taken into account according to their university policy,,1,2,"[""IRB, institutional guidance, or ethics committee involved""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"protocol for what to do about ""illegal"" material found (e.g., report it to authorities)",,1,2,"[""Refrain from breaking laws or terms of use (e.g., no use of falsified documents)""]"
-Ethics,ethics_methods_were,Methods used to address ethics,sharing of main purpose of the study with CMPs (no deception),"[""sharing of main purpose of the study with cmps (no deception)""]",1,2,"[""Preemptively sharing purpose of study""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"avoided illegal targets (e.g., illegal websites not used)",,1,1,"[""Refrain from breaking laws or terms of use (e.g., no use of falsified documents)""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"consent from real individuals behind malicious, fake actions (e.g., fake SAR under someone else's name, but other person consented)","[""consent from real individuals behind malicious, fake actions (e.g., fake sar under someone else's name, but other person consented)""]",1,1,"[""Fictitious accounts or data used""]"
-Ethics,ethics_methods_were,Methods used to address ethics,data minimization (non-consented participants' data was collected in small amounts),,1,1,"[""Minimization of data used or collected in study""]"
-Ethics,ethics_methods_were,Methods used to address ethics,deleted information from testing accounts,,1,1,"[""Minimization of data used or collected in study""]"
-Ethics,ethics_methods_were,Methods used to address ethics,followed target terms of service,,1,1,"[""Refrain from breaking laws or terms of use (e.g., no use of falsified documents)""]"
-Ethics,ethics_methods_were,Methods used to address ethics,information prior to study,"[""information prior to study (authors own info being asked for)""]",1,1,"[""Authors' own accounts or data used""]"
-Ethics,ethics_methods_were,Methods used to address ethics,no contact with other users,,1,1,"[""Steps taken to minimize human risk or exposure""]"
-Ethics,ethics_methods_were,Methods used to address ethics,no data collected from users,,1,1,"[""Minimization of data used or collected in study""]"
-Ethics,ethics_methods_were,Methods used to address ethics,Placement of real job ads,"[""placement of real job ads""]",1,1,"[""Steps taken to minimize human risk or exposure""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"short availability of websites, monitoring the log, no generation of traffic [different measures taken]",,1,1,"[""Steps taken to minimize human risk or exposure""]"
-Ethics,ethics_methods_were,Methods used to address ethics,small case study,,1,1,"[""Minimization of data used or collected in study""]"
-Ethics,ethics_methods_were,Methods used to address ethics,synthetic data,,1,1,"[""Fictitious accounts or data used""]"
-Ethics,ethics_methods_were,Methods used to address ethics,use of standard APIs,"[""use of standard apis""]",1,1,"[""Ensuring study does not deviate from standard workflow of company""]"
-Ethics,ethics_methods_were,Methods used to address ethics,Used authors' information for identity verification,"[""used authors' information for identity verification""]",1,1,"[""Authors' own accounts or data used""]"
-Ethics,ethics_methods_were,Methods used to address ethics,disclosure (sharing purpose of study with targeted entity),,1,0,"[""Preemptively sharing purpose of study""]"
-Ethics,ethics_methods_were,Methods used to address ethics,disclosure (sharing results with company),,1,0,"[""Responsible disclosure (informing entity of non-compliance)""]"
-Ethics,ethics_methods_were,Methods used to address ethics,"removal of content (`personal data that we unintentionally received from the organizations regarding unrelated individuals, were immediately removed after taking note of the event`)","[""removal of content (`personal data that we unintentionally received from the organizations regarding unrelated individuals, were immediately removed after taking note of the event`""]",1,0,"[""Minimization of data used or collected in study""]"
-Ethics,ethics_methods_were,Methods used to address ethics,strategies to minimze human risk/exposure,,1,0,"[""Steps taken to minimize human risk or exposure""]"
-Ethics,ethical_limitations_noted,Ethical limitations noted,no,,26,30,
-Ethics,ethical_limitations_noted,Ethical limitations noted,yes,,11,16,
-Ethics,ethical_limitations_were,Ethical limitations were,no consent of recipients of requests but study not possible otherwise,,3,4,"[""No consent obtained (e.g., deception deemed necessary), but noted desirability of consent""]"
-Ethics,ethical_limitations_were,Ethical limitations were,access requests cause some work for organisations,,3,3,"[""Research caused stress or additional work for targeted organizations, but unavoidable""]"
-Ethics,ethical_limitations_were,Ethical limitations were,"could have submitted falsified government documents, but decided against it because of ethics (that's also illegal)",,2,2,"[""Limited efficacy of malicious attack, but felt it necessary to follow the law""]"
-Ethics,ethical_limitations_were,Ethical limitations were,deception (thought it necessary),,2,2,"[""No consent obtained (e.g., deception deemed necessary), but noted desirability of consent""]"
-Ethics,ethical_limitations_were,Ethical limitations were,company contact information incorrect - disclosure emails bounced,,1,1,"[""Attempted a method to help with ethical aspects of study, but method failed""]"
-Ethics,ethical_limitations_were,Ethical limitations were,fake identities violate T&Cs,"[""fake identities violate t&cs""]",1,1,"[""Breaking terms of use considered necessary to study, but not ideal""]"
-Ethics,ethical_limitations_were,Ethical limitations were,no consent,,1,1,"[""No consent obtained (e.g., deception deemed necessary), but noted desirability of consent""]"
-Ethics,ethical_limitations_were,Ethical limitations were,No consent from participants recruited through Google Ads,"[""no consent from participants recruited through google ads""]",1,1,"[""No consent obtained (e.g., deception deemed necessary), but noted desirability of consent""]"
-Ethics,ethical_limitations_were,Ethical limitations were,No CS IRB at authors' universities,"[""no cs irb at authors' universities""]",1,1,"[""No IRB review, but none available at researchers' institution""]"
-Ethics,ethical_limitations_were,Ethical limitations were,"notifications may take time, money, stress for website owners",,1,1,"[""Research caused stress or additional work for targeted organizations, but unavoidable""]"
+section,question_key,question,code,also_entered_as,papers_consensus,papers_coders,themes,consensus_papers
+General,conference_list,Conference,PoPETS,"[""Proceedings on Privacy Enhancing Technologies""]",15,15,,S5; C5901; C5946; C5951; C6023; C6045; C6050; C6057; C6065; C6067; C6102; C6113; C6123; C6132; C6156
+General,conference_list,Conference,WPES,"[""Proceedings of the 21st Workshop on Privacy in the Electronic Society""]",7,7,,C43; C7224; C7229; C7237; C7280; C7281; C7288
+General,conference_list,Conference,USENIX Sec.,"[""USENIX"", ""usenix""]",6,7,,C6346; C6445; C6493; C6666; C6685; C6881
+General,conference_list,Conference,CCS,,5,5,,C308; C317; C774; C1133; C9145
+General,conference_list,Conference,CHI,,5,5,,C1186; C1270; C1308; C1703; C2616
+General,conference_list,Conference,WWW,"[""www""]",5,5,,C59; C7632; C7880; C7904; C8156
+General,conference_list,Conference,ARES,"[""ares""]",4,4,,C9354; C9573; C9670; C9697
+General,conference_list,Conference,NDSS,,3,3,,C5397; C5483; C5623
+General,conference_list,Conference,ESORICS,"[""esorics""]",2,2,,S2; S7
+General,conference_list,Conference,IMC,"[""imc""]",2,2,,C8964; C8969
+General,conference_list,Conference,S&P,"[""ieee symposium on security and privacy"", ""Oakland"", ""IEEE symposium on security and privacy""]",2,2,,C4797; C4881
+General,conference_list,Conference,SOUPS,,2,2,,C6196; C6269
+General,conference_list,Conference,TMIS,"[""acm transaction of management information systems"", ""ACM Transaction of Management Information Systems""]",2,2,,C9207; C10444
+General,conference_list,Conference,UbiComp,"[""ubicomp-iswc""]",2,2,,C9363; C9942
+General,conference_list,Conference,VLDB,"[""vldb""]",2,2,,C8991; C9287
+General,conference_list,Conference,LNI,"[""Lecture Notes in Informatics"", ""lecture notes in informatics""]",1,2,,S3
+General,conference_list,Conference,ACSAC,"[""acsac""]",1,1,,C9491
+General,conference_list,Conference,Black Hat,"[""black hat""]",1,1,,S8
+General,conference_list,Conference,CLSR,"[""clsr""]",1,1,,S10
+General,conference_list,Conference,ConPro,"[""conpro""]",1,1,,S13
+General,conference_list,Conference,ESEC/FSE,"[""esec/fse""]",1,1,,C10197
+General,conference_list,Conference,EuroUSEC,"[""eurousec""]",1,1,,C10475
+General,conference_list,Conference,ICAIL,"[""icail""]",1,1,,C9795
+General,conference_list,Conference,ICEGOV,"[""icegov""]",1,1,,C9589
+General,conference_list,Conference,ICWS,"[""icws""]",1,1,,S9
+General,conference_list,Conference,IDPL,"[""idpl"", ""International Data Privacy Law""]",1,1,,S11
+General,conference_list,Conference,IMWUT,"[""interact. mob. wearable ubiquitous technol""]",1,1,,C10726
+General,conference_list,Conference,IPR,"[""Internet Policy Review""]",1,1,,C5219
+General,conference_list,Conference,MPS,"[""mps""]",1,1,,S1
+General,conference_list,Conference,MuC,"[""i-com""]",1,1,,C9692
+General,conference_list,Conference,NordiCHI,"[""NordCHI"", ""nordchi""]",1,1,,C9014
+General,conference_list,Conference,RAID,"[""raid""]",1,1,,C9469
+General,conference_list,Conference,STAST,"[""stast""]",1,1,,C9222
+General,conference_list,Conference,TEEM,"[""teem""]",1,1,,C10257
+General,conference_list,Conference,WebSci,,1,1,,C9600
+General,years_list,Year,2022,,21,21,,S5; C43; C774; C2616; C5951; C6023; C6050; C6057; C6065; C6102; C6123; C6132; C6156; C6445; C6493; C6685; C7224; C7229; C8991; C9469; C9670
+General,years_list,Year,2021,,20,20,,C59; C1270; C1703; C5483; C5901; C6196; C6666; C6881; C7237; C7280; C7281; C7288; C7880; C7904; C8156; C9697; C9795; C9942; C10197; C10475
+General,years_list,Year,2020,,18,18,,S9; S10; C1186; C1308; C4797; C4881; C6067; C6113; C7632; C8969; C9014; C9145; C9207; C9287; C9573; C9692; C10444; C10726
+General,years_list,Year,2019,,15,15,,S2; S7; S8; S13; C308; C1133; C5397; C5946; C6269; C8964; C9354; C9491; C9589; C9600; C10257
+General,years_list,Year,2018,,8,9,,S1; S11; C317; C5219; C5623; C6045; C6346; C9363
+General,years_list,Year,2016,,1,1,,S3
+General,years_list,Year,2017,,1,1,,C9222
+General,legal_expertise_noted_options,Legal Expertise,no,,73,75,,S1; S2; S3; S5; S7; S8; S9; S13; C43; C59; C308; C317; C774; C1133; C1186; C1270; C1703; C4881; C5219; C5397; C5483; C5623; C5901; C5946; C5951; C6023; C6045; C6050; C6057; C6065; C6067; C6113; C6123; C6132; C6156; C6346; C6445; C6493; C6666; C6685; C6881; C7224; C7229; C7237; C7280; C7288; C7632; C7880; C7904; C8156; C8964; C8969; C8991; C9014; C9145; C9207; C9222; C9354; C9363; C9469; C9491; C9573; C9589; C9600; C9670; C9692; C9697; C9942; C10197; C10257; C10444; C10475; C10726
+General,legal_expertise_noted_options,Legal Expertise,yes,,11,13,,S10; S11; C1308; C2616; C4797; C6102; C6196; C6269; C7281; C9287; C9795
+General,main_regulations_list,Primary law being studied,GDPR,,65,67,"[""GDPR (EU)""]",S1; S2; S5; S7; S8; S9; S11; S13; C43; C59; C308; C774; C1270; C1308; C1703; C2616; C4797; C5219; C5397; C5483; C5901; C5946; C5951; C6023; C6050; C6057; C6065; C6067; C6102; C6113; C6123; C6156; C6196; C6269; C6346; C6445; C6493; C6666; C6685; C6881; C7224; C7237; C7288; C7632; C8156; C8964; C8969; C8991; C9014; C9207; C9287; C9354; C9363; C9469; C9573; C9600; C9670; C9692; C9697; C9795; C9942; C10197; C10257; C10444; C10475
+General,main_regulations_list,Primary law being studied,E-privacy directive,,13,16,"[""ePrivacy Directive (EU)""]",C43; C308; C1270; C5397; C5946; C6050; C6057; C6065; C6196; C7237; C7288; C8156; C10475
+General,main_regulations_list,Primary law being studied,COPPA,,10,11,"[""COPPA (US)""]",S1; S5; S13; C317; C5623; C6023; C6045; C6067; C9145; C9222
+General,main_regulations_list,Primary law being studied,CCPA,,8,10,"[""CCPA/CPRA (US)""]",S5; S13; C6132; C6493; C7280; C7281; C8969; C9014
+General,main_regulations_list,Primary law being studied,HIPAA,,2,2,"[""HIPAA (US)""]",C7229; C10726
+General,main_regulations_list,Primary law being studied,FTC Act,"[""ftc act""]",1,2,"[""Federal Trade Commission Act of 1914 (US)""]",C1186
+General,main_regulations_list,Primary law being studied,gambling law in China,"[""gambling law in china""]",1,2,"[""Studies an area of law, not just one statute/regulation""]",C7880
+General,main_regulations_list,Primary law being studied,act against unfair competition (UWG),"[""act against unfair competition (uwg)""]",1,1,"[""UWG (Germany)""]",C6065
+General,main_regulations_list,Primary law being studied,antitrust law,,1,1,"[""Studies an area of law, not just one statute/regulation""]",S10
+General,main_regulations_list,Primary law being studied,CPRA,,1,1,"[""CCPA/CPRA (US)""]",C6132
+General,main_regulations_list,Primary law being studied,data privacy act of the philippines,,1,1,"[""DPA (Philippines)""]",C9589
+General,main_regulations_list,Primary law being studied,e-commerce directive,,1,1,"[""ECD (UK)""]",C6065
+General,main_regulations_list,Primary law being studied,EU Directive 95/46/EC (GDPR predecessor),"[""eu directive 95/46/ec (gdpr predecessor)""]",1,1,"[""Data Protection Directive (EU)""]",S3
+General,main_regulations_list,Primary law being studied,FERPA,"[""ferpa""]",1,1,"[""FERPA (US)""]",C6445
+General,main_regulations_list,Primary law being studied,NA,"[""na""]",1,1,"[""Studies an area of law, not just one statute/regulation""]",C9491
+General,main_regulations_list,Primary law being studied,"na (e.g., studied self-management right like `right to know` found across several regulations)",,1,1,"[""Studies an area of law, not just one statute/regulation""]",C8991
+General,main_regulations_list,Primary law being studied,PCI Data Security Standard (DSS),"[""pci data security standard (dss)""]",1,1,"[""PCI Data Security Standard (Global)""]",C1133
+General,main_regulations_list,Primary law being studied,Swiss Federal Ordinance 161.116,"[""swiss federal ordinance 161.116""]",1,1,"[""Federal Chancellery Ordinance on Electronic Voting 161.116 (Switzerland)""]",C4881
+General,main_regulations_list,Primary law being studied,U.S. Title VII,"[""u.s. title vii""]",1,1,"[""Title VII (US)""]",C7904
+General,main_regulations_list,Primary law being studied,UK digital economy act,"[""uk digital economy act""]",1,1,"[""Digital Economy Act (UK)""]",C8964
+General,evidence_of_noncompliance_options,Evidence of non-compliance,yes,,81,82,,S1; S2; S3; S5; S7; S8; S9; S11; S13; C59; C308; C317; C774; C1133; C1186; C1270; C1308; C1703; C2616; C4797; C4881; C5219; C5397; C5483; C5623; C5901; C5946; C5951; C6023; C6045; C6050; C6057; C6065; C6067; C6102; C6113; C6123; C6132; C6156; C6196; C6269; C6346; C6445; C6493; C6666; C6685; C6881; C7224; C7229; C7237; C7280; C7281; C7288; C7632; C7880; C7904; C8156; C8964; C8969; C8991; C9014; C9145; C9207; C9222; C9287; C9363; C9469; C9491; C9573; C9589; C9600; C9670; C9692; C9697; C9795; C9942; C10197; C10257; C10444; C10475; C10726
+General,evidence_of_noncompliance_options,Evidence of non-compliance,no,,3,5,,S10; C43; C9354
+General,multiRegulation_paper,Multi-law paper,no,,62,71,,S2; S3; S7; S8; S9; S10; S11; C59; C317; C774; C1133; C1186; C1308; C1703; C2616; C4881; C5219; C5483; C5901; C5951; C6045; C6050; C6102; C6113; C6123; C6132; C6156; C6269; C6346; C6666; C6685; C6881; C7224; C7229; C7237; C7280; C7281; C7632; C7880; C7904; C9014; C9145; C9207; C9222; C9287; C9354; C9363; C9469; C9491; C9573; C9589; C9600; C9670; C9692; C9697; C9795; C9942; C10197; C10257; C10444; C10475; C10726
+General,multiRegulation_paper,Multi-law paper,yes,,22,26,,S1; S5; S13; C43; C308; C1270; C4797; C5397; C5623; C5946; C6023; C6057; C6065; C6067; C6196; C6445; C6493; C7288; C8156; C8964; C8969; C8991
+General,multiMethods_paperFlag,Partially relevant,no,,46,70,,S1; S3; S7; S8; S9; S11; S13; C43; C308; C317; C1270; C1703; C2616; C4797; C4881; C5483; C5901; C5946; C6045; C6057; C6065; C6132; C6156; C6269; C6445; C7229; C7237; C7288; C7632; C7880; C7904; C8156; C8991; C9145; C9207; C9222; C9354; C9363; C9491; C9589; C9600; C9692; C9795; C9942; C10444; C10475
+General,multiMethods_paperFlag,Partially relevant,yes,,38,39,,S2; S5; S10; C59; C774; C1133; C1186; C1308; C5219; C5397; C5623; C5951; C6023; C6050; C6067; C6102; C6113; C6123; C6196; C6346; C6493; C6666; C6685; C6881; C7224; C7280; C7281; C8964; C8969; C9014; C9287; C9469; C9573; C9670; C9697; C10197; C10257; C10726
+Technical,technical_type_of_study,Technical type of study,web scrape,,27,29,"[""Website analysis""]",S1; S10; C43; C308; C317; C774; C1308; C4797; C5397; C5946; C6050; C6113; C6132; C6493; C6685; C7224; C7229; C7237; C7632; C7880; C8156; C8964; C8969; C9014; C9469; C9491; C9692
+Technical,technical_type_of_study,Technical type of study,document analysis,,20,23,"[""Document analysis (e.g., privacy policy text)""]",S5; S13; C59; C5397; C5623; C5951; C6067; C6113; C6196; C6493; C7237; C7281; C8964; C9207; C9222; C9363; C9469; C9670; C9795; C10444
+Technical,technical_type_of_study,Technical type of study,"self-management request (individual rights request, e.g., right to know)",,15,16,"[""Self-management request (e.g., access)""]",S2; S3; S7; S8; S9; C2616; C5219; C5901; C6102; C6269; C8991; C9363; C9573; C9697; C9942
+Technical,technical_type_of_study,Technical type of study,"tool developed (e.g., tool tells you if website is compliant or not)",,15,15,"[""Tool developed (e.g., automated compliance check)""]",C59; C774; C1186; C5946; C6113; C6156; C6346; C6685; C6881; C7224; C9287; C9469; C10197; C10257; C10444
+Technical,technical_type_of_study,Technical type of study,mobile app measurement,,11,13,"[""Mobile app analysis""]",S3; S5; S13; C1703; C5623; C5951; C6023; C6045; C6067; C6666; C10197
+Technical,technical_type_of_study,Technical type of study,Website analysis,"[""website analysis""]",10,14,"[""Website analysis""]",C1133; C6065; C7229; C7280; C7288; C7904; C9469; C9600; C9670; C10475
+Technical,technical_type_of_study,Technical type of study,user study,,7,9,"[""User study (qualitative or quantitative)""]",S5; C5219; C6666; C7224; C7280; C9014; C10726
+Technical,technical_type_of_study,Technical type of study,"software tool evaluation (e.g., SABU which is an intrusion detection collaboration software)","[""software tool evaluation (e.g., sabu which is an intrusion detection collaboration software))"", ""software tool evaluation (e.g., SABU which is an intrusion detection collaboration software))""]",3,6,"[""Software tool analysis""]",C6057; C9287; C10257
+Technical,technical_type_of_study,Technical type of study,access requests,,2,13,"[""Self-management request (e.g., access)""]",S11; C6123
+Technical,technical_type_of_study,Technical type of study,social engineering,,2,2,"[""Adversarial experiment""]",S8; C6269
+Technical,technical_type_of_study,Technical type of study,WHOIS record analysis,"[""whois record analysis""]",2,2,"[""Custom resource analysis (e.g., WHOIS records)""]",C5483; C6023
+Technical,technical_type_of_study,Technical type of study,adversarial experiment,,1,2,"[""Adversarial experiment""]",C6102
+Technical,technical_type_of_study,Technical type of study,android app consent management analysis,,1,2,"[""Mobile app analysis""]",C6196
+Technical,technical_type_of_study,Technical type of study,Cryptographic proofs,"[""cryptographic proofs"", ""cryptograpic proofs""]",1,2,"[""Theory-based proofs""]",C4881
+Technical,technical_type_of_study,Technical type of study,static analysis,,1,2,"[""Static or dynamic analysis""]",C9222
+Technical,technical_type_of_study,Technical type of study,survey,,1,2,"[""User study (qualitative or quantitative)""]",C6123
+Technical,technical_type_of_study,Technical type of study,advertising platform audit,,1,1,"[""Website analysis""]",C6346
+Technical,technical_type_of_study,Technical type of study,deanonymization,,1,1,"[""Re-identification attack""]",C6445
+Technical,technical_type_of_study,Technical type of study,email analysis,,1,1,"[""Document analysis (e.g., privacy policy text)""]",C6065
+Technical,technical_type_of_study,Technical type of study,interaction criticism,,1,1,"[""Document analysis (e.g., privacy policy text)""]",C1270
+Technical,technical_type_of_study,Technical type of study,manual DPIA analysis,"[""manual dpia analysis""]",1,1,"[""Custom resource analysis (e.g., WHOIS records)""]",C9354
+Technical,technical_type_of_study,Technical type of study,qualitative research and case study methodology,,1,1,"[""User study (qualitative or quantitative)""]",C9589
+Technical,technical_type_of_study,Technical type of study,Remediation notification effectiveness analysis,"[""remediation notification effectiveness analysis""]",1,1,"[""User study (qualitative or quantitative)""]",C6881
+Technical,technical_type_of_study,Technical type of study,static and dynamic analysis: (static) information on web pages; (dynamic) interaction to trigger violations,,1,1,"[""Static or dynamic analysis""]",C10726
+Technical,technical_type_of_study,Technical type of study,Virtual Personal Assistant (VPA) analysis,"[""virtual personal assistant (vpa) analysis""]",1,1,"[""Virtual Personal Assistant analysis""]",C9145
+Technical,technical_target_resource_generation,Resource used to find companies to audit,alexa top sites,"[""alexa top sites (random selection)""]",17,19,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]",S1; S2; S9; S10; C1133; C1308; C5397; C6050; C6065; C6113; C7280; C7281; C7288; C8964; C9469; C9600; C10475
+Technical,technical_target_resource_generation,Resource used to find companies to audit,"manual (e.g., created a list of `commonly used` services)","[""manual (e.g., created a list of `commonly used` services, filtering health websites, selected one platform)"", ""manual (e.g., created a list of \""commonly used\"" services)"", ""manual (e.g., created a list of 'commonly used' services)"", ""manual"", ""manual (selected one platform)""]",8,14,"[""Manual/custom""]",S2; S8; C6269; C6493; C8991; C9222; C9670; C10444
+Technical,technical_target_resource_generation,Resource used to find companies to audit,tranco,,8,8,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]",C43; C4797; C6132; C6685; C7237; C7632; C8156; C8969
+Technical,technical_target_resource_generation,Resource used to find companies to audit,existing dataset,,7,6,"[""Existing dataset""]",C308; C5483; C7229; C9014; C9207; C9795; C10197
+Technical,technical_target_resource_generation,Resource used to find companies to audit,dataset from previous research,,6,6,"[""Existing dataset""]",C1186; C1270; C6023; C6102; C6132; C6881
+Technical,technical_target_resource_generation,Resource used to find companies to audit,NA,"[""na""]",4,9,"[""N/A -- the authors did not specify""]",S7; C5219; C9287; C10257
+Technical,technical_target_resource_generation,Resource used to find companies to audit,google play apps top list,,4,5,"[""Top apps list (e.g., Google Play, App Annie)""]",C59; C774; C6045; C10197
+Technical,technical_target_resource_generation,Resource used to find companies to audit,"manual filter (e.g., health websites)","[""manual filter""]",3,4,"[""Manual/custom""]",C317; C7288; C9354
+Technical,technical_target_resource_generation,Resource used to find companies to audit,google play keyword search (using top returned results),,3,3,"[""Top apps list (e.g., Google Play, App Annie)""]",S5; C1703; C6067
+Technical,technical_target_resource_generation,Resource used to find companies to audit,personal relationship (author had relationship with companies),,3,3,"[""Authors' or users' personal relationship""]",S9; C5483; C9363
+Technical,technical_target_resource_generation,Resource used to find companies to audit,"all apps in store per region (i.e., later filtered)",,2,3,"[""Top apps list (e.g., Google Play, App Annie)""]",C6666; C9692
+Technical,technical_target_resource_generation,Resource used to find companies to audit,app users,,2,2,"[""Browser extension users""]",C5623; C9600
+Technical,technical_target_resource_generation,Resource used to find companies to audit,AppAnnie most popular apps,"[""appannie most popular apps""]",2,2,"[""Top apps list (e.g., Google Play, App Annie)""]",S3; C9573
+Technical,technical_target_resource_generation,Resource used to find companies to audit,Facebook,"[""facebook""]",2,2,"[""Website users posts or personal data (e.g., Facebook, LinkedIn, EdX, Reddit, Twitter)""]",C6346; C7904
+Technical,technical_target_resource_generation,Resource used to find companies to audit,Google Play `Designed for families` apps,"[""google play `designed for families` apps""]",2,2,"[""Top apps list (e.g., Google Play, App Annie)""]",S5; C6045
+Technical,technical_target_resource_generation,Resource used to find companies to audit,google search,,2,2,"[""Manual/custom""]",C7229; C9207
+Technical,technical_target_resource_generation,Resource used to find companies to audit,SimilarWeb,"[""similarweb""]",2,2,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]",C5946; C6123
+Technical,technical_target_resource_generation,Resource used to find companies to audit,custom dataset (shared with research group),"[""custom dataset (shared dataset by Google)""]",2,1,"[""Existing dataset""]",C9697; C10197
+Technical,technical_target_resource_generation,Resource used to find companies to audit,App privacy policies from Google Play,"[""app privacy policies from google play""]",1,2,"[""Top apps list (e.g., Google Play, App Annie)""]",S13
+Technical,technical_target_resource_generation,Resource used to find companies to audit,availability,,1,2,"[""Existing dataset""]",C4881
+Technical,technical_target_resource_generation,Resource used to find companies to audit,data subjects had used the service before,,1,2,"[""Authors' or users' personal relationship""]",C5901
+Technical,technical_target_resource_generation,Resource used to find companies to audit,3u (web API top apps),"[""3u (web api top apps)""]",1,1,"[""Top apps list (e.g., Google Play, App Annie)""]",C5951
+Technical,technical_target_resource_generation,Resource used to find companies to audit,alexa policies on healthcare skills,,1,1,"[""Alexa skills (virtual personal assistant apps list)""]",C10726
+Technical,technical_target_resource_generation,Resource used to find companies to audit,alexa website information,,1,1,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]",C6113
+Technical,technical_target_resource_generation,Resource used to find companies to audit,Amazfit Bip fitness tracker data stored in NoSQL database on Gadgetbridge running,"[""amazfit bip fitness tracker data stored in nosql database on gadgetbridge running""]",1,1,"[""Authors' or users' personal relationship""]",C9942
+Technical,technical_target_resource_generation,Resource used to find companies to audit,"app store keyword search (e.g., used auto-complete to find popular search terms)",,1,1,"[""Top apps list (e.g., Google Play, App Annie)""]",C6023
+Technical,technical_target_resource_generation,Resource used to find companies to audit,appBrain,"[""appbrain""]",1,1,"[""Top apps list (e.g., Google Play, App Annie)""]",C6666
+Technical,technical_target_resource_generation,Resource used to find companies to audit,bladkongen list,,1,1,"[""Magazine aggregator (top magazines list)""]",C9014
+Technical,technical_target_resource_generation,Resource used to find companies to audit,covid contact tracing protocols,,1,1,"[""Manual/custom""]",C6156
+Technical,technical_target_resource_generation,Resource used to find companies to audit,"custom (e.g., multi-month DNS queries for whole city shared by ISP)","[""custom (e.g., multi-month dns queries for whole city shared by isp)""]",1,1,"[""Existing dataset""]",C7880
+Technical,technical_target_resource_generation,Resource used to find companies to audit,EdX student data,"[""edx student data""]",1,1,"[""Website users posts or personal data (e.g., Facebook, LinkedIn, EdX, Reddit, Twitter)""]",C6445
+Technical,technical_target_resource_generation,Resource used to find companies to audit,EU information society service providers,"[""eu information society service providers""]",1,1,"[""Manual/custom""]",S11
+Technical,technical_target_resource_generation,Resource used to find companies to audit,google play (random sampling),,1,1,"[""Top apps list (e.g., Google Play, App Annie)""]",C6196
+Technical,technical_target_resource_generation,Resource used to find companies to audit,kids VPA skills with privacy policy or low rating,"[""kids vpa skills with privacy policy or low rating""]",1,1,"[""Alexa skills (virtual personal assistant apps list)""]",C9145
+Technical,technical_target_resource_generation,Resource used to find companies to audit,LinkedIn,"[""linkedin""]",1,1,"[""Website users posts or personal data (e.g., Facebook, LinkedIn, EdX, Reddit, Twitter)""]",C7904
+Technical,technical_target_resource_generation,Resource used to find companies to audit,list from prior work,,1,1,"[""Existing dataset""]",C6057
+Technical,technical_target_resource_generation,Resource used to find companies to audit,manual selection of government units (called lgus) focus only on three with updated information system strategic plan,,1,1,"[""Manual/custom""]",C9589
+Technical,technical_target_resource_generation,Resource used to find companies to audit,most commonly used consent management platforms,,1,1,"[""Manual/custom""]",C1308
+Technical,technical_target_resource_generation,Resource used to find companies to audit,populast news aggregator,,1,1,"[""News aggregator (top news list)""]",C9014
+Technical,technical_target_resource_generation,Resource used to find companies to audit,public sector digital services,,1,1,"[""Manual/custom""]",C9670
+Technical,technical_target_resource_generation,Resource used to find companies to audit,quantcast top sites,,1,1,"[""Top websites list (e.g., Tranco, Alexa, Quantcast, SimilarWeb)""]",C7224
+Technical,technical_target_resource_generation,Resource used to find companies to audit,social media postings (URLs scraped from posts on Reddit and Twitter),"[""social media postings (urls scraped from posts on reddit and twitter)""]",1,1,"[""Website users posts or personal data (e.g., Facebook, LinkedIn, EdX, Reddit, Twitter)""]",C8969
+Technical,technical_target_resource_generation,Resource used to find companies to audit,"stock exchange companies randomly selected (nyse, nasdaq, amex)",,1,1,"[""Companies listed on stock markget (e.g., Nasdaq)""]",C9207
+Technical,technical_target_resource_generation,Resource used to find companies to audit,user study participants chose target companies,,1,1,"[""Authors' or users' personal relationship""]",C2616
+Technical,technical_target_resource_generation,Resource used to find companies to audit,websites in Germany using Google Analytics without IP anonymizatin turned on,"[""websites in germany using google analytics without ip anonymizatin turned on""]",1,1,"[""Manual/custom""]",C6881
+Technical,technical_target_resource_generation,Resource used to find companies to audit,Baidu,,1,0,"[""Manual/custom""]",C9491
+Technical,technical_tools_used,Tools used to assess compliance,manual,,30,36,"[""Manual effort noted explicitely""]",S1; S5; S10; S11; S13; C43; C317; C774; C5219; C5397; C5951; C6050; C6065; C6067; C6102; C6132; C6269; C6346; C6493; C7280; C9014; C9145; C9207; C9222; C9354; C9469; C9600; C9670; C10197; C10726
+Technical,technical_tools_used,Tools used to assess compliance,machine learning,,11,14,"[""ML/NLP tools""]",C59; C1186; C5483; C6113; C6346; C7224; C7880; C9469; C9491; C9795; C10726
+Technical,technical_tools_used,Tools used to assess compliance,email,,8,11,"[""Electronic communications with targets (e.g., email or online form submissions)""]",S2; S3; S7; S8; C5901; C9363; C9573; C9697
+Technical,technical_tools_used,Tools used to assess compliance,qual coding,,8,9,"[""Qualitative coding""]",S5; C6065; C6067; C6666; C7224; C7237; C7281; C9573
+Technical,technical_tools_used,Tools used to assess compliance,app (custom),,7,8,"[""Mobile app or custom testing environment created""]",C1133; C5483; C5623; C6156; C6666; C8991; C10444
+Technical,technical_tools_used,Tools used to assess compliance,OpenWPM,"[""openwpm"", ""openWPM""]",6,8,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]",C6050; C6685; C7229; C7237; C7632; C8964
+Technical,technical_tools_used,Tools used to assess compliance,selenium,,6,7,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]",C59; C308; C4797; C5397; C6113; C8964
+Technical,technical_tools_used,Tools used to assess compliance,"network analysis (e.g., whether PII is shared from app to a server)","[""network analysis (e.g., whether pii is shared from app to a server)""]",6,6,"[""Network analysis tools""]",S5; C774; C5951; C6023; C6067; C6196
+Technical,technical_tools_used,Tools used to assess compliance,email and online form to obtain the data,,5,9,"[""Electronic communications with targets (e.g., email or online form submissions)""]",S9; C2616; C6123; C6269; C9942
+Technical,technical_tools_used,Tools used to assess compliance,static analysis of app code,,4,4,"[""static analysis of app code""]",C1703; C6023; C6067; C9222
+Technical,technical_tools_used,Tools used to assess compliance,na,,3,6,"[""N/A -- the authors did not specify""]",C6445; C10257; C10475
+Technical,technical_tools_used,Tools used to assess compliance,application testbed,,3,5,"[""Mobile app or custom testing environment created""]",S13; C6045; C10197
+Technical,technical_tools_used,Tools used to assess compliance,browser plugin,,3,4,"[""Browser extension (e.g., lightbeam, ghostery)""]",C1186; C7288; C9600
+Technical,technical_tools_used,Tools used to assess compliance,custom web crawler,,3,4,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]",C6132; C8969; C9469
+Technical,technical_tools_used,Tools used to assess compliance,postal mail,"[""postal mal""]",3,3,"[""Postal mail""]",S7; C6102; C9697
+Technical,technical_tools_used,Tools used to assess compliance,interviews,,2,4,"[""Qualitative coding""]",C9354; C9589
+Technical,technical_tools_used,Tools used to assess compliance,Google Chrome’s Developer Tools,"[""google chrome’s developer tools""]",2,3,"[""google chrome’s developer tools""]",S1; C6881
+Technical,technical_tools_used,Tools used to assess compliance,Android’s UI/Application Exerciser Monkey,"[""android’s ui/application exerciser monkey""]",2,2,"[""android’s ui/application exerciser monkey""]",S13; C6045
+Technical,technical_tools_used,Tools used to assess compliance,benchmark (custom),,2,2,"[""benchmark (custom)""]",C7904; C9287
+Technical,technical_tools_used,Tools used to assess compliance,blocklists (easylist and privacylist),,2,2,"[""Blocklists (easylist and privacylist)""]",C5946; C5951
+Technical,technical_tools_used,Tools used to assess compliance,consent-O-matic,"[""consent-o-matic""]",2,2,"[""consent-o-matic""]",C6685; C8156
+Technical,technical_tools_used,Tools used to assess compliance,Lumen Privacy Monitor app,"[""lumen privacy monitor app""]",2,2,"[""lumen privacy monitor app""]",C1703; C6067
+Technical,technical_tools_used,Tools used to assess compliance,regular expressions,,2,2,"[""regular expressions""]",S13; C9145
+Technical,technical_tools_used,Tools used to assess compliance,scrapy,,2,2,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]",C59; C1308
+Technical,technical_tools_used,Tools used to assess compliance,"website (e.g., built a website to install software and test it)",,1,2,"[""Author-created website""]",C6057
+Technical,technical_tools_used,Tools used to assess compliance,androwarn,,1,1,"[""androwarn""]",C9222
+Technical,technical_tools_used,Tools used to assess compliance,APKPure,"[""apkpure""]",1,1,"[""apkpure""]",C6067
+Technical,technical_tools_used,Tools used to assess compliance,app x-ray,,1,1,"[""app x-ray""]",C6196
+Technical,technical_tools_used,Tools used to assess compliance,boilerpipe,,1,1,"[""boilerpipe""]",C5397
+Technical,technical_tools_used,Tools used to assess compliance,cryptographic proofs,"[""cryptograpic proofs""]",1,1,"[""cryptograpic proofs""]",C4881
+Technical,technical_tools_used,Tools used to assess compliance,custom website,,1,1,"[""Author-created website""]",C7280
+Technical,technical_tools_used,Tools used to assess compliance,deletion forms,,1,1,"[""deletion forms""]",C6123
+Technical,technical_tools_used,Tools used to assess compliance,Disconnect app,"[""disconnect app""]",1,1,"[""disconnect app""]",C43
+Technical,technical_tools_used,Tools used to assess compliance,disconnect list,,1,1,"[""Blocklists (easylist and privacylist)""]",C6196
+Technical,technical_tools_used,Tools used to assess compliance,existing classifier from prior work,,1,1,"[""existing classifier from prior work""]",C9014
+Technical,technical_tools_used,Tools used to assess compliance,fax,,1,1,"[""Fax machine""]",S7
+Technical,technical_tools_used,Tools used to assess compliance,flowdroid,,1,1,"[""flowdroid""]",C6067
+Technical,technical_tools_used,Tools used to assess compliance,formal analysis,,1,1,"[""formal analysis""]",C6156
+Technical,technical_tools_used,Tools used to assess compliance,ghostery (extension),,1,1,"[""Browser extension (e.g., lightbeam, ghostery)""]",C9692
+Technical,technical_tools_used,Tools used to assess compliance,honeydata,,1,1,"[""honeydata""]",C5951
+Technical,technical_tools_used,Tools used to assess compliance,jailbroken device,,1,1,"[""jailbroken device""]",C5951
+Technical,technical_tools_used,Tools used to assess compliance,libradar,,1,1,"[""libradar""]",C6067
+Technical,technical_tools_used,Tools used to assess compliance,lightbeam (extension),,1,1,"[""Browser extension (e.g., lightbeam, ghostery)""]",C9692
+Technical,technical_tools_used,Tools used to assess compliance,mcAfee smartfilter internet database (content categories),"[""mcafee smartfilter internet database (content categories)""]",1,1,"[""mcafee smartfilter internet database (content categories)""]",C7632
+Technical,technical_tools_used,Tools used to assess compliance,MITM proxy,"[""mitm proxy""]",1,1,"[""mitm proxy""]",C5951
+Technical,technical_tools_used,Tools used to assess compliance,netguard,,1,1,"[""Network analysis tools""]",C6196
+Technical,technical_tools_used,Tools used to assess compliance,Netograph,"[""netograph""]",1,1,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]",C8969
+Technical,technical_tools_used,Tools used to assess compliance,NLP (natural language processing tools),"[""nlp (natural language processing tools)""]",1,1,"[""ML/NLP tools""]",C774
+Technical,technical_tools_used,Tools used to assess compliance,no-touch collection,,1,1,"[""no-touch collection""]",C5951
+Technical,technical_tools_used,Tools used to assess compliance,polisis,,1,1,"[""polisis""]",C8964
+Technical,technical_tools_used,Tools used to assess compliance,polyglot,,1,1,"[""polyglot""]",C5397
+Technical,technical_tools_used,Tools used to assess compliance,puppeteer,,1,1,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]",C8156
+Technical,technical_tools_used,Tools used to assess compliance,RiskInDroid,"[""riskindroid""]",1,1,"[""riskindroid""]",C9222
+Technical,technical_tools_used,Tools used to assess compliance,screen recording,,1,1,"[""screen recording""]",C1270
+Technical,technical_tools_used,Tools used to assess compliance,SDK configuration analysis,"[""sdk configuration analysis""]",1,1,"[""sdk configuration analysis""]",S5
+Technical,technical_tools_used,Tools used to assess compliance,soscisurvey,,1,1,"[""soscisurvey""]",C6881
+Technical,technical_tools_used,Tools used to assess compliance,VPN,"[""vpn""]",1,1,"[""vpn""]",C7632
+Technical,technical_tools_used,Tools used to assess compliance,waybackpack,,1,1,"[""Web scraper (e.g., openWPM, Selenium, Scrapy)""]",C6113
+Technical,technical_tools_used,Tools used to assess compliance,webpagetest,,1,1,"[""webpagetest""]",C5946
+Technical,technical_tools_used,Tools used to assess compliance,yandex search API,"[""yandex search api""]",1,1,"[""yandex search api""]",C7224
+Technical,technical_tools_used,Tools used to assess compliance,discussion with medical experts/students,,1,0,"[""Qualitative coding""]",C10726
+Technical,technical_tools_used,Tools used to assess compliance,soot,,1,0,"[""soot""]",C6067
+Technical,technical_limitations_noted,Technical limitations noted,yes,,61,64,,S2; S3; S5; S7; S8; S10; S11; C43; C59; C774; C1133; C1186; C1270; C1308; C1703; C2616; C4797; C4881; C5219; C5397; C5483; C5623; C5901; C5946; C5951; C6023; C6045; C6050; C6067; C6102; C6113; C6123; C6132; C6196; C6269; C6445; C6493; C6666; C6685; C6881; C7229; C7281; C7288; C7632; C7880; C7904; C8156; C8964; C8969; C8991; C9014; C9207; C9287; C9469; C9573; C9670; C9942; C10197; C10444; C10475; C10726
+Technical,technical_limitations_noted,Technical limitations noted,no,,23,40,,S1; S9; S13; C308; C317; C6057; C6065; C6156; C6346; C7224; C7237; C7280; C9145; C9222; C9354; C9363; C9491; C9589; C9600; C9692; C9697; C9795; C10257
+Technical,technical_limitations_were,Technical limitations were,"dataset issues (e.g., limited in scope, bias in data received and analyzed)","[""dataset""]",28,27,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",S2; S5; S7; C43; C774; C1270; C1703; C4881; C5219; C5397; C5483; C5901; C5946; C5951; C6023; C6067; C6102; C6113; C6445; C6493; C6685; C7229; C7281; C7632; C7880; C8969; C9287; C10726
+Technical,technical_limitations_were,Technical limitations were,imperfect measurement,,12,14,"[""False negatives and false positives in results due to imperfect measurement technique""]",S3; C4797; C5946; C6023; C6045; C6666; C7880; C7904; C8964; C9014; C9670; C10197
+Technical,technical_limitations_were,Technical limitations were,"lower bound (e.g., classified one type of activity, but other types of activity not looked for may have fit that classification bucket)","[""lower bound (e.g., checks on tracking via static (exodus) and dynamic analysis (lumen) missed some)"", ""lower bound"", ""lower bound (did not interact with website, but interaction could have triggered more measured behavior)"", ""lower bound (e.g., not all code paths tested)""]",11,12,"[""Lower bound identified, but not upper (e.g., no fewer than n targets non-compliant)""]",C1703; C5951; C6023; C6045; C6050; C6067; C6196; C6666; C7229; C7632; C8156
+Technical,technical_limitations_were,Technical limitations were,no representative sample,,5,6,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",S3; S8; C1703; C6269; C9573
+Technical,technical_limitations_were,Technical limitations were,anti-crawler defenses deployed on websites,,5,5,"[""Anti-audit techniques may have impacted results (e.g., web scraping study noted anti-crawler effects)""]",C5397; C5951; C6132; C6685; C8969
+Technical,technical_limitations_were,Technical limitations were,<100% ML Accuracy,"[""<100% ml accuracy""]",5,4,"[""Imperfect ML/NLP performance metrics""]",C59; C1186; C6113; C6685; C10726
+Technical,technical_limitations_were,Technical limitations were,manual limits,,4,5,"[""Manual limits (e.g., hard to scale due to manual effort required)""]",C1133; C6102; C9207; C10444
+Technical,technical_limitations_were,Technical limitations were,not all code paths tested,,3,5,"[""Lower bound identified, but not upper (e.g., no fewer than n targets non-compliant)""]",C6023; C6045; C9469
+Technical,technical_limitations_were,Technical limitations were,"do not know how data is stored (e.g., could be anonymized)",,3,4,"[""Unsure how data used by targeted entity""]",C5951; C9469; C9670
+Technical,technical_limitations_were,Technical limitations were,excludes non-english websites,,2,2,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",C774; C6132
+Technical,technical_limitations_were,Technical limitations were,inability to identify how user data is handled,,2,2,"[""Unsure how data used by targeted entity""]",C6123; C9670
+Technical,technical_limitations_were,Technical limitations were,No access to ground truth,"[""no access to ground truth""]",2,2,"[""Ground truth unknown (e.g., unsure what a complete data access request is)""]",C6445; C7904
+Technical,technical_limitations_were,Technical limitations were,non-representative participants,,2,2,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",C2616; C7229
+Technical,technical_limitations_were,Technical limitations were,only observed plaintext information being passed,,2,2,"[""Lower bound identified, but not upper (e.g., no fewer than n targets non-compliant)""]",C6666; C9670
+Technical,technical_limitations_were,Technical limitations were,imbalanced data,,2,0,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",C59; C6685
+Technical,technical_limitations_were,Technical limitations were,limited coverage,,1,6,"[""False negatives and false positives in results due to imperfect measurement technique""]",C10726
+Technical,technical_limitations_were,Technical limitations were,convenience sample,,1,3,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",C2616
+Technical,technical_limitations_were,Technical limitations were,language,,1,2,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",C6113
+Technical,technical_limitations_were,Technical limitations were,<100% NLP accuracy,"[""<100% nlp accuracy""]",1,1,"[""Imperfect ML/NLP performance metrics""]",C774
+Technical,technical_limitations_were,Technical limitations were,alexa testing interface,,1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]",C10726
+Technical,technical_limitations_were,Technical limitations were,assisted particpants with access records (not evaluated in the wild),,1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]",C2616
+Technical,technical_limitations_were,Technical limitations were,assumes relevant details will pre present client-side and available to scraper,,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]",C6132
+Technical,technical_limitations_were,Technical limitations were,can't view contents of network traffic,,1,1,"[""Unsure how data used by targeted entity""]",C6196
+Technical,technical_limitations_were,Technical limitations were,cannot capture layered privacy policies,,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]",C6113
+Technical,technical_limitations_were,Technical limitations were,CMPs dynamically rendered; customization may thwart automated identification,"[""cmps dynamically rendered; customization may thwart automated identification""]",1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]",C1308
+Technical,technical_limitations_were,Technical limitations were,consent banner not tested,,1,1,"[""False negatives and false positives in results due to imperfect measurement technique""]",C6881
+Technical,technical_limitations_were,Technical limitations were,COVID could have impacted results,"[""covid could have impacted results""]",1,1,"[""Current events may have normal operations (e.g., COVID impacted business operations)""]",C6102
+Technical,technical_limitations_were,Technical limitations were,desktop websites,,1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]",S11
+Technical,technical_limitations_were,Technical limitations were,domain expert consulted but only partially,"[""domain experts consulted but only partially (not for all the cases)""]",1,1,"[""Manual limits (e.g., hard to scale due to manual effort required)""]",C10726
+Technical,technical_limitations_were,Technical limitations were,"false positives and false negatives (imperfect measurement meant incorrect legal conclusion, but focus is on technical aspect)",,1,1,"[""False negatives and false positives in results due to imperfect measurement technique""]",C5946
+Technical,technical_limitations_were,Technical limitations were,"forced to use three different methods of uploading data to our chosen service providers, which potentially creates inconsistency.",,1,1,"[""False negatives and false positives in results due to imperfect measurement technique""]",C9942
+Technical,technical_limitations_were,Technical limitations were,Inconsistent data request texts; nonstandard user behavior,"[""inconsistent data request texts; nonstandard user behavior""]",1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]",C9573
+Technical,technical_limitations_were,Technical limitations were,"limitation in way extension works (e.g., shadow user)",,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]",C7288
+Technical,technical_limitations_were,Technical limitations were,limited to sites with contact information,,1,1,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",C6881
+Technical,technical_limitations_were,Technical limitations were,Lumen and exodus,"[""lumen and exodus""]",1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]",C1703
+Technical,technical_limitations_were,Technical limitations were,No analysis of companion application,"[""no analysis of companion application""]",1,1,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",C6067
+Technical,technical_limitations_were,Technical limitations were,no evaluation of different HDI interface mechanisms,"[""no evaluation of different hdi interface mechanisms""]",1,1,"[""Unstudied factors may have impacted results""]",C2616
+Technical,technical_limitations_were,Technical limitations were,no optimizations,,1,1,"[""No optimizations implemented""]",C9287
+Technical,technical_limitations_were,Technical limitations were,"older software used (e.g., scraper might have missed things)",,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]",C1308
+Technical,technical_limitations_were,Technical limitations were,reliance of external data,,1,1,"[""Unverified external data used""]",C5623
+Technical,technical_limitations_were,Technical limitations were,setting was browsers running on laptops (font size),,1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]",C9014
+Technical,technical_limitations_were,Technical limitations were,"simulated users (e.g., used Google to search as a user would search, but users might use Bing)","[""simulated users (e.g., used google to search as a user would search, but users might use bing)""]",1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]",C7288
+Technical,technical_limitations_were,Technical limitations were,simulation,,1,1,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]",C1186
+Technical,technical_limitations_were,Technical limitations were,small corpus of websites,,1,1,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",C9014
+Technical,technical_limitations_were,Technical limitations were,some file formats unsupported,,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]",C5397
+Technical,technical_limitations_were,Technical limitations were,some websites inaccessible,,1,1,"[""Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)""]",C10475
+Technical,technical_limitations_were,Technical limitations were,stateless crawler might miss some cases,,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]",C6050
+Technical,technical_limitations_were,Technical limitations were,statistical classification,,1,1,"[""False negatives and false positives in results due to imperfect measurement technique""]",C5623
+Technical,technical_limitations_were,Technical limitations were,time of the scrape was different from time of merger,,1,1,"[""False negatives and false positives in results due to imperfect measurement technique""]",S10
+Technical,technical_limitations_were,Technical limitations were,"tool used in scrape is not perfect (e.g., timeouts mean unsuccessful website visits even though website is fine because tool prioritizes speed)",,1,1,"[""Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)""]",C8969
+Technical,technical_limitations_were,Technical limitations were,unclear what success looks like (e.g. a complete data access request),,1,1,"[""Ground truth unknown (e.g., unsure what a complete data access request is)""]",C6269
+Technical,technical_limitations_were,Technical limitations were,data-driven methods for foreign key discovery produce imperfect recall,,1,0,"[""Imperfect ML/NLP performance metrics""]",C8991
+Technical,technical_limitations_were,Technical limitations were,database schemas may fail to reflect application semantics,,1,0,"[""Ecological validity issues (e.g., simulated users, help given during subject access requests)""]",C8991
+Technical,technical_limitations_were,Technical limitations were,standard ML limitations,,1,0,"[""Imperfect ML/NLP performance metrics""]",C5483
+Legal,legal_pincites,Pincite used,Art. 5(3) ePrivacy Directive,"[""article 5 (3) (epd)"", ""article 5(3) (EDP)"", ""article 5 (3) (gdpr)"", ""Article 5(3) (ePD)"", ""Article 5(3)"", ""Article 5(3) (eDP)"", ""Article 5(3) (GDPR)"", ""article 5(3) (GDPR)""]",8,8,,C1270; C4797; C5397; C5946; C6050; C6196; C6685; C7288
+Legal,legal_pincites,Pincite used,Recital 32 GDPR,"[""recital 32 (gdpr)"", ""recital 32 (GDPR)"", ""Rec 32"", ""rec 32 gdpr"", ""Recital 32 (GDPR)""]",8,7,,C308; C774; C1270; C1308; C6065; C6666; C6685; C8969
+Legal,legal_pincites,Pincite used,Art. 15 GDPR,"[""article 15 (gdpr)"", ""article 15"", ""article 15 (GDPR)"", ""GDPR, Article 15"", ""Art. 15"", ""Article 15 (GDPR)"", ""Article 15 GDPR""]",7,10,,S7; S9; S11; C6123; C6269; C9469; C9697
+Legal,legal_pincites,Pincite used,Art. 4(11) GDPR,"[""article 4 (11) (gdpr)"", ""article 4(11) (GDPR)"", ""Article 4(11) (GDPR)"", ""4(11)"", ""Article 4(11)"", ""Articles 4(11)"", ""Articles 4(11) gdpr""]",7,9,,C774; C1270; C4797; C6057; C6065; C6196; C7288
+Legal,legal_pincites,Pincite used,Article 29 Working Party,"[""article 29 (gdpr, working party)"", ""article 29 working party (GDPR)"", ""article 29 (working group, GPDR)"", ""article 29 (working party)"", ""article 29 (working party) (GDPR)"", ""article 29 working party (EDP)"", ""working party article 29 (GDPR)""]",6,7,,C774; C1270; C5397; C5946; C6196; C7237
+Legal,legal_pincites,Pincite used,Art. 6 GDPR,"[""article 6 (gdpr)"", ""Article 6 (GDPR)"", ""Art. 6"", ""Article 6"", ""article 6 (GDPR)"", ""Article 6 (GPDR) (includes scattered subsections)""]",5,7,,S2; C308; C5397; C6156; C10257
+Legal,legal_pincites,Pincite used,Art. 13(1)(c) GDPR,"[""article 13 (1)(c) (gdpr)"", ""13(1)(c) (GDPR)"", ""13.1(c) (GDPR)"", ""article 13(1)(c) (GDPR)"", ""GDPR 13 1.c"", ""gdpr 13 1.c""]",4,5,,C59; C6113; C7237; C9795
+Legal,legal_pincites,Pincite used,Art. 6(1) GDPR,"[""article 6 (1) (gdpr)"", ""Article 6(1)"", ""Article 6(1) (GDPR)"", ""Art. 6(1)"", ""article 6(1) (GDPR)""]",4,5,,C43; C4797; C6050; C6057
+Legal,legal_pincites,Pincite used,Art. 12 GDPR,"[""article 12 (gdpr)"", ""GDPR, Article 12"", ""Article 12"", ""article 12"", ""article 12 (GDPR)"", ""Article 12 GDPR""]",3,7,,S7; C5397; C6123
+Legal,legal_pincites,Pincite used,Art. 7 GDPR,"[""article 7 (GDPR)"", ""article 7 (gdpr)"", ""article 7"", ""Art. 7"", ""Article 7""]",3,7,,C5397; C6065; C6685
+Legal,legal_pincites,Pincite used,Art. 20 GDPR,"[""article 20 (gdpr)"", ""article 20"", ""Article 20 (GDPR)"", ""article 20 (GDPR)"", ""Article 20 GDPR"", ""Article 20 right to data portability""]",3,6,,S9; C9363; C9697
+Legal,legal_pincites,Pincite used,Art. 5(1)(a) GDPR,"[""article 5 (1)(a) (gdpr)"", ""Article 5(1)(a)"", ""Article 5(1)(a) (GDPR)"", ""(Article 5(1)(a) GDPR"", ""5(1)(a)"", ""article 5(1)(a) (GDPR)""]",3,5,,C6050; C7237; C7288
+Legal,legal_pincites,Pincite used,Art. 6(1)(a) GDPR,"[""article 6 (1)(a) (gdpr)"", ""Article 6 (1)(a)"", ""Article 6(1)(a)"", ""Article 6(1)(a) (GDPR)"", ""article 6(1)(a) (GDPR)"", ""Article 6(1)(a) (GPDR)""]",3,5,,C6156; C7288; C8969
+Legal,legal_pincites,Pincite used,Art. 13(2)(a) GDPR,"[""article 13 (2)(a) (gdpr)"", ""article 13(2)(a) (GDPR)"", ""13.2(a) (GDPR)"", ""GDPR 13 2.a""]",3,4,,C59; C6685; C9795
+Legal,legal_pincites,Pincite used,Art. 32 GDPR,"[""article 32 (gdpr)"", ""article 32 (GDPR)"", ""Article 32"", ""Article 32 GDPR"", ""GDPR, Article 32""]",3,4,,S13; C8964; C9014
+Legal,legal_pincites,Pincite used,Art. 7(3) GDPR,"[""article 7 (3) (gdpr)"", ""article 7(3) (GDPR)"", ""Article 7(3) (GDPR)""]",3,4,,C774; C1308; C6057
+Legal,legal_pincites,Pincite used,Art. 13(1)(e) GDPR,"[""article 13 (1)(e) (gdpr)"", ""article 13 (1.e) (GDPR)"", ""GDPR 13 1.e"", ""GDPR, Article 13 1.e""]",3,3,,S13; C7224; C9795
+Legal,legal_pincites,Pincite used,Art. 14(1)(d) GDPR,"[""article 14 (1)(d) (gdpr)"", ""14(1)(d) (GDPR)"", ""article 14 (1.d) (GDPR)"", ""GDPR 14 1.d""]",3,3,,C6113; C7224; C9795
+Legal,legal_pincites,Pincite used,Art. 7(2) GDPR,"[""article 7 (2) (gdpr)"", ""article 7(2) (GDPR)""]",3,3,,C774; C1270; C5951
+Legal,legal_pincites,Pincite used,Art. 13 GDPR,"[""Article 13"", ""article 13 (gdpr)"", ""article (13) (GDPR)"", ""Article 13 (GDPR)"", ""GDPR, Article 13""]",2,6,,C6023; C6493
+Legal,legal_pincites,Pincite used,Art. 13(3) GDPR,"[""article 13 (3) (gdpr)"", ""13(3) (GDPR)"", ""article 13 (3) (GDPR)"", ""article 13(3) (GPDR)""]",2,3,,C6113; C7224
+Legal,legal_pincites,Pincite used,Art. 17 GDPR,"[""article 17 (gdpr)"", ""article 17"", ""artile 17 (GDPR)"", ""GDPR, Article 17""]",2,3,,S1; C6123
+Legal,legal_pincites,Pincite used,Art. 35 GDPR,"[""article 35 (gdpr)"", ""article 35"", ""Article 35 (GDPR)"", ""GDPR Article 35""]",2,3,,C5219; C9354
+Legal,legal_pincites,Pincite used,Art. 5 GDPR,"[""article 5 (GDPR)"", ""article 5 (gdpr)"", ""GDPR, Article 5""]",2,3,,C6023; C9692
+Legal,legal_pincites,Pincite used,Art. 9 GDPR,"[""Article 9"", ""article 9 (gdpr)"", ""article 9 (GDPR)""]",2,3,,C6346; C9697
+Legal,legal_pincites,Pincite used,Art. 13(1)(a) GDPR,"[""article 13 (1)(a) (gdpr)"", ""article 13 (1.a) (GDPR)"", ""GDPR 13 1.a""]",2,2,,C7224; C9795
+Legal,legal_pincites,Pincite used,Art. 13(2)(b) GDPR,"[""article 13 (2)(b) (gdpr)"", ""13.2(b) (GDPR)"", ""GDPR 13 2.b""]",2,2,,C59; C9795
+Legal,legal_pincites,Pincite used,Art. 14(1)(e) GDPR,"[""article 14 (1)(e) (gdpr)"", ""14(1)(e) (GDPR)"", ""GDPR 14 1.e""]",2,2,,C6113; C9795
+Legal,legal_pincites,Pincite used,Art. 14(2)(c) GDPR,"[""article 14 (2)(c) (gdpr)"", ""article 14 (2.c) (GDPR)"", ""GDPR 14 2.c""]",2,2,,C7224; C9795
+Legal,legal_pincites,Pincite used,Art. 20(1) GDPR,"[""article 20 (1) (gdpr)"", ""Article 20(1) (GDPR)""]",2,2,,C5901; C9942
+Legal,legal_pincites,Pincite used,Art. 20(2) GDPR,"[""article 20 (2) (gdpr)"", ""Article 20(2) (GDPR)""]",2,2,,C5901; C9942
+Legal,legal_pincites,Pincite used,Art. 7(4) GDPR,"[""article 7 (4) (gdpr)"", ""Article 7(4) (GDPR)"", ""article 7(4) (GDPR)""]",2,2,,C1270; C6057
+Legal,legal_pincites,Pincite used,Recital 38 GDPR,"[""recital 38 (gdpr)"", ""GDPR, Recital 38"", ""recital 38"", ""Recital 38 (GDPR)"", ""recital 38 (GDPR)""]",2,2,,C6067; C6493
+Legal,legal_pincites,Pincite used,Recital 39 GDPR,"[""recital 39 (gdpr)"", ""Recital 39 (GDPR)"", ""recital 39 (GDPR)"", ""Recital 39 GDP""]",2,2,,C7237; C7288
+Legal,legal_pincites,Pincite used,Recital 60 GDPR,"[""recital 60 (gdpr)"", ""Recital 60 (GDPR)"", ""recital 60 (GDPR)""]",2,2,,C7237; C7288
+Legal,legal_pincites,Pincite used,Art. 6(1)(f) GDPR,"[""article 6 (1)(f) (gdpr)"", ""article 6(1)(f) (GDPR)""]",2,1,,C6196; C8969
+Legal,legal_pincites,Pincite used,Art. 14 GDPR,"[""article (14) (GDPR)"", ""Article 14"", ""Article 14 (GDPR)"", ""article 14 (gdpr)"", ""GDPR, Article 14""]",1,4,,C6493
+Legal,legal_pincites,Pincite used,Art. 13(1) GDPR,"[""13.1 (GDPR)"", ""article 13 (1) (gdpr)"", ""article 13(1) (GDPR)"", ""Article 13(1) GDPR""]",1,3,,C59
+Legal,legal_pincites,Pincite used,Art. 5(1)(b) GDPR,"[""article 5 (1)(b) (gdpr)"", ""Article 5(1)(b) (GDPR)"", ""article 5(1)(b) (GDPR)"", ""Article 5(1)(b) GDPR""]",1,3,,C6156
+Legal,legal_pincites,Pincite used,Art. 12(1) GDPR,"[""article 12 (1) (gdpr)"", ""article 12(1) (GDPR)"", ""Article 12(1) GDPR""]",1,2,,C774
+Legal,legal_pincites,Pincite used,Art. 15(1) GDPR,"[""15(1) (GDPR)"", ""article 15 (1) (gdpr)"", ""article 15(1) (GDPR)""]",1,2,,C6113
+Legal,legal_pincites,Pincite used,Art. 21 GDPR,"[""article 21 (GDPR)"", ""article 21 (gdpr)""]",1,2,,C10257
+Legal,legal_pincites,Pincite used,Art. 25 GDPR,"[""Article 25"", ""article 25 (GDPR)"", ""article 25 (gdpr)""]",1,2,,C7288
+Legal,legal_pincites,Pincite used,Art. 5(1)(e) GDPR,"[""article 5(1)(e) (GDPR)"", ""article 5 (1)(e) (gdpr)"", ""Article 5(1)(e) (GPDR)""]",1,2,,C6156
+Legal,legal_pincites,Pincite used,Art. 8 GDPR,"[""article 8"", ""article 8 (GDPR)"", ""article 8 (gdpr)"", ""GDPR Article 8""]",1,2,,C6067
+Legal,legal_pincites,Pincite used,Recital 64 GDPR,"[""GDPR, Recital 64"", ""recital 64 (GDPR)"", ""recital 64 (gdpr)""]",1,2,,C6102
+Legal,legal_pincites,Pincite used,16 CFR § 312.2,"[""16 C.F.R. §312.2"", ""title 16 312.2 (cfr)""]",1,1,,C6045
+Legal,legal_pincites,Pincite used,45 CFR § 160.103,"[""45 CFR §160.103"", ""title 45 160.103 (cfr)""]",1,1,,C7229
+Legal,legal_pincites,Pincite used,45 CFR § 164.514,"[""45 CFR §164.514"", ""title 45 164.514 (cfr)""]",1,1,,C7229
+Legal,legal_pincites,Pincite used,Art. 12(2) GDPR,"[""Article 12 (2) (GDPR)"", ""article 12 (2) (gdpr)""]",1,1,,S9
+Legal,legal_pincites,Pincite used,Art. 12(3) GDPR,"[""Article 12 (3) (GDPR)"", ""article 12 (3) (gdpr)""]",1,1,,S9
+Legal,legal_pincites,Pincite used,Art. 12(4) GDPR,"[""article 12 (4) (gdpr)"", ""article 12(4) (GDPR)""]",1,1,,C6102
+Legal,legal_pincites,Pincite used,Art. 12(6) GDPR,"[""article 12 (6) (gdpr)"", ""article 12(6) (GDPR)""]",1,1,,C6102
+Legal,legal_pincites,Pincite used,Art. 13(1) ePrivacy Directive,"[""article 13 (1) (epd)"", ""article 13(1) (EDP)""]",1,1,,C6065
+Legal,legal_pincites,Pincite used,Art. 13(1)(a)(b) GDPR,"[""13.1(a)(b) (GDPR)"", ""article 13 (1)(a)(b) (gdpr)""]",1,1,,C59
+Legal,legal_pincites,Pincite used,Art. 13(1)(b) GDPR,"[""article 13 (1)(b) (gdpr)"", ""article 13 (1.b) (GDPR)""]",1,1,,C7224
+Legal,legal_pincites,Pincite used,Art. 13(1)(f) GDPR,"[""article 13 (1)(f) (gdpr)"", ""article 13 (1.f) (GDPR)""]",1,1,,C7224
+Legal,legal_pincites,Pincite used,Art. 13(2)(d) GDPR,"[""13.2(d) (GPDR)"", ""article 13 (2)(d) (gdpr)""]",1,1,,C59
+Legal,legal_pincites,Pincite used,Art. 13(2)(f) GDPR,"[""article 13 (2)(f) (gdpr)"", ""Article 13(2)(f)""]",1,1,,C7288
+Legal,legal_pincites,Pincite used,Art. 13(4) ePrivacy Directive,"[""article 13 (4) (epd)"", ""article 13(4) (EDP)""]",1,1,,C6065
+Legal,legal_pincites,Pincite used,Art. 14(1)(a) GDPR,"[""article 14 (1)(a) (gdpr)"", ""GDPR 14 1.a""]",1,1,,C9795
+Legal,legal_pincites,Pincite used,Art. 14(1)(c) GDPR,"[""article 14 (1)(c) (gdpr)"", ""GDPR 14 1.c""]",1,1,,C9795
+Legal,legal_pincites,Pincite used,Art. 14(1)(f) GDPR,"[""article 14 (1)(f) (gdpr)"", ""article 14 (1.f) (GDPR)""]",1,1,,C7224
+Legal,legal_pincites,Pincite used,Art. 14(2)(a) GDPR,"[""artcile 14 (2)(a) (gdpr)"", ""GDPR 14 2.a""]",1,1,,C9795
+Legal,legal_pincites,Pincite used,Art. 14(2)(g) GDPR,"[""article 14 (2)(g) (gdpr)"", ""article 14 (2.g) (GDPR)""]",1,1,,C7224
+Legal,legal_pincites,Pincite used,Art. 14(5)(b) GDPR,"[""article 14 (5)(b) (gdpr)"", ""article 14 (5.b) (GDPR)""]",1,1,,C7224
+Legal,legal_pincites,Pincite used,Art. 15(1)(g) GDPR,"[""15(1)(g) (GDPR)"", ""article 15 (1)(g) (gdpr)""]",1,1,,C6113
+Legal,legal_pincites,Pincite used,Art. 17(1)(a) GDPR,"[""article 17 (1)(a) (gdpr)"", ""Article 17(1)(a) (GDPR)""]",1,1,,C6156
+Legal,legal_pincites,Pincite used,Art. 17(1)(b) GDPR,"[""17(1)(b) (GDPR)"", ""article 17 (1)(b) (gdpr)""]",1,1,,C6113
+Legal,legal_pincites,Pincite used,Art. 17(1)(e) GDPR,"[""article 17 (1)(e) (gdpr)"", ""Article 17(1)(e) (GPPR)""]",1,1,,C6156
+Legal,legal_pincites,Pincite used,Art. 22(1)(4) GDPR,"[""article 22 (1)(4) (gdpr)"", ""Article 22(1)(4)""]",1,1,,C7288
+Legal,legal_pincites,Pincite used,Art. 28(3) GDPR,"[""article 28 (3) (gdpr)"", ""Article 28 §3 GDPR"", ""article 28(3) (GDPR)""]",1,1,,C7632
+Legal,legal_pincites,Pincite used,Art. 30(1)(b) GDPR,"[""article 30 (1)(b) (gdpr)"", ""Article 30(1)(b) (GDPR)""]",1,1,,C6156
+Legal,legal_pincites,Pincite used,Art. 35(3)(b) GDPR,"[""article 35 (3)(b) (gdpr)"", ""Article 35(3)(b)""]",1,1,,C7288
+Legal,legal_pincites,Pincite used,Art. 4 e-Commerce Directive,"[""article 4 (e-commerce directive)""]",1,1,,C6065
+Legal,legal_pincites,Pincite used,Art. 4(1) GDPR,"[""article 4 (1) (gdpr)"", ""Article 4(1)"", ""article 4(1) (GDPR)""]",1,1,,C9469
+Legal,legal_pincites,Pincite used,Art. 4(2) GDPR,"[""article 4 (2) (gdpr)"", ""Article 4(2)"", ""article 4(2) (GDPR)""]",1,1,,C9469
+Legal,legal_pincites,Pincite used,Art. 45(1) GDPR,"[""article 45 (1) (gdpr)"", ""Article 45 (1) (GPDR)""]",1,1,,C6156
+Legal,legal_pincites,Pincite used,Art. 46(1) GDPR,"[""(Article 46 §1 GDPR"", ""article 46 (1) (gdpr)"", ""article 46(1) (GDPR)""]",1,1,,C7632
+Legal,legal_pincites,Pincite used,Art. 6 e-Commerce Directive,"[""article 6 (e-commerce directive)""]",1,1,,C6065
+Legal,legal_pincites,Pincite used,Art. 6(1)(d) GDPR,"[""article 6 (1)(d) (gdpr)""]",1,1,,C8969
+Legal,legal_pincites,Pincite used,Art. 9(1) GDPR,"[""article 9 (1) (gdpr)"", ""Article 9.1""]",1,1,,C8964
+Legal,legal_pincites,Pincite used,Art. 9(2)(a) GDPR,"[""article 9 (2)(a) (gdpr)"", ""Article 9(2)(a)""]",1,1,,C7288
+Legal,legal_pincites,Pincite used,"caselaw (e.g., Case C-673/17 Planet49 [15] Gregory Conti and Edward Sobiesk. 2010. Malicious GmbH; 2019b. Case C-673/17 Planet49 GmbH )","[""caselaw (e.g., case c-673/17 planet49 [15] gregory conti and edward sobiesk. 2010. malicious gmbh; 2019b. case c-673/17 planet49 gmbh )""]",1,1,,C1308
+Legal,legal_pincites,Pincite used,ICANN Temporary Specification for gTLD Registration Data,,1,1,,C5483
+Legal,legal_pincites,Pincite used,Recital 15 GDPR,"[""recital 15 (GDPR)"", ""recital 15 (gdpr)""]",1,1,,C10257
+Legal,legal_pincites,Pincite used,Recital 156 GDPR,"[""recital 156 (GDPR)"", ""recital 156 (gdpr)""]",1,1,,C10257
+Legal,legal_pincites,Pincite used,Recital 25 ePrivacy Directive,"[""recital 25 (e-Privacy Directive; Directive on the Privacy and Electronic Communications Directive)"", ""Recital 25, ePrivacy Directive""]",1,1,,C10475
+Legal,legal_pincites,Pincite used,Recital 42 GDPR,"[""recital 42 (GDPR)"", ""recital 42 (gdpr)""]",1,1,,C1270
+Legal,legal_pincites,Pincite used,Recital 57 GDPR,"[""Recital 57 (GDPR)"", ""recital 57 (gdpr)""]",1,1,,C6269
+Legal,legal_pincites,Pincite used,Recital 58 GDPR,"[""recital 58 (GDPR)"", ""recital 58 (gdpr)""]",1,1,,C7237
+Legal,legal_pincites,Pincite used,Recital 74 GDPR,"[""recital 74 (GDPR)"", ""recital 74 (gdpr)""]",1,1,,S7
+Legal,legal_pincites,Pincite used,Swiss Federal Ordinance 161.116,"[""161.116"", ""section 161.116 (Swiss Federal Ordinance)""]",1,1,,C4881
+Legal,legal_pincites,Pincite used,§ 1798.105(c) CCPA,"[""section 1798.105(c) (ccpa)"", ""§1798.105(c) (CCPA)""]",1,1,,C7281
+Legal,legal_pincites,Pincite used,§ 1798.110 CCPA,"[""CCPA 1798.110"", ""section 1798.110 (ccpa)""]",1,1,,C6493
+Legal,legal_pincites,Pincite used,§ 1798.115(a) CCPA,"[""CCPA 1798.115(a)"", ""section 1798.115 (a) (ccpa)""]",1,1,,C6493
+Legal,legal_pincites,Pincite used,§ 1798.120(c) CCPA,"[""CCPA 1798.120(c)"", ""CCPA, Section 1798.120(c)"", ""section 1798.120 (c) (ccpa)""]",1,1,,C6493
+Legal,legal_pincites,Pincite used,§ 1798.125(b) CCPA,"[""section 1798.125(b) (ccpa)"", ""§1798.125(b) (CCPA)""]",1,1,,C7281
+Legal,legal_pincites,Pincite used,§ 1798.135(a)(1) CCPA,"[""CCPA §1798.135(a)(1)"", ""section 1798.135 (a)(1) (ccpa)""]",1,1,,C6132
+Legal,legal_pincites,Pincite used,§ 1798.140(c)(1) CCPA,"[""CCPA §1798.140(c)(1)"", ""section 1798.140 (c)(1) (ccpa)""]",1,1,,C6132
+Legal,legal_pincites,Pincite used,§ 1798.140(e) CCPA,"[""CCPA 1798.140(e)"", ""section 1798.140 (e) (ccpa)""]",1,1,,C6493
+Legal,legal_pincites,Pincite used,§ 1798.140(o) CCPA,"[""CCPA 1798.140(o)"", ""section 1798.140 (o) (ccpa)""]",1,1,,C6493
+Legal,legal_pincites,Pincite used,§ 1798.140(o)(1) CCPA,"[""CCPA §178.140(o)(1)"", ""section 178.140 (o)(1) (ccpa)""]",1,1,,C6132
+Legal,legal_pincites,Pincite used,§ 1798.140(t)(1) CCPA,"[""CCPA §178.140(t)(1)"", ""section 178.140 (t)(1) (ccpa)""]",1,1,,C6132
+Legal,legal_pincites,Pincite used,§ 1798.140(v) CCPA,"[""CCPA §1798.140(v)"", ""section 1798.140 (v) (ccpa)""]",1,1,,C6132
+Legal,legal_pincites,Pincite used,§ 7 UWG,"[""section 7 (act against unfair competition (uwg))"", ""section 7 (UWG)""]",1,1,,C6065
+Legal,legal_pincites,Pincite used,§ 999.305 CCPA,"[""CCPA 999.305"", ""section 999.305 (ccpa)""]",1,1,,C6493
+Legal,legal_pincites,Pincite used,§ 999.306(a)(2) CCPA,"[""11 CA ADC §999.306(a)(2)"", ""section 999.306 (a)(2) (ccpa)""]",1,1,,C6132
+Legal,legal_pincites,Pincite used,§ 999.306(f) CCPA,"[""11 CA ADC §999.306(f)"", ""section 999.306 (f) (ccpa)""]",1,1,,C6132
+Legal,legal_pincites,Pincite used,§ 999.308 CCPA,"[""CCPA 999.308"", ""CCPA, Section 999.308"", ""section 999.308 (ccpa)""]",1,1,,C6493
+Legal,legal_pincites,Pincite used,§ 999.308(c)(2) CCPA,"[""section 999.308 (c)(2) (ccpa)"", ""§999.308 (c)(2) (CCPA)""]",1,1,,C7281
+Legal,legal_pincites,Pincite used,§ 999.315(d) CCPA,"[""11 CA ADC §999.315(d)"", ""section 999.315 (d) (ccpa)""]",1,1,,C6132
+Legal,legal_pincites,Pincite used,§ 999.315(h) CCPA,"[""11 CA ADC §999.315(h)"", ""section 999.315 (h) (ccpa)""]",1,1,,C6132
+Legal,legal_pincites,Pincite used,§ 999.323(b)(3)(b) CCPA,"[""section 999.323 (b)(3)(b) (ccpa)"", ""§999.323 (b)(3)b (CCPA)""]",1,1,,C7281
+Legal,legal_pincites,Pincite used,§ 999.325(b) CCPA,"[""section 999.325 (b) (ccpa)"", ""§999.325 (b) (CCPA)""]",1,1,,C7281
+Legal,legal_pincites,Pincite used,§ 999.325(f) CCPA,"[""section 999.325 (f) (ccpa)"", ""§999.325 (f) (CCPA)""]",1,1,,C7281
+Legal,legal_pincites,Pincite used,§ 999.325(g) CCPA,"[""section 999.325 (g) (ccpa)"", ""§999.325 (g) (CCPA)""]",1,1,,C7281
+Legal,legal_pincites,Pincite used,Art. 6(1)(b) GDPR,"[""article 6 (1)(b) (gdpr)""]",1,0,,C8969
+Legal,legal_pincites,Pincite used,Art. 6(1)(c) GDPR,"[""article 6 (1)(c) (gdpr)""]",1,0,,C8969
+Legal,legal_pincites,Pincite used,Art. 6(1)(e) GDPR,"[""article 6 (1)(e) (gdpr)""]",1,0,,C8969
+Legal,legal_pincites,Pincite used,Recital 66 ePrivacy Directive,"[""recital 66 (epd)""]",1,0,,C7288
+Legal,legal_definition_of_law,Resources used to define law,"not mentioned; authors themselves but on a high level using terms like purpose, consent without further clarifications","[""not really mentioned""]",27,37,"[""Not mentioned""]",S1; S7; S8; S9; S13; C308; C317; C2616; C4881; C5951; C6023; C6102; C6132; C6156; C6493; C7280; C7632; C7904; C8156; C8964; C8991; C9014; C9207; C9222; C9469; C9692; C10197
+Legal,legal_definition_of_law,Resources used to define law,guidance by authority,,19,20,"[""Guidance or opinion by an authority or court on the regulation""]",S5; C43; C774; C1186; C1270; C5219; C5397; C5483; C5946; C6067; C6113; C6132; C6196; C6445; C7237; C8969; C9363; C9589; C9697
+Legal,legal_definition_of_law,Resources used to define law,legal experts,,15,15,"[""External legal experts""]",S2; C59; C4797; C5946; C6050; C6065; C6269; C6666; C7224; C7229; C7237; C7288; C9287; C9795; C10257
+Legal,legal_definition_of_law,Resources used to define law,na,,12,33,"[""Not mentioned""]",S3; C1133; C5623; C6045; C7880; C8991; C9145; C9491; C9573; C9600; C9670; C10444
+Legal,legal_definition_of_law,Resources used to define law,"read non-statutory text (e.g., case law)",,11,15,"[""Guidance or opinion by an authority or court on the regulation""]",C1270; C1308; C1703; C5219; C6065; C6196; C6346; C6685; C6881; C7237; C7288
+Legal,legal_definition_of_law,Resources used to define law,"literature from within the discipline (e.g., prior papers covering similar topics)",,8,14,"[""Literature or data from prior work (e.g., prior work's legal interpretation, existing dataset)""]",S10; C774; C1186; C5901; C6057; C6067; C6123; C10475
+Legal,legal_definition_of_law,Resources used to define law,author experts,,4,9,"[""Authors themselves -- with reference to legal expertise by one or more authors""]",S11; C1270; C7237; C7281
+Legal,legal_definition_of_law,Resources used to define law,templates by data protection authorities and EU institutions,"[""templates by data protection authorities and eu institutions""]",3,3,"[""Guidance or opinion by an authority or court on the regulation""]",C7237; C9354; C9363
+Legal,legal_definition_of_law,Resources used to define law,"popular press (e.g., blog posts that are not scientific or legally oriented and may be of hit-or-miss quality)",,2,2,"[""Popular press (e.g., blog posts)""]",C6067; C10726
+Legal,legal_definition_of_law,Resources used to define law,annotated dataset,,1,1,"[""Literature or data from prior work (e.g., prior work's legal interpretation, existing dataset)""]",C9795
+Legal,legal_definition_of_law,Resources used to define law,medical experts (but only partially),,1,1,"[""External domain experts""]",C10726
+Legal,legal_definition_of_law,Resources used to define law,NA (paper about whether data ported is accurate (same as submitted data)),"[""na (paper about whether data ported is accurate (same as submitted data))""]",1,1,"[""Not mentioned""]",C9942
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,website behavior,,15,19,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]",S1; S10; C43; C5946; C6050; C6132; C6881; C7229; C7288; C7632; C8156; C8964; C9014; C9469; C9670
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"custom translation method (e.g., said `structured` means `csv` or `json`)","[""custom translation method (e.g., said \""structured\"" means \""csv\"" or \""json\"")""]",15,16,"[""Author created their own legal-to-technical definition (e.g., right to portability requires csv or json)""]",C59; C1308; C4797; C5483; C5901; C6057; C6269; C6666; C7288; C7880; C8156; C8991; C9222; C9287; C9363
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,app behavior,,9,12,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]",S5; S13; C774; C1703; C5623; C5951; C6045; C6196; C10197
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,document analysis (e.g. reading privacy policies),,8,9,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",S13; C774; C5397; C6123; C7237; C9207; C9222; C9670
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,legal experts,,7,10,"[""Legal opinion""]",S2; C1270; C7224; C7237; C7281; C9795; C10257
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,NA,"[""na""]",4,22,"[""N/A -- the authors did not specify""]",C9491; C9573; C9589; C9600
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,manual review of access request responses,,4,8,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",S8; S11; C5219; C6123
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"time to respond (e.g., receipt of information request in 30 days)",,4,4,"[""Timing (e.g., failing or adhering to legal time limits)""]",S9; C2616; C5219; C9697
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,Manual categorization of legal requirements,"[""manual categorization of legal requirements""]",3,6,"[""Author created their own legal-to-technical definition (e.g., right to portability requires csv or json)""]",C6493; C7280; C9287
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,manual website analysis,,3,6,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C317; C1308; C7880
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of something on webpage (e.g., hyperlink to ""do not sell"")",,3,4,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C308; C1703; C10726
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,data comparison,,2,4,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C6123; C9942
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,ML dataset analysis,"[""ml dataset analysis""]",2,4,"[""Application of a tool, software, or analytical template (e.g., qual. coding, ML classifier, impact assessment)""]",C59; C1186
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,annotated dataset,,2,3,"[""Application of a tool, software, or analytical template (e.g., qual. coding, ML classifier, impact assessment)""]",C6065; C9795
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of information (e.g., providing `illegal` information about a prompt to provide it)","[""presence of information (i.e., information leaked in dataset that should not have been leak-able)""]",2,3,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C6445; C7281
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,Ad placement statistics,"[""ad placement statistics""]",2,2,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C6346; C7904
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,manual categorization of website disclaimers,,2,2,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C5397; C10475
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,number of tracking running in the background,,2,2,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]",C1703; C7229
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of something (e.g., response from right to know ""seemed"" all inclusive or not)",,2,2,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C5219; C9697
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"whether company provided any personal data (custom definition, like location data, and considered illegal) or not (legal)",,2,2,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",S7; C6102
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,email,,1,5,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",S3
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,not mentioned,,1,5,"[""N/A -- the authors did not specify""]",C9692
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"app behavior matching document (e.g., privacy policy did not say something it should have or app did something not said in privacy policy)",,1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]",C6067
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,app configuration settings,,1,1,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C6023
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,data format considered not portable (PDF),"[""data format considered not portable (pdf)""]",1,1,"[""Author created their own legal-to-technical definition (e.g., right to portability requires csv or json)""]",C9697
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,data protection impact assessment (DPIA),"[""data protection impact assessment (dpia)""]",1,1,"[""Application of a tool, software, or analytical template (e.g., qual. coding, ML classifier, impact assessment)""]",C9354
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,formal cryptographic proofs,,1,1,"[""Formal logic, proof, or graph""]",C4881
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,formal logic comparison of policy conformance,,1,1,"[""Formal logic, proof, or graph""]",C6156
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,information completion,,1,1,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",S9
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,metagraph,,1,1,"[""Formal logic, proof, or graph""]",C10444
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of something (e.g., shared data over network without consent)",,1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]",C6067
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of something (e.g., text that authors felt was needed to create ""affirmative consent"")",,1,1,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C8969
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,presence of something (if country is on a list or where country is located),,1,1,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C7632
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"presence of something in privacy policy (e.g., if PP mentioned categories of personal data collected)","[""presence of something in privacy policy (e.g., if pp mentioned categories of personal data collected)""]",1,1,"[""Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)""]",C6113
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,privacy policy,,1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]",C9469
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"technical consent failures (e.g., mismatches between technical way something worked and statements made in consent)",,1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]",C6685
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,trackers present in app code,,1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]",C6023
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"user study (e.g., agreement reached on how sentences relate to a set of labels)",,1,1,"[""User opinion (e.g., whether a subject access request seemed complete to a user)""]",C59
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,"users' opinions (e.g., whether a subject access request seemed complete or not to the user)",,1,1,"[""User opinion (e.g., whether a subject access request seemed complete to a user)""]",C2616
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,VPA behavior,"[""vpa behavior""]",1,1,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]",C9145
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,medical expert,,1,0,"[""Medical opinion""]",C10726
+Legal,legal_application_of_definition_of_law_method,Method for law-to-technical translation,website vulnerability analysis,,1,0,"[""Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)""]",C1133
+Legal,legal_limitations_noted,Were legal limitations noted,no,,45,70,,S1; S2; S3; S5; S7; S9; S10; S13; C43; C59; C308; C317; C1186; C1270; C1703; C2616; C4881; C5901; C6023; C6057; C6102; C6113; C6445; C6493; C6881; C7224; C7237; C7280; C7880; C8964; C8969; C8991; C9014; C9145; C9207; C9222; C9491; C9573; C9589; C9692; C9697; C9942; C10197; C10257; C10726
+Legal,legal_limitations_noted,Were legal limitations noted,yes,,39,40,,S8; S11; C774; C1133; C1308; C4797; C5219; C5397; C5483; C5623; C5946; C5951; C6045; C6050; C6065; C6067; C6123; C6132; C6156; C6196; C6269; C6346; C6666; C6685; C7229; C7281; C7288; C7632; C7904; C8156; C9287; C9354; C9363; C9469; C9600; C9670; C9795; C10444; C10475
+Legal,legal_limitations_were,Legal limitations were,court is yet to consider these terms (not 100% sure what regulation means yet---hedging),,7,8,"[""Court or authority has not yet considered or defined terms exactly""]",C774; C4797; C5951; C6050; C6065; C6685; C9469
+Legal,legal_limitations_were,Legal limitations were,"inability to know purposes of data collection (e.g., functional reason to collect data)",,6,6,"[""Unsure of how data actually processed by targeted entity""]",C6196; C6666; C7281; C7288; C8156; C10475
+Legal,legal_limitations_were,Legal limitations were,law to technical terms mismatch (how to code a law),,5,5,"[""Court or authority has not yet considered or defined terms exactly""]",C6045; C6156; C9363; C9600; C9795
+Legal,legal_limitations_were,Legal limitations were,inability to identify how user data is handled,,4,5,"[""Unsure of how data actually processed by targeted entity""]",C774; C5623; C5951; C7229
+Legal,legal_limitations_were,Legal limitations were,"law does not exactly specify legal requirements (e.g., verification of a `right to know` request; DPIA process)","[""law does not exactly specify legal requirements (e.g., verification of a `right to know` request; dpia process)"", ""law does not exactly specify legal requirements (e.g., verification of a \""right to know\"" request; DPIA process)""]",3,3,"[""Court or authority has not yet considered or defined terms exactly""]",C5219; C6269; C9287
+Legal,legal_limitations_were,Legal limitations were,some laws not in force yet,,2,3,"[""Law studied is not in force (e.g., grace period)""]",S11; C6346
+Legal,legal_limitations_were,Legal limitations were,compliance of user interface patterns still debated,,2,2,"[""Court or authority has not yet considered or defined terms exactly""]",C1308; C10475
+Legal,legal_limitations_were,Legal limitations were,detailed study of documents (e.g. privacy policies) beyond scope of paper,,2,2,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]",C5397; C9670
+Legal,legal_limitations_were,Legal limitations were,inability to identify when and how user consent was gathered,,2,2,"[""Unsure of how data actually processed by targeted entity""]",C5483; C5623
+Legal,legal_limitations_were,Legal limitations were,law allows exemptions not accounted for,,2,2,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]",C6045; C7632
+Legal,legal_limitations_were,Legal limitations were,stated that other legal exceptions (reasons entity is still compliant) might apply,,1,2,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]",C6132
+Legal,legal_limitations_were,Legal limitations were,"authors make the assumption that: We assume a violation occurs if the website installs, without prior user consent, any profiling cookie. they even state though implied consent is not taken into consideration","[""authors make the assumption that: we assume a violation occurs if the website installs, without prior user consent, any profiling cookie. they even state though implied consent is not taken into consideration""]",1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]",C5946
+Legal,legal_limitations_were,Legal limitations were,"compliance checked for known existing compliance failures (e.g., reg says no ""x"" bugs, we didn't test ""y"" bugs)","[""compliance checked for known existing compliance failures (e.g., reg says no `x` bugs, we didn't test `y` bugs)""]",1,1,"[""Targeted entity may be non-compliant in other ways""]",C1133
+Legal,legal_limitations_were,Legal limitations were,Edge-cases may not constitute noncompliance,"[""edge-cases may not constitute noncompliance""]",1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]",C8156
+Legal,legal_limitations_were,Legal limitations were,facts not fully known,,1,1,"[""Unsure of how data actually processed by targeted entity""]",C6065
+Legal,legal_limitations_were,Legal limitations were,guessed at whether entities were required to be compliant,,1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]",C6132
+Legal,legal_limitations_were,Legal limitations were,"inability to read all individual contracts that may exist between parties and, if so, would exempt the 'non-compliant' behavior",,1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]",C7632
+Legal,legal_limitations_were,Legal limitations were,Law does not exactly specify DPIA process,"[""law does not exactly specify dpia process""]",1,1,"[""Court or authority has not yet considered or defined terms exactly""]",C9354
+Legal,legal_limitations_were,Legal limitations were,law may not apply,,1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]",C10444
+Legal,legal_limitations_were,Legal limitations were,lower bound,,1,1,"[""Targeted entity may be non-compliant in other ways""]",C6065
+Legal,legal_limitations_were,Legal limitations were,"measurement tested non-compliance, but if measurements did not find non-compliance, that does not automatically mean compliant",,1,1,"[""False negatives (e.g., targeted entity might not be compliant even if study found compliance)""]",C1308
+Legal,legal_limitations_were,Legal limitations were,only able to look at current case law and current legal interpretations of statutes,,1,1,"[""Results based on current law and law might change""]",C9287
+Legal,legal_limitations_were,Legal limitations were,only covers part of law,,1,1,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]",C6156
+Legal,legal_limitations_were,Legal limitations were,potential bias compairing button click requests to formal requests,,1,1,"[""Biases in comparing multiple methods to fulfill law (filling out form versus sending letter)""]",C6123
+Legal,legal_limitations_were,Legal limitations were,Responsibility of platform vs. advertiser unclear,"[""responsibility of platform vs. advertiser unclear""]",1,1,"[""Who non-compliant entity is is unclear (multiple parties could have violated the law)""]",C7904
+Legal,legal_limitations_were,Legal limitations were,unsophisticated attack,,1,1,"[""Targeted entity may be non-compliant in other ways""]",S8
+Legal,legal_limitations_were,Legal limitations were,we may understand the law wrongly,,1,1,"[""Non-legal interpretation of legal instruments""]",C6045
+Legal,legal_limitations_were,Legal limitations were,"location tested from only one country (Europe computer, but not USA and commented on USA law)",,1,0,"[""Exceptions not considered or only considered in part (e.g., law may not apply)""]",C6067
+Ethics,discuss_ethics,Did this paper discuss ethics,no,,50,57,,S1; S10; S11; S13; C43; C59; C308; C317; C1186; C1270; C1308; C1703; C2616; C5397; C5901; C5946; C5951; C6023; C6050; C6113; C6132; C6156; C6196; C6493; C6685; C7224; C7237; C7281; C7288; C7632; C8156; C8991; C9014; C9145; C9207; C9287; C9354; C9363; C9469; C9491; C9589; C9670; C9692; C9795; C9942; C10197; C10257; C10444; C10475; C10726
+Ethics,discuss_ethics,Did this paper discuss ethics,yes,,34,37,,S2; S3; S5; S7; S8; S9; C774; C1133; C4797; C4881; C5219; C5483; C5623; C6045; C6057; C6065; C6067; C6102; C6123; C6269; C6346; C6445; C6666; C6881; C7229; C7280; C7880; C7904; C8964; C8969; C9222; C9573; C9600; C9697
+Ethics,ethics_methods_were,Methods used to address ethics,IRB approval,"[""irb approval""]",7,9,"[""IRB, institutional guidance, or ethics committee involved""]",S5; C5219; C6102; C6346; C7229; C7280; C7904
+Ethics,ethics_methods_were,Methods used to address ethics,responsible disclosure,,7,6,"[""Responsible disclosure (informing entity of non-compliance)""]",S7; S8; S9; C6102; C6269; C6445; C9697
+Ethics,ethics_methods_were,Methods used to address ethics,no naming of individuals or companies,,5,6,"[""Targeted entities' information kept private""]",S7; S9; C6102; C6123; C6269
+Ethics,ethics_methods_were,Methods used to address ethics,it was just stated that the paper does not entail ethical problems and thus there is no need to further engage with ethical aspects (the authors do reason why that is),,5,5,"[""IRB/ethics dismissed as unnecessary""]",S2; C774; C4797; C6666; C7880
+Ethics,ethics_methods_were,Methods used to address ethics,"no authorities contacted (e.g., contacted developers directly to tell them of non-compliance)",,5,5,"[""Targeted entities' information kept private""]",S7; S9; C6102; C6269; C6666
+Ethics,ethics_methods_were,Methods used to address ethics,fake identities,,4,5,"[""Fictitious accounts or data used""]",S3; S8; C6065; C6067
+Ethics,ethics_methods_were,Methods used to address ethics,no falsified documents,,4,4,"[""Refrain from breaking laws or terms of use (e.g., no use of falsified documents)""]",S7; S8; S9; C6102
+Ethics,ethics_methods_were,Methods used to address ethics,consent,,3,8,"[""Consent""]",C5219; C6346; C7280
+Ethics,ethics_methods_were,Methods used to address ethics,"anonymous or attempted anonymity when referring to targets (e.g., pseudonym company names)","[""anonymous or attempted anonymity when referring to targets (e.g., pseudonym company names("", ""anonymous are attempted anonymity when referring to targets (e.g., pseudonym company names(""]",3,3,"[""Targeted entities' information kept private""]",S7; C6269; C9573
+Ethics,ethics_methods_were,Methods used to address ethics,Ethics approval,"[""ethics approval (irb)""]",3,1,"[""IRB, institutional guidance, or ethics committee involved""]",C6269; C6881; C9600
+Ethics,ethics_methods_were,Methods used to address ethics,"ethics approval, irb not human subjects research","[""IRB not human subjects research""]",2,4,"[""IRB, institutional guidance, or ethics committee involved""]",S9; C5623
+Ethics,ethics_methods_were,Methods used to address ethics,authors own information used (no on leaked except the authors),,2,2,"[""Authors' own accounts or data used""]",S7; C6067
+Ethics,ethics_methods_were,Methods used to address ethics,"authors violating law checked by lawyer (e.g., checked that measurements did not violate a law)",,2,2,"[""Legal review of study to ensure no illegal methods in use""]",C5483; C6269
+Ethics,ethics_methods_were,Methods used to address ethics,encrypted storage,,2,2,"[""Secure data handling practices observed (e.g., encryption)""]",S7; C5219
+Ethics,ethics_methods_were,Methods used to address ethics,"IRB was not sought (e.g. study of companies, not humans)","[""irb was not sought (e.g. study of companies, not humans)""]",2,2,"[""IRB/ethics dismissed as unnecessary""]",C6045; C8964
+Ethics,ethics_methods_were,Methods used to address ethics,"No disclosure (e.g., thought employees receive backlash)","[""no disclosure (e.g., thought employees receive backlash)""]",2,2,"[""Targeted entities' information kept private""]",S7; C9573
+Ethics,ethics_methods_were,Methods used to address ethics,no ordering from studied companies,,2,2,"[""Ensuring study does not deviate from standard workflow of company""]",C6065; C6123
+Ethics,ethics_methods_were,Methods used to address ethics,no sharing of dataset,,2,2,"[""Targeted entities' information kept private""]",C6065; C6445
+Ethics,ethics_methods_were,Methods used to address ethics,security guards between real individuals and authors sending fake requests (no communication sharing),,2,2,"[""Secure data handling practices observed (e.g., encryption)""]",S7; C6102
+Ethics,ethics_methods_were,Methods used to address ethics,disclosure,,1,7,"[""Responsible disclosure (informing entity of non-compliance)""]",C5483
+Ethics,ethics_methods_were,Methods used to address ethics,IRB involved,"[""irb involved""]",1,3,"[""IRB, institutional guidance, or ethics committee involved""]",C6445
+Ethics,ethics_methods_were,Methods used to address ethics,data anonymization,,1,2,"[""Targeted entities' information kept private""]",S8
+Ethics,ethics_methods_were,Methods used to address ethics,debriefing,,1,2,"[""Debriefing (informing entity of purposes of study)""]",C6881
+Ethics,ethics_methods_were,Methods used to address ethics,no ethics approval or considerations needed to be taken into account according to their university policy,,1,2,"[""IRB, institutional guidance, or ethics committee involved""]",S7
+Ethics,ethics_methods_were,Methods used to address ethics,"protocol for what to do about ""illegal"" material found (e.g., report it to authorities)",,1,2,"[""Refrain from breaking laws or terms of use (e.g., no use of falsified documents)""]",C4881
+Ethics,ethics_methods_were,Methods used to address ethics,sharing of main purpose of the study with CMPs (no deception),"[""sharing of main purpose of the study with cmps (no deception)""]",1,2,"[""Preemptively sharing purpose of study""]",C8964
+Ethics,ethics_methods_were,Methods used to address ethics,"avoided illegal targets (e.g., illegal websites not used)",,1,1,"[""Refrain from breaking laws or terms of use (e.g., no use of falsified documents)""]",C6065
+Ethics,ethics_methods_were,Methods used to address ethics,"consent from real individuals behind malicious, fake actions (e.g., fake SAR under someone else's name, but other person consented)","[""consent from real individuals behind malicious, fake actions (e.g., fake sar under someone else's name, but other person consented)""]",1,1,"[""Fictitious accounts or data used""]",C6102
+Ethics,ethics_methods_were,Methods used to address ethics,data minimization (non-consented participants' data was collected in small amounts),,1,1,"[""Minimization of data used or collected in study""]",C8969
+Ethics,ethics_methods_were,Methods used to address ethics,deleted information from testing accounts,,1,1,"[""Minimization of data used or collected in study""]",C7229
+Ethics,ethics_methods_were,Methods used to address ethics,followed target terms of service,,1,1,"[""Refrain from breaking laws or terms of use (e.g., no use of falsified documents)""]",C6065
+Ethics,ethics_methods_were,Methods used to address ethics,information prior to study,"[""information prior to study (authors own info being asked for)""]",1,1,"[""Authors' own accounts or data used""]",C6269
+Ethics,ethics_methods_were,Methods used to address ethics,no contact with other users,,1,1,"[""Steps taken to minimize human risk or exposure""]",C6123
+Ethics,ethics_methods_were,Methods used to address ethics,no data collected from users,,1,1,"[""Minimization of data used or collected in study""]",C6067
+Ethics,ethics_methods_were,Methods used to address ethics,Placement of real job ads,"[""placement of real job ads""]",1,1,"[""Steps taken to minimize human risk or exposure""]",C7904
+Ethics,ethics_methods_were,Methods used to address ethics,"short availability of websites, monitoring the log, no generation of traffic [different measures taken]",,1,1,"[""Steps taken to minimize human risk or exposure""]",C1133
+Ethics,ethics_methods_were,Methods used to address ethics,small case study,,1,1,"[""Minimization of data used or collected in study""]",S7
+Ethics,ethics_methods_were,Methods used to address ethics,synthetic data,,1,1,"[""Fictitious accounts or data used""]",S7
+Ethics,ethics_methods_were,Methods used to address ethics,use of standard APIs,"[""use of standard apis""]",1,1,"[""Ensuring study does not deviate from standard workflow of company""]",C7904
+Ethics,ethics_methods_were,Methods used to address ethics,Used authors' information for identity verification,"[""used authors' information for identity verification""]",1,1,"[""Authors' own accounts or data used""]",C7229
+Ethics,ethics_methods_were,Methods used to address ethics,disclosure (sharing purpose of study with targeted entity),,1,0,"[""Preemptively sharing purpose of study""]",C6057
+Ethics,ethics_methods_were,Methods used to address ethics,disclosure (sharing results with company),,1,0,"[""Responsible disclosure (informing entity of non-compliance)""]",C9222
+Ethics,ethics_methods_were,Methods used to address ethics,"removal of content (`personal data that we unintentionally received from the organizations regarding unrelated individuals, were immediately removed after taking note of the event`)","[""removal of content (`personal data that we unintentionally received from the organizations regarding unrelated individuals, were immediately removed after taking note of the event`""]",1,0,"[""Minimization of data used or collected in study""]",C6269
+Ethics,ethics_methods_were,Methods used to address ethics,strategies to minimze human risk/exposure,,1,0,"[""Steps taken to minimize human risk or exposure""]",C6269
+Ethics,ethical_limitations_noted,Ethical limitations noted,no,,26,30,,S2; S5; S8; C774; C1133; C4797; C4881; C5483; C5623; C6045; C6057; C6065; C6067; C6102; C6346; C6445; C6666; C7229; C7880; C7904; C8964; C8991; C9145; C9363; C9697; C10257
+Ethics,ethical_limitations_noted,Ethical limitations noted,yes,,11,16,,S3; S7; S9; C5219; C6123; C6269; C6881; C7280; C8969; C9222; C9573
+Ethics,ethical_limitations_were,Ethical limitations were,no consent of recipients of requests but study not possible otherwise,,3,4,"[""No consent obtained (e.g., deception deemed necessary), but noted desirability of consent""]",S3; C6269; C9573
+Ethics,ethical_limitations_were,Ethical limitations were,access requests cause some work for organisations,,3,3,"[""Research caused stress or additional work for targeted organizations, but unavoidable""]",C5219; C6123; C6269
+Ethics,ethical_limitations_were,Ethical limitations were,"could have submitted falsified government documents, but decided against it because of ethics (that's also illegal)",,2,2,"[""Limited efficacy of malicious attack, but felt it necessary to follow the law""]",S7; S9
+Ethics,ethical_limitations_were,Ethical limitations were,deception (thought it necessary),,2,2,"[""No consent obtained (e.g., deception deemed necessary), but noted desirability of consent""]",C6881; C8969
+Ethics,ethical_limitations_were,Ethical limitations were,company contact information incorrect - disclosure emails bounced,,1,1,"[""Attempted a method to help with ethical aspects of study, but method failed""]",C9222
+Ethics,ethical_limitations_were,Ethical limitations were,fake identities violate T&Cs,"[""fake identities violate t&cs""]",1,1,"[""Breaking terms of use considered necessary to study, but not ideal""]",C6123
+Ethics,ethical_limitations_were,Ethical limitations were,no consent,,1,1,"[""No consent obtained (e.g., deception deemed necessary), but noted desirability of consent""]",C8969
+Ethics,ethical_limitations_were,Ethical limitations were,No consent from participants recruited through Google Ads,"[""no consent from participants recruited through google ads""]",1,1,"[""No consent obtained (e.g., deception deemed necessary), but noted desirability of consent""]",C7280
+Ethics,ethical_limitations_were,Ethical limitations were,No CS IRB at authors' universities,"[""no cs irb at authors' universities""]",1,1,"[""No IRB review, but none available at researchers' institution""]",S7
+Ethics,ethical_limitations_were,Ethical limitations were,"notifications may take time, money, stress for website owners",,1,1,"[""Research caused stress or additional work for targeted organizations, but unavoidable""]",C6881

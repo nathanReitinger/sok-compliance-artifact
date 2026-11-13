@@ -31,6 +31,7 @@ One row per question and code, in Question Set order, the most used codes first:
     papers_consensus                       final papers whose consensus record has the code
     papers_coders                          final papers where at least one of the two coders entered it
     themes                                 the themes it is counted under (JSON list; empty for questions without themes)
+    consensus_papers                       the final papers whose consensus record has the code (ids, "; ")
 """
 from __future__ import annotations
 
@@ -49,7 +50,8 @@ import soktable  # noqa: E402  (the venues' names and abbreviations of the paper
 ROOT = Path(__file__).resolve().parents[1]
 NOT_CODES = {"nogoodfit", "other"}
 GROUPED_LAWS = "main_regulations_list"            # its "themes": the laws as the paper groups them (CCPA/CPRA, ...)
-FIELDS = ["section", "question_key", "question", "code", "also_entered_as", "papers_consensus", "papers_coders", "themes"]
+FIELDS = ["section", "question_key", "question", "code", "also_entered_as", "papers_consensus", "papers_coders", "themes",
+          "consensus_papers"]
 
 
 LAW_NAMES = {"gdpr": "GDPR", "epd": "ePrivacy Directive", "ccpa": "CCPA", "coppa": "COPPA", "dpd": "Data Protection Directive",
@@ -103,6 +105,11 @@ def balanced(w):
         s = (s[:-1] if s.endswith("(") else s[1:]).strip()
         depth -= 1
     return s + ")" * max(0, s.count("(") - s.count(")"))
+
+
+def paper_order(pid):
+    """S1, S2, ..., C59, C308, ...: seed papers first, then by number."""
+    return (pid[:1] != "S", int(re.sub(r"\D", "", pid) or 0), pid)
 
 
 def shown(raw):
@@ -218,7 +225,8 @@ def build(root=None):
             out.append(dict(section=q["section"], question_key=k, question=q["question (Table 2)"], code=label,
                             also_entered_as=json.dumps(other, ensure_ascii=False) if other else "",
                             papers_consensus=len(by_cons[x]), papers_coders=len(by_coders[x]),
-                            themes=json.dumps(sorted(th[x]), ensure_ascii=False) if th[x] else ""))
+                            themes=json.dumps(sorted(th[x]), ensure_ascii=False) if th[x] else "",
+                            consensus_papers="; ".join(sorted(by_cons[x], key=paper_order))))
     return out
 
 

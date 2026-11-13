@@ -277,13 +277,13 @@
       { key: "status", href: "coding.html?s=final", label: "By status", more: [["coding.html?s=final", `Final corpus (${fmt(N.final || 0)})`], ["coding.html?s=excl", "Removed at deep coding"], ["coding.html?s=seed", "Seed papers"]] },
       { key: "disagree", href: "coding.html?ag=disagree", label: "Disagreements and their outcomes", what: "one row per paper and question: both coders' answers, the consensus, how it was resolved" },
     ] },
-    { page: "codes", href: "codes.html", title: "codes", what: `The ${fmt(N.final || 0)} final papers and every coded question.`, subs: [
-      { key: "codebook", href: "codes.html", label: "Codebook", what: "every code the coders used, per question" },
+    { page: "codes", href: "codes.html", title: "codes", what: `The codebook, and the consensus codes of the ${fmt(N.final || 0)} final papers.`, subs: [
+      { key: "codebook", href: "codes.html", label: "Codebook", what: "every code of the consensus records, per question; a code opens its papers" },
       { key: "per-paper", href: "codes.html#per-paper", label: "Consensus codes per paper", what: "table" },
-      { key: "sok", href: "codes.html#sok", label: "Summary table", what: "written in LaTeX" },
     ] },
-    { page: "themes", href: "themes.html", title: "Themes", what: "The Question Set (Table 2), the answers and themes (Tables 3 to 8), and how codes became themes.", subs: [
+    { page: "themes", href: "themes.html", title: "Themes", what: "The Question Set (Table 2), the summary table, the answers and themes (Tables 3 to 8), and how codes became themes.", subs: [
       { key: "questions", href: "themes.html#questions", label: "Questions" },
+      { key: "sok", href: "themes.html#sok", label: "Summary table", what: "written in LaTeX" },
       { key: "tree", href: "themes.html#tree", label: "The Question Set as a tree" },
       { key: "flows", href: "themes.html#flows", label: "Codes to themes", what: "one flow per question with themes" },
     ] },
@@ -906,11 +906,40 @@
     };
     return { html, mount };
   }
+  // the summary table written in LaTeX (scripts/soktable.py → figures/sok_table.*), on the Themes page
+  function sokTable() {
+    const sz = FIG["sok_table.svg"] || [680, 1100];
+    const html = `
+      <h2 id="sok">${sn("themes", "sok")}Summary table (LaTeX)</h2>
+      <p class="lead">The same ${FINAL.length} papers, grouped by type of study, with everything coded as symbols: ● yes, ○ no, – does not apply. Made by <code>scripts/soktable.py</code> from the released CSV files.</p>
+      <p class="dl"><a class="btnlink" href="figures/sok_table.tex" download>${DL_ICON}LaTeX source (.tex)</a><a class="btnlink" href="figures/sok_table.svg" download>${DL_ICON}Rendered table (SVG)</a><a class="btnlink" href="figures/sok_table.csv" download>${DL_ICON}The table as data (CSV)</a>
+        <span class="zoom" role="group" aria-label="Zoom">Zoom <button type="button" data-z="-1" aria-label="Smaller">−</button><span class="zv"></span><button type="button" data-z="1" aria-label="Larger">+</button><button type="button" data-z="fit">Fit</button></span></p>
+      <div class="card sokbox"><div class="soksvg"><img src="figures/sok_table.svg" width="${Math.round(sz[0])}" height="${Math.round(sz[1])}" alt="Summary table of the ${FINAL.length} final papers, grouped by type of study: one row per paper, one column per theme or answer"></div></div>`;
+    const mount = () => {
+      // the LaTeX table's width is in rem, so the Text size buttons scale it as well; it is drawn into the page (not as an
+      // image) so that its papers are links (each to its DOI or URL)
+      const box = main.querySelector(".sokbox"), Z = [0.5, 0.6, 0.75, 0.9, 1, 1.15, 1.35, 1.6, 2]; let zi = 4, fig = box.querySelector("img");
+      const apply = (z) => { fig.style.width = (sz[0] * 0.11 * z).toFixed(1) + "rem"; fig.style.height = "auto"; main.querySelector(".zv").textContent = Math.round(z * 100) + "%"; };
+      fetch("figures/sok_table.svg").then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status)))).then((t) => {
+        const holder = box.querySelector(".soksvg"); holder.innerHTML = t;
+        const svg = holder.querySelector("svg"); if (!svg) return;
+        svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `Summary table of the ${FINAL.length} final papers; each paper links to its DOI or URL`);
+        svg.removeAttribute("width"); svg.removeAttribute("height");
+        svg.querySelectorAll("a").forEach((a) => { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); });
+        fig = svg; apply(Z[zi]);
+      }).catch(() => { /* the image stays: the table without links */ });
+      main.querySelectorAll("[data-z]").forEach((b) => b.addEventListener("click", () => {
+        if (b.dataset.z === "fit") { const z = (box.clientWidth - 30) / (sz[0] * 0.11 * rootPx()); apply(z); zi = Z.reduce((best, v, i) => (Math.abs(v - z) < Math.abs(Z[best] - z) ? i : best), 0); return; }
+        zi = Math.min(Z.length - 1, Math.max(0, zi + +b.dataset.z)); apply(Z[zi]); }));
+      apply(Z[zi]);
+    };
+    return { html, mount };
+  }
   // not on the Themes page: the conclusion quote (not coded) and "Partially relevant"
   const THEMES_HIDE = new Set(["papers_main_conclusion_is", "multiMethods_paperFlag"]);
   function pageThemes() {
     const secs = [["General", "Descriptives"], ["Technical", "Technical"], ["Legal", "Legal"], ["Ethics", "Ethics"]];
-    const TQ = QS.filter((q) => !THEMES_HIDE.has(q.key));
+    const TQ = QS.filter((q) => !THEMES_HIDE.has(q.key)), sok = sokTable();
     const wanted = (P.get("open") || "").split(",").filter((k) => TQ.some((q) => q.key === k));
     main.innerHTML = `
       <h1>${sn("themes")}Themes</h1>
@@ -925,6 +954,7 @@
         <tr class="qdetail" id="qd-${esc(q.key)}" hidden><td colspan="4"><div class="qbody"></div></td></tr>`).join("")).join("")}
       </tbody></table></div>
       <p class="small muted">Files: ${fileLink("4_thematic_analysis/theme_counts.csv")}, ${fileLink("4_thematic_analysis/code_to_theme_mapping.csv")}.</p>
+      ${sok.html}
       <h2 id="tree">${sn("themes", "tree")}The Question Set as a tree</h2>
       <p class="hint">Counts: consensus answers of the ${FINAL.length} final papers. A question opens in the table above; a branch folds.</p>
       <div class="card mmcard"><div id="mm" class="mmwrap"></div></div>
@@ -967,6 +997,7 @@
     });
     wanted.forEach((k) => toggle(k, true));
     mountMindMap(document.getElementById("mm"), { onQuestion: (k) => toggle(k, true, true) });
+    sok.mount();
     main.querySelectorAll("[data-flow]").forEach((el) => { const key = el.dataset.flow;
       mountSankey(el, key, { catLink: (r) => { const i = catIdx(key, r.th); return i < 0 ? "" : `#cat-${key}-${i}`; } }); });
   }
@@ -1019,7 +1050,7 @@
           <tr class="qdetail" id="qd-${k}" hidden><td colspan="4"><div class="qbody"></div></td></tr>`; }).join("")}
       </tbody></table></div>
       <details class="acc" id="merged"${openMerged ? " open" : ""}><summary><span class="cbox" aria-hidden="true"><span class="caret"></span></span><h2>${sn("irr", "merged")}Answers counted as the same</h2></summary><div class="acc-body">
-      <p class="lead">Entries merged before the comparison, with the rule for each; all other entries count as written. Each coder's latest record is used.</p>
+      <p class="lead">Entries merged because they are the same; all other entries count as written.</p>
       <dl class="rules">${Object.keys(rules).filter((x) => nRule[x]).map((x) => `<div><dt>${ruleChip(x)} ${plural(nRule[x], "entry", "entries")}</dt><dd>${esc(rules[x])}</dd></div>`).join("")}</dl>
       <form class="controls" method="get" action="irr.html#merged">
         ${wanted.length ? `<input type="hidden" name="open" value="${esc(wanted.join(","))}">` : ""}
@@ -1103,7 +1134,7 @@
         `In the consensus record of ${plural(n, "paper")}; ${m ? `a coder entered it for ${plural(m, "paper")}` : "set in the negotiation (no coder had entered it)"}.`,
         also.length ? "Also written: " + also.join(" · ") : "", th.length && !inGroup ? "Counted under: " + th.join("; ") : ""].filter(Boolean).join("\n");
       const text = r.code.length > 72 ? r.code.slice(0, 70).replace(/\s+\S*$/, "") + " …" : r.code;
-      return `<span class="cbp" data-tip="${esc(tip)}">${esc(text)}<span class="n" aria-label="${plural(n, "paper")}">${n}</span></span>`;
+      return `<button type="button" class="cbp" data-cbq="${esc(r.question_key)}" data-cbc="${esc(r.code)}" data-tip="${esc(tip + "\nClick for its papers.")}" aria-pressed="false">${esc(text)}<span class="n" aria-label="${plural(n, "paper")}">${n}</span></button>`;
     };
     const box = (g) => `<div class="cbg" style="--tc:${esc(g.col)}"><div class="cbgh"><span class="cbgn">${esc(g.label)}</span>${g.n != null ? `<span class="cbgc">${plural(g.n, "paper")}</span>` : `<span class="cbgc">${plural(g.rows.length, "code")}</span>`}</div><div class="pills">${g.rows.map((r) => pill(r, true)).join("")}</div></div>`;
     // the boxes of a question: the paper's themes (in the colors of the codes-to-themes flows), the laws as the paper
@@ -1142,13 +1173,57 @@
         ${rule ? `<p class="cbrule"><b>Coding rule</b> ${esc(rule)}</p>` : ""}${note ? `<p class="cbnote">${note}</p>` : ""}
         <div class="cbbody${capped ? " capped" : ""}">${body}</div>
         ${capped ? `<button type="button" class="linkbtn cbmore" aria-expanded="false">Show all ${rows.length} codes ▼</button>` : ""}
+        <div class="cbpanel" hidden></div>
         ${none ? `<p class="cbnone">No code for ${plural(none, "paper")}: the answer was blank, “--”, “na” or “none”.</p>` : ""}</section>`;
     };
     const head = ["section", "question_key", "question", "code", "also_entered_as", "papers_consensus", "papers_coders", "themes"];
-    return `<p class="lead">Every code of the consensus records of the ${FINAL.length} final papers, for the ${QC.length} coded questions; different wordings of one code, the coders' own included, are one code. The number on a code: the final papers whose consensus record has it. Each code's wordings and counts are in its tooltip.</p>
+    return `<p class="lead">Every code of the consensus records of the ${FINAL.length} final papers, for the ${QC.length} coded questions; different wordings of one code, the coders' own included, are one code. The number on a code: the final papers whose consensus record has it. Each code's wordings and counts are in its tooltip; a click on a code lists its papers.</p>
       ${dlLine(() => ["codebook.csv", head, CBK.map((r) => head.map((h) => r[h]))], "Download the codebook (CSV)", "3_deep_coding/codebook.csv")}
       ${["General", "Technical", "Legal", "Ethics"].map((sec) => `<h3 class="cbsech">${sec}</h3><div class="cbgrid">${QC.filter((q) => q.section === sec).map(card).join("")}</div>`).join("")}`;
   }
+  const cbNorm = (t) => unent(String(t)).toLowerCase().replace(/\s+/g, " ").trim();
+  function codePanel(r) {
+    const key = r.question_key, pids = String(r.consensus_papers || "").split("; ").filter(Boolean).sort(cmpId);
+    const words = new Set([r.code].concat(jsonList(r.also_entered_as)).map(cbNorm));
+    const venueOf = (pid) => { const v = items(((DEC[pid] || {}).conference_list || {}).cons)[0] || "";
+      const hit = CBK.find((x) => x.question_key === "conference_list" && [x.code].concat(jsonList(x.also_entered_as)).map(cbNorm).includes(cbNorm(v))); return hit ? hit.code : v; };
+    const yearOf = (pid) => { const c = catsOf("years_list").find((x) => x.pids.includes(pid)); return c ? c.label : ""; };
+    // the papers of the code, counted by the categories of another question (each paper once per category)
+    const by = (q, label) => {
+      if (q === key) return "";
+      const cats = catsOf(q).map((c) => [c.label, c.pids.filter((x) => pids.includes(x)).length]).filter((c) => c[1])
+        .sort((a, b) => (q === "years_list" ? natural(a[0], b[0]) : b[1] - a[1] || natural(a[0], b[0])));      // years in date order
+      return cats.length ? `<div class="cbbk"><span class="bkl">${esc(label)}</span>${cats.map(([l, n]) => `<span class="bkc">${esc(l)}<b>${n}</b></span>`).join("")}</div>` : "";
+    };
+    const answer = (pid) => items(((DEC[pid] || {})[key] || {}).cons).map((x) => (words.has(cbNorm(x)) ? `<mark>${esc(x)}</mark>` : esc(x))).map((x) => `<div>${x}</div>`).join("") || '<span class="muted">—</span>';
+    const head = ["paper_id", "title", "year", "venue", "consensus_answer"];
+    return `<div class="cbph"><span><b>${esc(r.code)}</b> <span class="muted">· ${esc(QLAB[key] || key)} · ${plural(pids.length, "paper")}</span></span><button type="button" class="qclose cbclose">Close ▲</button></div>
+      <div class="cbbks">${by("years_list", "Year")}${by("main_regulations_list", "Primary law")}${by("technical_type_of_study", "Type of study")}</div>
+      ${dlLine(() => [`code_${key}_${r.code.replace(/[^\w.-]+/g, "_").slice(0, 40)}.csv`, head, pids.map((pid) => [pid, (PAPid[pid] || {}).title || "", yearOf(pid), venueOf(pid), plainCode(((DEC[pid] || {})[key] || {}).cons)])], "Download these papers (CSV)")}
+      <div class="tablewrap box"><table><thead><tr><th>Paper</th><th>Year</th><th>Venue</th><th>Consensus answer (${esc(QLAB[key] || key)})</th></tr></thead><tbody>
+      ${pids.map((pid) => `<tr class="clickable" data-href="${L.paper(pid)}#codes"><td>${pchip(pid)}<div class="small">${esc((PAPid[pid] || {}).title || "")}</div></td><td class="nowrap">${esc(yearOf(pid))}</td><td class="nowrap">${esc(venueOf(pid))}</td><td class="code">${answer(pid)}</td></tr>`).join("")}
+      </tbody></table></div>`;
+  }
+  // a click on a code: its panel under the card (state in the address: ?cb=question~code#cb-question)
+  function openCode(q, code, scroll) {
+    const card = document.getElementById("cb-" + q), r = CBK.find((x) => x.question_key === q && x.code === code); if (!card || !r) return;
+    const panel = card.querySelector(".cbpanel"), same = !panel.hidden && panel.dataset.code === code;
+    document.querySelectorAll(".cbpanel:not([hidden])").forEach((x) => { x.hidden = true; x.innerHTML = ""; x.dataset.code = ""; });
+    document.querySelectorAll("button.cbp.on").forEach((x) => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+    const u = new URLSearchParams(location.search);
+    if (same) { u.delete("cb"); }
+    else {
+      panel.innerHTML = codePanel(r); panel.hidden = false; panel.dataset.code = code; scrollCues(panel);
+      card.querySelectorAll("button.cbp").forEach((x) => { if (x.dataset.cbc === code) { x.classList.add("on"); x.setAttribute("aria-pressed", "true"); } });
+      u.set("cb", q + "~" + code);
+      if (scroll) panel.scrollIntoView({ block: "nearest" });
+    }
+    const t = u.toString(); history.replaceState(history.state, "", location.pathname + (t ? "?" + t : "") + (same ? location.hash : "#cb-" + q));
+  }
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest && e.target.closest("button.cbp"); if (c) { openCode(c.dataset.cbq, c.dataset.cbc, true); return; }
+    const x = e.target.closest && e.target.closest("button.cbclose"); if (x) { const card = x.closest(".cbq"); openCode(card.id.slice(3), card.querySelector(".cbpanel").dataset.code, false); }
+  });
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("button.cbmore"); if (!b) return;
     if (!b.dataset.more) b.dataset.more = b.textContent;
@@ -1160,7 +1235,8 @@
     const cell = (p, q) => { const d = (DEC[p.id] || {})[q.key] || {}, t = themesOf(d), v = mode === "themes" && t.length ? t : items(d.cons);
       if (q.key !== "years_list" || !YEAR_MARK[p.id]) return v;
       return (mode === "themes" && YEAR_AS[p.id] ? [YEAR_AS[p.id]] : v).map((x) => x + YEAR_MARK[p.id]); };
-    const sz = FIG["sok_table.svg"] || [680, 1100];
+    if (location.hash === "#sok") { location.replace("themes.html#sok"); return; }      // the summary table is on Themes now
+    const wantCode = (P.get("cb") || "").split("~");
     main.innerHTML = `
       <h1>${sn("codes")}Codes</h1>
       <h2 id="codebook">${sn("codes", "codebook")}Codebook</h2>
@@ -1171,28 +1247,8 @@
       ${dlLine(() => [`all_codes_${mode}.csv`, ["paper_id", "appendix_F_number", "title"].concat(QC.map((q) => q.label)), FINAL.map((p) => [p.id, p.appF, p.title].concat(QC.map((q) => cell(p, q).join("; "))))], "Download this table (CSV)", "3_deep_coding/coding_decisions.csv")}
       <div class="tablewrap box" id="matrix"><table class="matrix"><thead><tr><th>Paper</th>${QC.map((q) => `<th><a href="${L.q(q.key)}">${esc(q.label)}</a></th>`).join("")}</tr></thead><tbody>
       ${FINAL.map((p) => `<tr><td>${pchip(p.id)} <span class="small muted">#${esc(p.appF)}</span><div class="small">${esc(p.title)}</div></td>${QC.map((q) => `<td>${cell(p, q).map((x) => `<div>${esc(x)}</div>`).join("") || '<span class="muted">—</span>'}</td>`).join("")}</tr>`).join("")}
-      </tbody></table></div>
-      <h2 id="sok">${sn("codes", "sok")}Summary table (LaTeX)</h2>
-      <p class="lead">The same ${FINAL.length} papers, grouped by type of study, with everything coded as symbols: ● yes, ○ no, – does not apply. Made by <code>scripts/soktable.py</code> from the released CSV files.</p>
-      <p class="dl"><a class="btnlink" href="figures/sok_table.tex" download>${DL_ICON}LaTeX source (.tex)</a><a class="btnlink" href="figures/sok_table.svg" download>${DL_ICON}Rendered table (SVG)</a><a class="btnlink" href="figures/sok_table.csv" download>${DL_ICON}The table as data (CSV)</a>
-        <span class="zoom" role="group" aria-label="Zoom">Zoom <button type="button" data-z="-1" aria-label="Smaller">−</button><span class="zv"></span><button type="button" data-z="1" aria-label="Larger">+</button><button type="button" data-z="fit">Fit</button></span></p>
-      <div class="card sokbox"><div class="soksvg"><img src="figures/sok_table.svg" width="${Math.round(sz[0])}" height="${Math.round(sz[1])}" alt="Summary table of the ${FINAL.length} final papers, grouped by type of study: one row per paper, one column per theme or answer"></div></div>`;
-    // the LaTeX table's width is in rem, so the Text size buttons scale it as well; it is drawn into the page (not as an
-    // image) so that its papers are links (each to its DOI or URL)
-    const box = main.querySelector(".sokbox"), Z = [0.5, 0.6, 0.75, 0.9, 1, 1.15, 1.35, 1.6, 2]; let zi = 4, fig = box.querySelector("img");
-    const apply = (z) => { fig.style.width = (sz[0] * 0.11 * z).toFixed(1) + "rem"; fig.style.height = "auto"; main.querySelector(".zv").textContent = Math.round(z * 100) + "%"; };
-    fetch("figures/sok_table.svg").then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status)))).then((t) => {
-      const holder = box.querySelector(".soksvg"); holder.innerHTML = t;
-      const svg = holder.querySelector("svg"); if (!svg) return;
-      svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `Summary table of the ${FINAL.length} final papers; each paper links to its DOI or URL`);
-      svg.removeAttribute("width"); svg.removeAttribute("height");
-      svg.querySelectorAll("a").forEach((a) => { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); });
-      fig = svg; apply(Z[zi]);
-    }).catch(() => { /* the image stays: the table without links */ });
-    main.querySelectorAll("[data-z]").forEach((b) => b.addEventListener("click", () => {
-      if (b.dataset.z === "fit") { const z = (box.clientWidth - 30) / (sz[0] * 0.11 * rootPx()); apply(z); zi = Z.reduce((best, v, i) => (Math.abs(v - z) < Math.abs(Z[best] - z) ? i : best), 0); return; }
-      zi = Math.min(Z.length - 1, Math.max(0, zi + +b.dataset.z)); apply(Z[zi]); }));
-    apply(Z[zi]);
+      </tbody></table></div>`;
+    if (wantCode.length > 1) openCode(wantCode[0], wantCode.slice(1).join("~"), false);
   }
 
   // ================================================================== Who coded
@@ -1405,7 +1461,7 @@
     document.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest("[data-tip]"); if (b) show(b); });
     document.addEventListener("focusout", (e) => { if (e.target.closest && e.target.closest("[data-tip]")) hide(); });
     document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-tip]");
-      if (b) { e.preventDefault(); e.stopPropagation(); if (cur === b && box && !box.hidden) hide(); else show(b); } else if (cur) hide(); }, true);
+      if (b && !b.matches("button.cbp")) { e.preventDefault(); e.stopPropagation(); if (cur === b && box && !box.hidden) hide(); else show(b); } else if (cur) hide(); }, true);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
     window.addEventListener("scroll", () => { if (cur) hide(); }, { passive: true });
   })();

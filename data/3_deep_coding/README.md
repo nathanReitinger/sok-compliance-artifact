@@ -32,9 +32,9 @@ one); the other 9 were removed before coding. 6 papers were used to develop the 
   could pick from, which grew during open coding as coders added new codes (in the order they were added).
 * **`codebook.csv`** — the codebook as used: every code of the consensus records of the 84 final papers, for each coded
   question, one row per code; the wordings of the same code merged, the coders' own included (case, spelling, notation,
-  a venue's name and abbreviation), with the other wordings, the papers whose consensus has the code, the papers where a
-  coder entered it, and the themes it was counted under. A code that only one coder entered and no consensus kept is
-  not listed. Made by `scripts/codebook.py`.
+  a venue's name and abbreviation), with the other wordings, the number and the ids of the papers whose consensus has
+  the code, the papers where a coder entered it, and the themes it was counted under. A code that only one coder entered
+  and no consensus kept is not listed. Made by `scripts/codebook.py`.
 * **`coder_counts.csv`, `coder_pairs.csv`** — papers coded per coder and per coder pair (see also [`../../CODERS.md`](../../CODERS.md)).
 
 Coder comments are not released: the coders' negotiation notes, reading notes, notes on exclusions and the coding
