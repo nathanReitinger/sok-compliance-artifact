@@ -35,7 +35,7 @@ one); the other 9 were removed before coding. 6 papers were used to develop the 
   a venue's name and abbreviation), with the other wordings, the number and the ids of the papers whose consensus has
   the code, the papers where a coder entered it, and the themes it was counted under. A code that only one coder entered
   and no consensus kept is not listed. Made by `scripts/codebook.py`.
-* **`coder_counts.csv`, `coder_pairs.csv`** — papers coded per coder and per coder pair (see also [`../../CODERS.md`](../../CODERS.md)).
+* **`coder_counts.csv`, `coder_pairs.csv`** — papers coded per coder and per coder pair (charts: the visualizer's coders stats page).
 
 Coder comments are not released: the coders' negotiation notes, reading notes, notes on exclusions and the coding
 tool's free-text `myths` field (notes on a paper's legal claims, not one of the 22 questions).

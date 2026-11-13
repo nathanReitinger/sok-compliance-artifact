@@ -12,6 +12,22 @@
   --accent-fill: #5C7E8F;
   --accent-soft: #EBF0F2;
   --mark: #DBE3E6;
+  --on-accent: #FFFFFF;
+  --on-ink: #FFFFFF;
+  --yes: #1D6A42;
+  --yes-soft: #E1F1E7;
+  --no: #8B352E;
+  --no-soft: #F7E6E3;
+  --nap: #5D6670;
+  --nap-soft: #EAEDF0;
+  --split: #84570A;
+  --split-soft: #FBEED3;
+  --row-dis: #FDF6E6;
+  --row-nc: #F7F8FA;
+  --row-alt: #F6F8F9;
+  --row-alt-head: #E9EEF1;
+  --shadow-c: rgba(20, 30, 45, 0.08);
+  --fig-bg: #FFFFFF;
   --pal-0: #5C7E8F;
   --pal-1: #5E5E66;
   --pal-2: #49616E;
@@ -28,3 +44,19 @@
   --sec-legal: #829299;
 }
 #search button, form.controls input[type="submit"] { background: var(--accent); border-color: var(--accent); }
+
+/* reader themes: <html data-theme="...">, set by assets/prefs.js */
+:root[data-theme="paper"] { --bg: #F2EDE3; --panel: #FBF8F2; --soft: #EDE6D8; --line: #DFD5C3; --line-2: #B5A68C; --ink: #29231C; --muted: #5A4F41; --accent: #8A4A2E; --accent-ink: #6B3820; --accent-fill: #8A4A2E; --accent-soft: #F2E5D8; --mark: #F3E1A6; --on-accent: #FFFFFF; --on-ink: #FBF8F2; --yes: #2E6638; --yes-soft: #E2ECDB; --no: #963826; --no-soft: #F4E0D8; --nap: #5A4F41; --nap-soft: #EAE3D6; --split: #76500E; --split-soft: #F3E6C9; --row-dis: #F7EDD6; --row-nc: #F4EFE6; --row-alt: #F6F1E8; --row-alt-head: #E8DFCD; --shadow-c: rgba(60, 40, 20, 0.08); --fig-bg: #FFFDF8; }
+:root[data-theme="dark"] { --bg: #0D0C0B; --panel: #161513; --soft: #1F1D1A; --line: #2E2B27; --line-2: #4A4640; --ink: #E8E2D9; --muted: #A89F92; --accent: #D6B67C; --accent-ink: #E7CD9A; --accent-fill: #C9A96E; --accent-soft: #2A2419; --mark: #4A3D1F; --on-accent: #15120D; --on-ink: #161513; --yes: #9CC9AE; --yes-soft: #1C2A22; --no: #EDA393; --no-soft: #33201C; --nap: #A89F92; --nap-soft: #242220; --split: #E3C17C; --split-soft: #2F2818; --row-dis: #272116; --row-nc: #1A1917; --row-alt: #1A1916; --row-alt-head: #25231F; --shadow-c: rgba(0, 0, 0, 0.45); --fig-bg: #F7F4EE; color-scheme: dark; }
+:root[data-theme="night"] { --bg: #0E1520; --panel: #141D2A; --soft: #1B2634; --line: #273446; --line-2: #3E5068; --ink: #E5EBF3; --muted: #A3B3C6; --accent: #8DC1F3; --accent-ink: #B7D7F8; --accent-fill: #6AA6E0; --accent-soft: #1A2B3F; --mark: #3D3A1E; --on-accent: #0B1220; --on-ink: #141D2A; --yes: #86D3A7; --yes-soft: #152A20; --no: #F3A398; --no-soft: #33201F; --nap: #A3B3C6; --nap-soft: #1D2836; --split: #E9C673; --split-soft: #2D2816; --row-dis: #2A2617; --row-nc: #172130; --row-alt: #16202D; --row-alt-head: #1F2B3B; --shadow-c: rgba(0, 0, 0, 0.5); --fig-bg: #F6F8FB; color-scheme: dark; }
+:root[data-theme="glass"] { --bg: #E7ECF6; --panel: rgba(255, 255, 255, 0.66); --soft: rgba(236, 241, 251, 0.78); --line: rgba(110, 125, 165, 0.25); --line-2: rgba(80, 95, 135, 0.45); --ink: #161B29; --muted: #454E64; --accent: #3550C0; --accent-ink: #273E99; --accent-fill: #4258CF; --accent-soft: rgba(66, 88, 207, 0.12); --mark: #FFE7A3; --on-accent: #FFFFFF; --on-ink: #FFFFFF; --yes: #1B6640; --yes-soft: rgba(27, 102, 64, 0.12); --no: #952F26; --no-soft: rgba(149, 47, 38, 0.11); --nap: #4E5666; --nap-soft: rgba(80, 88, 104, 0.12); --split: #7A500A; --split-soft: rgba(200, 140, 20, 0.16); --row-dis: rgba(255, 205, 100, 0.20); --row-nc: rgba(240, 244, 252, 0.55); --row-alt: rgba(255, 255, 255, 0.38); --row-alt-head: rgba(226, 233, 250, 0.75); --shadow-c: rgba(40, 52, 100, 0.12); --fig-bg: rgba(255, 255, 255, 0.92); --glass-bg: radial-gradient(60rem 40rem at 8% -10%, #C9D8FF 0%, transparent 60%), radial-gradient(50rem 36rem at 96% 4%, #F2D4EC 0%, transparent 55%), radial-gradient(60rem 50rem at 50% 112%, #CFEFE4 0%, transparent 60%), linear-gradient(180deg, #EEF2FA, #E8ECF6); }
+:root[data-theme="contrast"] { --bg: #FFFFFF; --panel: #FFFFFF; --soft: #F0F0F0; --line: #767676; --line-2: #000000; --ink: #000000; --muted: #1F1F1F; --accent: #0033CC; --accent-ink: #001F80; --accent-fill: #0033CC; --accent-soft: #E6ECFF; --mark: #FFE14D; --on-accent: #FFFFFF; --on-ink: #FFFFFF; --yes: #00561A; --yes-soft: #E1F3E6; --no: #A00000; --no-soft: #FDE6E6; --nap: #1F1F1F; --nap-soft: #EDEDED; --split: #663E00; --split-soft: #FFEFC7; --row-dis: #FFF2CC; --row-nc: #F3F3F3; --row-alt: #F3F3F3; --row-alt-head: #E4E4E4; --shadow-c: rgba(0, 0, 0, 0); --fig-bg: #FFFFFF; }
+:root[data-theme="dark"] :is(.figsurface, .chart, .sankey, .mmwrap, .sokbox, .figwrap, img.fig, img.fig1img) { --bg: #F0F3F5; --panel: #FFFFFF; --soft: #E1E7EB; --line: #D4DDE2; --line-2: #A2A2A2; --ink: #1C1C21; --muted: #5E5E66; --accent: #59798A; --accent-ink: #49616E; --accent-fill: #5C7E8F; --accent-soft: #EBF0F2; --mark: #DBE3E6; --on-accent: #FFFFFF; --on-ink: #FFFFFF; --yes: #1D6A42; --yes-soft: #E1F1E7; --no: #8B352E; --no-soft: #F7E6E3; --nap: #5D6670; --nap-soft: #EAEDF0; --split: #84570A; --split-soft: #FBEED3; --row-dis: #FDF6E6; --row-nc: #F7F8FA; --row-alt: #F6F8F9; --row-alt-head: #E9EEF1; --shadow-c: rgba(20, 30, 45, 0.08); --fig-bg: #F7F4EE; color-scheme: light; color: var(--ink); background: #F7F4EE; border-radius: 6px; }
+:root[data-theme="night"] :is(.figsurface, .chart, .sankey, .mmwrap, .sokbox, .figwrap, img.fig, img.fig1img) { --bg: #F0F3F5; --panel: #FFFFFF; --soft: #E1E7EB; --line: #D4DDE2; --line-2: #A2A2A2; --ink: #1C1C21; --muted: #5E5E66; --accent: #59798A; --accent-ink: #49616E; --accent-fill: #5C7E8F; --accent-soft: #EBF0F2; --mark: #DBE3E6; --on-accent: #FFFFFF; --on-ink: #FFFFFF; --yes: #1D6A42; --yes-soft: #E1F1E7; --no: #8B352E; --no-soft: #F7E6E3; --nap: #5D6670; --nap-soft: #EAEDF0; --split: #84570A; --split-soft: #FBEED3; --row-dis: #FDF6E6; --row-nc: #F7F8FA; --row-alt: #F6F8F9; --row-alt-head: #E9EEF1; --shadow-c: rgba(20, 30, 45, 0.08); --fig-bg: #F6F8FB; color-scheme: light; color: var(--ink); background: #F6F8FB; border-radius: 6px; }
+
+/* reader fonts: <html data-font="..."> */
+:root[data-font="serif"] { --font-text: "Source Serif 4", Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; }
+:root[data-font="caslon"] { --font-text: "Libre Caslon Text", "Source Serif 4", Georgia, serif; }
+:root[data-font="garamond"] { --font-text: "EB Garamond", "Source Serif 4", Georgia, serif; }
+:root[data-font="alegreya"] { --font-text: "Alegreya", "Source Serif 4", Georgia, serif; }
+:root[data-font="inter"] { --font-text: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }

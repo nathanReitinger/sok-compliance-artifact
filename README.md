@@ -2,14 +2,6 @@
 
 **Open the visualizer: https://anonymous.4open.science/w/SoK-corpus-7493/visualizer/**
 
-It shows everything in this repository, page by page, with nothing to install: every paper that was pulled, every
-relevance vote cast during culling and how each case was decided, every code each coder assigned during deep coding,
-how each disagreement was resolved, and how the resolved codes were collapsed into the themes reported in the paper.
-All coder identities are replaced by consistent pseudonyms, and the coders' comments are not included (see
-[ANONYMIZATION.md](ANONYMIZATION.md)).
-
-![pipeline](visualizer/figures/pipeline.svg)
-
 ## Contents
 
 | Folder | What it shows | Key files |
@@ -20,7 +12,6 @@ All coder identities are replaced by consistent pseudonyms, and the coders' comm
 | [`data/3_deep_coding/`](data/3_deep_coding/README.md) | full-paper coding: the codebook, each coder's codes, agreement, resolution | `question_set.csv`, `codebook.csv`, `coded_papers.csv`, `coding_decisions.csv`, `coding_records_raw.csv`, `resolution_by_question.csv` |
 | [`data/4_thematic_analysis/`](data/4_thematic_analysis/README.md) | how consensus codes were collapsed into the themes of Tables 3–8 | `code_to_theme_mapping.csv`, `theme_counts.csv` |
 | [`data/5_expansion_2023_2024/`](data/5_expansion_2023_2024/README.md) | 2023–2024 expansion: culling of the new pull and the start of deep coding (stopped early) | `culling_decisions.csv`, `coded_papers.csv`, `coding_decisions.csv` |
-| [`CODERS.md`](CODERS.md) | who coded what: value counts per coder and coder pair, and how ties were broken | `data/2_culling/coder_counts.csv`, `data/3_deep_coding/coder_counts.csv` |
 | [`scripts/`](scripts/) | re-computes the paper's tables, the IRR values and the summary table from the released CSVs (standard library only; the summary table also needs TeX Live) | `reproduce_tables.py`, `compute_agreement.py`, `soktable.py` |
 
 All CSV files are UTF-8, comma-separated, with a header row. List-valued codes are written as JSON arrays

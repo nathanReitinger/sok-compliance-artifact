@@ -11,6 +11,7 @@
   const P = new URLSearchParams(location.search);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const enc = encodeURIComponent;
+  const UIURL = (h) => (window.UI_PREFS ? window.UI_PREFS.url(h) : h);   // keeps the reader's settings (assets/prefs.js)
   const fmt = (n) => Number(n || 0).toLocaleString("en-US");
   const plural = (n, w, ws) => `${fmt(n)} ${+n === 1 ? w : ws || w + "s"}`;
 
@@ -22,7 +23,7 @@
       paper: "paper.html?id=" + enc(id), questions: "themes.html", question: "question.html?q=" + enc(id), matrix: "codes.html" + qs,
       coders: "coders.html", agreement: "irr.html", expansion: id ? "expansion-paper.html?id=" + enc(id) : "expansion.html" + qs,
       group: "list.html?g=" + enc(id), search: "search.html" + qs }[parts[0]];
-    if (to) { location.replace(to); return; }
+    if (to) { location.replace(UIURL(to)); return; }
   }
 
   // ---------------------------------------------------------------- the pages are opened through a web server
@@ -127,7 +128,7 @@
   document.addEventListener("click", (e) => {
     const tr = e.target.closest && e.target.closest("tr[data-href]");
     if (!tr || e.target.closest("a, button, summary, input, select, label") || String(window.getSelection ? window.getSelection() : "").length) return;
-    if (e.metaKey || e.ctrlKey) window.open(tr.dataset.href); else location.href = tr.dataset.href;
+    if (e.metaKey || e.ctrlKey) window.open(UIURL(tr.dataset.href)); else location.href = UIURL(tr.dataset.href);
   });
   // filter forms: choosing in a list or ticking a box shows the result at once (the choice is in the address)
   document.addEventListener("change", (e) => {
@@ -184,7 +185,9 @@
 
   // ---------------------------------------------------------------- graphics: drawn again when the text size or the width changes
   const REDRAW = [], RESIZE = [], CHARTS = [];
-  const cssVar = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n) || "").trim() || d;
+  // graphics read their colors from a figure surface: the page's tokens, or in the dark themes the light ones (theme.py)
+  const FIGPROBE = (() => { const d = document.createElement("div"); d.className = "figsurface"; d.hidden = true; document.body.appendChild(d); return d; })();
+  const cssVar = (n, d) => (getComputedStyle(FIGPROBE).getPropertyValue(n) || "").trim() || d;
   const PAL = ["#FF634A", "#5E5E66", "#994338", "#A2A2AA", "#FFA99B", "#33333A", "#C2503F", "#C3C3C9", "#FFD0C9", "#7E7E86"].map((d, i) => cssVar("--pal-" + i, d));
   function chartTheme() {
     if (!HC) return;
@@ -196,7 +199,7 @@
       xAxis: { labels: { style: { color: ink, fontSize: px(0.72) } }, lineColor: line, tickColor: line, title: { style: { color: muted, fontSize: px(0.72) } } },
       yAxis: { labels: { style: { color: muted, fontSize: px(0.7) } }, gridLineColor: line, title: { style: { color: muted, fontSize: px(0.72), fontWeight: "normal" } } },
       legend: { itemStyle: { color: ink, fontWeight: "500", fontSize: px(0.74) }, itemHoverStyle: { color: cssVar("--accent-ink", "#994338") }, symbolRadius: 3 },
-      tooltip: { animation: false, borderRadius: 6, borderColor: cssVar("--line-2", "#D2D2D4"), backgroundColor: "#ffffff", padding: 9, shadow: { color: "rgba(20,30,45,0.12)", offsetX: 0, offsetY: 3, width: 8 }, style: { color: ink, fontSize: px(0.76) } },
+      tooltip: { animation: false, borderRadius: 6, borderColor: cssVar("--line-2", "#D2D2D4"), backgroundColor: cssVar("--panel", "#ffffff"), padding: 9, shadow: { color: "rgba(20,30,45,0.12)", offsetX: 0, offsetY: 3, width: 8 }, style: { color: ink, fontSize: px(0.76) } },
       plotOptions: { series: { animation: false, states: { inactive: { enabled: false }, hover: { brightness: -0.12 } },
         dataLabels: { style: { color: ink, textOutline: "none", fontWeight: "500", fontSize: px(0.72) } } },
         bar: { borderRadius: 3, borderWidth: 0, pointPadding: 0.06, groupPadding: 0.08 }, column: { borderRadius: 3, borderWidth: 0 } },
@@ -217,20 +220,31 @@
   window.addEventListener("resize", () => { clearTimeout(rsTimer); rsTimer = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 8) return; lastW = window.innerWidth; RESIZE.forEach((f) => f()); }, 180); });
   const noCharts = '<p class="small muted">(The chart needs the Highcharts files in visualizer/assets/highcharts/.)</p>';
 
-  // ---------------------------------------------------------------- text size (the buttons at the top of every page; see assets/prefs.js)
-  const TS = window.TEXT_SIZE || { steps: [118.75], def: 0, key: "" };
-  let tsIdx = TS.steps.indexOf(parseFloat(document.documentElement.style.fontSize)); if (tsIdx < 0) tsIdx = TS.def;
+  // ---------------------------------------------------------------- the reader's settings (top right; kept by assets/prefs.js)
+  const UI = window.UI_PREFS || { steps: [118.75], def: 0, themes: [], fonts: [], state: () => ({ ts: 0, th: "light", fn: "auto" }), set: () => {}, url: (h) => h, font: () => "serif", themeFont: () => "serif" };
+  const TS = { steps: UI.steps, def: UI.def };
+  let tsIdx = UI.state().ts;
   const tsButtons = () => document.querySelectorAll("button[data-textsize]").forEach((b) => { b.disabled = Number(b.dataset.textsize) < 0 ? tsIdx <= 0 : tsIdx >= TS.steps.length - 1; });
+  const keepScroll = (change) => { const doc = document.documentElement, room = () => Math.max(1, doc.scrollHeight - window.innerHeight), at = window.scrollY / room();
+    change(); setHdr(); redrawGraphics(); window.scrollTo(0, Math.round(at * room())); };
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("button[data-textsize]");
     if (!b) return;
     const i = Math.min(TS.steps.length - 1, Math.max(0, tsIdx + Number(b.dataset.textsize)));
     if (i === tsIdx) return;
-    const doc = document.documentElement, room = () => Math.max(1, doc.scrollHeight - window.innerHeight), at = window.scrollY / room();
-    tsIdx = i; doc.style.fontSize = i === TS.def ? "" : TS.steps[i] + "%";
-    if (TS.save) TS.save(i); else { try { localStorage.setItem(TS.key, String(i)); } catch (x) { /* storage not available */ } }
-    tsButtons(); setHdr(); redrawGraphics();
-    window.scrollTo(0, Math.round(at * room()));
+    keepScroll(() => { tsIdx = i; UI.set({ ts: i }); tsButtons(); });
+  });
+  const fontLabel = (k) => ((UI.fonts.find((f) => f[0] === k) || [k, k])[1]);
+  const uiMenus = () => document.querySelectorAll("select[data-ui]").forEach((sel) => {
+    const st = UI.state(), k = sel.dataset.ui, list = k === "th" ? UI.themes : UI.fonts;
+    sel.innerHTML = list.map(([v, l]) => `<option value="${v}"${st[k] === v ? " selected" : ""}>${esc(k === "fn" && v === "auto" ? `${l} (${fontLabel(UI.themeFont(st.th))})` : l)}</option>`).join("");
+  });
+  document.addEventListener("change", (e) => {
+    const sel = e.target.closest && e.target.closest("select[data-ui]");
+    if (!sel) return;
+    UI.set({ [sel.dataset.ui]: sel.value }); uiMenus();
+    const redo = () => keepScroll(() => {});
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redo); else redo();
   });
 
   // ---------------------------------------------------------------- culling filters
@@ -398,7 +412,7 @@
       g.addEventListener("mouseenter", () => hot(k)); g.addEventListener("mouseleave", () => hot(""));
       const act = () => {
         if (k === "root") { folded.clear(); return redraw(); }
-        if (g.dataset.q) { if (opts && opts.onQuestion) opts.onQuestion(g.dataset.q); else location.href = L.q(g.dataset.q); return; }
+        if (g.dataset.q) { if (opts && opts.onQuestion) opts.onQuestion(g.dataset.q); else location.href = UIURL(L.q(g.dataset.q)); return; }
         const n = nodes.find((x) => x.key === k);
         if (n && (n.children || []).length) { if (folded.has(k)) folded.delete(k); else folded.add(k); redraw(); }
       };
@@ -1259,7 +1273,7 @@
     const cell = (p, q) => { const d = (DEC[p.id] || {})[q.key] || {}, t = themesOf(d), v = mode === "themes" && t.length ? t : items(d.cons);
       if (q.key !== "years_list" || !YEAR_MARK[p.id]) return v;
       return (mode === "themes" && YEAR_AS[p.id] ? [YEAR_AS[p.id]] : v).map((x) => x + YEAR_MARK[p.id]); };
-    if (location.hash === "#sok") { location.replace("themes.html#sok"); return; }      // the summary table is on Themes now
+    if (location.hash === "#sok") { location.replace(UIURL("themes.html#sok")); return; }      // the summary table is on Themes now
     const wantCode = (P.get("cb") || "").split("~");
     main.innerHTML = `
       <h1>${sn("codes")}Codes</h1>
@@ -1284,7 +1298,7 @@
     const totVotes = cc.reduce((a, r) => a + +r[4], 0), totCoded = dc.reduce((a, r) => a + +r[1], 0), exa = (G.exa65 || {}).n;
     main.innerHTML = `
       <h1>${sn("coders")}Coders stats</h1>
-      <p class="lead">Pseudonyms Coder A to Coder F, the same in culling and deep coding. Culling: ${fmt(totVotes)} votes by ${cc.length} coders. Deep coding: ${fmt(totCoded)} coder-paper assignments by ${dc.length} coders (two coders per final-corpus paper). Also in <a href="../CODERS.md">CODERS.md</a>.</p>
+      <p class="lead">Pseudonyms Coder A to Coder F, the same in culling and deep coding. Culling: ${fmt(totVotes)} votes by ${cc.length} coders. Deep coding: ${fmt(totCoded)} coder-paper assignments by ${dc.length} coders (two coders per final-corpus paper).</p>
       <h2 id="charts">${sn("coders", "charts")}Charts</h2>
       <div class="grid2">
         <div class="card">${HC ? '<div id="ch_cv" class="chart" style="height:19rem"></div>' : noCharts}</div>
@@ -1317,7 +1331,7 @@
       drawChart(el, () => ({ chart: { type: "heatmap", plotBorderWidth: 0 }, title: { text: title }, xAxis: { categories: coders, opposite: true, lineWidth: 0 }, yAxis: { categories: coders, title: null, reversed: true },
         colorAxis: { min: 0, minColor: cssVar("--bg", "#F4F4F6"), maxColor: PAL[0] }, legend: { align: "right", layout: "vertical", verticalAlign: "middle", symbolHeight: Math.round(rootPx() * 9) },
         tooltip: { formatter() { return `<b>${coders[this.point.x]} + ${coders[this.point.y]}</b>: ${fmt(this.point.value)} ${unit}`; } },
-        series: [{ name: unit, borderWidth: 2, borderColor: "#ffffff", nullColor: "transparent", data,
+        series: [{ name: unit, borderWidth: 2, borderColor: cssVar("--panel", "#ffffff"), nullColor: "transparent", data,
           dataLabels: { enabled: true, formatter() { return this.point.value ? fmt(this.point.value) : ""; }, style: { color: "contrast", textOutline: "none", fontWeight: "600" } } }] }));
     };
     heat("ch_cp", "Culling: coders who voted on the same paper", cpairs, cc.map((r) => r[0]), "records");
@@ -1375,7 +1389,7 @@
     drawChart("x_c", () => ({ chart: { type: "bar" }, title: { text: "Culling outcome (log scale)" }, xAxis: { categories: ce.map((e) => e[0]) }, yAxis: { type: "logarithmic", title: { text: "records" } }, legend: { enabled: false },
       tooltip: { pointFormat: "<b>{point.y:,.0f}</b> records<br><span style=\"color:#5a6470\">click for the list</span>" },
       colors: ce.map(([k]) => (k.startsWith("relevant") ? PAL[2] : k === "not a paper" ? PAL[8] : k.startsWith("not relevant") ? PAL[3] : PAL[5])),
-      plotOptions: { series: { colorByPoint: true, cursor: "pointer", point: { events: { click() { const k = outKey(ce[this.index][0]); location.href = addr("expansion.html", { xf: k }, "#culling"); } } },
+      plotOptions: { series: { colorByPoint: true, cursor: "pointer", point: { events: { click() { const k = outKey(ce[this.index][0]); location.href = UIURL(addr("expansion.html", { xf: k }, "#culling")); } } },
         dataLabels: { enabled: true, format: "{point.y:,.0f}" } } },
       series: [{ name: "records", data: ce.map((e) => e[1]) }] }));
   }
@@ -1439,7 +1453,7 @@
     downloads: pageDownloads, search: pageSearch };
   const PARENT = { cullrec: "culling", list: "overview", paper: "coding", question: "themes", xpaper: "expansion" };
   document.querySelectorAll("#menu li").forEach((li) => { const on = li.dataset.page === (PARENT[PAGE] || PAGE); li.classList.toggle("on", on); const a = li.querySelector("a"); if (on && a) a.setAttribute("aria-current", "page"); });
-  tsButtons();
+  tsButtons(); uiMenus();
   // section links: a "#" next to every section heading, and "On this page" on pages with several sections
   function decorate() {
     main.querySelectorAll("h2[id], h3[id]").forEach((h) => { if (!h.querySelector(".anchor")) h.insertAdjacentHTML("beforeend", `<a class="anchor" href="#${esc(h.id)}" aria-label="Link to this section">#</a>`); });

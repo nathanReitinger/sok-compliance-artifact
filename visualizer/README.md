@@ -4,7 +4,10 @@ Web pages for browsing all of the data in this repository. Nothing is loaded fro
 fonts, trackers or CDNs): the pages read the data in `visualizer/data/`, which is generated from the CSV files in
 `../data/`, draw their charts with a bundled copy of [Highcharts](https://www.highcharts.com)
 (`assets/highcharts/`, used under the Highcharts non-commercial license), and set their text in Source Serif 4
-(embedded in `assets/site.css`, SIL Open Font License, see `assets/fonts/OFL.txt`).
+(embedded in `assets/site.css`, SIL Open Font License, see `assets/fonts/OFL.txt`). The menus at the top right set the
+theme (Light, Paper, Dark, Night, Glass, High contrast), the font (Source Serif 4, Libre Caslon Text, EB Garamond,
+Alegreya or Inter; each in `assets/font-<name>.css`, SIL Open Font License, see `assets/fonts/`) and the text size; the
+choice is kept in your browser only and carried in the address of the site's links (`?ui=`).
 
 ## How to open it
 
