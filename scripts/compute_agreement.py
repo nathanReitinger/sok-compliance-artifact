@@ -137,9 +137,11 @@ RULES = {   # rule -> what it means (also shown on the visualizer's IRR tab)
                "when the paper's thematic analysis counts the variants under different themes (the 'presence of "
                "something (...)' codes)",
     "typo": "the same answer with a misspelling (e.g., 'GPDR', 'GPPR', 'GDP' for GDPR; 'EDP' for the ePrivacy Directive; "
-            "'artile' for article; 'anonymous are attempted anonymity' for 'anonymous or attempted anonymity')",
+            "'artile' for article; 'anonymous are attempted anonymity' for 'anonymous or attempted anonymity'; 'postal mal' "
+            "for 'postal mail'; 'cryptograpic' for 'cryptographic'; CCPA '178.140' for '1798.140')",
     "pincite": "the same legal provision in another notation (e.g., '13.1(c) (GDPR)', 'GDPR 13 1.c' and 'Article "
-               "13(1)(c)' are article 13 (1)(c) (gdpr)); an article or recital cited without a law is read as GDPR, a "
+               "13(1)(c)' are article 13 (1)(c) (gdpr); 'article (13) (GDPR)' is article 13 (gdpr)); an article or recital "
+               "cited without a law is read as GDPR, a "
                "section 1798.x or 999.x as CCPA; a remark next to the provision is ignored (e.g., 'Article 20 (right to "
                "data portability)' is article 20)",
     "split": "several provisions typed into one entry are read as separate entries (e.g., 'Recital 26; Recital 32'; "
@@ -169,6 +171,10 @@ CURATED = {     # (question_key, entry in lower case) -> (treated as, rule)
     ("conference_list", "internet policy review"): ("ipr", "name"),
     ("conference_list", "international data privacy law"): ("idpl", "name"),
     ("main_regulations_list", "cpra"): ("ccpa", "ccpa"),
+    ("legal_pincites", "161.116"): ("section 161.116 swiss federal ordinance", "pincite"),   # its number, without the name
+    ("technical_type_of_study", "cryptograpic proofs"): ("cryptographic proofs", "typo"),
+    ("technical_tools_used", "cryptograpic proofs"): ("cryptographic proofs", "typo"),
+    ("technical_tools_used", "postal mal"): ("postal mail", "typo"),
     ("main_regulations_list", "general data protection regulation"): ("gdpr", "name"),
     ("legal_definition_of_law", "not really mentioned"): (NM_CODE, "meaning"),
     ("technical_limitations_were", "dataset"): ("dataset issues", "meaning"),
@@ -254,12 +260,19 @@ def canon_pincite(v):
             if typo:
                 rules.add("typo")
             t = re.sub(pat, " ", t)
+    if "ccpa" in laws:                                                 # the CCPA's sections are 1798.100 to 1798.199
+        t2 = re.sub(r"(?<![\d.])178\.(1\d\d)\b", r"1798.\1", t)
+        if t2 != t:
+            rules.add("typo")
+        t = t2
+    t = re.sub(r"\btitle\s+(\d+)\s+(\d[\d.]*)\s*\(\s*c\.?\s?f\.?\s?r\.?\s*\)", r"\1 cfr \2", t)   # 'title 45 164.514 (cfr)'
     cfr = re.search(r"\b(\d+)\s*c\.?\s?f\.?\s?r\.?", t)
     if cfr:
         laws.add(f"{cfr.group(1)} cfr")
         t = t[:cfr.start()] + " section " + t[cfr.end():]
     t = re.sub(r"\([^()\d]*[a-z]{2}[^()\d]*\)", " ", t)             # a remark in parentheses (no numbers)
     t = re.sub(r"\(\s*\)", " ", t)
+    t = re.sub(r"\b(article|recital|section)s?\s*\(\s*(\d+)\s*\)", r"\1 \2", t)   # 'article (13)' is article 13
     t = re.sub(r"\barticles\b|\bart\b\.?", "article ", t)
     t = re.sub(r"\brecitals\b|\brec\b\.?", "recital ", t)
     t = re.sub(r"\bsec(?:tion)?s?\b\.?", "section ", t)

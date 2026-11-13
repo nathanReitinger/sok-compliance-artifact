@@ -664,7 +664,7 @@ technical_tools_used,Tools used to assess compliance,C1308,Coder D,scrapy,Coder 
 technical_tools_used,Tools used to assess compliance,C1703,Coder A,lumen privacy monitor app,Coder D,"[""lumen privacy monitor app"", ""static analysis of app code""]"
 technical_tools_used,Tools used to assess compliance,C2616,Coder F,"[""email"", ""interviews""]",Coder D,email and online form to obtain the data
 technical_tools_used,Tools used to assess compliance,C4797,Coder A,cookinspect,Coder D,selenium
-technical_tools_used,Tools used to assess compliance,C4881,Coder F,cryptograpic proofs,Coder D,cryptograpic proofs
+technical_tools_used,Tools used to assess compliance,C4881,Coder F,cryptographic proofs,Coder D,cryptographic proofs
 technical_tools_used,Tools used to assess compliance,C5219,Coder D,(nothing named),Coder F,manual
 technical_tools_used,Tools used to assess compliance,C5397,Coder F,"[""boilerpipe"", ""manual"", ""polyglot"", ""selenium""]",Coder D,"[""manual"", ""selenium""]"
 technical_tools_used,Tools used to assess compliance,C5483,Coder D,app,Coder F,machine learning
@@ -883,7 +883,7 @@ legal_pincites,Pincite used,C1308,Coder D,"[""article 29 (gdpr, working party)""
 legal_pincites,Pincite used,C1703,Coder A,(nothing named),Coder D,(nothing named)
 legal_pincites,Pincite used,C2616,Coder F,(nothing named),Coder D,(nothing named)
 legal_pincites,Pincite used,C4797,Coder A,(nothing named),Coder D,"[""article 4 (11) (gdpr)"", ""article 5 (1)(a) (gdpr)"", ""article 5 (3) (epd)"", ""article 6 (1) (gdpr)""]"
-legal_pincites,Pincite used,C4881,Coder F,161.116,Coder D,(nothing named)
+legal_pincites,Pincite used,C4881,Coder F,section 161.116 (swiss federal ordinance),Coder D,(nothing named)
 legal_pincites,Pincite used,C5219,Coder D,article 35 (gdpr),Coder F,"[""article 13 (gdpr)"", ""article 14 (gdpr)""]"
 legal_pincites,Pincite used,C5397,Coder F,"[""article 12 (gdpr)"", ""article 6 (gdpr)""]",Coder D,"[""article 29 (gdpr, working party)"", ""article 5 (3) (epd)"", ""article 6 (gdpr)"", ""article 7 (gdpr)""]"
 legal_pincites,Pincite used,C5483,Coder D,(nothing named),Coder F,article 6; icann temporary specification for gtld registration data
@@ -900,7 +900,7 @@ legal_pincites,Pincite used,C6067,Coder D,"[""article 8 (gdpr)"", ""recital 38 (
 legal_pincites,Pincite used,C6102,Coder D,"[""article 12 (4) (gdpr)"", ""article 12 (6) (gdpr)"", ""recital 64 (gdpr)""]",Coder A,"[""article 12 (1) (gdpr)"", ""article 12 (gdpr)"", ""article 13 (1) (gdpr)"", ""article 15 (gdpr)"", ""article 39 (gdpr)"", ""article 4 (7) (gdpr)""]"
 legal_pincites,Pincite used,C6113,Coder D,"[""article 13 (1)(c) (gdpr)"", ""article 13 (3) (gdpr)"", ""article 14 (1)(d) (gdpr)"", ""article 14 (1)(e) (gdpr)"", ""article 15 (1) (gdpr)"", ""article 15 (1)(g) (gdpr)"", ""article 17 (1)(b) (gdpr)""]",Coder A,(nothing named)
 legal_pincites,Pincite used,C6123,Coder E,"[""article 12 (gdpr)"", ""article 15 (gdpr)"", ""article 17 (gdpr)""]",Coder F,"[""article 15 (gdpr)"", ""article 17 (gdpr)""]"
-legal_pincites,Pincite used,C6132,Coder F,section 1798.135 (ccpa),Coder D,"[""section 178.140 (o)(1) (ccpa)"", ""section 178.140 (t)(1) (ccpa)"", ""section 1798.135 (a)(1) (ccpa)"", ""section 1798.140 (c)(1) (ccpa)"", ""section 1798.140 (v) (ccpa)"", ""section 999.306 (a)(2) (ccpa)"", ""section 999.306 (f) (ccpa)"", ""section 999.315 (d) (ccpa)"", ""section 999.315 (h) (ccpa)""]"
+legal_pincites,Pincite used,C6132,Coder F,section 1798.135 (ccpa),Coder D,"[""section 1798.135 (a)(1) (ccpa)"", ""section 1798.140 (c)(1) (ccpa)"", ""section 1798.140 (o)(1) (ccpa)"", ""section 1798.140 (t)(1) (ccpa)"", ""section 1798.140 (v) (ccpa)"", ""section 999.306 (a)(2) (ccpa)"", ""section 999.306 (f) (ccpa)"", ""section 999.315 (d) (ccpa)"", ""section 999.315 (h) (ccpa)""]"
 legal_pincites,Pincite used,C6156,Coder F,(nothing named),Coder D,"[""article 17 (1)(a) (gdpr)"", ""article 17 (1)(e) (gdpr)"", ""article 30 (1)(b) (gdpr)"", ""article 45 (1) (gdpr)"", ""article 5 (1)(b) (gdpr)"", ""article 5 (1)(e) (gdpr)"", ""article 6 (1)(a) (gdpr)"", ""article 6 (gdpr)""]"
 legal_pincites,Pincite used,C6196,Coder D,"[""article 29 (gdpr, working party)"", ""article 4 (11) (gdpr)"", ""article 5 (3) (epd)"", ""article 6 (1)(f) (gdpr)""]",Coder F,"[""article 4 (gdpr)"", ""article 5 (3) (epd)"", ""article 6 (1) (gdpr)"", ""article 7 (1) (gdpr)""]"
 legal_pincites,Pincite used,C6269,Coder E,article 15 (gdpr),Coder D,recital 57 (gdpr)

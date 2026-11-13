@@ -54,7 +54,9 @@
   const NC_NOTE = "a quote recorded for reference; not coded, not negotiated, not in any statistic";
 
   // ---------------------------------------------------------------- helpers
-  const items = (v) => { const s = String(v ?? "").trim(); if (s.startsWith("[")) { try { return JSON.parse(s).map(String); } catch (e) { /* plain text */ } } return s ? [s] : []; };
+  const ENT = { lt: "<", gt: ">", amp: "&", quot: '"', "#39": "'", "#x27": "'", nbsp: " " };
+  const unent = (t) => String(t).replace(/&(lt|gt|amp|quot|#39|#x27|nbsp);/g, (m, e) => ENT[e]);
+  const items = (v) => { const s = String(v ?? "").trim(); if (s.startsWith("[")) { try { return JSON.parse(s).map((x) => unent(x)); } catch (e) { /* plain text */ } } return s ? [unent(s)] : []; };
   const showCode = (v) => { const it = items(v); return it.length ? it.map((x) => `<div>${esc(x)}</div>`).join("") : '<span class="muted">—</span>'; };
   const plainCode = (v) => items(v).join("; ");
   const themesOf = (d) => (d && d.themes ? d.themes.split(" | ").filter(Boolean) : []);
@@ -999,7 +1001,7 @@
       const g = gm.get(k); g.items.push(r); (r.rule ? r.rule.split("; ") : []).forEach((x) => g.rules.add(x)); });
     const groups = [...gm.values()].sort((x, y) => (qorder.get(x.q) ?? 99) - (qorder.get(y.q) ?? 99) || (x.t.startsWith("(") - y.t.startsWith("(")) || x.t.localeCompare(y.t));
     const shown = groups.filter((g) => (!prm.cq || g.q === prm.cq) && (!prm.cr || g.rules.has(prm.cr)));
-    const qlab = (k) => QLAB[k] || k, ruleChip = (x) => chip("rule", esc(RL[x] || x), rules[x] || "");
+    const qlab = (k) => QLAB[k] || k, ruleChip = (x) => `<span class="chip rule" data-tip="${esc(rules[x] || "")}">${esc(RL[x] || x)}</span>`;
     // each compared paper's two answers per question, as compared (after the merging); written by scripts/compute_agreement.py
     const ansOf = {}; (AG.answers ? rowsOf(AG.answers.cols, AG.answers.rows) : []).forEach((r) => (ansOf[r.q] = ansOf[r.q] || []).push(r));
     const ansCell = (v) => (v === "(nothing named)" ? '<i class="muted">nothing named</i>' : showCode(v));
@@ -1072,37 +1074,74 @@
   // ================================================================== Codes: the codebook, every paper's codes, the summary table
   // the codebook as it was used: every code the coders entered per question (data/3_deep_coding/codebook.csv, by
   // scripts/codebook.py); the wordings of one code are merged
-  const CBK = window.CODEBOOK ? rowsOf(window.CODEBOOK.cols, window.CODEBOOK.rows) : [];
+  const CBK = window.CODEBOOK ? rowsOf(window.CODEBOOK.cols, window.CODEBOOK.rows) : [], CB_NONE = (window.CODEBOOK || {}).nocode || {};
   const CB_RULES = {      // the rules page of the coding tool (data/3_deep_coding/coding_guidelines.md)
     lim: "technical v. legal limitations: is this a matter of interpretation (legal) or a hard limitation in the paper (technical)",
     pin: "legal pincites: turn to binary (yes,no) rather than listing them all" };
   const CB_RULE_OF = { technical_limitations_noted: "lim", technical_limitations_were: "lim", legal_limitations_noted: "lim", legal_limitations_were: "lim", legal_pincites: "pin" };
+  // what is needed to read a question's codes
+  const CB_NOTE = {
+    conference_list: () => "Venues by their abbreviation in the paper (Table 9); a code's full name and the coders' wordings are in its tooltip. S2 (the DPM workshop held with ESORICS) is coded ESORICS; S3 is coded LNI (Lecture Notes in Informatics).",
+    years_list: () => "2016: S3, a seed paper. 2017: C9222, published in 2018 in the STAST 2017 proceedings; on the other tabs it is counted under 2018.",
+    main_regulations_list: () => "Grouped by the law as the paper counts it (the CCPA and the CPRA together, CCPA/CPRA).",
+    multiRegulation_paper: () => QNOTE.multiRegulation_paper(),
+    legal_pincites: () => "Every provision in one notation (Art., Recital, §), grouped by law; the coders' wordings are in the tooltips.",
+  };
   const jsonList = (v) => { if (!v) return []; try { return JSON.parse(v); } catch (x) { return []; } };
+  const natural = new Intl.Collator("en", { numeric: true, sensitivity: "base" }).compare;
+  const PIN_GROUPS = [["GDPR: articles", (l) => /^Art\. .* GDPR$/.test(l)], ["GDPR: recitals", (l) => /^Recital .* GDPR$/.test(l)],
+    ["ePrivacy Directive", (l) => /ePrivacy Directive$/.test(l)], ["CCPA and its regulations", (l) => /CCPA$/.test(l)],
+    ["US Code of Federal Regulations", (l) => /CFR §/.test(l)],
+    ["Other laws", (l) => /Working Party|UWG$|e-Commerce Directive$|Data Protection Directive$|^Swiss Federal Ordinance/.test(l)],
+    ["Not a provision", () => true]];
   function codebookHtml() {
     if (!CBK.length) return '<p class="small muted">(The codebook needs data/codebook.js.)</p>';
     const by = {}; CBK.forEach((r) => (by[r.question_key] = by[r.question_key] || []).push(r));
-    const pill = (r) => {
-      const n = +r.papers_consensus, m = +r.papers_coders, also = jsonList(r.also_entered_as), venue = r.question_key === "conference_list" ? VENUE[r.code.toLowerCase()] || "" : "";
-      const tip = [venue, also.length ? "also entered as: " + also.join("; ") : "", n ? `in the consensus of ${plural(n, "paper")}` : "not in any consensus record", `entered by a coder for ${plural(m, "paper")}`].filter(Boolean).join(" · ");
-      return `<span class="cbp${n ? "" : " only"}" title="${esc(tip)}">${esc(r.code)}<span class="n">${n || "–"}</span></span>`;
+    const FC = flowColors(), neutral = cssVar("--line-2", "#A2A2A2");
+    const venueName = (r) => { for (const w of [r.code].concat(jsonList(r.also_entered_as))) { const v = VENUE[String(w).toLowerCase()]; if (v) return v; } return ""; };
+    const pill = (r, inGroup) => {
+      const n = +r.papers_consensus, m = +r.papers_coders, also = jsonList(r.also_entered_as), th = jsonList(r.themes), venue = r.question_key === "conference_list" ? venueName(r) : "";
+      const tip = [r.code + (venue ? ": " + venue : ""),
+        n ? `In the consensus record of ${plural(n, "paper")}; entered by a coder for ${plural(m, "paper")}.` : `Entered by a coder for ${plural(m, "paper")}; kept in no consensus record.`,
+        also.length ? "Also written: " + also.join(" · ") : "", th.length && !inGroup ? "Counted under: " + th.join("; ") : ""].filter(Boolean).join("\n");
+      const text = r.code.length > 72 ? r.code.slice(0, 70).replace(/\s+\S*$/, "") + " …" : r.code;
+      return `<span class="cbp${n ? "" : " only"}" data-tip="${esc(tip)}">${esc(text)}<span class="n" aria-label="${n ? plural(n, "paper") : "no consensus record"}">${n || "–"}</span></span>`;
+    };
+    const box = (g) => `<div class="cbg" style="--tc:${esc(g.col)}"><div class="cbgh"><span class="cbgn">${esc(g.label)}</span>${g.n != null ? `<span class="cbgc">${plural(g.n, "paper")}</span>` : `<span class="cbgc">${plural(g.rows.length, "code")}</span>`}</div><div class="pills">${g.rows.map((r) => pill(r, true)).join("")}</div></div>`;
+    // the boxes of a question: the paper's themes (in the colors of the codes-to-themes flows), the laws as the paper
+    // groups them, or, for pincites, the law of the provision
+    const groupsFor = (q, rows) => {
+      let G = null;
+      if (THEMED.has(q.key)) G = flowData(q.key).right.map((r) => ({ key: r.th, label: r.label, n: r.n, col: r.col }));
+      else if (q.key === "main_regulations_list") G = catsOf(q.key).map((c, j) => ({ key: c.label, label: c.label, n: c.n, col: FC[j % FC.length] }));
+      if (G) {
+        const at = new Map(G.map((g) => [g.key, Object.assign(g, { rows: [] })])), rest = [];
+        rows.forEach((r) => { const th = jsonList(r.themes).filter((t) => at.has(t)); if (th.length) th.forEach((t) => at.get(t).rows.push(r)); else rest.push(r); });
+        const out = G.filter((g) => g.rows.length);
+        if (rest.length) out.push({ label: rest.every((r) => !+r.papers_consensus) ? "Entered by a coder only" : "Not counted under a theme", n: null, col: neutral, rows: rest });
+        return out;
+      }
+      if (q.key === "legal_pincites") {
+        const out = PIN_GROUPS.map(([label, test]) => ({ label, test, n: null, rows: [] }));
+        rows.forEach((r) => out.find((g) => g.test(r.code)).rows.push(r));
+        return out.filter((g) => g.rows.length).map((g, j) => Object.assign(g, { col: g.label === "Not a provision" ? neutral : FC[j % FC.length], rows: g.rows.slice().sort((a, b) => natural(a.code, b.code)) }));
+      }
+      return null;
     };
     const card = (q) => {
-      const rows = by[q.key] || [], themed = THEMED.has(q.key), rule = CB_RULES[CB_RULE_OF[q.key]], big = rows.length > 24;
-      let body = `<div class="pills">${rows.map(pill).join("")}</div>`;
-      if (themed) {         // grouped by the theme each code was counted under, in the colors of the codes-to-themes flows
-        const D = flowData(q.key), groups = new Map(D.right.map((r) => [r.th, { r, codes: [] }])), none = [];
-        rows.forEach((c) => { const th = jsonList(c.themes).filter((t) => groups.has(t)); if (th.length) th.forEach((t) => groups.get(t).codes.push(c)); else none.push(c); });
-        body = [...groups.values()].filter((g) => g.codes.length).map((g) => `<div class="cbt" style="--tc:${esc(g.r.col)}"><div class="cbtn">${esc(g.r.label)} <span class="muted">· ${plural(g.r.n, "paper")}</span></div><div class="pills">${g.codes.map(pill).join("")}</div></div>`).join("")
-          + (none.length ? `<div class="cbt nocol"><div class="cbtn">Not counted under a theme</div><div class="pills">${none.map(pill).join("")}</div></div>` : "");
-      }
-      return `<section class="cbq${big ? " wide" : ""}" id="cb-${esc(q.key)}">
-        <div class="cbhead"><h4>${esc(q.label)}</h4><span class="chip plain">${plural(rows.length, "code")}</span>${themed ? `<a class="small" href="themes.html#flow-${esc(q.key)}">codes to themes →</a>` : ""}</div>
+      const rows = by[q.key] || [], groups = groupsFor(q, rows), rule = CB_RULES[CB_RULE_OF[q.key]], none = +CB_NONE[q.key] || 0, note = CB_NOTE[q.key] ? CB_NOTE[q.key]() : "";
+      const wide = !!groups || rows.length > 16, capped = groups ? groups.length > 9 : rows.length > 40;
+      const body = groups ? `<div class="cbgroups">${groups.map(box).join("")}</div>` : `<div class="pills">${rows.map((r) => pill(r, false)).join("")}</div>`;
+      return `<section class="cbq${wide ? " wide" : ""}" id="cb-${esc(q.key)}">
+        <div class="cbhead"><h4>${esc(q.label)}</h4><span class="chip plain">${plural(rows.length, "code")}</span>${whereOf(q.key) ? chip("plain", esc(whereOf(q.key))) : ""}${THEMED.has(q.key) ? `<a class="cblink" href="themes.html#flow-${esc(q.key)}">codes to themes →</a>` : ""}</div>
         <p class="cbdesc">${esc(q.comment || "")}${q.values ? ` <span class="muted">Values: ${esc(q.values)}.</span>` : ""}</p>
-        ${rule ? `<p class="cbrule"><b>Coding rule:</b> ${esc(rule)}</p>` : ""}${QNOTE[q.key] ? `<p class="cbrule">${QNOTE[q.key]()}</p>` : ""}
-        <div class="cbbody${big ? " capped" : ""}">${body}</div>${big ? `<button type="button" class="linkbtn cbmore" aria-expanded="false">Show all ${rows.length} codes ▼</button>` : ""}</section>`;
+        ${rule ? `<p class="cbrule"><b>Coding rule</b> ${esc(rule)}</p>` : ""}${note ? `<p class="cbnote">${note}</p>` : ""}
+        <div class="cbbody${capped ? " capped" : ""}">${body}</div>
+        ${capped ? `<button type="button" class="linkbtn cbmore" aria-expanded="false">Show all ${rows.length} codes ▼</button>` : ""}
+        ${none ? `<p class="cbnone">No code for ${plural(none, "paper")}: the answer was blank, “--”, “na” or “none”.</p>` : ""}</section>`;
     };
     const head = ["section", "question_key", "question", "code", "also_entered_as", "papers_consensus", "papers_coders", "themes"];
-    return `<p class="lead">Every code the coders entered for the ${QC.length} coded questions on the ${FINAL.length} final papers, in both coders' records and the consensus record. Wordings of the same code are one code (case, spelling, notation, a venue's name and abbreviation). The number on a code: final papers whose consensus record has it; dashed: entered by a coder, not kept in the consensus. Hover a code for its other wordings.</p>
+    return `<p class="lead">Every code the coders entered for the ${QC.length} coded questions on the ${FINAL.length} final papers, in both coders' records and the consensus record; different wordings of one code are one code. The number on a code: the final papers whose consensus record has it; a dashed code was entered by a coder and kept in no consensus record. Each code's wordings and counts are in its tooltip.</p>
       ${dlLine(() => ["codebook.csv", head, CBK.map((r) => head.map((h) => r[h]))], "Download the codebook (CSV)", "3_deep_coding/codebook.csv")}
       ${["General", "Technical", "Legal", "Ethics"].map((sec) => `<h3 class="cbsech">${sec}</h3><div class="cbgrid">${QC.filter((q) => q.section === sec).map(card).join("")}</div>`).join("")}`;
   }
