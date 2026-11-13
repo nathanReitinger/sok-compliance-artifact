@@ -365,8 +365,9 @@ def themes_of_codes():
     return out
 
 
-def collapse(q, qtext, rows, themes=None):
-    """rows: [(paper, answer of coder 1, answer of coder 2)] -> ([(paper, keys 1, keys 2)], merged-answer rows)."""
+def collapse(q, qtext, rows, themes=None, canon_out=None):
+    """rows: [(paper, answer of coder 1, answer of coder 2)] -> ([(paper, keys 1, keys 2)], merged-answer rows, the text
+    each merged answer is shown as). canon_out (a dict), if given, receives entry as entered -> (keys, texts, rules)."""
     times, canon = Counter(), {}
     for _pid, a, b in rows:
         for raw in answer_items(a) + answer_items(b):
@@ -407,6 +408,8 @@ def collapse(q, qtext, rows, themes=None):
     units = [(pid, keyset(a), keyset(b)) for pid, a, b in rows]
     out = []
     shown = dict(label)                        # the text each merged answer is shown as (one per key)
+    if canon_out is not None:
+        canon_out.update(canon)
 
     def add(treated, raw, n, rules):
         out.append(dict(question_key=q, question=qtext, treated_as=treated, answer_as_entered=raw, times_entered=n,

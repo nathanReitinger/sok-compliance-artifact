@@ -145,6 +145,9 @@ THRESHOLD_CAP = 8
 assert MIN_PAPERS <= RAISED_MIN_PAPERS <= THRESHOLD_CAP
 # themes without a column: a group without a filled circle says it (stated in the notes)
 NO_COLUMN = ("N/A -- the authors did not specify", "Not mentioned")
+# questions without an Other column: their rarer themes have no column at all (the last column of the table, dropped
+# at the authors' request; the themes are in theme_counts.csv)
+NO_OTHER_COLUMN = ("ethical_limitations_were",)
 # Primary law (main_regulations_list): themes_counted_in_paper holds the laws as grouped in the paper
 LAW_COLUMNS = (("gdpr", "GDPR", "GDPR (EU)"), ("eprivacy", "ePrivacy", "ePrivacy Directive (EU)"),
                ("ccpa-cpra", "CCPA/CPRA", "CCPA/CPRA (US)"), ("coppa", "COPPA", "COPPA (US)"))
@@ -346,6 +349,13 @@ TEX_SPECIAL = {"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "$": r"\$", "&
                "<": r"\textless{}", ">": r"\textgreater{}", "|": r"\textbar{}"}
 
 
+def tex_url(u):
+    """A URL inside a macro argument and a tabular cell: characters that would break it are percent-encoded, % and #
+    escaped."""
+    s = "".join("%%%02X" % ord(c) if c in ' &~{}\\^"<>|`' else c for c in (u or "").strip())
+    return s.replace("%", r"\%").replace("#", r"\#")
+
+
 def tex(s):
     """UTF-8 text -> LaTeX source (utf8 input, T1 fontenc): the special characters escaped; " -- " is an en dash."""
     s = unicodedata.normalize("NFC", s)
@@ -439,8 +449,13 @@ def make_rows(papers, dec, warnings, fixes):
         types = themes_of(dec[pid]["technical_type_of_study"])
         rank = next((i for i, (t, _l) in enumerate(METHOD_GROUPS) if t in types), len(METHOD_GROUPS))
         mark = "*" if (pid.startswith("S") and year is not None and year < 2018) else ("\u2020" if pid in PUBLISHED_LATER else "")
+        doi = (p.get("doi") or "").strip()
+        link = f"https://doi.org/{doi}" if doi else (p.get("url") or "").strip()
+        if not link:
+            warnings.append(f"{pid}: no DOI or URL; the row is not linked")
         rows.append({
             "paper_id": pid, "label": f"{label} {ref}", "label_tex": f"{label_tex}~{tex(ref)}", "reference": ref,
+            "link": link,
             "ref_no": int(m.group(1)) if m else 10 ** 6,
             "sort": (sort_name, int(m.group(1)) if m else 10 ** 6, pid),
             "year": year, "year_mark": mark, "method_rank": rank,
@@ -457,7 +472,12 @@ def make_rows(papers, dec, warnings, fixes):
         else:
             r["year_group"] = r["year_group_tex"] = str(y) if y is not None else "?"
             r["rank"] = y if y is not None else 10 ** 6
-    rows.sort(key=lambda r: (r["method_rank"], r["year"] if r["year"] is not None else 10 ** 6, r["sort"]))
+    size = {}
+    for r in rows:
+        size[r["method"]] = size.get(r["method"], 0) + 1
+    rank = {r["method"]: r["method_rank"] for r in rows}
+    order = {m: i for i, m in enumerate(sorted(size, key=lambda m: (m == OTHER_METHODS, -size[m], rank[m])))}
+    rows.sort(key=lambda r: (order[r["method"]], r["year"] if r["year"] is not None else 10 ** 6, r["sort"]))
     return rows
 
 
@@ -555,7 +575,7 @@ def make_sections(rows, dec, qs, tc, warnings, used_display):
                                          label_in_paper=t["label_in_paper"], themes=[t[THEME]],
                                          applies=applies(q), has=set(member.get(t[THEME], ())), reference=t))
                     rare = [t for t in shown if int(t["n_papers"]) < limit]
-                    if rare:
+                    if rare and q not in NO_OTHER_COLUMN:
                         names = {t[THEME]: display(short_theme(t[THEME], t["label_in_paper"]), used_display)
                                  for t in rare}
                         rare.sort(key=lambda t: (-int(t["n_papers"]), names[t[THEME]].casefold()))
@@ -657,7 +677,12 @@ def count_and_check(rows, sections, dec, tc, gate_yes):
             for q in sorted({c["question"] for c in g["columns"] if c["kind"] in grouped}):
                 keys = [c["key"] for c in g["columns"] if c["question"] == q and c["kind"] in grouped]
                 empty = [p for p in pids if all(matrix[p][k] == "N" for k in keys)]
-                bad = [p for p in empty if set(themes_of(dec[p][q])) - set(NO_COLUMN)]
+                covered = set().union(*(c["themes"] for c in g["columns"] if c["question"] == q and c["kind"] in grouped))
+
+                def has_theme(p, q=q, covered=covered):         # a theme that has a column, so a filled circle
+                    t = set(themes_of(dec[p][q])) - set(NO_COLUMN)
+                    return bool(t & covered) if q in NO_OTHER_COLUMN else bool(t)
+                bad = [p for p in empty if has_theme(p)]
                 kinds = {}
                 for p in empty:
                     kinds.setdefault(" + ".join(sorted(themes_of(dec[p][q]))) or "no theme", []).append(p)
@@ -673,8 +698,9 @@ def count_and_check(rows, sections, dec, tc, gate_yes):
 MACROS = r"""\providecommand\sokY{\CIRCLE}% yes / the paper has this theme
 \providecommand\sokN{\textcolor{black!45}{\Circle}}% no / the paper does not have it (the question applies)
 \providecommand\sokNA{\textcolor{black!55}{\textendash}}% the question does not apply to the paper
-\providecommand\sokS[1]{{\tiny #1}}% a number in the summary rows
-\providecommand\sokBase[1]{{\tiny\textit{n}\,=\,#1}}% papers the columns under it apply to (if not all)
+\providecolor{soklink}{HTML}{1F4E8C}% the color of the linked papers
+\providecommand\sokLink[2]{\href{#1}{\textcolor{soklink}{#2}}}% a paper, linked to its DOI (or its URL); needs hyperref
+\providecommand\sokIn{\phantom{xxx}}% indent of the paper rows under the heading of their group
 \providecommand\sokZ{\rowcolor{black!5}}% light stripe on every second row of a group
 \providecommand\sokNoZ{\cellcolor{white}}% keeps the year column free of stripes
 \providecommand\sokGap{\cellcolor{white}}% the white gap column between two questions (it interrupts the stripes)
@@ -683,7 +709,7 @@ MACROS = r"""\providecommand\sokY{\CIRCLE}% yes / the paper has this theme
 \providecommand\sokTop{\rule{0pt}{1.1em}}% space under a rule (the rules have no booktabs padding)
 \providecommand\sokBot{\rule[-.5em]{0pt}{0pt}}% space above a rule
 \providecommand\sokH[1]{\makebox[0pt][l]{\rotatebox{45}{\rule[-.22em]{0pt}{.72em}\,#1}}}% column label, tilted 45 degrees
-\providecommand\sokG[2]{\rowcolor{black!11}\multicolumn{#1}{l}{\rule{0pt}{1.05em}\textbf{#2}}}% heading row of a group of papers
+\providecommand\sokG[3]{\rowcolor{black!11}\multicolumn{#1}{l}{\rule{0pt}{1.05em}\textbf{#2}~(\textit{n}\,=\,#3)}}% heading row of a group of papers
 \providecommand\sokNote[1]{\textsuperscript{\smash{#1}}}% note mark on a column label
 """
 
@@ -693,7 +719,8 @@ PREAMBLE = r"""\documentclass[border=6pt]{standalone}
 \usepackage{newtxtext}
 \usepackage{array,booktabs,multirow,graphicx}
 \usepackage{xcolor,colortbl}
-\usepackage[nointegrals]{wasysym}"""
+\usepackage[nointegrals]{wasysym}
+\usepackage[hidelinks]{hyperref}"""
 
 
 # the white gap between two questions of a section, and the grey column after these sections (widths in pt, each plus
@@ -730,13 +757,18 @@ def column_spec(slots):
         nxt = slots[i + 1] if i + 1 < len(slots) else None
         if s["section"] and nxt and nxt["kind"] not in ("gap", "brk") and nxt["section"] != s["section"]:
             spec.append(r"!{\sokSecSep}")           # a section boundary without a grey column
-    # the labels lean right over the last columns: leave room for them (about 3.4pt per character at \scriptsize,
-    # times cos 45; less the width of the columns to the label's right: 8.6pt each, the gaps and grey columns less)
+    return "".join(spec) + label_room(slots)
+
+
+def label_room(slots):
+    """The space after the last column: the labels lean right over the last columns (about 3.4pt per character at
+    \scriptsize, times cos 45; less the width of the columns to the label's right: 8.6pt each, gaps and grey columns
+    less). The last label's cell repeats it, or that label would be centered over the extra space."""
     def width(x):
         return {"gap": GAP_PT, "brk": BREAK_PT}.get(x["kind"], 8.6 - 2 * TABCOLSEP_PT) + 2 * TABCOLSEP_PT
     over = max([0] + [len(s.get("label", "")) * 3.4 * 0.7071 - sum(width(x) for x in slots[i + 1:])
                       for i, s in enumerate(slots) if s["kind"] not in ("year", "paper", "text", "gap", "brk")])
-    return "".join(spec) + (r"@{\hspace{%.0fpt}}" % (over + 4) if over > 0 else "")
+    return r"@{\hspace{%.0fpt}}" % (over + 4) if over > 0 else ""
 
 
 def key_line(rows):
@@ -760,7 +792,8 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
     w("%")
     w("% Using it in a paper (pdflatex or latex):")
     w("%  1. Preamble: \\usepackage[T1]{fontenc}, \\usepackage{array,booktabs,multirow,graphicx,xcolor,colortbl},")
-    w("%     \\usepackage[nointegrals]{wasysym} (for \\CIRCLE and \\Circle), and the lines between BEGIN MACROS and")
+    w("%     \\usepackage[nointegrals]{wasysym} (for \\CIRCLE and \\Circle), \\usepackage{hyperref} (the papers are")
+    w("%     links to their DOI or URL), and the lines between BEGIN MACROS and")
     w("%     END MACROS below; restyle the symbols, stripes, separators and struts there.")
     w("%  2. " + (size_note or "The tabular is taller than a text block, so it needs"))
     w("%     a float page of its own, scaled to the text height (tested with IEEEtran and acmart sigconf):")
@@ -831,28 +864,15 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
         else:
             cells += [r"\multicolumn{1}{%s}{}" % ("l" if c["kind"] == "text" else "c") for c in slots[i:j]]
     w(" & ".join(cells) + r" \\" + "".join(rules))
-    # header 3: the papers the columns apply to, where that is not all papers (runs inside a group)
-    cells, any_base = ["", ""], False
-    for i, j in runs(lambda a, b: a["group"] == b["group"] and a.get("den") == b.get("den")):
-        s0, d = slots[i], slots[i].get("den")
-        if s0["kind"] in ("gap", "brk"):
-            cells.append(filler(s0))
-        elif s0["kind"] != "text" and d is not None and d != n_papers:
-            cells.append(r"\multicolumn{%d}{c}{\sokBase{%d}}" % (j - i, d))
-            any_base = True
-        else:
-            cells += [r"\multicolumn{1}{%s}{}" % ("l" if c["kind"] == "text" else "c") for c in slots[i:j]]
-    if any_base:
-        w(" & ".join(cells) + r" \\")
-    # header 4: rotated column labels
-    cells = ["Year", "Paper"]
-    for s in slots[2:]:
+    # header 3: rotated column labels
+    cells, tail = ["Year", "Paper"], label_room(slots)
+    for k, s in enumerate(slots[2:], 2):
         if s["kind"] in ("gap", "brk"):
             cells.append(filler(s))
         elif s["kind"] == "text":
             cells.append(tex(s["label"]))
-        else:
-            cells.append(r"\multicolumn{1}{c}{\sokH{%s}}" % tex(s["label"]))      # no separators through the labels
+        else:                                                                     # no separators through the labels
+            cells.append(r"\multicolumn{1}{c%s}{\sokH{%s}}" % (tail if k == len(slots) - 1 else "", tex(s["label"])))
     w(" & ".join(cells) + r" \\")
     w(r"\specialrule{\lightrulewidth}{0pt}{0pt}")
     # body: groups by type of study
@@ -873,7 +893,7 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
             if b - a == 1 and slots[a]["kind"] == "brk":
                 parts.append(r"\sokBrk")
             elif not parts:
-                parts.append(r"\sokG{%d}{%s~(%d)}" % (b - a, tex(glabel_), len(members)))
+                parts.append(r"\sokG{%d}{%s}{%d}" % (b - a, tex(glabel_), len(members)))
             else:
                 parts.append(r"\multicolumn{%d}{l}{}" % (b - a))
         w("&".join(parts) + r"\\")
@@ -882,7 +902,7 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
             striped = i % 2 == 1
             struts = (r"\sokTop{}" if i == 0 else "") + (r"\sokBot{}" if i == len(members) - 1 else "")
             year = (str(r["year"]) if r["year"] is not None else "?") + {"*": "*", "†": r"\textdagger"}.get(r["year_mark"], "")
-            cells = [struts + year, r["label_tex"]]
+            cells = [r"\sokIn{}" + struts + year, r"\sokLink{%s}{%s}" % (tex_url(r["link"]), r["label_tex"]) if r["link"] else r["label_tex"]]
             for s_ in slots[2:]:
                 if s_["kind"] == "gap":
                     cells.append(r"\sokGap")
@@ -891,13 +911,6 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
                 else:
                     cells.append(tex(r["venue"]) if s_["kind"] == "text" else sym[r["cells"][s_["key"]]])
             w((r"\sokZ" if striped else "") + "&".join(cells) + r"\\")
-    # summary rows
-    w(r"\specialrule{\lightrulewidth}{0pt}{0pt}")
-    for name, field in ((r"\sokTop Papers", "n"), (r"\sokBot\%", "pct")):
-        cells = [r"\multicolumn{3}{l}{%s}" % name]
-        cells += [(r"\sokBrk" if s["kind"] == "brk" else "") if s["kind"] in ("gap", "brk") else r"\sokS{%d}" % s[field]
-                  for s in slots[3:]]
-        w(" & ".join(cells) + r" \\")
     w(r"\specialrule{\heavyrulewidth}{0pt}{0pt}")
     w(r"\end{tabular}%")
     w("%% END TABULAR")
@@ -905,8 +918,8 @@ def render_tex(rows, sections, thresholds, tc, ml, size_note=""):
     w(r"\typeout{SOKTABLE-SIZE \the\wd\soktable\space\the\ht\soktable\space\the\dp\soktable}%")
     w(r"\begin{minipage}{\wd\soktable}")
     w(r"\raggedright\scriptsize")
-    title = (f"The {n_papers} papers of the final corpus by type of study (a paper with several types is listed in "
-             f"the first group that applies): consensus codes and themes per paper")
+    title = (f"The {n_papers} papers of the final corpus by type of study, the largest group first (a paper with several "
+             f"types is listed under the most specific one): consensus codes and themes per paper")
     w(r"{\footnotesize\textbf{%s}\par}\vspace{4pt}" % tex(title))
     w(r"\usebox\soktable\par\vspace{4pt}")
     w("%% BEGIN KEY")
@@ -975,12 +988,12 @@ def compile_svg(source, workdir):
     wd = pathlib.Path(workdir)
     (wd / "sok_table.tex").write_text(source, encoding="utf-8")
     run([find_tool("latex"), "-interaction=nonstopmode", "-halt-on-error", "-jobname=sok_table",
-         r"\PassOptionsToPackage{dvisvgm}{graphics}\PassOptionsToPackage{dvisvgm}{xcolor}\input{sok_table.tex}"],
+         r"\PassOptionsToPackage{dvisvgm}{graphics}\PassOptionsToPackage{dvisvgm}{xcolor}\PassOptionsToPackage{hypertex}{hyperref}\input{sok_table.tex}"],
         wd, "latex")
     log = (wd / "sok_table.log").read_text(encoding="utf-8", errors="replace")
     m = re.search(r"SOKTABLE-SIZE ([\d.]+)pt ([\d.]+)pt ([\d.]+)pt", log)
     warnings = tex_warnings(log, "latex")
-    cmd = [find_tool("dvisvgm"), "--font-format=woff2", "--cache=none", "--optimize", "--output=sok_table.svg"]
+    cmd = [find_tool("dvisvgm"), "--font-format=woff2", "--cache=none", "--optimize", "--linkmark=none", "--output=sok_table.svg"]
     libgs = find_libgs()
     if libgs:
         cmd += [f"--libgs={libgs}", "--exact-bbox", f"--bbox={SVG_MARGIN_PT}pt"]

@@ -4,7 +4,7 @@ Process (paper Section 3.2): every paper's title and abstract (authors and venue
 each voted *relevant* or *not relevant* to the Research Objective — did the paper ⟨measure⟩ ⟨legal⟩ ⟨compliance⟩.
 The first 80 papers (ids 1–80, a random subset) were culled by all five culling members to calibrate the criteria.
 If both coders voted relevant the paper was included; if both voted not relevant it was excluded. Split papers were
-discussed and **re-voted by the same two coders**; papers still split were decided by **one coder applying the
+discussed and **re-voted by the same two coders**; papers still split were decided by **Coder D, applying the
 exclusionary criteria** of Appendix Table 10 ([`exclusionary_criteria.csv`](exclusionary_criteria.csv)). Records can
 also be marked *not a paper* (front matter, workshop summaries, etc.).
 

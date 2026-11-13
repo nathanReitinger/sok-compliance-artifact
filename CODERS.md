@@ -41,10 +41,11 @@ vote (one of two records of a duplicated paper, whose other record carries the o
 | Coder B + Coder D + Coder E | 1 |
 
 **Tie-breaking in culling.** Split papers were re-voted by the same two coders; papers still split after the revote
-were decided by **one coder applying the exclusionary criteria** of Table 10 (65 papers, Figure 1; 68
+were decided by **Coder D, applying the exclusionary criteria** of Table 10 (65 papers, Figure 1; 68
 records carry a criterion code, 3 of them papers already decided by the revote; see `data/2_culling/revote_sheet_raw.csv`,
-columns `exclusionary_criteria_decision (FINAL62)` and `exclusionary_criterion_code (CODE)`). The tool does not record
-which coder applied the criteria to which paper.
+columns `exclusionary_criteria_decision (FINAL62)` and `exclusionary_criterion_code (CODE)`; in
+`data/2_culling/culling_votes_raw.csv` the stage `exclusionary criteria (tie-break)`). These decisions are not counted as
+votes in the tables above.
 
 ## Deep coding (full papers)
 
@@ -67,6 +68,6 @@ which coder applied the criteria to which paper.
 
 **Tie-breaking in deep coding.** Every final-corpus paper has two independent coder records and one negotiated consensus record
 (`data/3_deep_coding/coding_decisions.csv`: `agreement`, `how_resolved`, `consensus_matches`). When the two coders could
-not agree, a third coder broke the tie; the outcome is the consensus record (the tool does not store the
-tie-breaker as a separate record). In 11 final-corpus papers one coder initially voted
+not agree, **Coder D broke the tie**; the outcome is the consensus record (the tool does not store the
+tie-break as a separate record, so the ties are not counted per paper). In 11 final-corpus papers one coder initially voted
 the paper not relevant; the consensus kept the paper (see `how_status_was_determined` in `data/3_deep_coding/coded_papers.csv`).

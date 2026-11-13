@@ -28,4 +28,3 @@
   --sec-legal: #829299;
 }
 #search button, form.controls input[type="submit"] { background: var(--accent); border-color: var(--accent); }
-#menu li.on > a { box-shadow: inset 0 -2px 0 var(--accent-fill); }

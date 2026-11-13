@@ -2,9 +2,8 @@
 
 Process (paper Sections 3.3–3.4): each paper was coded independently by two coders using the Question Set
 (Table 2; [`question_set.csv`](question_set.csv)), each entering their own record in the coding tool. Disagreements were
-resolved in a negotiation phase and the outcome was entered as a single **consensus record**; a third coder acted as
-tie-breaker when the two could not agree (the tool stores no separate tie-breaker record — the outcome is the consensus
-record). Coders could also vote that a paper was not relevant after a full read (all answers set to `noGoodFit`).
+resolved in a negotiation phase and the outcome was entered as a single **consensus record**; Coder D broke ties
+when the two could not agree (the tool stores no separate tie-break record — the outcome is the consensus record). Coders could also vote that a paper was not relevant after a full read (all answers set to `noGoodFit`).
 Papers were reassigned if a coder was an author.
 
 **139 coding records** = 13 seed papers (`S…`) + 126 culled papers (`C…`). One seed record
@@ -31,6 +30,10 @@ one); the other 9 were removed before coding. 6 papers were used to develop the 
   and position (the text of the few annotation comments is not released).
 * **`codebook_options.csv`** — the codebook as offered in the coding tool: for every question, the list of codes coders
   could pick from, which grew during open coding as coders added new codes (in the order they were added).
+* **`codebook.csv`** — the codebook as used: every code the coders entered for each coded question on the 84 final
+  papers (both coders' records and the consensus record), one row per code; wordings of the same code merged (case,
+  spelling, notation, a venue's name and abbreviation), with the other wordings, the papers whose consensus has the code,
+  the papers where a coder entered it, and the themes it was counted under. Made by `scripts/codebook.py`.
 * **`coder_counts.csv`, `coder_pairs.csv`** — papers coded per coder and per coder pair (see also [`../../CODERS.md`](../../CODERS.md)).
 
 Coder comments are not released: the coders' negotiation notes, reading notes, notes on exclusions and the coding

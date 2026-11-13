@@ -276,7 +276,8 @@
       { key: "disagree", href: "coding.html?ag=disagree", label: "Disagreements and their outcomes", what: "one row per paper and question: both coders' answers, the consensus, how it was resolved" },
     ] },
     { page: "codes", href: "codes.html", title: "codes", what: `The ${fmt(N.final || 0)} final papers and every coded question.`, subs: [
-      { key: "per-paper", href: "codes.html", label: "Consensus codes per paper", what: "table" },
+      { key: "codebook", href: "codes.html", label: "Codebook", what: "every code the coders used, per question" },
+      { key: "per-paper", href: "codes.html#per-paper", label: "Consensus codes per paper", what: "table" },
       { key: "sok", href: "codes.html#sok", label: "Summary table", what: "written in LaTeX" },
     ] },
     { page: "themes", href: "themes.html", title: "Themes", what: "The Question Set (Table 2), the answers and themes (Tables 3 to 8), and how codes became themes.", subs: [
@@ -308,8 +309,7 @@
   function pageOverview() {
     main.innerHTML = `<h1>Table of Contents</h1>
       <ol class="tocl">${TOC.map((x, i) => `<li><p class="t1"><span class="tn">${i + 1}</span><a href="${x.href}">${esc(x.title)}</a></p><p class="what">${x.what}</p>
-        <ol>${x.subs.map((y, j) => `<li><span class="tn">${i + 1}.${j + 1}</span><a href="${y.href}">${esc(y.label)}</a>${y.what ? ` <span class="muted">${esc(y.what)}</span>` : ""}${y.more ? `<span class="t3">${y.more.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join("")}</span>` : ""}</li>`).join("")}</ol></li>`).join("")}</ol>
-      <p class="small muted">Search: the box at the top of every page (papers, questions, themes, codes).</p>`;
+        <ol>${x.subs.map((y, j) => `<li><span class="tn">${i + 1}.${j + 1}</span><a href="${y.href}">${esc(y.label)}</a>${y.what ? ` <span class="muted">${esc(y.what)}</span>` : ""}${y.more ? `<span class="t3">${y.more.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join("")}</span>` : ""}</li>`).join("")}</ol></li>`).join("")}</ol>`;
   }
 
   // ---------------------------------------------------------------- the Question Set as a tree (folding branches)
@@ -774,7 +774,7 @@
       if (NOTCODED.has(q.key)) return `<tr class="ncrow">${qcell}<td class="code">${showCode(x.c1code)}</td><td class="code">${showCode(x.c2code)}</td><td colspan="4">${NC_CHIP}</td></tr>`;
       return `<tr class="${x.agree === "disagree" ? "dis" : ""}">${qcell}<td class="code">${showCode(x.c1code)}</td><td class="code">${showCode(x.c2code)}</td><td>${agreeChip(x.agree)}</td>
         <td class="code">${showCode(x.cons)}</td><td class="small">${esc(resLabel(x.how, x.matches && x.matches !== "both coders" ? x.matches : ""))}</td>
-        <td>${themesOf(x).map((t) => themeLink(q.key, t)).join("") || (mapped.length ? mapped.map((t) => chip("theme", esc(t))).join("") : '<span class="muted">—</span>')}</td></tr>`;
+        <td>${themesOf(x).map((t) => themeLink(q.key, t)).join("") || (mapped.length ? mapped.map((t) => chip("theme", esc(t))).join("") : q.key === "years_list" && YEAR_AS[pid] ? chip("theme", `counted under ${esc(YEAR_AS[pid])}`) : '<span class="muted">—</span>')}</td></tr>`;
     }).join("");
     main.innerHTML = `${back("coding.html")}
       <h1>${esc(p.title)}</h1>
@@ -789,7 +789,7 @@
         <dt>Coders</dt><dd>${esc(p.coders || "—")}${p.relvotes ? `<div class="small muted">${esc(p.relvotes)}</div>` : ""}</dd>
         ${PAPER_NOTE[p.id] ? `<dt>Year</dt><dd>${PAPER_NOTE[p.id]()}</dd>` : ""}
       </dl>
-      ${p.abstract ? `<details><summary>Abstract</summary><div class="abstract">${esc(p.abstract)}</div></details>` : ""}
+      ${p.abstract ? `<details><summary><span class="cbox" aria-hidden="true"><span class="caret"></span></span>Abstract</summary><div class="abstract">${esc(p.abstract)}</div></details>` : ""}
       ${(() => { const dis = QS.filter((q) => !NOTCODED.has(q.key) && (d[q.key] || {}).agree === "disagree");
         return `<h2 id="disagreements">Disagreements and outcomes</h2>
         ${dis.length ? `<ul class="dislist">${dis.map((q) => `<li><a href="${L.q(q.key)}"><b>${esc(q.label)}</b></a> ${outcome(d[q.key])}</li>`).join("")}</ul>` : '<p class="hint">The two coders gave the same answer to every coded question.</p>'}`; })()}
@@ -830,7 +830,7 @@
       if (!vals.length) vals = items(d.cons).map((x) => x.trim().toLowerCase().replace(/\s+/g, " ")).filter((x) => x)
         .map((x) => (x === "disagree-pending" ? "(left unresolved in negotiation)" : NONE.has(x) || x === "--" || (key === "legal_pincites" && x === "no") ? PH : x));
       if (key === "conference_list") vals = vals.map((v) => { const name = VENUE[v] || v; (codedAs[name] = codedAs[name] || new Set()).add(v); return name; });
-      if (key === "years_list" && YEAR_MARK[p.id]) vals = vals.map((v) => v + YEAR_MARK[p.id]);
+      if (key === "years_list") vals = YEAR_AS[p.id] ? [YEAR_AS[p.id]] : YEAR_MARK[p.id] ? vals.map((v) => v + YEAR_MARK[p.id]) : vals;
       if (vals.length > 1) vals = vals.filter((v) => v !== PH);   // a placeholder next to a real answer
       if (!vals.length) vals = [PH]; new Set(vals).forEach((v) => (out[v] = out[v] || []).push(p.id)); });
     const order = (v) => (v === PH ? 2 : v.startsWith("(") ? 1 : 0);
@@ -841,9 +841,10 @@
   // two years outside 2018 to 2022, marked where the year is shown
   const ACM_STAST = "https://dl.acm.org/doi/proceedings/10.1145/3167996";
   const YEAR_MARK = { S3: "*", C9222: "†" };
+  const YEAR_AS = { C9222: "2018" };       // the year it is counted under (the coders entered 2017)
   const PAPER_NOTE = {
     S3: () => "* 2016: a seed paper (known before the 2018 to 2022 search), which is why it is outside the range.",
-    C9222: () => `† A 2018 paper: it is in the proceedings of the 7th Workshop on Socio-Technical Aspects in Security and Trust (STAST 2017), published by ACM in 2018 (<a href="${ACM_STAST}" rel="noreferrer noopener">dl.acm.org/doi/proceedings/10.1145/3167996</a>). Both coders coded 2017.`,
+    C9222: () => `† A 2018 paper: it is in the proceedings of the 7th Workshop on Socio-Technical Aspects in Security and Trust (STAST 2017), published by ACM in 2018 (<a href="${ACM_STAST}" rel="noreferrer noopener">dl.acm.org/doi/proceedings/10.1145/3167996</a>). Both coders coded 2017; it is counted under 2018.`,
   };
   // facts that help to read a question's numbers next to the paper
   const QNOTE = {
@@ -882,7 +883,7 @@
       ${themed ? `<${H}${hid("flow")}>Codes to themes</${H}>${FLOW_HINT}${palPicker()}<div class="card flowcard"><div class="flow" id="${uid("flowbox")}"></div><p class="dl"><a href="${flowSvg(key)}" download data-flowsvg="${esc(key)}">Download this figure (SVG)</a></p></div>` : ""}
       <${H}${hid("every")}>Every final paper's codes for this question</${H}>
       ${dlLine(() => [`question_${key}.csv`, everyHead, FINAL.map(everyRow)], "Download this table (CSV)", "3_deep_coding/coding_decisions.csv")}
-      <details class="every"${!inline && location.hash === "#every" ? " open" : ""}><summary>Show all ${FINAL.length} papers</summary>
+      <details class="every"${!inline && location.hash === "#every" ? " open" : ""}><summary><span class="cbox" aria-hidden="true"><span class="caret"></span></span>Show all ${FINAL.length} papers</summary>
       <div class="tablewrap box"><table><thead><tr><th>Paper</th><th>Coder 1</th><th>Coder 2</th><th>Agreement</th><th>Consensus (before themes)</th><th>Theme(s) counted</th></tr></thead><tbody>
       ${FINAL.map((p) => { const d = (DEC[p.id] || {})[key] || {}; return `<tr class="${d.agree === "disagree" ? "dis" : ""}"><td>${pchip(p.id)}<div class="small muted">${esc(p.title)}</div></td><td class="code">${chip("plain", esc(d.c1))}${showCode(d.c1code)}</td><td class="code">${chip("plain", esc(d.c2))}${showCode(d.c2code)}</td><td>${agreeChip(d.agree)}</td><td class="code">${showCode(d.cons)}</td><td>${themesOf(d).map((t) => themeLink(key, t, true, inline)).join("") || '<span class="muted">—</span>'}</td></tr>`; }).join("")}
       </tbody></table></div></details>`;
@@ -917,7 +918,7 @@
         TQ.map((q) => [q.section, q.label, q.key, q.values, q.comment, whereOf(q.key), q.coded ? catsOf(q.key).length : "not coded"])], "Download this table (CSV)", "3_deep_coding/question_set.csv")}
       <div class="tablewrap"><table class="qtable"><thead><tr><th>Question</th><th>Values</th><th>Comment (Table 2)</th><th class="n">Categories</th></tr></thead><tbody>
       ${secs.map(([s, lab]) => `<tr class="secrow" id="sec-${s}"><td colspan="4">${esc(lab)}</td></tr>` + TQ.filter((q) => q.section === s).map((q) => `
-        <tr class="qrow" id="q-${esc(q.key)}" data-q="${esc(q.key)}"><td><button type="button" class="qtoggle" aria-expanded="false" aria-controls="qd-${esc(q.key)}"><span class="caret" aria-hidden="true"></span><b>${esc(q.label)}</b></button> ${whereOf(q.key) ? chip("plain", esc(whereOf(q.key))) : ""}${q.coded ? "" : NC_CHIP}</td>
+        <tr class="qrow" id="q-${esc(q.key)}" data-q="${esc(q.key)}"><td><button type="button" class="qtoggle" aria-expanded="false" aria-controls="qd-${esc(q.key)}"><span class="cbox" aria-hidden="true"><span class="caret"></span></span><b>${esc(q.label)}</b></button> ${whereOf(q.key) ? chip("plain", esc(whereOf(q.key))) : ""}${q.coded ? "" : NC_CHIP}</td>
           <td>${esc(q.values)}</td><td class="small">${esc(q.comment)}</td><td class="n">${q.coded ? catsOf(q.key).length : "—"}</td></tr>
         <tr class="qdetail" id="qd-${esc(q.key)}" hidden><td colspan="4"><div class="qbody"></div></td></tr>`).join("")).join("")}
       </tbody></table></div>
@@ -1012,10 +1013,10 @@
       <p class="hint">One α per question, computed over all ${nComp} papers at once. Not an average. ${tipBtn(ALPHA_TIP, "How α is computed")} Click a question for each paper's two answers.</p>
       ${dlLine(() => ["irr_pre_resolution_by_question.csv", ["question_key", "section", "question", "answer_type", "krippendorff_alpha"], qrows.map((r) => [r.question_key, r.section, r.question, r.answer_type, r.krippendorff_alpha])], "Download this table (CSV)", "3_deep_coding/irr_pre_resolution_by_question.csv")}
       <div class="tablewrap"><table class="qtable irrq"><thead><tr><th>Question</th><th>Section</th><th>Answer type</th><th class="n">Krippendorff's α <span class="sub">one value per question, ${nComp} papers</span> ${tipBtn(ALPHA_TIP, "How α is computed")}</th></tr></thead><tbody>
-        ${qrows.map((r) => { const k = esc(r.question_key); return `<tr class="qrow" id="q-${k}" data-q="${k}"><td><button type="button" class="qtoggle" aria-expanded="false" aria-controls="qd-${k}"><span class="caret" aria-hidden="true"></span><b>${esc(r.question)}</b></button></td><td class="small">${esc(r.section)}</td><td class="small">${esc(r.answer_type)}</td><td class="n">${esc(r.krippendorff_alpha)}</td></tr>
+        ${qrows.map((r) => { const k = esc(r.question_key); return `<tr class="qrow" id="q-${k}" data-q="${k}"><td><button type="button" class="qtoggle" aria-expanded="false" aria-controls="qd-${k}"><span class="cbox" aria-hidden="true"><span class="caret"></span></span><b>${esc(r.question)}</b></button></td><td class="small">${esc(r.section)}</td><td class="small">${esc(r.answer_type)}</td><td class="n">${esc(r.krippendorff_alpha)}</td></tr>
           <tr class="qdetail" id="qd-${k}" hidden><td colspan="4"><div class="qbody"></div></td></tr>`; }).join("")}
       </tbody></table></div>
-      <details class="acc" id="merged"${openMerged ? " open" : ""}><summary><h2>${sn("irr", "merged")}Answers counted as the same</h2><span class="acc-state" aria-hidden="true"></span></summary><div class="acc-body">
+      <details class="acc" id="merged"${openMerged ? " open" : ""}><summary><span class="cbox" aria-hidden="true"><span class="caret"></span></span><h2>${sn("irr", "merged")}Answers counted as the same</h2></summary><div class="acc-body">
       <p class="lead">Entries merged before the comparison, with the rule for each; all other entries count as written. Each coder's latest record is used.</p>
       <dl class="rules">${Object.keys(rules).filter((x) => nRule[x]).map((x) => `<div><dt>${ruleChip(x)} ${plural(nRule[x], "entry", "entries")}</dt><dd>${esc(rules[x])}</dd></div>`).join("")}</dl>
       <form class="controls" method="get" action="irr.html#merged">
@@ -1068,14 +1069,59 @@
     wanted.forEach((k) => toggle(k, true));
   }
 
-  // ================================================================== All codes table
+  // ================================================================== Codes: the codebook, every paper's codes, the summary table
+  // the codebook as it was used: every code the coders entered per question (data/3_deep_coding/codebook.csv, by
+  // scripts/codebook.py); the wordings of one code are merged
+  const CBK = window.CODEBOOK ? rowsOf(window.CODEBOOK.cols, window.CODEBOOK.rows) : [];
+  const CB_RULES = {      // the rules page of the coding tool (data/3_deep_coding/coding_guidelines.md)
+    lim: "technical v. legal limitations: is this a matter of interpretation (legal) or a hard limitation in the paper (technical)",
+    pin: "legal pincites: turn to binary (yes,no) rather than listing them all" };
+  const CB_RULE_OF = { technical_limitations_noted: "lim", technical_limitations_were: "lim", legal_limitations_noted: "lim", legal_limitations_were: "lim", legal_pincites: "pin" };
+  const jsonList = (v) => { if (!v) return []; try { return JSON.parse(v); } catch (x) { return []; } };
+  function codebookHtml() {
+    if (!CBK.length) return '<p class="small muted">(The codebook needs data/codebook.js.)</p>';
+    const by = {}; CBK.forEach((r) => (by[r.question_key] = by[r.question_key] || []).push(r));
+    const pill = (r) => {
+      const n = +r.papers_consensus, m = +r.papers_coders, also = jsonList(r.also_entered_as), venue = r.question_key === "conference_list" ? VENUE[r.code.toLowerCase()] || "" : "";
+      const tip = [venue, also.length ? "also entered as: " + also.join("; ") : "", n ? `in the consensus of ${plural(n, "paper")}` : "not in any consensus record", `entered by a coder for ${plural(m, "paper")}`].filter(Boolean).join(" · ");
+      return `<span class="cbp${n ? "" : " only"}" title="${esc(tip)}">${esc(r.code)}<span class="n">${n || "–"}</span></span>`;
+    };
+    const card = (q) => {
+      const rows = by[q.key] || [], themed = THEMED.has(q.key), rule = CB_RULES[CB_RULE_OF[q.key]], big = rows.length > 24;
+      let body = `<div class="pills">${rows.map(pill).join("")}</div>`;
+      if (themed) {         // grouped by the theme each code was counted under, in the colors of the codes-to-themes flows
+        const D = flowData(q.key), groups = new Map(D.right.map((r) => [r.th, { r, codes: [] }])), none = [];
+        rows.forEach((c) => { const th = jsonList(c.themes).filter((t) => groups.has(t)); if (th.length) th.forEach((t) => groups.get(t).codes.push(c)); else none.push(c); });
+        body = [...groups.values()].filter((g) => g.codes.length).map((g) => `<div class="cbt" style="--tc:${esc(g.r.col)}"><div class="cbtn">${esc(g.r.label)} <span class="muted">· ${plural(g.r.n, "paper")}</span></div><div class="pills">${g.codes.map(pill).join("")}</div></div>`).join("")
+          + (none.length ? `<div class="cbt nocol"><div class="cbtn">Not counted under a theme</div><div class="pills">${none.map(pill).join("")}</div></div>` : "");
+      }
+      return `<section class="cbq${big ? " wide" : ""}" id="cb-${esc(q.key)}">
+        <div class="cbhead"><h4>${esc(q.label)}</h4><span class="chip plain">${plural(rows.length, "code")}</span>${themed ? `<a class="small" href="themes.html#flow-${esc(q.key)}">codes to themes →</a>` : ""}</div>
+        <p class="cbdesc">${esc(q.comment || "")}${q.values ? ` <span class="muted">Values: ${esc(q.values)}.</span>` : ""}</p>
+        ${rule ? `<p class="cbrule"><b>Coding rule:</b> ${esc(rule)}</p>` : ""}${QNOTE[q.key] ? `<p class="cbrule">${QNOTE[q.key]()}</p>` : ""}
+        <div class="cbbody${big ? " capped" : ""}">${body}</div>${big ? `<button type="button" class="linkbtn cbmore" aria-expanded="false">Show all ${rows.length} codes ▼</button>` : ""}</section>`;
+    };
+    const head = ["section", "question_key", "question", "code", "also_entered_as", "papers_consensus", "papers_coders", "themes"];
+    return `<p class="lead">Every code the coders entered for the ${QC.length} coded questions on the ${FINAL.length} final papers, in both coders' records and the consensus record. Wordings of the same code are one code (case, spelling, notation, a venue's name and abbreviation). The number on a code: final papers whose consensus record has it; dashed: entered by a coder, not kept in the consensus. Hover a code for its other wordings.</p>
+      ${dlLine(() => ["codebook.csv", head, CBK.map((r) => head.map((h) => r[h]))], "Download the codebook (CSV)", "3_deep_coding/codebook.csv")}
+      ${["General", "Technical", "Legal", "Ethics"].map((sec) => `<h3 class="cbsech">${sec}</h3><div class="cbgrid">${QC.filter((q) => q.section === sec).map(card).join("")}</div>`).join("")}`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button.cbmore"); if (!b) return;
+    if (!b.dataset.more) b.dataset.more = b.textContent;
+    const capped = b.previousElementSibling.classList.toggle("capped");
+    b.setAttribute("aria-expanded", String(!capped)); b.textContent = capped ? b.dataset.more : "Show fewer ▲";
+  });
   function pageCodes() {
     const mode = P.get("mode") === "themes" ? "themes" : "codes";
     const cell = (p, q) => { const d = (DEC[p.id] || {})[q.key] || {}, t = themesOf(d), v = mode === "themes" && t.length ? t : items(d.cons);
-      return q.key === "years_list" && YEAR_MARK[p.id] ? v.map((x) => x + YEAR_MARK[p.id]) : v; };
+      if (q.key !== "years_list" || !YEAR_MARK[p.id]) return v;
+      return (mode === "themes" && YEAR_AS[p.id] ? [YEAR_AS[p.id]] : v).map((x) => x + YEAR_MARK[p.id]); };
     const sz = FIG["sok_table.svg"] || [680, 1100];
     main.innerHTML = `
       <h1>${sn("codes")}Codes</h1>
+      <h2 id="codebook">${sn("codes", "codebook")}Codebook</h2>
+      ${codebookHtml()}
       <h2 id="per-paper">${sn("codes", "per-paper")}Consensus codes per paper</h2>
       <p class="lead">Rows: the ${FINAL.length} final papers (Appendix F order). Columns: the ${QC.length} coded questions. Cells: ${mode === "themes" ? "themes, or the consensus answer where a question has no themes" : "consensus codes as entered, before themes"}.</p>
       <p class="switch">Show: ${mode === "codes" ? "<b>consensus codes (before themes)</b>" : `<a href="codes.html">consensus codes (before themes)</a>`} · ${mode === "themes" ? "<b>themes</b>" : `<a href="codes.html?mode=themes">themes</a>`}</p>
@@ -1087,10 +1133,19 @@
       <p class="lead">The same ${FINAL.length} papers, grouped by type of study, with everything coded as symbols: ● yes, ○ no, – does not apply. Made by <code>scripts/soktable.py</code> from the released CSV files.</p>
       <p class="dl"><a class="btnlink" href="figures/sok_table.tex" download>${DL_ICON}LaTeX source (.tex)</a><a class="btnlink" href="figures/sok_table.svg" download>${DL_ICON}Rendered table (SVG)</a><a class="btnlink" href="figures/sok_table.csv" download>${DL_ICON}The table as data (CSV)</a>
         <span class="zoom" role="group" aria-label="Zoom">Zoom <button type="button" data-z="-1" aria-label="Smaller">−</button><span class="zv"></span><button type="button" data-z="1" aria-label="Larger">+</button><button type="button" data-z="fit">Fit</button></span></p>
-      <div class="card sokbox"><img src="figures/sok_table.svg" width="${Math.round(sz[0])}" height="${Math.round(sz[1])}" alt="Summary table of the ${FINAL.length} final papers, grouped by type of study: one row per paper, one column per theme or answer"></div>`;
-    // the LaTeX table's width is in rem, so the Text size buttons scale it as well
-    const box = main.querySelector(".sokbox"), img = box.querySelector("img"), Z = [0.5, 0.6, 0.75, 0.9, 1, 1.15, 1.35, 1.6, 2]; let zi = 4;
-    const apply = (z) => { img.style.width = (sz[0] * 0.11 * z).toFixed(1) + "rem"; main.querySelector(".zv").textContent = Math.round(z * 100) + "%"; };
+      <div class="card sokbox"><div class="soksvg"><img src="figures/sok_table.svg" width="${Math.round(sz[0])}" height="${Math.round(sz[1])}" alt="Summary table of the ${FINAL.length} final papers, grouped by type of study: one row per paper, one column per theme or answer"></div></div>`;
+    // the LaTeX table's width is in rem, so the Text size buttons scale it as well; it is drawn into the page (not as an
+    // image) so that its papers are links (each to its DOI or URL)
+    const box = main.querySelector(".sokbox"), Z = [0.5, 0.6, 0.75, 0.9, 1, 1.15, 1.35, 1.6, 2]; let zi = 4, fig = box.querySelector("img");
+    const apply = (z) => { fig.style.width = (sz[0] * 0.11 * z).toFixed(1) + "rem"; fig.style.height = "auto"; main.querySelector(".zv").textContent = Math.round(z * 100) + "%"; };
+    fetch("figures/sok_table.svg").then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status)))).then((t) => {
+      const holder = box.querySelector(".soksvg"); holder.innerHTML = t;
+      const svg = holder.querySelector("svg"); if (!svg) return;
+      svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `Summary table of the ${FINAL.length} final papers; each paper links to its DOI or URL`);
+      svg.removeAttribute("width"); svg.removeAttribute("height");
+      svg.querySelectorAll("a").forEach((a) => { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); });
+      fig = svg; apply(Z[zi]);
+    }).catch(() => { /* the image stays: the table without links */ });
     main.querySelectorAll("[data-z]").forEach((b) => b.addEventListener("click", () => {
       if (b.dataset.z === "fit") { const z = (box.clientWidth - 30) / (sz[0] * 0.11 * rootPx()); apply(z); zi = Z.reduce((best, v, i) => (Math.abs(v - z) < Math.abs(Z[best] - z) ? i : best), 0); return; }
       zi = Math.min(Z.length - 1, Math.max(0, zi + +b.dataset.z)); apply(Z[zi]); }));
@@ -1116,10 +1171,10 @@
       </div>
       <h2 id="ties">${sn("coders", "ties")}How ties were broken</h2>
       <div class="grid2">
-        <div class="card"><h3>Culling</h3><p>Split votes: revote by the same two coders (<a href="${L.list("split")}">${fmt((G.split || {}).n)} papers</a>). Still split: one coder applied the exclusionary criteria of Table 10 (<a href="${L.list("exa65")}">${exa} papers</a>${c.n_criteria && exa ? `; ${c.n_criteria - exa} other records have a criterion code but were decided by the revote` : ""}).</p></div>
-        <div class="card"><h3>Deep coding</h3><p>Two independent coder records and one negotiated consensus record per paper; a third team member broke ties. ${esc(c.n_relevance_disputes_final)} final-corpus papers: one coder first voted not relevant; the consensus kept the paper (<a href="${L.list("reldispute")}">list</a>).</p></div>
+        <div class="card"><h3>Culling</h3><p>Split votes: revote by the same two coders (<a href="${L.list("split")}">${fmt((G.split || {}).n)} papers</a>). Still split: Coder D applied the exclusionary criteria of Table 10 (<a href="${L.list("exa65")}">${exa} papers</a>${c.n_criteria && exa ? `; ${c.n_criteria - exa} other records have a criterion code but were decided by the revote` : ""}).</p></div>
+        <div class="card"><h3>Deep coding</h3><p>Two independent coder records and one negotiated consensus record per paper; Coder D broke ties when the two coders could not agree (the consensus record is the outcome; ties are not counted per paper). ${esc(c.n_relevance_disputes_final)} final-corpus papers: one coder first voted not relevant; the consensus kept the paper (<a href="${L.list("reldispute")}">list</a>).</p></div>
       </div>
-      <details class="acc" id="tables"${location.hash === "#tables" ? " open" : ""}><summary><h2>${sn("coders", "tables")}All counts as tables</h2><span class="acc-state" aria-hidden="true"></span></summary><div class="acc-body">
+      <details class="acc" id="tables"${location.hash === "#tables" ? " open" : ""}><summary><span class="cbox" aria-hidden="true"><span class="caret"></span></span><h2>${sn("coders", "tables")}All counts as tables</h2></summary><div class="acc-body">
         <h3>Culling</h3>${tbl(["Coder", "Calibration votes", "Round-1 votes", "Revote votes", "Total"], cc)}${tbl(["Coders who voted on the same paper (round 1)", "Papers"], cpairs)}
         <p class="dl">Data files: ${fileLink("2_culling/coder_counts.csv")}, ${fileLink("2_culling/coder_pairs.csv")}</p>
         <h3>Deep coding</h3>${tbl(["Coder", "Papers coded", "Final corpus", "Removed"], dc)}${tbl(["Coder pair", "Papers coded", "Final corpus"], dpairs)}

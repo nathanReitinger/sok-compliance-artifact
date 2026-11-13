@@ -567,7 +567,7 @@ C172,172,round 1 (pair),Coder B,not relevant,2023-08-31
 C172,172,round 1 (pair),Coder F,relevant,2023-09-16
 C172,172,"revote (same coder, after discussion)",Coder B,relevant,
 C172,172,"revote (same coder, after discussion)",Coder F,not relevant,
-C172,172,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C172,172,exclusionary criteria (tie-break),Coder D,not relevant,
 C173,173,round 1 (pair),Coder D,not relevant,2023-08-22
 C173,173,round 1 (pair),Coder B,not relevant,2023-08-25
 C174,174,round 1 (pair),Coder D,not relevant,2023-08-23
@@ -1140,7 +1140,7 @@ C465,465,round 1 (pair),Coder E,not relevant,2023-09-01
 C465,465,round 1 (pair),Coder F,relevant,2023-09-17
 C465,465,"revote (same coder, after discussion)",Coder E,not relevant,
 C465,465,"revote (same coder, after discussion)",Coder F,relevant,
-C465,465,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C465,465,exclusionary criteria (tie-break),Coder D,not relevant,
 C466,466,round 1 (pair),Coder E,not relevant,2023-10-02
 C466,466,round 1 (pair),Coder F,not relevant,2023-10-06
 C467,467,round 1 (pair),Coder D,not relevant,2023-08-24
@@ -1811,7 +1811,7 @@ C801,801,round 1 (pair),Coder E,not relevant,2023-09-08
 C801,801,round 1 (pair),Coder D,relevant,2023-09-29
 C801,801,"revote (same coder, after discussion)",Coder E,not relevant,
 C801,801,"revote (same coder, after discussion)",Coder D,not relevant,
-C801,801,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C801,801,exclusionary criteria (tie-break),Coder D,not relevant,
 C802,802,round 1 (pair),Coder D,not relevant,2023-08-17
 C802,802,round 1 (pair),Coder C,not relevant,2023-08-31
 C803,803,round 1 (pair),Coder E,not relevant,2023-08-16
@@ -2162,7 +2162,7 @@ C980,980,round 1 (pair),Coder F,relevant,2023-08-25
 C980,980,round 1 (pair),Coder B,not relevant,2023-08-25
 C980,980,"revote (same coder, after discussion)",Coder B,not relevant,
 C980,980,"revote (same coder, after discussion)",Coder F,relevant,
-C980,980,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C980,980,exclusionary criteria (tie-break),Coder D,not relevant,
 C981,981,round 1 (pair),Coder E,not relevant,2023-08-16
 C981,981,round 1 (pair),Coder D,not relevant,2023-10-04
 C982,982,round 1 (pair),Coder C,not relevant,2023-08-31
@@ -3608,7 +3608,7 @@ C1703,1703,round 1 (pair),Coder E,not relevant,2023-08-17
 C1703,1703,round 1 (pair),Coder D,relevant,2023-09-28
 C1703,1703,"revote (same coder, after discussion)",Coder E,not relevant,
 C1703,1703,"revote (same coder, after discussion)",Coder D,relevant,
-C1703,1703,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C1703,1703,exclusionary criteria (tie-break),Coder D,relevant,
 C1704,1704,round 1 (pair),Coder E,not relevant,2023-09-01
 C1704,1704,round 1 (pair),Coder D,not relevant,2023-10-04
 C1705,1705,round 1 (pair),Coder E,not relevant,2023-09-19
@@ -9027,7 +9027,7 @@ C4411,4411,round 1 (pair),Coder D,relevant,2023-08-21
 C4411,4411,round 1 (pair),Coder C,not relevant,2023-08-31
 C4411,4411,"revote (same coder, after discussion)",Coder D,relevant,
 C4411,4411,"revote (same coder, after discussion)",Coder C,not relevant,
-C4411,4411,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C4411,4411,exclusionary criteria (tie-break),Coder D,not relevant,
 C4412,4412,round 1 (pair),Coder B,not relevant,2023-09-19
 C4412,4412,round 1 (pair),Coder D,not relevant,2023-10-08
 C4413,4413,round 1 (pair),Coder E,not relevant,2023-08-15
@@ -9971,7 +9971,7 @@ C4881,4881,round 1 (pair),Coder D,relevant,2023-08-16
 C4881,4881,round 1 (pair),Coder B,not relevant,2023-08-25
 C4881,4881,"revote (same coder, after discussion)",Coder B,relevant,
 C4881,4881,"revote (same coder, after discussion)",Coder D,not relevant,
-C4881,4881,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C4881,4881,exclusionary criteria (tie-break),Coder D,relevant,
 C4882,4882,round 1 (pair),Coder D,not relevant,2023-08-17
 C4882,4882,round 1 (pair),Coder E,not relevant,2023-09-08
 C4883,4883,round 1 (pair),Coder D,not relevant,2023-08-21
@@ -11361,7 +11361,7 @@ C5565,5565,round 1 (pair),Coder D,not relevant,2023-08-15
 C5565,5565,round 1 (pair),Coder E,relevant,2023-08-30
 C5565,5565,"revote (same coder, after discussion)",Coder E,relevant,
 C5565,5565,"revote (same coder, after discussion)",Coder D,not relevant,
-C5565,5565,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C5565,5565,exclusionary criteria (tie-break),Coder D,not relevant,
 C5566,5566,round 1 (pair),Coder D,not relevant,2023-08-18
 C5566,5566,round 1 (pair),Coder B,not relevant,2023-09-09
 C5567,5567,round 1 (pair),Coder E,not relevant,2023-09-19
@@ -11550,7 +11550,7 @@ C5658,5658,round 1 (pair),Coder B,not relevant,2023-08-28
 C5658,5658,round 1 (pair),Coder F,relevant,2023-09-18
 C5658,5658,"revote (same coder, after discussion)",Coder B,relevant,
 C5658,5658,"revote (same coder, after discussion)",Coder F,not relevant,
-C5658,5658,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C5658,5658,exclusionary criteria (tie-break),Coder D,not relevant,
 C5659,5659,round 1 (pair),Coder D,not relevant,2023-08-28
 C5659,5659,round 1 (pair),Coder F,not relevant,2023-09-16
 C5660,5660,round 1 (pair),Coder E,not relevant,2023-08-16
@@ -11628,7 +11628,7 @@ C5696,5696,round 1 (pair),Coder D,not relevant,2023-08-16
 C5696,5696,round 1 (pair),Coder F,relevant,2023-10-07
 C5696,5696,"revote (same coder, after discussion)",Coder D,not relevant,
 C5696,5696,"revote (same coder, after discussion)",Coder F,relevant,
-C5696,5696,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C5696,5696,exclusionary criteria (tie-break),Coder D,not relevant,
 C5697,5697,round 1 (pair),Coder D,not relevant,2023-09-08
 C5697,5697,round 1 (pair),Coder E,not relevant,2023-09-18
 C5698,5698,round 1 (pair),Coder F,not relevant,2023-09-18
@@ -11950,7 +11950,7 @@ C5857,5857,round 1 (pair),Coder D,relevant,2023-08-22
 C5857,5857,round 1 (pair),Coder B,not relevant,2023-09-07
 C5857,5857,"revote (same coder, after discussion)",Coder B,relevant,
 C5857,5857,"revote (same coder, after discussion)",Coder D,not relevant,
-C5857,5857,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C5857,5857,exclusionary criteria (tie-break),Coder D,not relevant,
 C5858,5858,round 1 (pair),Coder B,not relevant,2023-09-19
 C5858,5858,round 1 (pair),Coder D,not relevant,2023-10-05
 C5859,5859,round 1 (pair),Coder B,not relevant,2023-08-22
@@ -12066,7 +12066,7 @@ C5915,5915,round 1 (pair),Coder F,relevant,2023-09-16
 C5915,5915,round 1 (pair),Coder B,not relevant,2023-10-08
 C5915,5915,"revote (same coder, after discussion)",Coder B,not relevant,
 C5915,5915,"revote (same coder, after discussion)",Coder F,relevant,
-C5915,5915,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C5915,5915,exclusionary criteria (tie-break),Coder D,not relevant,
 C5916,5916,round 1 (pair),Coder D,not relevant,2023-08-15
 C5916,5916,round 1 (pair),Coder F,not relevant,2023-10-06
 C5917,5917,round 1 (pair),Coder F,not relevant,2023-08-24
@@ -12113,7 +12113,7 @@ C5937,5937,round 1 (pair),Coder E,relevant,2023-08-30
 C5937,5937,round 1 (pair),Coder D,not relevant,2023-09-07
 C5937,5937,"revote (same coder, after discussion)",Coder E,relevant,
 C5937,5937,"revote (same coder, after discussion)",Coder D,not relevant,
-C5937,5937,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C5937,5937,exclusionary criteria (tie-break),Coder D,not relevant,
 C5938,5938,round 1 (pair),Coder D,not relevant,2023-10-06
 C5938,5938,round 1 (pair),Coder F,not relevant,2023-10-07
 C5939,5939,round 1 (pair),Coder F,not relevant,2023-08-22
@@ -12144,7 +12144,7 @@ C5951,5951,round 1 (pair),Coder D,relevant,2023-08-15
 C5951,5951,round 1 (pair),Coder B,not relevant,2023-09-07
 C5951,5951,"revote (same coder, after discussion)",Coder B,not relevant,
 C5951,5951,"revote (same coder, after discussion)",Coder D,relevant,
-C5951,5951,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C5951,5951,exclusionary criteria (tie-break),Coder D,relevant,
 C5952,5952,round 1 (pair),Coder D,not a paper,2023-09-11
 C5953,5953,round 1 (pair),Coder E,not relevant,2023-08-17
 C5953,5953,round 1 (pair),Coder D,not relevant,2023-09-14
@@ -12502,7 +12502,7 @@ C6127,6127,round 1 (pair),Coder E,not relevant,2023-08-17
 C6127,6127,round 1 (pair),Coder D,relevant,2023-08-24
 C6127,6127,"revote (same coder, after discussion)",Coder E,relevant,
 C6127,6127,"revote (same coder, after discussion)",Coder D,not relevant,
-C6127,6127,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C6127,6127,exclusionary criteria (tie-break),Coder D,not relevant,
 C6128,6128,round 1 (pair),Coder D,not relevant,2023-08-21
 C6128,6128,round 1 (pair),Coder E,not relevant,2023-08-30
 C6129,6129,round 1 (pair),Coder D,not relevant,2023-08-30
@@ -12816,7 +12816,7 @@ C6284,6284,round 1 (pair),Coder B,not relevant,2023-08-25
 C6284,6284,round 1 (pair),Coder D,relevant,2023-09-10
 C6284,6284,"revote (same coder, after discussion)",Coder B,relevant,
 C6284,6284,"revote (same coder, after discussion)",Coder D,not relevant,
-C6284,6284,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C6284,6284,exclusionary criteria (tie-break),Coder D,not relevant,
 C6285,6285,round 1 (pair),Coder D,not relevant,2023-08-21
 C6285,6285,round 1 (pair),Coder B,not relevant,2023-09-20
 C6286,6286,round 1 (pair),Coder B,not relevant,2023-09-22
@@ -12861,7 +12861,7 @@ C6305,6305,round 1 (pair),Coder B,not relevant,2023-08-24
 C6305,6305,round 1 (pair),Coder F,relevant,2023-09-18
 C6305,6305,"revote (same coder, after discussion)",Coder B,relevant,
 C6305,6305,"revote (same coder, after discussion)",Coder F,not relevant,
-C6305,6305,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C6305,6305,exclusionary criteria (tie-break),Coder D,not relevant,
 C6306,6306,round 1 (pair),Coder D,not relevant,2023-09-28
 C6306,6306,round 1 (pair),Coder B,not relevant,2023-10-09
 C6307,6307,round 1 (pair),Coder E,not relevant,2023-09-19
@@ -13147,7 +13147,7 @@ C6445,6445,round 1 (pair),Coder D,relevant,2023-09-12
 C6445,6445,round 1 (pair),Coder E,not relevant,2023-09-18
 C6445,6445,"revote (same coder, after discussion)",Coder E,not relevant,
 C6445,6445,"revote (same coder, after discussion)",Coder D,relevant,
-C6445,6445,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C6445,6445,exclusionary criteria (tie-break),Coder D,relevant,
 C6446,6446,round 1 (pair),Coder E,not relevant,2023-08-17
 C6446,6446,round 1 (pair),Coder D,not relevant,2023-08-21
 C6447,6447,round 1 (pair),Coder B,not relevant,2023-09-20
@@ -13310,7 +13310,7 @@ C6524,6524,round 1 (pair),Coder D,relevant,2023-08-18
 C6524,6524,round 1 (pair),Coder B,not relevant,2023-09-19
 C6524,6524,"revote (same coder, after discussion)",Coder B,relevant,
 C6524,6524,"revote (same coder, after discussion)",Coder D,not relevant,
-C6524,6524,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C6524,6524,exclusionary criteria (tie-break),Coder D,not relevant,
 C6525,6525,round 1 (pair),Coder D,not relevant,2023-08-21
 C6525,6525,round 1 (pair),Coder B,not relevant,2023-09-07
 C6526,6526,round 1 (pair),Coder B,not relevant,2023-08-24
@@ -13734,7 +13734,7 @@ C6733,6733,round 1 (pair),Coder F,relevant,2023-10-06
 C6733,6733,round 1 (pair),Coder B,not relevant,2023-10-09
 C6733,6733,"revote (same coder, after discussion)",Coder B,relevant,
 C6733,6733,"revote (same coder, after discussion)",Coder F,not relevant,
-C6733,6733,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C6733,6733,exclusionary criteria (tie-break),Coder D,not relevant,
 C6734,6734,round 1 (pair),Coder D,not relevant,2023-08-17
 C6734,6734,round 1 (pair),Coder B,not relevant,2023-10-01
 C6735,6735,round 1 (pair),Coder D,not relevant,2023-09-09
@@ -14033,7 +14033,7 @@ C6881,6881,round 1 (pair),Coder D,relevant,2023-08-16
 C6881,6881,round 1 (pair),Coder E,not relevant,2023-09-18
 C6881,6881,"revote (same coder, after discussion)",Coder E,relevant,
 C6881,6881,"revote (same coder, after discussion)",Coder D,relevant,
-C6881,6881,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C6881,6881,exclusionary criteria (tie-break),Coder D,not relevant,
 C6882,6882,round 1 (pair),Coder E,not relevant,2023-09-18
 C6882,6882,round 1 (pair),Coder D,not relevant,2023-10-05
 C6883,6883,round 1 (pair),Coder B,not relevant,2023-09-19
@@ -14304,7 +14304,7 @@ C7015,7015,round 1 (pair),Coder E,not relevant,2023-08-17
 C7015,7015,round 1 (pair),Coder D,relevant,2023-09-07
 C7015,7015,"revote (same coder, after discussion)",Coder E,not relevant,
 C7015,7015,"revote (same coder, after discussion)",Coder D,relevant,
-C7015,7015,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C7015,7015,exclusionary criteria (tie-break),Coder D,relevant,
 C7016,7016,round 1 (pair),Coder E,not relevant,2023-08-16
 C7016,7016,round 1 (pair),Coder D,not relevant,2023-09-02
 C7017,7017,round 1 (pair),Coder F,not relevant,2023-09-17
@@ -15537,7 +15537,7 @@ C7632,7632,round 1 (pair),Coder D,relevant,2023-08-23
 C7632,7632,round 1 (pair),Coder E,not relevant,2023-08-30
 C7632,7632,"revote (same coder, after discussion)",Coder E,relevant,
 C7632,7632,"revote (same coder, after discussion)",Coder D,relevant,
-C7632,7632,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C7632,7632,exclusionary criteria (tie-break),Coder D,relevant,
 C7633,7633,round 1 (pair),Coder D,not relevant,2023-09-14
 C7633,7633,round 1 (pair),Coder F,not relevant,2023-09-15
 C7634,7634,round 1 (pair),Coder D,not relevant,2023-08-23
@@ -15620,7 +15620,7 @@ C7672,7672,round 1 (pair),Coder E,not relevant,2023-08-17
 C7672,7672,round 1 (pair),Coder D,not relevant,2023-08-21
 C7672,7672,"revote (same coder, after discussion)",Coder E,not relevant,
 C7672,7672,"revote (same coder, after discussion)",Coder D,not relevant,
-C7672,7672,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C7672,7672,exclusionary criteria (tie-break),Coder D,not relevant,
 C7673,7673,round 1 (pair),Coder D,not relevant,2023-08-17
 C7673,7673,round 1 (pair),Coder B,not relevant,2023-09-09
 C7674,7674,round 1 (pair),Coder B,not relevant,2023-08-24
@@ -16037,7 +16037,7 @@ C7880,7880,round 1 (pair),Coder F,relevant,2023-08-22
 C7880,7880,round 1 (pair),Coder B,not relevant,2023-09-20
 C7880,7880,"revote (same coder, after discussion)",Coder B,not relevant,
 C7880,7880,"revote (same coder, after discussion)",Coder F,relevant,
-C7880,7880,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C7880,7880,exclusionary criteria (tie-break),Coder D,relevant,
 C7881,7881,round 1 (pair),Coder D,not relevant,2023-09-14
 C7881,7881,round 1 (pair),Coder B,not relevant,2023-10-09
 C7882,7882,round 1 (pair),Coder D,not relevant,2023-08-17
@@ -16088,7 +16088,7 @@ C7904,7904,round 1 (pair),Coder E,relevant,2023-09-18
 C7904,7904,round 1 (pair),Coder B,not relevant,2023-10-07
 C7904,7904,"revote (same coder, after discussion)",Coder E,relevant,
 C7904,7904,"revote (same coder, after discussion)",Coder B,relevant,
-C7904,7904,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C7904,7904,exclusionary criteria (tie-break),Coder D,relevant,
 C7905,7905,round 1 (pair),Coder E,not relevant,2023-09-19
 C7905,7905,round 1 (pair),Coder B,not relevant,2023-09-30
 C7906,7906,round 1 (pair),Coder E,not relevant,2023-09-01
@@ -16496,7 +16496,7 @@ C8108,8108,round 1 (pair),Coder B,relevant,2023-09-19
 C8108,8108,round 1 (pair),Coder D,not relevant,2023-09-29
 C8108,8108,"revote (same coder, after discussion)",Coder B,relevant,
 C8108,8108,"revote (same coder, after discussion)",Coder D,not relevant,
-C8108,8108,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C8108,8108,exclusionary criteria (tie-break),Coder D,not relevant,
 C8109,8109,round 1 (pair),Coder B,not relevant,2023-09-19
 C8109,8109,round 1 (pair),Coder D,not relevant,2023-10-05
 C8110,8110,round 1 (pair),Coder D,not relevant,2023-08-24
@@ -16589,7 +16589,7 @@ C8153,8153,round 1 (pair),Coder E,not relevant,2023-08-17
 C8153,8153,round 1 (pair),Coder C,relevant,2023-08-31
 C8153,8153,"revote (same coder, after discussion)",Coder E,relevant,
 C8153,8153,"revote (same coder, after discussion)",Coder C,not relevant,
-C8153,8153,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C8153,8153,exclusionary criteria (tie-break),Coder D,not relevant,
 C8154,8154,round 1 (pair),Coder E,not relevant,2023-08-17
 C8154,8154,round 1 (pair),Coder B,not relevant,2023-09-07
 C8155,8155,round 1 (pair),Coder D,not relevant,2023-08-18
@@ -16897,7 +16897,7 @@ C8305,8305,round 1 (pair),Coder B,relevant,2023-08-22
 C8305,8305,round 1 (pair),Coder E,not relevant,2023-09-18
 C8305,8305,"revote (same coder, after discussion)",Coder E,not relevant,
 C8305,8305,"revote (same coder, after discussion)",Coder B,relevant,
-C8305,8305,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C8305,8305,exclusionary criteria (tie-break),Coder D,not relevant,
 C8306,8306,round 1 (pair),Coder E,not relevant,2023-08-17
 C8306,8306,round 1 (pair),Coder D,not relevant,2023-08-31
 C8307,8307,round 1 (pair),Coder E,not relevant,2023-08-17
@@ -17425,7 +17425,7 @@ C8568,8568,round 1 (pair),Coder D,relevant,2023-08-17
 C8568,8568,round 1 (pair),Coder B,not relevant,2023-10-09
 C8568,8568,"revote (same coder, after discussion)",Coder B,relevant,
 C8568,8568,"revote (same coder, after discussion)",Coder D,not relevant,
-C8568,8568,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C8568,8568,exclusionary criteria (tie-break),Coder D,not relevant,
 C8569,8569,round 1 (pair),Coder B,not relevant,2023-08-26
 C8569,8569,round 1 (pair),Coder D,not relevant,2023-08-29
 C8570,8570,round 1 (pair),Coder D,not relevant,2023-08-15
@@ -17530,7 +17530,7 @@ C8619,8619,round 1 (pair),Coder F,relevant,2023-09-17
 C8619,8619,round 1 (pair),Coder E,not relevant,2023-09-19
 C8619,8619,"revote (same coder, after discussion)",Coder E,relevant,
 C8619,8619,"revote (same coder, after discussion)",Coder F,not relevant,
-C8619,8619,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C8619,8619,exclusionary criteria (tie-break),Coder D,relevant,
 C8620,8620,round 1 (pair),Coder D,not relevant,2023-10-09
 C8620,8620,round 1 (pair),Coder F,not relevant,2023-10-09
 C8621,8621,round 1 (pair),Coder E,not relevant,2023-08-17
@@ -17647,7 +17647,7 @@ C8676,8676,round 1 (pair),Coder F,relevant,2023-10-06
 C8676,8676,round 1 (pair),Coder D,not relevant,2023-10-09
 C8676,8676,"revote (same coder, after discussion)",Coder D,not relevant,
 C8676,8676,"revote (same coder, after discussion)",Coder F,relevant,
-C8676,8676,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C8676,8676,exclusionary criteria (tie-break),Coder D,not relevant,
 C8677,8677,round 1 (pair),Coder F,not relevant,2023-09-24
 C8677,8677,round 1 (pair),Coder B,not relevant,2023-10-05
 C8678,8678,round 1 (pair),Coder E,not relevant,2023-08-17
@@ -18253,7 +18253,7 @@ C8978,8978,round 1 (pair),Coder B,relevant,2023-08-25
 C8978,8978,round 1 (pair),Coder D,not relevant,2023-10-07
 C8978,8978,"revote (same coder, after discussion)",Coder B,relevant,
 C8978,8978,"revote (same coder, after discussion)",Coder D,not relevant,
-C8978,8978,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C8978,8978,exclusionary criteria (tie-break),Coder D,not relevant,
 C8979,8979,round 1 (pair),Coder D,not relevant,2023-09-07
 C8979,8979,round 1 (pair),Coder B,not relevant,2023-10-05
 C8980,8980,round 1 (pair),Coder E,not relevant,2023-08-17
@@ -18386,7 +18386,7 @@ C9040,9040,round 1 (pair),Coder F,relevant,2023-09-18
 C9040,9040,round 1 (pair),Coder B,not relevant,2023-10-05
 C9040,9040,"revote (same coder, after discussion)",Coder B,relevant,
 C9040,9040,"revote (same coder, after discussion)",Coder F,not relevant,
-C9040,9040,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9040,9040,exclusionary criteria (tie-break),Coder D,not relevant,
 C9041,9041,round 1 (pair),Coder B,not relevant,2023-09-09
 C9041,9041,round 1 (pair),Coder D,not relevant,2023-09-28
 C9042,9042,round 1 (pair),Coder B,not relevant,2023-08-25
@@ -18480,7 +18480,7 @@ C9085,9085,round 1 (pair),Coder D,not relevant,2023-08-16
 C9085,9085,round 1 (pair),Coder F,relevant,2023-09-24
 C9085,9085,"revote (same coder, after discussion)",Coder D,not relevant,
 C9085,9085,"revote (same coder, after discussion)",Coder F,relevant,
-C9085,9085,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9085,9085,exclusionary criteria (tie-break),Coder D,not relevant,
 C9086,9086,round 1 (pair),Coder B,not relevant,2023-09-17
 C9086,9086,round 1 (pair),Coder D,not relevant,2023-10-05
 C9087,9087,round 1 (pair),Coder D,not relevant,2023-09-02
@@ -18589,7 +18589,7 @@ C9133,9133,round 1 (pair),Coder D,relevant,2023-08-23
 C9133,9133,round 1 (pair),Coder B,not relevant,2023-09-15
 C9133,9133,"revote (same coder, after discussion)",Coder B,not relevant,
 C9133,9133,"revote (same coder, after discussion)",Coder D,relevant,
-C9133,9133,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9133,9133,exclusionary criteria (tie-break),Coder D,not relevant,
 C9134,9134,round 1 (pair),Coder B,not relevant,2023-09-07
 C9134,9134,round 1 (pair),Coder E,not relevant,2023-09-08
 C9135,9135,round 1 (pair),Coder D,not relevant,2023-09-14
@@ -18657,7 +18657,7 @@ C9166,9166,round 1 (pair),Coder F,relevant,2023-09-17
 C9166,9166,round 1 (pair),Coder E,not relevant,2023-09-19
 C9166,9166,"revote (same coder, after discussion)",Coder E,not relevant,
 C9166,9166,"revote (same coder, after discussion)",Coder F,relevant,
-C9166,9166,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9166,9166,exclusionary criteria (tie-break),Coder D,not relevant,
 C9167,9167,round 1 (pair),Coder D,not relevant,2023-08-17
 C9167,9167,round 1 (pair),Coder F,not relevant,2023-09-18
 C9168,9168,round 1 (pair),Coder B,not relevant,2023-09-29
@@ -18672,7 +18672,7 @@ C9171,9171,round 1 (pair),Coder E,not relevant,2023-08-17
 C9171,9171,round 1 (pair),Coder C,relevant,2023-08-31
 C9171,9171,"revote (same coder, after discussion)",Coder E,not relevant,
 C9171,9171,"revote (same coder, after discussion)",Coder C,not relevant,
-C9171,9171,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9171,9171,exclusionary criteria (tie-break),Coder D,not relevant,
 C9172,9172,round 1 (pair),Coder D,not relevant,2023-08-21
 C9172,9172,round 1 (pair),Coder B,not relevant,2023-08-29
 C9173,9173,round 1 (pair),Coder D,not relevant,2023-08-28
@@ -18693,12 +18693,12 @@ C9180,9180,round 1 (pair),Coder B,not relevant,2023-08-22
 C9180,9180,round 1 (pair),Coder D,relevant,2023-08-24
 C9180,9180,"revote (same coder, after discussion)",Coder B,relevant,
 C9180,9180,"revote (same coder, after discussion)",Coder D,not relevant,
-C9180,9180,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9180,9180,exclusionary criteria (tie-break),Coder D,not relevant,
 C9181,9181,round 1 (pair),Coder D,not relevant,2023-09-01
 C9181,9181,round 1 (pair),Coder E,relevant,2023-09-07
 C9181,9181,"revote (same coder, after discussion)",Coder E,relevant,
 C9181,9181,"revote (same coder, after discussion)",Coder D,not relevant,
-C9181,9181,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C9181,9181,exclusionary criteria (tie-break),Coder D,relevant,
 C9182,9182,round 1 (pair),Coder D,not relevant,2023-08-23
 C9182,9182,round 1 (pair),Coder B,not relevant,2023-09-07
 C9183,9183,round 1 (pair),Coder D,not relevant,2023-08-21
@@ -18786,7 +18786,7 @@ C9222,9222,round 1 (pair),Coder E,not relevant,2023-08-16
 C9222,9222,round 1 (pair),Coder D,relevant,2023-08-21
 C9222,9222,"revote (same coder, after discussion)",Coder E,relevant,
 C9222,9222,"revote (same coder, after discussion)",Coder D,relevant,
-C9222,9222,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C9222,9222,exclusionary criteria (tie-break),Coder D,relevant,
 C9223,9223,round 1 (pair),Coder D,not relevant,2023-09-06
 C9223,9223,round 1 (pair),Coder F,not relevant,2023-09-17
 C9224,9224,round 1 (pair),Coder B,not relevant,2023-09-21
@@ -18795,7 +18795,7 @@ C9226,9226,round 1 (pair),Coder D,not relevant,2023-09-28
 C9226,9226,round 1 (pair),Coder F,relevant,2023-10-06
 C9226,9226,"revote (same coder, after discussion)",Coder D,not relevant,
 C9226,9226,"revote (same coder, after discussion)",Coder F,relevant,
-C9226,9226,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9226,9226,exclusionary criteria (tie-break),Coder D,not relevant,
 C9227,9227,round 1 (pair),Coder D,not relevant,2023-09-28
 C9227,9227,round 1 (pair),Coder B,not relevant,2023-10-04
 C9228,9228,round 1 (pair),Coder B,not relevant,2023-09-17
@@ -19018,12 +19018,12 @@ C9335,9335,round 1 (pair),Coder F,relevant,2023-09-18
 C9335,9335,round 1 (pair),Coder B,not relevant,2023-10-01
 C9335,9335,"revote (same coder, after discussion)",Coder B,relevant,
 C9335,9335,"revote (same coder, after discussion)",Coder F,not relevant,
-C9335,9335,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9335,9335,exclusionary criteria (tie-break),Coder D,not relevant,
 C9336,9336,round 1 (pair),Coder E,not relevant,2023-09-19
 C9336,9336,round 1 (pair),Coder B,relevant,2023-10-05
 C9336,9336,"revote (same coder, after discussion)",Coder E,not relevant,
 C9336,9336,"revote (same coder, after discussion)",Coder B,relevant,
-C9336,9336,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9336,9336,exclusionary criteria (tie-break),Coder D,not relevant,
 C9337,9337,round 1 (pair),Coder D,not relevant,2023-08-23
 C9337,9337,round 1 (pair),Coder F,not relevant,2023-09-15
 C9338,9338,round 1 (pair),Coder F,not relevant,2023-09-17
@@ -19165,7 +19165,7 @@ C9404,9404,round 1 (pair),Coder D,relevant,2023-10-05
 C9404,9404,round 1 (pair),Coder B,not relevant,2023-10-09
 C9404,9404,"revote (same coder, after discussion)",Coder B,relevant,
 C9404,9404,"revote (same coder, after discussion)",Coder D,not relevant,
-C9404,9404,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9404,9404,exclusionary criteria (tie-break),Coder D,not relevant,
 C9405,9405,round 1 (pair),Coder B,not relevant,2023-09-20
 C9405,9405,round 1 (pair),Coder D,not relevant,2023-10-04
 C9406,9406,round 1 (pair),Coder E,not relevant,2023-08-17
@@ -19215,7 +19215,7 @@ C9428,9428,round 1 (pair),Coder F,relevant,2023-09-17
 C9428,9428,round 1 (pair),Coder B,not relevant,2023-10-05
 C9428,9428,"revote (same coder, after discussion)",Coder B,relevant,
 C9428,9428,"revote (same coder, after discussion)",Coder F,not relevant,
-C9428,9428,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9428,9428,exclusionary criteria (tie-break),Coder D,not relevant,
 C9429,9429,round 1 (pair),Coder F,not relevant,2023-09-18
 C9429,9429,round 1 (pair),Coder B,not relevant,2023-10-05
 C9430,9430,round 1 (pair),Coder D,not relevant,2023-08-22
@@ -19340,7 +19340,7 @@ C9491,9491,round 1 (pair),Coder B,not relevant,2023-08-30
 C9491,9491,round 1 (pair),Coder E,relevant,2023-09-01
 C9491,9491,"revote (same coder, after discussion)",Coder E,relevant,
 C9491,9491,"revote (same coder, after discussion)",Coder B,relevant,
-C9491,9491,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C9491,9491,exclusionary criteria (tie-break),Coder D,relevant,
 C9492,9492,round 1 (pair),Coder D,not relevant,2023-08-21
 C9492,9492,round 1 (pair),Coder F,not relevant,2023-09-18
 C9493,9493,round 1 (pair),Coder E,not relevant,2023-08-17
@@ -19528,7 +19528,7 @@ C9574,9574,round 1 (pair),Coder F,relevant,2023-09-16
 C9574,9574,round 1 (pair),Coder B,not relevant,2023-10-05
 C9574,9574,"revote (same coder, after discussion)",Coder B,relevant,
 C9574,9574,"revote (same coder, after discussion)",Coder F,not relevant,
-C9574,9574,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9574,9574,exclusionary criteria (tie-break),Coder D,not relevant,
 C9575,9575,round 1 (pair),Coder E,not relevant,2023-08-17
 C9575,9575,round 1 (pair),Coder B,not relevant,2023-09-01
 C9576,9576,round 1 (pair),Coder D,not relevant,2023-08-17
@@ -19713,7 +19713,7 @@ C9660,9660,round 1 (pair),Coder F,relevant,2023-09-18
 C9660,9660,round 1 (pair),Coder B,not relevant,2023-10-05
 C9660,9660,"revote (same coder, after discussion)",Coder B,relevant,
 C9660,9660,"revote (same coder, after discussion)",Coder F,not relevant,
-C9660,9660,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9660,9660,exclusionary criteria (tie-break),Coder D,not relevant,
 C9661,9661,round 1 (pair),Coder D,not relevant,2023-09-01
 C9661,9661,round 1 (pair),Coder B,not relevant,2023-09-09
 C9662,9662,round 1 (pair),Coder F,relevant,2023-09-17
@@ -19728,7 +19728,7 @@ C9665,9665,round 1 (pair),Coder D,not relevant,2023-08-30
 C9665,9665,round 1 (pair),Coder F,relevant,2023-10-06
 C9665,9665,"revote (same coder, after discussion)",Coder D,not relevant,
 C9665,9665,"revote (same coder, after discussion)",Coder F,relevant,
-C9665,9665,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9665,9665,exclusionary criteria (tie-break),Coder D,not relevant,
 C9666,9666,round 1 (pair),Coder B,not relevant,2023-08-28
 C9666,9666,round 1 (pair),Coder E,not relevant,2023-09-08
 C9667,9667,round 1 (pair),Coder E,not relevant,2023-08-17
@@ -19757,7 +19757,7 @@ C9678,9678,round 1 (pair),Coder D,relevant,2023-08-30
 C9678,9678,round 1 (pair),Coder B,not relevant,2023-09-19
 C9678,9678,"revote (same coder, after discussion)",Coder B,relevant,
 C9678,9678,"revote (same coder, after discussion)",Coder D,not relevant,
-C9678,9678,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9678,9678,exclusionary criteria (tie-break),Coder D,not relevant,
 C9679,9679,round 1 (pair),Coder D,not relevant,2023-08-22
 C9679,9679,round 1 (pair),Coder B,not relevant,2023-09-19
 C9680,9680,round 1 (pair),Coder B,not relevant,2023-08-30
@@ -19876,7 +19876,7 @@ C9733,9733,round 1 (pair),Coder D,not relevant,2023-08-23
 C9733,9733,round 1 (pair),Coder F,relevant,2023-08-25
 C9733,9733,"revote (same coder, after discussion)",Coder D,relevant,
 C9733,9733,"revote (same coder, after discussion)",Coder F,not relevant,
-C9733,9733,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9733,9733,exclusionary criteria (tie-break),Coder D,not relevant,
 C9734,9734,round 1 (pair),Coder D,not relevant,2023-08-22
 C9734,9734,round 1 (pair),Coder E,not relevant,2023-10-02
 C9735,9735,round 1 (pair),Coder E,not relevant,2023-09-19
@@ -20049,7 +20049,7 @@ C9816,9816,round 1 (pair),Coder D,not relevant,2023-08-29
 C9816,9816,round 1 (pair),Coder F,relevant,2023-10-06
 C9816,9816,"revote (same coder, after discussion)",Coder D,not relevant,
 C9816,9816,"revote (same coder, after discussion)",Coder F,relevant,
-C9816,9816,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9816,9816,exclusionary criteria (tie-break),Coder D,not relevant,
 C9817,9817,round 1 (pair),Coder B,not relevant,2023-08-29
 C9817,9817,round 1 (pair),Coder D,not relevant,2023-09-28
 C9818,9818,round 1 (pair),Coder D,not relevant,2023-08-17
@@ -20250,7 +20250,7 @@ C9913,9913,round 1 (pair),Coder D,not relevant,2023-08-23
 C9913,9913,round 1 (pair),Coder B,relevant,2023-08-30
 C9913,9913,"revote (same coder, after discussion)",Coder B,relevant,
 C9913,9913,"revote (same coder, after discussion)",Coder D,not relevant,
-C9913,9913,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C9913,9913,exclusionary criteria (tie-break),Coder D,not relevant,
 C9914,9914,round 1 (pair),Coder E,not relevant,2023-09-19
 C9914,9914,round 1 (pair),Coder B,not relevant,2023-09-30
 C9915,9915,round 1 (pair),Coder F,not relevant,2023-08-25
@@ -20586,7 +20586,7 @@ C10079,10079,round 1 (pair),Coder D,relevant,2023-08-22
 C10079,10079,round 1 (pair),Coder B,not relevant,2023-08-30
 C10079,10079,"revote (same coder, after discussion)",Coder B,relevant,
 C10079,10079,"revote (same coder, after discussion)",Coder D,not relevant,
-C10079,10079,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10079,10079,exclusionary criteria (tie-break),Coder D,not relevant,
 C10080,10080,round 1 (pair),Coder B,not relevant,2023-08-30
 C10080,10080,round 1 (pair),Coder F,not relevant,2023-09-29
 C10081,10081,round 1 (pair),Coder D,not relevant,2023-08-23
@@ -20616,7 +20616,7 @@ C10092,10092,round 1 (pair),Coder D,relevant,2023-08-15
 C10092,10092,round 1 (pair),Coder E,not relevant,2023-09-19
 C10092,10092,"revote (same coder, after discussion)",Coder E,not relevant,
 C10092,10092,"revote (same coder, after discussion)",Coder D,relevant,
-C10092,10092,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10092,10092,exclusionary criteria (tie-break),Coder D,not relevant,
 C10093,10093,round 1 (pair),Coder D,not relevant,2023-08-15
 C10093,10093,round 1 (pair),Coder B,not relevant,2023-09-07
 C10094,10094,round 1 (pair),Coder B,not relevant,2023-09-09
@@ -20727,7 +20727,7 @@ C10145,10145,round 1 (pair),Coder D,not relevant,2023-08-15
 C10145,10145,round 1 (pair),Coder B,relevant,2023-10-01
 C10145,10145,"revote (same coder, after discussion)",Coder B,relevant,
 C10145,10145,"revote (same coder, after discussion)",Coder D,not relevant,
-C10145,10145,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10145,10145,exclusionary criteria (tie-break),Coder D,not relevant,
 C10146,10146,round 1 (pair),Coder E,not relevant,2023-08-15
 C10146,10146,round 1 (pair),Coder B,not relevant,2023-09-30
 C10147,10147,round 1 (pair),Coder E,not relevant,2023-09-01
@@ -20853,7 +20853,7 @@ C10204,10204,round 1 (pair),Coder D,relevant,2023-08-19
 C10204,10204,round 1 (pair),Coder F,not relevant,2023-10-06
 C10204,10204,"revote (same coder, after discussion)",Coder D,not relevant,
 C10204,10204,"revote (same coder, after discussion)",Coder F,relevant,
-C10204,10204,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10204,10204,exclusionary criteria (tie-break),Coder D,not relevant,
 C10205,10205,round 1 (pair),Coder B,not relevant,2023-08-30
 C10205,10205,round 1 (pair),Coder F,not relevant,2023-09-16
 C10206,10206,round 1 (pair),Coder F,relevant,2023-09-18
@@ -20870,7 +20870,7 @@ C10209,10209,round 1 (pair),Coder F,relevant,2023-08-25
 C10209,10209,round 1 (pair),Coder E,not relevant,2023-10-02
 C10209,10209,"revote (same coder, after discussion)",Coder E,not relevant,
 C10209,10209,"revote (same coder, after discussion)",Coder F,not relevant,
-C10209,10209,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10209,10209,exclusionary criteria (tie-break),Coder D,not relevant,
 C10210,10210,round 1 (pair),Coder B,not relevant,2023-09-03
 C10210,10210,round 1 (pair),Coder D,not relevant,2023-09-29
 C10211,10211,round 1 (pair),Coder E,not relevant,2023-08-16
@@ -21023,7 +21023,7 @@ C10281,10281,round 1 (pair),Coder D,not relevant,2023-09-02
 C10281,10281,round 1 (pair),Coder B,relevant,2023-09-07
 C10281,10281,"revote (same coder, after discussion)",Coder B,relevant,
 C10281,10281,"revote (same coder, after discussion)",Coder D,not relevant,
-C10281,10281,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10281,10281,exclusionary criteria (tie-break),Coder D,not relevant,
 C10282,10282,round 1 (pair),Coder B,not relevant,2023-09-22
 C10282,10282,round 1 (pair),Coder D,not relevant,2023-10-08
 C10283,10283,round 1 (pair),Coder B,not relevant,2023-08-26
@@ -21040,7 +21040,7 @@ C10288,10288,round 1 (pair),Coder F,relevant,2023-08-25
 C10288,10288,round 1 (pair),Coder E,not relevant,2023-09-01
 C10288,10288,"revote (same coder, after discussion)",Coder E,not relevant,
 C10288,10288,"revote (same coder, after discussion)",Coder F,relevant,
-C10288,10288,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10288,10288,exclusionary criteria (tie-break),Coder D,not relevant,
 C10289,10289,round 1 (pair),Coder E,not relevant,2023-08-17
 C10289,10289,round 1 (pair),Coder D,not a paper,2023-09-01
 C10290,10290,round 1 (pair),Coder F,not relevant,2023-09-16
@@ -21376,7 +21376,7 @@ C10448,10448,round 1 (pair),Coder D,relevant,2023-08-17
 C10448,10448,round 1 (pair),Coder F,not relevant,2023-09-18
 C10448,10448,"revote (same coder, after discussion)",Coder D,not relevant,
 C10448,10448,"revote (same coder, after discussion)",Coder F,relevant,
-C10448,10448,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10448,10448,exclusionary criteria (tie-break),Coder D,not relevant,
 C10449,10449,round 1 (pair),Coder B,not relevant,2023-09-30
 C10449,10449,round 1 (pair),Coder D,not relevant,2023-10-06
 C10450,10450,round 1 (pair),Coder E,not relevant,2023-09-19
@@ -21469,7 +21469,7 @@ C10490,10490,round 1 (pair),Coder B,relevant,2023-08-24
 C10490,10490,round 1 (pair),Coder F,not relevant,2023-09-18
 C10490,10490,"revote (same coder, after discussion)",Coder B,relevant,
 C10490,10490,"revote (same coder, after discussion)",Coder F,not relevant,
-C10490,10490,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10490,10490,exclusionary criteria (tie-break),Coder D,not relevant,
 C10491,10491,round 1 (pair),Coder D,not relevant,2023-09-07
 C10491,10491,round 1 (pair),Coder B,not relevant,2023-10-05
 C10492,10492,round 1 (pair),Coder F,not relevant,2023-10-07
@@ -21542,7 +21542,7 @@ C10525,10525,round 1 (pair),Coder D,not relevant,2023-08-21
 C10525,10525,round 1 (pair),Coder B,relevant,2023-09-07
 C10525,10525,"revote (same coder, after discussion)",Coder B,relevant,
 C10525,10525,"revote (same coder, after discussion)",Coder D,not relevant,
-C10525,10525,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10525,10525,exclusionary criteria (tie-break),Coder D,not relevant,
 C10526,10526,round 1 (pair),Coder D,not relevant,2023-08-17
 C10526,10526,round 1 (pair),Coder B,not relevant,2023-09-09
 C10527,10527,round 1 (pair),Coder B,not relevant,2023-09-09
@@ -21599,7 +21599,7 @@ C10552,10552,round 1 (pair),Coder D,not relevant,2023-08-18
 C10552,10552,round 1 (pair),Coder F,relevant,2023-09-16
 C10552,10552,"revote (same coder, after discussion)",Coder D,not relevant,
 C10552,10552,"revote (same coder, after discussion)",Coder F,relevant,
-C10552,10552,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10552,10552,exclusionary criteria (tie-break),Coder D,not relevant,
 C10553,10553,round 1 (pair),Coder E,not relevant,2023-08-17
 C10553,10553,round 1 (pair),Coder B,not relevant,2023-08-22
 C10554,10554,round 1 (pair),Coder C,not relevant,2023-08-31
@@ -21748,7 +21748,7 @@ C10625,10625,round 1 (pair),Coder B,relevant,2023-08-30
 C10625,10625,round 1 (pair),Coder E,not relevant,2023-09-19
 C10625,10625,"revote (same coder, after discussion)",Coder E,not relevant,
 C10625,10625,"revote (same coder, after discussion)",Coder B,relevant,
-C10625,10625,exclusionary criteria (applied by one coder),(one coder; not recorded per row),relevant,
+C10625,10625,exclusionary criteria (tie-break),Coder D,relevant,
 C10626,10626,round 1 (pair),Coder E,not relevant,2023-09-01
 C10626,10626,round 1 (pair),Coder F,not relevant,2023-09-18
 C10627,10627,round 1 (pair),Coder D,not relevant,2023-09-07
@@ -21810,7 +21810,7 @@ C10653,10653,round 1 (pair),Coder B,not relevant,2023-09-09
 C10653,10653,round 1 (pair),Coder F,relevant,2023-09-18
 C10653,10653,"revote (same coder, after discussion)",Coder B,relevant,
 C10653,10653,"revote (same coder, after discussion)",Coder F,not relevant,
-C10653,10653,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10653,10653,exclusionary criteria (tie-break),Coder D,not relevant,
 C10654,10654,round 1 (pair),Coder D,not relevant,2023-08-22
 C10654,10654,round 1 (pair),Coder B,not relevant,2023-09-07
 C10655,10655,round 1 (pair),Coder F,not relevant,2023-08-25
@@ -22159,7 +22159,7 @@ C10822,10822,round 1 (pair),Coder D,not relevant,2023-09-07
 C10822,10822,round 1 (pair),Coder F,relevant,2023-09-18
 C10822,10822,"revote (same coder, after discussion)",Coder D,relevant,
 C10822,10822,"revote (same coder, after discussion)",Coder F,not relevant,
-C10822,10822,exclusionary criteria (applied by one coder),(one coder; not recorded per row),not relevant,
+C10822,10822,exclusionary criteria (tie-break),Coder D,not relevant,
 C10823,10823,round 1 (pair),Coder B,not relevant,2023-09-03
 C10823,10823,round 1 (pair),Coder F,not relevant,2023-09-17
 C10824,10824,round 1 (pair),Coder D,not relevant,2023-08-15
