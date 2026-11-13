@@ -105,7 +105,9 @@
   const pchip = (pid, href, title) => `<a class="pchip" href="${href || L.paper(pid)}" title="${esc(title || (PAPid[pid] || {}).title || "")}">${esc(pid)}</a>`;
   const NOT_FIG1 = new Set(["cal80", "reldispute"]);
   const listChips = (groups) => groups.map(([k, g]) => `<a class="chip plain" href="${L.list(k)}">${NOT_FIG1.has(k) ? "" : "Figure 1: "}${esc(g.label)} (${g.n})</a>`).join("");
-  const critChip = (o) => chip(o.cdec === "relevant" ? "yes" : "no", esc(o.ccode), `${o.ctext} (${o.cdec})`);
+  // Table 10's rules in its printed order: [rule code, criterion, include]; the printed table has no rule column
+  const CRIT = M.criteria || [], CRITROW = Object.fromEntries(CRIT.map((c, i) => [c[0], i + 1]));
+  const critChip = (o) => chip(o.cdec === "relevant" ? "yes" : "no", esc(o.ccode), `Rule ${o.ccode} (Table 10, row ${CRITROW[o.ccode] || "?"}): ${o.ctext} (${o.cdec})`);
   const NC_CHIP = `<span class="chip nc" title="${NC_NOTE}">quote · not coded</span>`;
 
   // ---------------------------------------------------------------- tables: sorting links, pages of 100 rows, clickable rows
@@ -259,7 +261,7 @@
   const NOTES = {
     conf: `Figure 1's ${fmt(N.conf)}: every paper from the ten venues' proceedings (2018 to 2022).`,
     kw: `Figure 1's ${fmt(N.kw)} are search results; they are ${fmt(fcount.kw)} distinct papers (${fmt(N.conf)} + ${fmt(fcount.kw)} = ${fmt(CR.length)}).`,
-    exa: `${fmt(fcount.exa)} records have a criterion code. Figure 1's ${(G.exa65 || {}).n}: papers decided by the criteria (<a href="${L.list("exa65")}">list</a>); the other ${fmt(fcount.exa - ((G.exa65 || {}).n || 0))}: decided by the revote.`,
+    exa: `${fmt(fcount.exa)} records have a criterion code. Figure 1's ${(G.exa65 || {}).n}: papers decided by the criteria (<a href="${L.list("exa65")}">list</a>); the other ${fmt(fcount.exa - ((G.exa65 || {}).n || 0))}: decided by the revote. By rule: <a href="culling.html?view=criteria">Exclusionary criteria (Table 10)</a>.`,
   };
   const CULL_CSV_HEAD = ["paper_id", "title", "found_via", "duplicate_group", "votes", "round1_outcome", "revote_votes (original -> revised)", "revote_outcome", "exclusionary_criterion_code", "exclusionary_criterion_decision", "final_culling_decision", "advanced_to_deep_coding"];
   const cullCsvRow = (o) => [o.id, o.title, o.found, o.dup, o.votes, o.r1, o.revotes, o.rv, o.ccode, o.cdec, o.final, o.adv];
@@ -271,6 +273,7 @@
       { key: "all", href: "culling.html", label: "All culled papers", what: `${fmt(N.culled || 0)} papers, searchable and sortable` },
       { key: "stage", href: "culling.html?f=rel", label: "By stage", more: [["culling.html?f=rel", "Relevant"], ["culling.html?f=split", "Split in round 1"], ["culling.html?f=exa", "Exclusionary criteria"], ["culling.html?f=nr", "Not relevant"], ["culling.html?f=nap", "Not a paper"], ["culling.html?f=cal", "Calibration batch"]] },
       { key: "source", href: "culling.html?f=conf", label: "By source", more: [["culling.html?f=conf", "Conference proceedings"], ["culling.html?f=kw", "ACM DL keyword search"]] },
+      { key: "criteria", href: "culling.html?view=criteria", label: "Exclusionary criteria (Table 10)", what: "each rule, and the papers it decided" },
     ] },
     { page: "coding", href: "coding.html", title: "coding-table", what: "Deep coding: each coder's codes, the consensus, and how every disagreement was resolved.", subs: [
       { key: "all", href: "coding.html", label: "All deep-coded papers", what: "searchable by any code" },
@@ -585,8 +588,29 @@
   }
 
   // ================================================================== culling-table
+  // 1.4: the rules of Table 10, in its printed order, with the records each rule was recorded for
+  function pageCriteria() {
+    const recs = CR.filter((o) => o.ccode), by = {};
+    recs.forEach((o) => (by[o.ccode] = by[o.ccode] || []).push(o));
+    const decided = (o) => /\(exclusionary criteria\)$/.test(o.final || "");
+    const list = (arr, why) => (arr.length ? `<ul class="critlist">${arr.slice().sort((a, b) => cmpId(a.id, b.id)).map((o) =>
+      `<li>${pchip(o.id, L.cull(o.id), o.title)} ${esc(o.title || "(no title)")}${why ? ` <span class="small muted">→ ${esc(o.final)}</span>` : ""}</li>`).join("")}</ul>` : '<span class="muted">—</span>');
+    const csv = () => ["exclusionary_criteria.csv", ["table10_row", "rule", "criterion", "include", "paper_id", "title", "decided_by_this_rule", "final_culling_decision"],
+      CRIT.flatMap(([code, text, inc], i) => (by[code] || []).slice().sort((a, b) => cmpId(a.id, b.id)).map((o) => [i + 1, code, text, inc, o.id, o.title, decided(o) ? "yes" : "no", o.final]))];
+    main.innerHTML = `
+      <h1>${sn("culling", "criteria")}Exclusionary criteria (Table 10)</h1>
+      <p class="lead">Papers still split after the revote were decided by Coder D with these rules. ${plural(recs.length, "record")} have a rule; ${fmt(recs.filter(decided).length)} were decided by it.</p>
+      <p class="small muted">Rule: the code recorded for each paper (culling_decisions.csv, column exclusionary_criterion_code). Table 10 prints the rules without codes, in this order (rule 4 above rule 3).</p>
+      ${dlLine(csv, "Download this table (CSV)", "2_culling/exclusionary_criteria.csv")}
+      <div class="tablewrap"><table class="crit"><thead><tr><th>Table 10 row</th><th>Rule</th><th>Exclusionary criterion</th><th>Include</th><th>Decided by this rule</th><th>Rule recorded, decided otherwise</th></tr></thead><tbody>
+      ${CRIT.map(([code, text, inc], i) => { const all = by[code] || [];
+        return `<tr id="rule-${esc(code)}"><td class="num">${i + 1}</td><td>${chip(inc === "Yes" ? "yes" : "no", esc(code))}</td><td class="ttl">${esc(text)}</td><td>${esc(inc)}</td>
+          <td>${list(all.filter(decided), false)}</td><td>${list(all.filter((o) => !decided(o)), true)}</td></tr>`; }).join("")}
+      </tbody></table></div>`;
+  }
   function pageCulling() {
-    const prm = { q: (P.get("q") || "").trim(), f: FIL[P.get("f")] && P.get("f") !== "all" ? P.get("f") : "", abs: P.get("abs") === "1" ? "1" : "", sort: P.get("sort") || "", dir: P.get("dir") === "desc" ? "desc" : "", page: P.get("page") || "" };
+    if (P.get("view") === "criteria") return pageCriteria();
+    const prm ={ q: (P.get("q") || "").trim(), f: FIL[P.get("f")] && P.get("f") !== "all" ? P.get("f") : "", abs: P.get("abs") === "1" ? "1" : "", sort: P.get("sort") || "", dir: P.get("dir") === "desc" ? "desc" : "", page: P.get("page") || "" };
     const opt = (grp) => FILTERS.filter((x) => x[3] === grp && x[0] !== "all").map(([k, l]) => `<option value="${k}"${prm.f === k ? " selected" : ""}>${esc(l)} (${fmt(fcount[k])})</option>`).join("");
     main.innerHTML = `
       <h1>${sn("culling")}Culling table</h1>
@@ -648,7 +672,7 @@
         ${o.dup ? `<dt>Duplicate group</dt><dd>${dupLinks} <span class="small muted">records of the same paper</span></dd>` : ""}
         <dt>Round 1</dt><dd>${voteChips(o.votes)} <span class="small muted">${esc(o.r1)}</span></dd>
         ${o.revotes ? `<dt>Revote</dt><dd>${voteChips(o.revotes)} <span class="small muted">${esc(o.rv)}</span></dd>` : ""}
-        ${o.ccode ? `<dt>Exclusionary criterion</dt><dd>${critChip(o)} ${esc(o.ctext)} → <b>${esc(o.cdec)}</b></dd>` : ""}
+        ${o.ccode ? `<dt>Exclusionary criterion</dt><dd>${critChip(o)} rule ${esc(o.ccode)} (Table 10, row ${CRITROW[o.ccode] || "?"}): ${esc(o.ctext)} → <b>${esc(o.cdec)}</b> <a class="small" href="culling.html?view=criteria#rule-${esc(o.ccode)}">all papers under this rule</a></dd>` : ""}
         ${o.listed ? `<dt>Authors' relevant list</dt><dd>${esc(o.listed)}</dd>` : ""}
         <dt>Decision</dt><dd>${esc(o.final)}</dd>
         <dt>Deep coding</dt><dd>${coded ? `<a href="${L.paper(coded)}">${esc(o.adv.replace("yes -> ", ""))}</a>` : esc(o.adv || "did not advance")}</dd>

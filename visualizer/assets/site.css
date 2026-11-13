@@ -224,6 +224,12 @@ img.fig1img, img.fig { display: block; width: 100%; max-width: 100%; height: aut
 .plist a { padding: 0.2rem 0.4rem; border-radius: 5px; color: var(--ink); }
 .plist a:hover { background: var(--accent-soft); text-decoration: none; }
 .pid { font: 600 0.76rem var(--mono); color: var(--accent); margin-right: 0.35rem; }
+/* 1.4 exclusionary criteria: one row per rule of Table 10, the papers as a list in the cell */
+table.crit td { vertical-align: top; }
+table.crit td.num { text-align: center; }
+.critlist { margin: 0; padding: 0; list-style: none; min-width: 16rem; font: 0.84rem/1.4 var(--font-ui); }
+.critlist li { margin: 0 0 0.3rem; }
+.critlist li .pchip { margin-right: 0.3rem; }
 .stats { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); margin: 0.3rem 0 1rem; }
 .stat { display: flex; flex-direction: column; gap: 0.15rem; font-family: var(--font-ui); }
 .stat .statbig { font-size: 1.9rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink); }

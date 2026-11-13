@@ -8,7 +8,9 @@ fonts, trackers or CDNs): the pages read the data in `visualizer/data/`, which i
 
 ## How to open it
 
-From the repository folder, run
+Online: **https://anonymous.4open.science/w/SoK-corpus-7493/visualizer/** (nothing to install).
+
+From a copy of the repository, run
 
 ```
 python3 visualizer/serve.py
@@ -17,9 +19,6 @@ python3 visualizer/serve.py
 It needs only Python 3 (nothing to install). It starts a small web server on your own computer (127.0.0.1; nothing is
 sent anywhere) and opens the start page in your browser. Stop it with Ctrl+C.
 
-The same pages are on the website view of the anonymized repository:
-`https://anonymous.4open.science/w/<repository id>/visualizer/`.
-
 Opening the `.html` files directly from the disk is not supported; the pages then show the command above.
 
 ## Pages
@@ -27,7 +26,7 @@ Opening the `.html` files directly from the disk is not supported; the pages the
 | Page | What it shows |
 |---|---|
 | `index.html` (Table of Contents) | the sections of the site and their subsections |
-| `culling.html` (culling-table) | all 10,894 culled papers with every vote, the revote, the exclusionary criterion and the decision; search, filters, sorting; one page per record (`culling-record.html?id=C123`) with the abstract and how the case was decided |
+| `culling.html` (culling-table) | all 10,894 culled papers with every vote, the revote, the exclusionary criterion and the decision; search, filters, sorting; one page per record (`culling-record.html?id=C123`) with the abstract and how the case was decided; the exclusionary criteria of Table 10 with the papers each rule decided (`culling.html?view=criteria`) |
 | `coding.html` (coding-table) | the deep-coded papers, searchable by any coder's code, the consensus code and the theme; with "coders disagreed", every disagreement with both answers and its outcome; one page per paper (`paper.html?id=C308`) with its disagreements and outcomes, both coders' codes, the consensus, how it was resolved and the themes |
 | `themes.html` (Themes) | the questions of Table 2 (click a question to open its chart of themes or answers, the papers in each, its codes-to-themes flow and every paper's codes; the not-coded conclusion quote and "Partially relevant" are left out here), the summary table written in LaTeX (the 84 papers grouped by type of study, each linked to its DOI or URL; download the `.tex`), the Question Set as a tree, and "Codes to themes": the flows of the 9 questions with themes (click a code or a theme to list its papers; the same flows as SVG files in `figures/themes/`); each question also has its own page (`question.html?q=...`) |
 | `irr.html` (IRR (pre-resolution)) | the two coders' answers compared before disagreements were resolved |
