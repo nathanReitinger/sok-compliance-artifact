@@ -1,2 +1,0 @@
-# GitHub Pages: publish none of these files
-exclude: ["ANONYMIZATION.md", "README.md", "_config.yml", "data", "scripts", "visualizer"]

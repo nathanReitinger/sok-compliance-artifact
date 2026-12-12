@@ -1,6 +1,6 @@
 # Artifact: SoK: Measuring Compliance With Privacy and Data Protection Laws After the GDPR
 
-**Open the visualizer: https://anonymous.4open.science/w/SoK-corpus-7493/visualizer/**
+**Open the visualizer: https://nathanreitinger.github.io/sok-compliance-artifact/visualizer/**
 
 ## Contents
 

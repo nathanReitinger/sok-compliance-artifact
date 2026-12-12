@@ -12,7 +12,7 @@ of the site's links (`?ui=`).
 
 ## How to open it
 
-Online: **https://anonymous.4open.science/w/SoK-corpus-7493/visualizer/** (nothing to install).
+Online: **https://nathanreitinger.github.io/sok-compliance-artifact/visualizer/** (nothing to install).
 
 From a copy of the repository, run
 
