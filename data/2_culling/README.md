@@ -81,9 +81,9 @@ The id lists behind the 108, 24, 65, 12 and seed boxes of Figure 1 are in [`figu
 |---|---|---|---|
 | Culled | 10,894 | 10,894 | 80 calibration papers voted on by all five members (76 with five votes; 4 marked 'not a paper'), 10,814 in pairs |
 | Round 1: relevant | 108 | 108 | identical to the authors' list, record for record; 93 distinct papers |
-| Round 1: split (?) | 206 | 211 | distinct split papers sent to the revote (213 records; 205 excluding papers already relevant through a duplicate record). 206 is not reproduced by the data. |
+| Round 1: split (?) | 206 | 206 | 211 distinct split papers (213 records) were sent to the revote; 5 of them were already relevant in round 1 through a duplicate record and went no further (in neither the 24 nor the 65 list). The other 206 are the papers of the 24 and the 65 lists (3 papers are on both) plus 120 papers not relevant after the revote. |
 | Revote: relevant | 24 | 28 | 24 new papers + 4 duplicate records of round-1 papers |
-| Revote: not relevant | 117 (text) | 121 | title-level, as computed by the authors' culling script |
+| Revote: not relevant | 117 (text) | 121 | title-level, as computed by the authors' culling script, over all 211 split papers; 120 of the 206. 206 − 24 − 65 = 117, and 3 papers are on both the 24 and the 65 list. |
 | Revote: still split (?) | 65 | 62 | exclusionary criteria applied to 65 = 62 still split + 3 re-checked papers already relevant after the revote |
 | Exclusionary criteria: relevant | 12 | 12 | 3 of these were also relevant after the revote; one further paper (C7015) is recorded as 1b in the tool but corrected to 1a in the authors' sheet and is therefore not relevant |
 | Seed set | 13 | 13 | known a priori |
@@ -91,7 +91,8 @@ The id lists behind the 108, 24, 65, 12 and seed boxes of Figure 1 are in [`figu
 | Removed duplicates | 138 | 138 | 15 duplicate records among the 108, 3 papers counted in both the 24 and the 12, 1 seed record never coded |
 
 The authors' contemporaneous culling summary reports the same counts as the data (211 split → 121 / 28 / 62 → 12 relevant,
-50 not relevant); Figure 1 reports *new* papers per stage (24) and the number of papers the criteria were applied to (65).
+50 not relevant); Figure 1 reports *new* papers per stage (24) and the number of papers the criteria were applied to (65), and leaves out
+the 5 split papers that were already relevant in round 1 through a duplicate record (211 − 5 = 206).
 Every record's own path is in `culling_decisions.csv` (`decision_path`); records that are duplicates of another record are
 labeled as such.
 
