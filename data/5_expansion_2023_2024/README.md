@@ -16,14 +16,14 @@ here are `E<id>` (a separate numbering from the 2018–2022 `C<id>` ids).
 | Relevant in round 1 (both coders) | 66 |
 | Relevant after the revote of split papers | 20 |
 | → relevant (eligible for deep coding) | 86 records (74 distinct papers; the others were pulled twice) |
-| Not relevant in round 1 | 6,758 |
-| Not relevant after the revote | 76 |
+| Not relevant in round 1 | 6,759 |
+| Not relevant after the revote | 75 |
 | Not relevant: two 'not relevant' votes in total (e.g., revote split 1–1) | 64 |
 | Not a paper | 188 |
 | **Fully deep-coded** (two coders + consensus) before the expansion was stopped | 13 |
 
 Culling rule (the authors' script): two 'not relevant' votes → excluded, two 'relevant' votes → included; otherwise the
-two coders re-voted and two equal revote votes decided the paper. For E6639, the culling tool saved the votes in its `in_progress` column and left `vote` as 'none'; they are counted here (the authors' script reads only `vote`, so it found no votes for that paper).
+two coders re-voted and two equal revote votes decided the paper. For E6639, the culling tool saved the votes in its `in_progress` column and left `vote` as 'none'; they are counted here (the authors' script reads only `vote`, so it found no votes for that paper). E7081 was revoted by mistake after both coders had voted it not relevant in round 1; that revote is not counted, and the paper counts as not relevant in round 1.
 
 ## Files
 

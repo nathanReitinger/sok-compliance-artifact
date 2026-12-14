@@ -14338,8 +14338,8 @@ E7080,round 1,Coder A,not relevant,2025-10-25
 E7080,round 1,Coder D,not relevant,2025-12-10
 E7081,round 1,Coder D,not relevant,2025-12-14
 E7081,round 1,Coder F,not relevant,2025-12-10
-E7081,revote,Coder D,not relevant,2025-12-14
-E7081,revote,Coder F,not relevant,2026-01-12
+E7081,revote (held by mistake; not counted),Coder D,not relevant,2025-12-14
+E7081,revote (held by mistake; not counted),Coder F,not relevant,2026-01-12
 E7082,round 1,Coder E,not relevant,2025-11-21
 E7082,round 1,Coder F,not relevant,2025-12-10
 E7083,round 1,Coder D,not relevant,2025-10-29
