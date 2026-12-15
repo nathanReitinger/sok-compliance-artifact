@@ -1,0 +1,11 @@
+row,example,papers,denominator,percent,example_papers,papers_counted,themes (a.py)
+Presence of information,Privacy policy failing to mention specific information sharing practices,32,84,38,S11,C308; C317; C774; C1308; C1703; C5219; C5397; C6023; C6102; C6113; C6123; C6346; C6445; C7237; C7281; C7632; C7880; C7904; C8969; C9207; C9222; C9670; C9697; C9942; C10475; C10726; S3; S7; S8; S9; S11; S13,"Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)"
+Measured behavior,Covert data collection from children,29,84,35,S1,C43; C774; C1133; C1703; C5623; C5946; C5951; C6023; C6045; C6050; C6067; C6132; C6196; C6685; C6881; C7229; C7288; C7632; C8156; C8964; C9014; C9145; C9469; C9670; C10197; S1; S5; S10; S13,"Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)"
+Custom legal-to-technical,"Interpreting the GDPR's right to portability to require CSV, JSON or a similar format",18,84,21,C9363,C59; C1308; C4797; C5483; C5901; C6057; C6269; C6493; C6666; C7280; C7288; C7880; C8156; C8991; C9222; C9287; C9363; C9697,"Author created their own legal-to-technical definition (e.g., right to portability requires csv or json)"
+Legal opinion,Using an expert to determine specific requirements of a law,7,84,8,S2,C1270; C7224; C7237; C7281; C9795; C10257; S2,Legal opinion
+N/A,The authors did not specify,5,84,6,,C9491; C9573; C9589; C9600; C9692,N/A -- the authors did not specify
+Tool determined compliance,Classifying privacy policy text (ML) into categories deemed necessary for compliance,5,84,6,C9795,C59; C1186; C6065; C9354; C9795,"Application of a tool, software, or analytical template (e.g., qual. coding, ML classifier, impact assessment)"
+Timing,Checking adherence to time limits set by law,4,84,5,C5219,C2616; C5219; C9697; S9,"Timing (e.g., failing or adhering to legal time limits)"
+"Formal logic, proof, or graph",Process used to analyze system architecture against legal requirements,3,84,4,C6156,C4881; C6156; C10444,"Formal logic, proof, or graph"
+User opinion,Whether a SAR seemed complete to a user,2,84,2,C2616; C59,C59; C2616,"User opinion (e.g., whether a subject access request seemed complete to a user)"
+Medical opinion,Opinions from medical students about validity of app-based medical diagnosis,1,84,1,C10726,C10726,Medical opinion

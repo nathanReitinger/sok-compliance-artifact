@@ -1,0 +1,80 @@
+order,paper_id,title,venue,year,why_skipped
+20,C5109,"SoK: ""Plug & Pray"" Today – Understanding USB Insecurity in Versions 1 Through C",IEEE,2018,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+21,C4856,A Stealthier Partitioning Attack against Bitcoin Peer-to-Peer Network,IEEE,2020,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+30,C5083,Razzer: Finding Kernel Race Bugs through Fuzzing,IEEE,2019,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+47,C5053,SoK: Keylogging Side Channels,IEEE,2018,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+73,C4833,Hackers vs. Testers: A Comparison of Software Vulnerability Discovery Processes,IEEE,2018,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+98,C7092,Secure Poisson Regression,USENIX,2022,"downloaded, but the PDF failed the readability check"
+109,C5035,RAMBleed: Reading Bits in Memory Without Accessing Them,IEEE,2020,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+125,C4836,Noise-SDR: Arbitrary Modulation of Electromagnetic Noise from Unprivileged Software and Its Impact on Emission Security,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+130,C4792,SecFloat: Accurate Floating-Point meets Secure 2-Party Computation,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+132,C7300,"Characterizing, Detecting, and Predicting Online Ban Evasion",WWW,2022,"downloaded, but the PDF failed the readability check"
+140,C5156,Kiss from a Rogue: Evaluating Detectability of Pay-at-the-Pump Card Skimmers,IEEE,2019,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+154,C3559,“I Don’t Want To Shoot The Android”: Players Translate Real-Life Moral Intuitions to In-Game Decisions in Detroit: Become Human,CHI,2022,"downloaded, but the PDF failed the readability check"
+165,C4887,"OmniLedger: A Secure, Scale-Out, Decentralized Ledger via Sharding",IEEE,2018,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+187,C4751,"Cross-Domain Access Control Encryption: Arbitrary-policy, Constant-size, Efficient",IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+189,C4846,DeepSteal: Advanced Model Extractions Leveraging Efficient Weight Stealing in Memories,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+198,C5118,TRRespass: Exploiting the Many Sides of Target Row Refresh,IEEE,2020,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+206,C10146,A global view on the hard skills and testing tools in software testing,(ACM DL keyword search),,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+211,C10216,A European union approach to regulating big tech,(ACM DL keyword search),,"downloaded, but the PDF failed the readability check"
+240,C10039,Operon: an encrypted database for ownership-preserving data management,(ACM DL keyword search),,no official open PDF found (the publisher or venue page links no PDF)
+242,C9645,"Promoting common sense, reality, dependable engineering",(ACM DL keyword search),,"downloaded, but the PDF failed the readability check"
+291,C4953,On the Just-In-Time Discovery of Profit-Generating Transactions in DeFi Protocols,IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+301,C8075,What do You Mean? Interpreting Image Classification with Crowdsourced Concept Extraction and Analysis,WWW,2021,"downloaded, but the PDF failed the readability check"
+305,C5027,Domains Do Change Their Spots: Quantifying Potential Abuse of Residual Trust,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+320,C10290,Semi-decentralized Federated Ego Graph Learning for Recommendation,(ACM DL keyword search),,"downloaded, but the PDF failed the readability check"
+323,C4801,Demystifying Hidden Privacy Settings in Mobile Apps,IEEE,2019,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+329,C5036,"Anonymity Trilemma: Strong Anonymity, Low Bandwidth Overhead, Low Latency - Choose Two",IEEE,2018,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+343,C4820,Sabre: Sender-Anonymous Messaging with Fast Audits,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+361,C3675,What Makes Videos Accessible to Blind and Visually Impaired People?,CHI,2021,"downloaded, but the PDF failed the readability check"
+369,C9125,Unlearning Graph Classifiers with Limited Data Resources,(ACM DL keyword search),,"downloaded, but the PDF failed the readability check"
+403,C10188,Embedding Social Graphs from Multiple National Settings in Common Empirical Opinion Spaces,(ACM DL keyword search),,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+408,C9439,Your most telling friends: propagating latent ideological features on Twitter using neighborhood coherence,(ACM DL keyword search),,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+417,C8803,Automatic Generation of Pattern-controlled Product Description in E-commerce,WWW,2019,"downloaded, but the PDF failed the readability check"
+429,C4235,Yes: Affirmative Consent as a Theoretical Framework for Understanding and Imagining Social Platforms,CHI,2021,"downloaded, but the PDF failed the readability check"
+434,C4980,Differentially Private Histograms in the Shuffle Model from Fake Users,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+435,C10581,SAP HANA goes private: from privacy research to privacy aware enterprise analytics,(ACM DL keyword search),,no official open PDF found (the publisher or venue page links no PDF)
+453,C4973,Foundations of Dynamic BFT,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+472,C9355,Interacting with Next-Generation Smart Patient-Centric Healthcare Systems,(ACM DL keyword search),,"downloaded, but the PDF failed the readability check"
+480,C7807,Navigating the Maze of Wikidata Query Logs,WWW,2019,"downloaded, but the PDF failed the readability check"
+483,C4895,SEIMI: Efficient and Secure SMAP-Enabled Intra-process Memory Isolation,IEEE,2020,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+490,C4724,CrypTFlow: Secure TensorFlow Inference,IEEE,2020,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+505,C478,Your Cache Has Fallen: Cache-Poisoned Denial-of-Service Attack,CCS,2019,"downloaded, but the PDF failed the readability check"
+512,C4806,Fuzzing JavaScript Engines with Aspect-preserving Mutation,IEEE,2020,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+515,C10447,Delta lake: high-performance ACID table storage over cloud object stores,(ACM DL keyword search),,no official open PDF found (the publisher or venue page links no PDF)
+521,C10100,Instagram Use and the Well-Being of Adolescents: Using Deep Learning to Link Social Scientific Self-reports with Instagram Data Download Packages,(ACM DL keyword search),,"downloaded, but the PDF failed the readability check"
+535,C4885,Refresh When You Wake Up: Proactive Threshold Wallets with Offline Devices,IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+545,C4363,Tisane: Authoring Statistical Models via Formal Reasoning from Conceptual and Data Relationships,CHI,2022,"downloaded, but the PDF failed the readability check"
+576,C5968,SoK: Managing Longitudinal Privacy of Publicly Shared Personal Online Data,PoPETS,2021,"downloaded, but the PDF failed the readability check"
+590,C4853,Pseudorandom Black Swans: Cache Attacks on CTR_DRBG,IEEE,2020,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+600,C10523,Privacy-Preserving Linkage of Genomic and Clinical Data Sets,(ACM DL keyword search),,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+618,C4958,DeepCoFFEA: Improved Flow Correlation Attacks on Tor via Metric Learning and Amplification,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+621,C5020,Machine Unlearning,IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+624,C4789,Robbery on DevOps: Understanding and Mitigating Illicit Cryptomining on Continuous Integration Service Platforms,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+627,C1389,Facilitating Democracy: Concerns from Participatory Design with Asymmetric Stakeholder Relations in Health Care,CHI,2020,"downloaded, but the PDF failed the readability check"
+638,C4905,Helen: Maliciously Secure Coopetitive Learning for Linear Models,IEEE,2019,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+651,C4946,Lockable Signatures for Blockchains: Scriptless Scripts for All Signatures,IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+670,C4948,Randomized Last-Level Caches Are Still Vulnerable to Cache Side-Channel Attacks! But We Can Fix It,IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+693,C5128,Secure Device Bootstrapping Without Secrets Resistant to Signal Manipulation Attacks,IEEE,2018,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+767,C5351,Trust in the system,IPR,2020,"downloaded, but the PDF failed the readability check"
+769,C7576,How the Web Will Shape the Hybrid Work Era: Keynote Talk,WWW,2022,"downloaded, but the PDF failed the readability check"
+782,C4796,"CirC: Compiler infrastructure for proof systems, software verification, and more",IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+794,C5009,"""If HTTPS Were Secure, I Wouldn't Need 2FA"" - End User and Administrator Mental Models of HTTPS",IEEE,2019,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+800,C5138,Bitcoin-Compatible Virtual Channels,IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+853,C4914,Merkle2: A Low-Latency Transparency Log System,IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+866,C4761,Android Custom Permissions Demystified: From Privilege Escalation to Design Shortcomings,IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+885,C5042,Adversarial Prefetch: New Cross-Core Cache Side Channel Attacks,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+898,C9298,Filling an Educational Void with Spatial Thinking in the Online Age of Pandemics,(ACM DL keyword search),,"downloaded, but the PDF failed the readability check"
+913,C7337,Embedding the Scientific Record on the Web: Towards Automating Scientific Discoveries,WWW,2020,"downloaded, but the PDF failed the readability check"
+914,C4955,An I/O Separation Model for Formal Verification of Kernel Implementations,IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+946,C5001,Privacy-from-Birth: Protecting Sensed Data from Malicious Sensors with VERSA,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+964,C4775,HOLMES: Real-Time APT Detection through Correlation of Suspicious Information Flows,IEEE,2019,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+978,C4828,DifuzzRTL: Differential Fuzz Testing to Find CPU Bugs,IEEE,2021,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+996,C5007,Towards Automated Safety Vetting of PLC Code in Real-World Plants,IEEE,2019,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+1005,C6075,Investigating Statistical Privacy Frameworks from the Perspective of Hypothesis Testing,PoPETS,2019,"downloaded, but the PDF failed the readability check"
+1020,C4653,Piccolo: Exposing Complex Backdoors in NLP Transformer Models,IEEE,2022,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+1021,C4936,Ouroboros Crypsinous: Privacy-Preserving Proof-of-Stake,IEEE,2019,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+1052,C2823,Say It All: Feedback for Improving Non-Visual Presentation Accessibility,CHI,2021,"downloaded, but the PDF failed the readability check"
+1072,C4975,Are We Susceptible to Rowhammer? An End-to-End Methodology for Cloud Providers,IEEE,2020,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+1134,C4814,Synesthesia: Detecting Screen Content via Remote Acoustic Side Channels,IEEE,2019,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)
+1153,C5155,"XCLAIM: Trustless, Interoperable, Cryptocurrency-Backed Assets",IEEE,2019,IEEE: the official copy is only on IEEE Xplore (refuses automated downloads; not asked)

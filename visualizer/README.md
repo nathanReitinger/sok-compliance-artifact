@@ -37,6 +37,8 @@ Opening the `.html` files directly from the disk is not supported; the pages the
 | `codes.html` (codes) | the codebook: every code of the consensus records for each of the 21 coded questions (a click on a code lists its papers, by year, primary law and type of study), then the 84 final papers by the 21 coded questions (consensus codes, or themes) |
 | `coders.html` (coders stats) | votes and papers per coder and per coder pair, and how ties were broken |
 | `expansion.html` (2023-24 expansion) | the culling of the 2023-2024 pull and the fully deep-coded papers; one page per paper (`expansion-paper.html?id=E5`) |
+| `paper-tables.html` (The paper's tables, under Themes) | every table of the paper made from data (Tables 1 to 10, Appendix F), made by `scripts/paper_tables.py`: each as HTML with the papers behind every row, its LaTeX source and the table as CSV (`figures/paper_tables/`) |
+| `recall.html` (Recall) | the recall check: the top 3 runs and the papers they called relevant, with the people's votes on them; every Phase 6 run; the calibration set and the 1,090, one row per paper with each top run's answer; the prompts v1 to v9 (each version in full, or its changes against the one before); the scripts and the strings replaced in them |
 | `downloads.html` (Downloads) | the data files, with what each contains |
 | `list.html?g=...` | the papers behind one number of Figure 1 or another group (e.g., `list.html?g=cal80`) |
 | `search.html?q=...` | search across papers, questions, themes and codes |
@@ -54,5 +56,5 @@ scrolls inside shows "Scroll for more"; an "i" button explains the number next t
 | `index.html` and the other `.html` files | the pages |
 | `assets/` | the script and the stylesheet shared by all pages (`site.js`, `site.css` with the text and heading fonts, `prefs.js` for the reader's settings), the Font menu's other fonts (`font-<name>.css`), Highcharts, and the font licenses (`fonts/`) |
 | `data/` | the data the pages read, generated from the CSV files in `../data/` |
-| `figures/` | Figure 1 of the paper, the pipeline figure, the summary table (`sok_table.tex` and its rendering `sok_table.svg`), and one codes-to-themes figure for each of the 9 questions with themes (`themes/`) |
+| `figures/` | Figure 1 of the paper, the pipeline figure, the summary table (`sok_table.tex` and its rendering `sok_table.svg`), one codes-to-themes figure for each of the 9 questions with themes (`themes/`), and the paper's tables as LaTeX and CSV (`paper_tables/`, made by `scripts/paper_tables.py`) |
 | `serve.py` | the local web server (see above) |

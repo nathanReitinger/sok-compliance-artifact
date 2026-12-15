@@ -512,3 +512,15 @@ th .sub { display: block; margin-top: 0.1rem; font-weight: 400; font-size: 0.68r
   .card, .tablewrap { border-color: #ccc; }
   thead th { position: static; }
 }
+
+/* the paper's tables and the Recall page */
+.ptext { max-width: 62rem; margin: 0.3rem 0 1rem; font: 0.8rem/1.6 var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.7rem 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ptext ins, .lead ins, p.small ins { background: var(--yes-soft); color: var(--ink); text-decoration: none; border-radius: 2px; }
+.ptext del, .lead del, p.small del { background: var(--no-soft); color: var(--muted); text-decoration: line-through; border-radius: 2px; }
+details.pcell > summary { cursor: pointer; font: 0.78rem/1.5 var(--font-ui); color: var(--accent-ink); white-space: nowrap; }
+details.pcell .pchips { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-top: 0.3rem; max-width: 30rem; }
+details.texsrc { margin: 0.3rem 0 1.6rem; }
+details.texsrc > summary { cursor: pointer; font: 600 0.82rem/1.6 var(--font-ui); color: var(--accent-ink); }
+details.texsrc[open] > summary { margin-bottom: 0.3rem; }
+ol.steps { max-width: 62rem; margin: 0.3rem 0 0.8rem; padding-left: 1.4rem; }
+ol.steps li { margin: 0.2rem 0; }

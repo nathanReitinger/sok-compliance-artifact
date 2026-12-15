@@ -1,0 +1,17 @@
+group,name,short_name_or_keyword,venue_or_keyword (data),records_in_initial_pull,years
+Conference,ACM Conference on Computer and Communications Security,CCS,CCS,1070,2018-2022
+Conference,ACM Conference on Human Factors in Computing Systems,CHI,CHI,3512,2018-2022
+Conference,ACM The Web Conference,WWW,WWW,1629,2018-2022
+Conference,ACM Workshop on Privacy in the Electronic Society,WPES,WPES,98,2018-2022
+Conference,IEEE Symposium on Security and Privacy,S&P,IEEE,518,2018-2022
+Conference,Internet Policy Review,IPR,IPR,193,2018-2022
+Conference,Network and Distributed System Security Symposium,NDSS,NDSS,424,2018-2022
+Conference,Privacy Enhancing Technologies Symposium,PoPETS,PoPETS,409,2018-2022
+Conference,Symposium on Usable Privacy and Security,SOUPS,SOUPS,159,2018-2022
+Conference,USENIX Security Symposium,USENIX,USENIX,881,2018-2022
+ACM Digital Library keyword,California Consumer Privacy Act,CCPA,CCPA,293,
+ACM Digital Library keyword,Children's Online Privacy Protection Act,COPPA,COPPA,106,
+ACM Digital Library keyword,California Privacy Rights Act,CPRA,CPRA,29,
+ACM Digital Library keyword,Family Educational Rights and Privacy Act,FERPA,FERPA,65,
+ACM Digital Library keyword,General Data Protection Regulation,GDPR,GDPR,1976,
+ACM Digital Library keyword,Health Insurance Portability and Accountability Act,HIPAA,HIPAA,429,

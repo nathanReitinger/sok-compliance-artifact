@@ -1,0 +1,27 @@
+paper_id,role,reviewer,vote,date
+C5181,reviewer,Coder D,no,2026-12-14
+C5181,reviewer,Coder A,no,2026-12-14
+C5282,reviewer,Coder D,no,2026-12-14
+C5282,reviewer,Coder A,no,2026-12-14
+C5283,reviewer,Coder D,no,2026-12-14
+C5283,reviewer,Coder A,no,2026-12-14
+C5880,reviewer,Coder D,no,2026-12-14
+C5880,reviewer,Coder A,yes,2026-12-14
+C5880,tie-breaker,Coder F,no,2026-12-14
+C6112,reviewer,Coder D,yes,2026-12-14
+C6112,reviewer,Coder A,no,2026-12-14
+C6112,tie-breaker,Coder F,no,2026-12-14
+C6485,reviewer,Coder D,no,2026-12-14
+C6485,reviewer,Coder A,no,2026-12-14
+C6499,reviewer,Coder D,no,2026-12-14
+C6499,reviewer,Coder A,no,2026-12-14
+C6695,reviewer,Coder D,no,2026-12-14
+C6695,reviewer,Coder A,no,2026-12-14
+C6765,reviewer,Coder D,yes,2026-12-14
+C6765,reviewer,Coder A,yes,2026-12-14
+C9075,reviewer,Coder D,no,2026-12-14
+C9075,reviewer,Coder A,no,2026-12-14
+C9321,reviewer,Coder D,no,2026-12-14
+C9321,reviewer,Coder A,no,2026-12-14
+C10187,reviewer,Coder D,no,2026-12-14
+C10187,reviewer,Coder A,no,2026-12-14

@@ -1,0 +1,10 @@
+table10_row,code,criterion,include,records,decided_by_this_rule,papers_decided
+1,1a,"Paper developed a tool that relates to compliance, but authors did not test the tool in a measurement study",No,13,11,C465; C980; C4411; C7015; C8978; C9040; C9133; C9913; C10281; C10653; C10822
+2,1b,"Paper developed a tool that relates to compliance, and tested it at least minimally on a real-world entity",Yes,7,5,C6445; C7632; C7880; C8619; C9181
+3,2,Participants’ opinions on compliance is not a judgment of compliance without explicit legal reference,No,11,10,C5937; C6127; C6284; C6305; C9404; C9574; C9733; C10079; C10288; C10448
+4,4,"Participants’ opinions, even those tasked with ensuring compliance, is not a judgment of compliance",No,2,2,C5696; C10490
+5,3,"Technically defined part of a statute, but did not make a judgment on real-world compliance",No,9,9,C8108; C8305; C8676; C9085; C9180; C9336; C9665; C9678; C10145
+6,5,Exploratory look on laws in the compliance setting without explicit analysis of compliance,No,11,9,C5658; C8568; C9226; C9428; C9660; C9816; C10092; C10204; C10552
+7,6a,Assessing compliance to a privacy policy without explicit reference to legal significance of privacy policy,No,10,7,C172; C5565; C5915; C6524; C6733; C8153; C9335
+8,6b,"Assessing compliance to a privacy policy, but with explicit reference to the legal significance of the policy",Yes,4,3,C1703; C5951; C10625
+9,7,"Catch-all: Preference given to inclusion, paper is close to relevant and should be determined in full paper review",Yes,1,1,C4881

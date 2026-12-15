@@ -312,11 +312,12 @@
       { key: "codebook", href: "codes.html", label: "Codebook", what: "every code of the consensus records, per question; a code opens its papers" },
       { key: "per-paper", href: "codes.html#per-paper", label: "Consensus codes per paper", what: "table" },
     ] },
-    { page: "themes", href: "themes.html", title: "Themes", what: "The Question Set (Table 2), the summary table, the answers and themes (Tables 3 to 8), and how codes became themes.", subs: [
+    { page: "themes", href: "themes.html", title: "Themes", what: "The Question Set (Table 2), the summary table, the answers and themes (Tables 3 to 8), how codes became themes, and every table of the paper made from the data.", subs: [
       { key: "questions", href: "themes.html#questions", label: "Questions" },
       { key: "sok", href: "themes.html#sok", label: "Summary table", what: "written in LaTeX" },
       { key: "tree", href: "themes.html#tree", label: "The Question Set as a tree" },
       { key: "flows", href: "themes.html#flows", label: "Codes to themes", what: "one flow per question with themes" },
+      { key: "ptables", href: "paper-tables.html", label: "The paper's tables", what: "Tables 1 to 10 and Appendix F, made from the data: HTML, LaTeX and CSV" },
     ] },
     { page: "irr", href: "irr.html", title: "IRR (pre-resolution)", what: "The two coders' answers compared before disagreements were resolved.", subs: [
       { key: "per-question", href: "irr.html#per-question", label: "Per question" },
@@ -331,9 +332,19 @@
       { key: "coded", href: "expansion.html#coded", label: "Fully deep-coded papers" },
       { key: "culling", href: "expansion.html#culling", label: "Culling" },
     ] },
+    { page: "recall", href: "recall.html", title: "Recall", what: "The recall check: a language model read the full text of culled papers to find relevant papers the culling missed. The top 3 runs, the papers they found and the people's votes on them, every run, the calibration set, the 1,090, the prompts (v1 to v9) and the scripts.", subs: [
+      { key: "top", href: "recall.html#top", label: "The top 3 runs" },
+      { key: "found", href: "recall.html#found", label: "The papers they found, and the people's votes" },
+      { key: "runs", href: "recall.html#runs", label: "Every Phase 6 run" },
+      { key: "calibration", href: "recall.html#calibration", label: "Calibration set", what: "the papers the runs were graded on" },
+      { key: "sample", href: "recall.html#sample", label: "The 1,090", what: "a random sample of the papers the culling voted not relevant" },
+      { key: "prompts", href: "recall.html#prompts", label: "Prompts (v1 to v9)", what: "each version in full, and what changed" },
+      { key: "scripts", href: "recall.html#scripts", label: "Scripts", what: "as run; the identifying strings replaced are listed" },
+    ] },
     { page: "downloads", href: "downloads.html", title: "Downloads", what: "The data files, scripts and documentation, with what each contains.", subs: [
       ["d-1_initial_corpus", "Initial corpus"], ["d-2_culling", "Culling"], ["d-3_deep_coding", "Deep coding"], ["d-4_thematic_analysis", "Thematic analysis"],
-      ["d-5_expansion_2023_2024", "2023-24 expansion"], ["d-scripts", "Scripts"], ["d-docs", "Documentation"]].map(([key, label]) => ({ key, href: "downloads.html#" + key, label })) },
+      ["d-5_expansion_2023_2024", "2023-24 expansion"], ["d-6_recall", "Recall"], ["d-prompts", "Recall: prompts"], ["d-scripts", "Scripts"], ["d-recall", "Recall: scripts"],
+      ["d-docs", "Documentation"]].map(([key, label]) => ({ key, href: "downloads.html#" + key, label })) },
   ];
   // "4" for a section, "4.1" for one of its subsections; sn() is the number in front of a heading
   const secNum = (page, key) => { const i = TOC.findIndex((x) => x.page === page); if (i < 0) return ""; if (!key) return String(i + 1);
@@ -1000,7 +1011,7 @@
     const wanted = (P.get("open") || "").split(",").filter((k) => TQ.some((q) => q.key === k));
     main.innerHTML = `
       <h1>${sn("themes")}Themes</h1>
-      <p class="lead">The Question Set (Table 2). Click a question to open its answers, themes and papers.</p>
+      <p class="lead">The Question Set (Table 2). Click a question to open its answers, themes and papers. Every table of the paper, made from the data: <a href="paper-tables.html">${secNum("themes", "ptables")} The paper's tables</a>.</p>
       <h2 id="questions">${sn("themes", "questions")}Questions</h2>
       ${dlLine(() => ["question_set.csv", ["section", "question", "question_key", "values", "comment (Table 2)", "reported_in", "categories"],
         TQ.map((q) => [q.section, q.label, q.key, q.values, q.comment, whereOf(q.key), q.coded ? catsOf(q.key).length : "not coded"])], "Download this table (CSV)", "3_deep_coding/question_set.csv")}
@@ -1432,13 +1443,281 @@
         <div class="tablewrap box"><table><thead><tr><th>Question</th><th>Coder 1</th><th>Coder 2</th><th>Agreement</th><th>Consensus</th><th>How resolved</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}`;
   }
 
+  // ================================================================== The paper's tables (scripts/paper_tables.py)
+  // Every data-driven table of the paper, made from the released CSV files: the HTML version of each table, its LaTeX
+  // source and the table as data. The papers behind each row are listed (each opens its page).
+  function pageTables() {
+    const T = window.PAPER_TABLES;
+    if (!T) { main.innerHTML = "<p>No tables.</p>"; return; }
+    const chips = (ids, link) => ids.map((id) => pchip(id, link(id), "")).join("");
+    const papersCell = (ids, link) => (ids && ids.length ? `<details class="pcell"><summary>${plural(ids.length, "paper")}</summary><div class="pchips">${chips(ids, link)}</div></details>` : '<span class="muted">—</span>');
+    const srcLink = (s) => { const m = /^data\/(\S+)(.*)$/.exec(s); return m ? fileLink(m[1]) + esc(m[2]) : esc(s); };
+    // the columns each table adds to the paper's own (header, cell)
+    const EXTRA = {
+      targets: [["In the data", (r) => `<code>${esc(r.extra["in the data"])}</code>`], ["Records", (r) => fmt(r.extra["records in the initial pull"]), "n"], ["Years", (r) => esc(r.extra.years)]],
+      questions: [["Key", (r) => `<code>${esc(r.extra.question_key)}</code>${String(r.extra.coded || "yes").startsWith("no") ? " " + chip("nc", "not coded", r.extra.coded) : ""}`]],
+      venues: [["Short", (r) => esc(r.extra.short || "")], ["Papers", (r, link) => papersCell(r.papers, link)]],
+      exclusionary_criteria: [["Rule", (r) => `<code>${esc(r.extra.code)}</code>`], ["Records", (r) => fmt(r.extra.records), "n"], ["Decided", (r) => fmt(r.extra.decided), "n"], ["Papers", (r, link) => papersCell(r.papers, link)]],
+      final_corpus: [["Paper", (r, link) => chips(r.papers || [], link)]],
+      themed: [["n", (r) => fmt(r.n), "n"], ["Papers", (r, link) => papersCell(r.papers, link)]],
+    };
+    const one = (t) => {
+      const link = t.key === "exclusionary_criteria" ? L.cull : L.paper, themed = !!t.denominator;
+      const ex = EXTRA[themed ? "themed" : t.key] || [], exCol = themed ? t.columns.indexOf("Example") : -1, last = t.columns.length - 1;
+      const numCol = (i) => (themed && i === last) || t.columns[i] === "Count" || t.columns[i] === "#";
+      const head = t.columns.map((c, i) => `<th${numCol(i) ? ' class="n"' : ""}>${esc(c)}</th>`).join("") + ex.map(([h, , c]) => `<th${c ? ` class="${c}"` : ""}>${esc(h)}</th>`).join("");
+      const ncol = t.columns.length + ex.length;
+      let group = null;
+      const body = t.rows.map((r) => {
+        const sec = r.group && r.group !== group ? `<tr class="secrow"><td colspan="${ncol}">${esc(r.group)}</td></tr>` : "";
+        group = r.group || group;
+        const cells = r.cells.map((c, i) => {
+          if (i === exCol) {
+            const miss = r.examples_counted === false ? " " + chip("split", "not counted in this row in the data", "The data does not count this example paper in this row (see the check above the table)") : "";
+            return `<td class="small">${esc(c)}${(r.example_papers || []).length ? " " + chips(r.example_papers, link) : ""}${miss}</td>`;
+          }
+          return `<td${numCol(i) ? ' class="n"' : ""}>${esc(c)}${themed && i === last ? "%" : ""}</td>`;
+        }).join("");
+        return `${sec}<tr>${cells}${ex.map(([, f, c]) => `<td${c ? ` class="${c}"` : ""}>${f(r, link)}</td>`).join("")}</tr>`;
+      }).join("");
+      const unpr = (t.unprinted_themes || []).filter((x) => x.n);
+      return `<h2 id="t-${esc(t.key)}">${esc(t.number)}: ${esc(t.caption)}</h2>
+        <p class="hint">${esc(t.what)} From ${t.sources.map(srcLink).join(", ")}.</p>
+        ${(t.checks || []).map((c) => `<p class="note"><b>Check</b> (scripts/paper_tables.py): ${esc(c)}</p>`).join("")}
+        ${(t.info || []).map((c) => `<p class="hint">${esc(c)}</p>`).join("")}
+        ${unpr.length ? `<p class="hint">Counted in the data but not a row of the paper's table: ${unpr.map((x) => `${esc(x.theme)} (${fmt(x.n)})`).join("; ")}.</p>` : ""}
+        <p class="dl"><a class="btnlink" href="figures/paper_tables/${esc(t.files.tex)}" download>${DL_ICON}LaTeX source (.tex)</a><a class="btnlink" href="figures/paper_tables/${esc(t.files.csv)}" download>${DL_ICON}The table as data (CSV)</a></p>
+        <div class="tablewrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+        <details class="texsrc"><summary>LaTeX source of ${esc(t.number)}</summary><pre class="ptext">${esc(t.tex)}</pre></details>`;
+    };
+    main.innerHTML = `
+      <h1>${sn("themes", "ptables")}The paper's tables</h1>
+      <p class="lead">Every table of the paper that is made from data (Tables 1 to 10, and Appendix F: the final corpus), made by <code>scripts/paper_tables.py</code> from the released CSV files: <code>python3 scripts/paper_tables.py</code> writes them again. Each table is shown below as HTML, with the papers behind each row, and comes as LaTeX and as data (CSV). Percentages are rounded half up.</p>
+      ${T.tables.map(one).join("")}`;
+  }
+
+  // ================================================================== Recall (data/6_recall/, scripts/recall/)
+  function pageRecall() {
+    const R = window.RECALL;
+    if (!R) { main.innerHTML = "<p>No recall data.</p>"; return; }
+    const CAL = rowsOf(R.cal.cols, R.cal.rows), SMP = rowsOf(R.sample.cols, R.sample.rows), H = R.how || {}, I = R.info || {};
+    const TOP = R.top, F = R.found, TN = TOP.map((t, i) => "top_run_" + (i + 1));
+    const short = (m) => String(m || "").replace(/^[^/]*\//, "");
+    const isYes = (a) => /^yes/.test(a || "");
+    const calHref = (o) => (o.coding_status ? L.paper(o.paper_id) : L.cull(o.paper_id));
+    // one top run's answer; orange when it differs from the ground truth
+    const ansChip = (a, gt, place) => {
+      if (!a) return '<span class="muted">—</span>';
+      const y = isYes(a), wrong = !!gt && y !== isYes(gt);
+      const t = `${place} said ${y ? "yes, is relevant" : "no, not relevant"}` + (gt ? (wrong ? (y ? "; wrong: the paper is not relevant (a false positive)" : "; wrong: the paper is relevant (a false negative)") : "; right") : "");
+      return chip(wrong ? "split" : y ? "yes" : "plain", (wrong ? "✗ " : "") + (y ? "yes" : "no"), t);
+    };
+    const ansCells = (o, gt) => TOP.map((t, i) => `<td class="nowrap">${ansChip(o[TN[i]], gt, t.place)}</td>`).join("");
+    const ansHead = TOP.map((t) => `<th title="${esc(`${t.place}: ${short(t.model)}, prompt ${t.prompt_version}, ${t.test}, ${t.run_of_this_answer}`)}">${esc(t.place)}</th>`).join("");
+    const gtChip = (g) => (!g ? '<span class="muted">—</span>' : isYes(g) ? chip("yes", "relevant", g) : chip("no", "not relevant", g));
+    // "Coder D: relevant (coded all questions); Coder F: ..." -> chips
+    const relChips = (s) => (!s ? '<span class="muted">—</span>' : s.split("; ").map((x) => { const m = /^(Coder [A-F]): (.*)$/.exec(x);
+      return m ? chip(/^relevant/.test(m[2]) ? "yes" : /^not relevant/.test(m[2]) ? "no" : "plain", `${esc(m[1].replace("Coder ", ""))} ${/^relevant/.test(m[2]) ? "✓" : /^not relevant/.test(m[2]) ? "✗" : "?"}`, x) : chip("plain", esc(x)); }).join(""));
+    // the people's votes on the papers a top run called relevant
+    const VOTES = {}; R.votes.forEach((v) => (VOTES[v.paper_id] = VOTES[v.paper_id] || []).push(v));
+    const vChip = (v) => chip(v.vote === "yes" ? "yes" : "no", `${esc(v.reviewer.replace("Coder ", ""))} ${v.vote === "yes" ? "✓" : "✗"}`,
+      `${v.reviewer}${v.role === "tie-breaker" ? " (tie-breaker; had not reviewed this paper)" : ""}: ${v.vote === "yes" ? "relevant" : "not relevant"}, ${v.date}`);
+    const peopleCell = (pid, dec) => { const vs = VOTES[pid] || []; if (!vs.length) return '<span class="muted">—</span>';
+      const rv = vs.filter((v) => v.role === "reviewer"), tb = vs.filter((v) => v.role === "tie-breaker");
+      return `${rv.map(vChip).join("")}${tb.length ? `<span class="small muted"> tie-breaker </span>${tb.map(vChip).join("")}` : ""}<div>${decBadge(dec)}</div>`; };
+    const reviewers = [...new Set(R.votes.filter((v) => v.role === "reviewer").map((v) => v.reviewer))];
+    const breakers = [...new Set(R.votes.filter((v) => v.role === "tie-breaker").map((v) => v.reviewer))];
+    const agreeNo = [], agreeYes = [], split = [];
+    F.forEach((f) => { const rv = (VOTES[f.paper_id] || []).filter((v) => v.role === "reviewer"), ys = rv.filter((v) => v.vote === "yes").length;
+      (ys === 0 ? agreeNo : ys === rv.length ? agreeYes : split).push(f); });
+    const nRel = F.filter((f) => f.human_decision === "relevant").length;
+    const ids = (fs) => fs.map((f) => pchip(f.paper_id, L.cull(f.paper_id), f.title)).join(" ");
+    const vy = (o) => esc([o.venue, o.year].filter(Boolean).join(" · "));
+    // calibration set: counts
+    const inSet = CAL.filter((o) => o.in_calibration_set === "yes (both tests)"), zsOnly = CAL.filter((o) => o.in_calibration_set.startsWith("yes (zero-shot"));
+    const leftOut = CAL.filter((o) => o.in_calibration_set === "no"), special = CAL.filter((o) => o.in_calibration_set.startsWith("no (special"));
+    const nY = inSet.filter((o) => isYes(o.ground_truth)).length, nN = inSet.length - nY;
+    const whyOut = {}; leftOut.forEach((o) => { const w = o.why.replace(/^left out: /, ""); whyOut[w] = (whyOut[w] || 0) + 1; });
+    const wrongBy = (o) => !!o.ground_truth && TN.some((k) => o[k] && isYes(o[k]) !== isYes(o.ground_truth));
+    const CS = [["", "All papers considered", () => true],
+      ["set", "In the calibration set (both tests)", (o) => o.in_calibration_set === "yes (both tests)"],
+      ["rel", "In the set: relevant", (o) => o.in_calibration_set === "yes (both tests)" && isYes(o.ground_truth)],
+      ["nrel", "In the set: not relevant", (o) => o.in_calibration_set === "yes (both tests)" && !!o.ground_truth && !isYes(o.ground_truth)],
+      ["wrong", "A top run answered wrong", wrongBy],
+      ["zs", "Zero-shot test only (few-shot examples)", (o) => o.in_calibration_set.startsWith("yes (zero-shot")],
+      ["out", "Left out", (o) => o.in_calibration_set === "no"],
+      ["special", "Special papers (Phase 1 only)", (o) => o.in_calibration_set.startsWith("no (special")]];
+    const venues = Object.entries(SMP.reduce((a, o) => ((a[o.venue] = (a[o.venue] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1]).map((e) => e[0]);
+    const SF = [["", "All 1,090 papers", () => true],
+      ["any", "Called relevant by a top run", (o) => TN.some((k) => isYes(o[k]))],
+      ...TOP.map((t, i) => ["r" + (i + 1), `Called relevant by ${t.place}`, (o) => isYes(o[TN[i]])]),
+      ["rel", "Relevant after the people's review", (o) => o.human_decision === "relevant"],
+      ...venues.map((v) => ["v:" + v, "Venue: " + v, (o) => o.venue === v])];
+    const prm = { cs: CS.some((x) => x[0] === P.get("cs")) ? P.get("cs") : "", cq: (P.get("cq") || "").trim(),
+      sf: SF.some((x) => x[0] === P.get("sf")) ? P.get("sf") : "", sq: (P.get("sq") || "").trim(), page: P.get("page") || "" };
+    const ctoks = prm.cq.toLowerCase().split(/\s+/).filter(Boolean), stoks = prm.sq.toLowerCase().split(/\s+/).filter(Boolean);
+    const chit = CAL.filter((o) => CS.find((x) => x[0] === prm.cs)[2](o) && ctoks.every((t) => [o.paper_id, o.title, o.why, o.coders].join(" ").toLowerCase().includes(t)));
+    const shit = SMP.filter((o) => SF.find((x) => x[0] === prm.sf)[2](o) && stoks.every((t) => [o.paper_id, o.title, o.venue, o.year, o.found_via].join(" ").toLowerCase().includes(t)));
+    const pg = pageNo(shit.length, prm.page), shown = shit.slice((pg - 1) * PER, pg * PER);
+    const hidden = (keys) => keys.filter((k) => prm[k]).map((k) => `<input type="hidden" name="${k}" value="${esc(prm[k])}">`).join("");
+    const stat = (title, big, sub, href) => `<a class="card stat" href="${href}"><span class="small muted">${title}</span><span class="statbig">${big}</span><span class="small">${sub}</span></a>`;
+    // the settings of the top runs (one value when all agree)
+    const SET = TOP.map((t) => R.settings.find((s) => s.run_id === t.run_id && s.prompt_version === t.prompt_version && s.test === t.test) || {});
+    const SKEYS = [["model", "Model"], ["model_revision", "Model files (revision)"], ["vllm", "vLLM"], ["thinking", "Thinking"], ["think_max_tokens", "Thinking budget (tokens)"],
+      ["reasoning_effort", "Reasoning effort"], ["temperature", "Temperature"], ["top_p", "top_p"], ["top_k", "top_k"], ["min_p", "min_p"], ["presence_penalty", "Presence penalty"],
+      ["repetition_penalty", "Repetition penalty"], ["seed", "Seed"], ["max_model_len", "Context (tokens)"], ["text_extractor", "Text of the PDFs"]];
+    const setVal = (k) => { const v = [...new Set(SET.map((s) => s[k] || ""))]; return v.length === 1 ? esc(v[0]) : SET.map((s, i) => `${esc(TOP[i].place)}: ${esc(s[k] || "")}`).join(" · "); };
+    const runIn = new Set(R.runs.map((r) => r.prompt_version)), topV = new Set(TOP.map((t) => t.prompt_version + " " + t.test));
+    const lines = {}; (R.lines || []).forEach((l) => (lines[l[0]] = (lines[l[0]] || 0) + 1));
+    const runLine = (r) => `${esc(short(r.model))}, prompt ${esc(r.prompt_version)}, ${esc(r.test)}`;
+    const diffHtml = (d) => d.map(([op, t]) => (op === "+" ? `<ins>${esc(t)}</ins>` : op === "-" ? `<del>${esc(t)}</del>` : esc(t))).join("");
+    const V = R.prompts.map((p) => p.v);
+    const pv = { v: V.includes(P.get("pv")) ? P.get("pv") : V[V.length - 1], t: P.get("pt") === "zs" ? "zs" : "fs", d: P.get("pd") === "full" ? "full" : "diff" };
+    const CALHEAD = ["paper_id", "paper_number", "title", "in_calibration_set", "ground_truth", "why", "how_it_entered_coding", "coding_status", "coders", "coder_relevance_votes", ...TN];
+    const SMPHEAD = ["order", "paper_id", "title", "venue", "year", "found_via", "culling_votes", ...TN, "called_relevant_by", "human_votes", "human_decision"];
+    main.innerHTML = `
+      <h1>${sn("recall")}Recall</h1>
+      <p class="lead">How many relevant papers did the culling miss? A language model, run on our HPC cluster, read the full text of papers that the culling had voted not relevant. Each run was first graded on a <a href="#calibration">calibration set</a>: papers the coders had decided after reading them in full. In the same run (Phase 6) it decided <a href="#sample">the 1,090</a>: the first batch of a random order of the culled papers that both culling coders voted not relevant. Two people then read every paper that the top 3 runs called relevant. Data: <a href="downloads.html#d-6_recall">data/6_recall/</a>; scripts: <a href="downloads.html#d-recall">scripts/recall/</a>; recomputed by <code>python3 scripts/recall_tables.py</code>.</p>
+      <div class="stats">
+        ${stat("Calibration set", `${fmt(nY)} + ${fmt(nN)}`, `relevant + not relevant papers${zsOnly.length ? `; the zero-shot test adds the ${zsOnly.length} not-relevant few-shot examples` : ""}`, "#calibration")}
+        ${stat("The 1,090", fmt(SMP.length), `papers decided${I.pool ? `: orders ${fmt(I.first)} to ${fmt(I.last)} of ${fmt(I.pool)} in random order` : ""}${I.skipped ? `; ${fmt(I.skipped)} had no readable PDF` : ""}`, "#sample")}
+        ${stat("Called relevant by a top run", fmt(F.length), TOP.map((t) => `${esc(t.place)}: ${esc(t.sample_1090_called_relevant)}`).join(" · ") + " of the 1,090", "#found")}
+        ${stat("Relevant after the people's review", fmt(nRel), `of the ${fmt(F.length)}; two people read each paper`, "#found")}
+      </div>
+
+      <h2 id="top">${sn("recall", "top")}The top 3 runs</h2>
+      <p class="hint">Every finished Phase 6 run competes, each of its answers (model, prompt version, test) on its own; they are ranked by sensitivity on the calibration set only (tied runs share a rank and are listed by specificity). The top 3: rank 3 or better. Rule: <code>scripts/recall/calibration_report2.py</code>; recomputed from the answers by <code>scripts/recall_tables.py</code>.</p>
+      ${dlLine(() => ["top_runs.csv", ["place", "rank", "model", "prompt_version", "test", "run_of_this_answer", "run_id", "sensitivity", "specificity", "sample_1090_called_relevant"], TOP.map((t) => [t.place, t.rank, t.model, t.prompt_version, t.test, t.run_of_this_answer, t.run_id, t.sensitivity, t.specificity, t.sample_1090_called_relevant])], "Download this table (CSV)", "6_recall/top_runs.csv")}
+      <div class="tablewrap"><table><thead><tr><th>Place</th><th>Model, prompt, test</th><th>Run</th><th>Sensitivity ${tipBtn("Relevant papers of the calibration set the run called relevant")}</th><th>Specificity ${tipBtn("Not-relevant papers of the calibration set the run called not relevant")}</th><th class="n">The 1,090: called relevant</th></tr></thead><tbody>
+      ${TOP.map((t) => `<tr><td>${chip("big yes", esc(t.place))}<div class="small muted">rank ${esc(t.rank)}</div></td><td>${runLine(t)}</td><td class="small">${esc(t.run_of_this_answer)}<div class="muted">${esc(t.run_id)}</div></td><td class="nowrap">${esc(t.sensitivity)}</td><td class="nowrap">${esc(t.specificity)}</td><td class="n">${esc(t.sample_1090_called_relevant)}</td></tr>`).join("")}
+      </tbody></table></div>
+      <details class="texsrc"><summary>The settings of the top 3 runs</summary>
+        <div class="tablewrap"><table><tbody>${SKEYS.map(([k, l]) => `<tr><th scope="row">${esc(l)}</th><td class="small">${setVal(k)}</td></tr>`).join("")}</tbody></table></div>
+        <p class="small muted">Every run's settings: ${fileLink("6_recall/phase6_run_settings.csv")}.</p></details>
+
+      <h2 id="found">${sn("recall", "found")}The papers they found, and the people's votes</h2>
+      <p class="lead">The top 3 runs called ${plural(F.length, "paper")} of the 1,090 relevant. Each was read in full by ${esc(reviewers.join(" and "))}; exactly two votes count per paper. They agreed on ${fmt(agreeNo.length + agreeYes.length)}: ${fmt(agreeNo.length)} not relevant, ${fmt(agreeYes.length)} relevant${agreeYes.length ? ` (${ids(agreeYes)})` : ""}.${split.length ? ` They split on ${fmt(split.length)} (${ids(split)}); ${esc(breakers.join(" and "))}, who had not reviewed ${split.length > 1 ? "them" : "it"}, broke the tie${split.length > 1 ? "s" : ""}: ${split.map((f) => `${esc(f.paper_id)} ${esc(f.human_decision)}`).join(", ")}.` : ""} In all: <b>${fmt(nRel)} relevant</b>, ${fmt(F.length - nRel)} not relevant.</p>
+      ${dlLine(() => ["papers_found.csv", ["paper_id", "title", "venue", "year", "called_relevant_by", "how_many_top_runs", "human_votes", "human_decision"], F.map((f) => [f.paper_id, f.title, f.venue, f.year, f.called_relevant_by, f.how_many_top_runs, f.human_votes, f.human_decision])], "Download this table (CSV)", "6_recall/papers_found.csv")}
+      <div class="tablewrap"><table><thead><tr><th>Paper</th><th>Title</th><th>Called relevant by</th><th>The people's votes and decision</th></tr></thead><tbody>
+      ${F.map((f) => `<tr class="clickable" data-href="${L.cull(f.paper_id)}"><td>${pchip(f.paper_id, L.cull(f.paper_id), f.title)}</td><td class="ttl">${esc(f.title)}<div class="small muted">${vy(f)}</div></td><td class="nowrap">${f.called_relevant_by.split("; ").map((p) => chip("plain", esc(p))).join("")}</td><td class="votes">${peopleCell(f.paper_id, f.human_decision)}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="small muted">Every counted vote, with its date: ${fileLink("6_recall/human_review_votes.csv")}.</p>
+
+      <h2 id="runs">${sn("recall", "runs")}Every Phase 6 run</h2>
+      <p class="hint">One row per run and answer (a run can answer with two prompt versions and both tests). Forced: answers given after the thinking ran out of its budget (the answer was then constrained to yes or no). ${H.stopped && H.stopped.length ? `${plural(H.stopped.length, "run")} stopped before the end and ${H.stopped.length > 1 ? "have" : "has"} no results (${H.stopped.map(esc).join(", ")}).` : ""}</p>
+      ${dlLine(() => ["phase6_runs.csv", ["rank", "competes", "in_top_3", "place", "model", "prompt_version", "test", "run_id", "run_of_this_answer", "sensitivity", "specificity", "calibration_forced", "sample_1090_called_relevant", "sample_1090_forced"], R.runs.map((r) => [r.rank, r.competes, r.in_top_3, r.place, r.model, r.prompt_version, r.test, r.run_id, r.run_of_this_answer, r.sensitivity, r.specificity, r.calibration_forced, r.sample_1090_called_relevant, r.sample_1090_forced])], "Download this table (CSV)", "6_recall/phase6_runs.csv")}
+      <div class="tablewrap"><table><thead><tr><th class="n">Rank</th><th>Model, prompt, test</th><th>Run</th><th>Sensitivity</th><th>Specificity</th><th class="n">Forced</th><th class="n">The 1,090: called relevant</th></tr></thead><tbody>
+      ${R.runs.map((r) => `<tr><td class="n">${esc(r.rank || "—")}${r.place ? `<div>${chip("yes", "top 3: " + esc(r.place))}</div>` : ""}</td><td>${runLine(r)}${r.competes === "yes" ? "" : ` <span class="small muted">(does not compete)</span>`}</td><td class="small">${esc(r.run_of_this_answer)}<div class="muted">${esc(r.run_id)}</div></td><td class="nowrap">${esc(r.sensitivity)}</td><td class="nowrap">${esc(r.specificity)}</td><td class="n">${esc(r.calibration_forced)}${+r.sample_1090_forced ? ` + ${esc(r.sample_1090_forced)}` : ""}</td><td class="n">${esc(r.sample_1090_called_relevant)}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="small muted">Every answer of every finished run: ${fileLink("6_recall/phase6_results.csv")}.</p>
+
+      <h2 id="calibration">${sn("recall", "calibration")}Calibration set</h2>
+      <p class="lead">The papers the runs were graded on, with the coders' decision as the ground truth: ${fmt(inSet.length)} papers in both tests (${fmt(nY)} relevant, ${fmt(nN)} not relevant)${zsOnly.length ? `, and ${fmt(zsOnly.length)} more in the zero-shot test only (${zsOnly.map((o) => pchip(o.paper_id, calHref(o), o.title)).join(" ")}: shown to the few-shot test as examples, so left out of it)` : ""}. ${fmt(leftOut.length)} papers were considered and left out: ${Object.entries(whyOut).sort((a, b) => b[1] - a[1]).map(([w, n]) => `${esc(w)} (${fmt(n)})`).join("; ")}.${special.length ? ` The ${fmt(special.length)} special papers (${special.map((o) => pchip(o.paper_id, calHref(o), o.title)).join(" ")}) were decided in Phase 1 only and are in no statistic.` : ""}</p>
+      <form class="controls" method="get" action="recall.html#calibration" role="search">${hidden(["sf", "sq", "page"])}
+        <input type="text" name="cq" value="${esc(prm.cq)}" placeholder="Search titles, ids, reasons" aria-label="Search the calibration set">
+        <select name="cs" aria-label="Show">${CS.map(([k, l, f]) => `<option value="${k}"${k === prm.cs ? " selected" : ""}>${esc(l)} (${fmt(CAL.filter(f).length)})</option>`).join("")}</select>
+        <input type="submit" value="Search"> <a href="${addr("recall.html", { sf: prm.sf, sq: prm.sq, page: prm.page }, "#calibration")}">Clear</a>
+      </form>
+      <div class="count">${plural(chit.length, "paper")}</div>
+      <p class="hint">${TOP.map((t) => `${esc(t.place)}: ${runLine(t)}, ${esc(t.run_of_this_answer)}`).join(" · ")}. ${chip("split", "✗ yes")} an answer that differs from the ground truth.</p>
+      ${dlLine(() => ["calibration_set.csv", CALHEAD, chit.map((o) => CALHEAD.map((k) => o[k]))], `Download these ${fmt(chit.length)} rows (CSV)`, "6_recall/calibration_set.csv")}
+      <div class="tablewrap box"><table><thead><tr><th>Paper</th><th>Title</th><th>In the set</th><th>Ground truth</th><th>Coders' votes</th>${ansHead}</tr></thead><tbody>
+      ${chit.map((o) => `<tr class="clickable" data-href="${calHref(o)}"><td>${pchip(o.paper_id, calHref(o), o.title)}</td><td class="ttl">${hl(o.title, ctoks)}<div class="small muted">${esc([o.how_it_entered_coding, o.coding_status].filter(Boolean).join(" · ") || (o.final_culling_decision ? "culling: " + o.final_culling_decision : ""))}</div></td>
+        <td class="small">${esc(o.in_calibration_set)}<div class="muted">${hl(o.why, ctoks)}</div>${o.special_paper_phase1_answer ? `<div>${esc(o.special_paper_phase1_answer)}</div>` : ""}</td><td>${gtChip(o.ground_truth)}</td>
+        <td class="votes">${o.coder_relevance_votes ? relChips(o.coder_relevance_votes) : voteChips(o.culling_votes)}</td>${ansCells(o, o.in_calibration_set === "yes (both tests)" ? o.ground_truth : "")}</tr>`).join("")}
+      </tbody></table></div>
+
+      <h2 id="sample">${sn("recall", "sample")}The 1,090</h2>
+      <p class="lead">${fmt(SMP.length)} papers that both culling coders voted not relevant, in their random order${I.pool ? ` (orders ${fmt(I.first)} to ${fmt(I.last)} of the ${fmt(I.pool)} such papers)` : ""}; each top run's answer, and for the papers a top run called relevant, the people's votes. A row opens the paper's culling record.</p>
+      <form class="controls" method="get" action="recall.html#sample" role="search">${hidden(["cs", "cq"])}
+        <input type="text" name="sq" value="${esc(prm.sq)}" placeholder="Search titles, ids, venues" aria-label="Search the 1,090">
+        <select name="sf" aria-label="Show">${SF.map(([k, l, f]) => `<option value="${esc(k)}"${k === prm.sf ? " selected" : ""}>${esc(l)} (${fmt(SMP.filter(f).length)})</option>`).join("")}</select>
+        <input type="submit" value="Search"> <a href="${addr("recall.html", { cs: prm.cs, cq: prm.cq }, "#sample")}">Clear</a>
+      </form>
+      <div class="count">${plural(shit.length, "paper")}</div>
+      ${dlLine(() => ["sample_1090.csv", SMPHEAD, shit.map((o) => SMPHEAD.map((k) => o[k]))], `Download these ${fmt(shit.length)} rows (CSV)`, "6_recall/sample_1090.csv")}
+      ${pager("recall.html", prm, shit.length, "#sample", PER, "papers")}
+      <div class="tablewrap"><table><thead><tr><th class="n">Order</th><th>Paper</th><th>Title</th><th>Culling votes</th>${ansHead}<th>The people</th></tr></thead><tbody>
+      ${shown.map((o) => `<tr class="clickable" data-href="${L.cull(o.paper_id)}"><td class="n">${esc(o.order)}</td><td>${pchip(o.paper_id, L.cull(o.paper_id), o.title)}</td><td class="ttl">${hl(o.title, stoks)}<div class="small muted">${vy(o)} · PDF: ${esc(o.pdf_source)}</div></td><td class="votes">${voteChips(o.culling_votes)}</td>${ansCells(o, "")}<td class="votes">${o.human_decision ? peopleCell(o.paper_id, o.human_decision) : '<span class="muted">—</span>'}</td></tr>`).join("")}
+      </tbody></table></div>
+      ${pager("recall.html", prm, shit.length, "#sample", PER, "papers")}
+      <details class="texsrc"><summary>${plural(R.skipped.length, "paper")} of the same batch had no readable PDF</summary>
+        <div class="tablewrap box"><table><thead><tr><th class="n">Order</th><th>Paper</th><th>Title</th><th>Why</th></tr></thead><tbody>
+        ${R.skipped.map((s) => `<tr><td class="n">${esc(s.order)}</td><td>${pchip(s.paper_id, L.cull(s.paper_id), s.title)}</td><td class="ttl">${esc(s.title)}<div class="small muted">${vy(s)}</div></td><td class="small">${esc(s.why_skipped)}</td></tr>`).join("")}
+        </tbody></table></div><p class="small muted">${fileLink("6_recall/sample_1090_skipped.csv")}</p></details>
+
+      <h2 id="prompts">${sn("recall", "prompts")}Prompts (v1 to v9)</h2>
+      <p class="lead">Every prompt version as the model received it (from <code>scripts/recall/relevance_qwen.py</code>). Choose a version: its changes against the version before it are marked (added, <del>removed</del>), or show its full text. The top 3 runs used ${[...topV].map(esc).join(", ")}.</p>
+      <h3 id="prompt-ask">How one decision is asked</h3>
+      <ol class="small steps">
+        <li><b>System</b>: the version's system prompt (below). The zero-shot and few-shot prompts differ only by the sentence that announces the examples.</li>
+        <li><b>Few-shot test only</b>: the ${fmt(R.few.length)} example papers below, each as a user turn (the user template with the first ${fmt(H.example_chars)} characters of the example's text), followed by an assistant turn with the coders' answer.</li>
+        <li><b>User</b>: the user template with the whole text of the paper to decide (its PDF's text, references included). Only a paper too long for the model's context loses the end of its text, marked by <code>${esc(H.cut_mark || "")}</code>.</li>
+      </ol>
+      <p class="small muted">The model's chat template wraps these turns in its own markup. For ${esc(short(H.model))} it is called with reasoning effort <code>${esc(H.reasoning_effort || "")}</code>, which adds the line “Reasoning effort is set to ${esc(H.reasoning_effort || "")}.” in a system turn before the system prompt, and shows each example's answer after an empty thinking block.</p>
+      <p class="small"><b>User template</b></p>
+      <pre class="ptext">${esc(H.user_template || "")}</pre>
+      <details class="texsrc"><summary>The zero-shot prompt against the few-shot prompt (${esc(V[V.length - 1])})</summary><pre class="ptext">${diffHtml(R.fsdiff || [])}</pre></details>
+      <h3 id="prompt-versions">The versions</h3>
+      <div class="palpick" role="group" aria-label="Prompt version"><span class="label">Version</span>${V.map((v) => `<button type="button" data-pv="${esc(v)}" aria-pressed="${v === pv.v}">${esc(v)}</button>`).join("")}</div>
+      <div class="palpick" role="group" aria-label="Test"><span class="label">Test</span><button type="button" data-pt="zs" aria-pressed="${pv.t === "zs"}">zero-shot</button><button type="button" data-pt="fs" aria-pressed="${pv.t === "fs"}">few-shot</button>
+        <span class="label" style="margin-left:0.8rem">Show</span><button type="button" data-pd="diff" aria-pressed="${pv.d === "diff"}">Changes against the version before</button><button type="button" data-pd="full" aria-pressed="${pv.d === "full"}">Full text</button></div>
+      <div id="pvbody"></div>
+      <details class="texsrc"><summary>All versions at a glance</summary>
+        <div class="tablewrap"><table><thead><tr><th>Version</th><th>What changed (the script's notes)</th><th class="n">Words: zero-shot</th><th class="n">few-shot</th><th>In Phase 6</th></tr></thead><tbody>
+        ${R.prompts.map((p) => `<tr><td><b>${esc(p.v)}</b></td><td class="small">${esc(p.changed)}</td><td class="n">${fmt(p.zs.words)}</td><td class="n">${fmt(p.fs.words)}</td><td class="small">${runIn.has(p.v) ? "yes" : "—"}${[...topV].some((x) => x.startsWith(p.v + " ")) ? " " + chip("yes", "top 3") : ""}</td></tr>`).join("")}
+        </tbody></table></div></details>
+      <h3 id="prompt-examples">The few-shot examples, in the order shown</h3>
+      ${dlLine(() => ["few_shot_examples.csv", ["position", "paper_id", "title", "shown_with_the_answer", "coders_final_decision"], R.few.map((f) => [f.position, f.paper_id, f.title, f.shown_with_the_answer, f.coders_final_decision])], "Download this table (CSV)", "6_recall/prompts/few_shot_examples.csv")}
+      <div class="tablewrap"><table><thead><tr><th class="n">#</th><th>Paper</th><th>Title</th><th>Answer shown</th><th>The coders' final decision</th></tr></thead><tbody>
+      ${R.few.map((f) => { const h = f.coders_final_decision.startsWith("culling:") ? L.cull(f.paper_id) : L.paper(f.paper_id); return `<tr class="clickable" data-href="${h}"><td class="n">${esc(f.position)}</td><td>${pchip(f.paper_id, h, f.title)}</td><td class="ttl">${esc(f.title)}<div class="small muted">${esc(f.what_the_prompt_shows)}</div></td><td>${gtChip(f.shown_with_the_answer)}</td><td class="small">${esc(f.coders_final_decision)}</td></tr>`; }).join("")}
+      </tbody></table></div>
+      <p class="small muted">Every version in full, in one file: ${fileLink("6_recall/prompts/prompts.md")}; as a table: ${fileLink("6_recall/prompts/prompt_versions.csv")}. The examples' texts are not included (they are the publishers' text).</p>
+
+      <h2 id="scripts">${sn("recall", "scripts")}Scripts</h2>
+      <p class="lead">The Python scripts of the recall check, as they were run. Only identifying strings were replaced; nothing else in a script changed. Each replacement is listed, by file and line, in <a href="../scripts/recall/README.md" download>scripts/recall/README.md</a>.</p>
+      <div class="tablewrap"><table><thead><tr><th>Replaced</th><th>By</th></tr></thead><tbody>
+      ${(H.replaced || []).map(([w, n]) => `<tr><td class="small">${esc(w)}</td><td><code>${esc(n)}</code></td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="tablewrap"><table><thead><tr><th>File</th><th>What it does</th><th>Replaced lines</th><th>Ran in the top runs ${tipBtn("The file is byte for byte the copy that each top run saved when it started (its code snapshot)")}</th></tr></thead><tbody>
+      ${R.scripts.map((s) => `<tr><td class="nowrap"><a href="../scripts/recall/${esc(s.name)}" download><b>${esc(s.name)}</b></a></td><td class="small">${esc(cut(s.about || "", 260))}</td><td class="n">${lines[s.name] ? fmt(lines[s.name]) : '<span class="muted">none</span>'}</td><td>${s.ran === true ? chip("yes", "yes, the same file") : s.ran === false ? chip("split", "no: differs") : '<span class="muted">—</span>'}</td></tr>`).join("")}
+      </tbody></table></div>
+      <details class="texsrc"><summary>Every replaced line (${fmt((R.lines || []).length)})</summary>
+        <div class="tablewrap"><table><thead><tr><th>File</th><th class="n">Line</th><th>Replaced</th><th>By</th><th class="n">Times</th></tr></thead><tbody>
+        ${(R.lines || []).map(([f, l, w, n, k]) => `<tr><td class="nowrap">${esc(f)}</td><td class="n">${esc(l)}</td><td class="small">${esc(w)}</td><td><code>${esc(n)}</code></td><td class="n">${esc(k)}</td></tr>`).join("")}
+        </tbody></table></div></details>`;
+    // the prompt versions: the choice is kept in the address (?pv=, pt=, pd=)
+    const drawPrompt = (remember) => {
+      const i = V.indexOf(pv.v), p = R.prompts[i], x = p[pv.t], prev = i > 0 ? V[i - 1] : "";
+      const body = pv.d === "diff" && prev ? diffHtml(x.diff) : esc(x.text);
+      main.querySelector("#pvbody").innerHTML = `<p class="small"><b>${esc(p.v)}</b>, ${pv.t === "zs" ? "zero-shot" : "few-shot"}: ${fmt(x.words)} words${runIn.has(p.v) ? "; used in Phase 6" : ""}${topV.has(p.v + " " + (pv.t === "zs" ? "zero-shot" : "few-shot")) ? " " + chip("yes", "the top 3 runs") : ""}.
+        ${pv.d === "diff" ? (prev ? `Marked: the changes against ${esc(prev)} (<ins>added</ins>, <del>removed</del>).` : "The first version (nothing to compare with).") : ""}</p>
+        <p class="note"><b>What changed</b> (the script's notes): ${esc(p.changed)}</p>
+        <pre class="ptext">${body}</pre>`;
+      main.querySelectorAll("[data-pv]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pv === pv.v)));
+      main.querySelectorAll("[data-pt]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pt === pv.t)));
+      main.querySelectorAll("[data-pd]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pd === pv.d)));
+      if (!remember) return;
+      const u = new URLSearchParams(location.search); u.set("pv", pv.v); u.set("pt", pv.t); u.set("pd", pv.d);
+      history.replaceState(history.state, "", location.pathname + "?" + u.toString() + "#prompt-versions");
+    };
+    main.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest("button[data-pv], button[data-pt], button[data-pd]"); if (!b) return;
+      if (b.dataset.pv) pv.v = b.dataset.pv; else if (b.dataset.pt) pv.t = b.dataset.pt; else pv.d = b.dataset.pd;
+      drawPrompt(true);
+    });
+    drawPrompt(false);
+  }
+
   // ================================================================== Downloads
   function pageDownloads() {
     const fs = (FILES && FILES.files) || [];
     const byDir = {}; fs.forEach((f) => { const dir = f.path.includes("/") ? f.path.split("/").slice(0, -1).join("/") : "."; (byDir[dir] = byDir[dir] || []).push(f); });
     const size = (b) => (b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : b >= 1e3 ? Math.round(b / 1e3) + " KB" : b + " bytes");
     const dirTitle = { "data/1_initial_corpus": "Initial corpus (everything pulled for 2018 to 2022)", "data/2_culling": "Culling (title and abstract votes)", "data/3_deep_coding": "Deep coding (full-paper codes)",
-      "data/4_thematic_analysis": "Thematic analysis (codes to themes)", "data/5_expansion_2023_2024": "The 2023-2024 expansion", scripts: "Scripts (Python 3, standard library only)", ".": "Documentation" };
+      "data/4_thematic_analysis": "Thematic analysis (codes to themes)", "data/5_expansion_2023_2024": "The 2023-2024 expansion", "data/6_recall": "The recall check (Recall page)",
+      "data/6_recall/prompts": "The recall check's prompts (v1 to v9)", scripts: "Scripts (Python 3, standard library only)",
+      "scripts/recall": "The recall check's scripts, as run (they need a GPU cluster and vLLM; identifying strings replaced)", ".": "Documentation" };
     const dirKey = (dir) => "d-" + (dir === "." ? "docs" : dir.split("/").pop());
     main.innerHTML = `
       <h1>${sn("downloads")}Downloads</h1>
@@ -1469,8 +1748,8 @@
   // ================================================================== start
   const PAGES = { overview: pageOverview, culling: pageCulling, cullrec: pageCullRecord, list: pageList, coding: pageCoding, paper: pagePaper,
     themes: pageThemes, question: pageQuestion, irr: pageIRR, codes: pageCodes, coders: pageCoders, expansion: pageExpansion, xpaper: pageXPaper,
-    downloads: pageDownloads, search: pageSearch };
-  const PARENT = { cullrec: "culling", list: "overview", paper: "coding", question: "themes", xpaper: "expansion" };
+    ptables: pageTables, recall: pageRecall, downloads: pageDownloads, search: pageSearch };
+  const PARENT = { cullrec: "culling", list: "overview", paper: "coding", question: "themes", xpaper: "expansion", ptables: "themes" };
   document.querySelectorAll("#menu li").forEach((li) => { const on = li.dataset.page === (PARENT[PAGE] || PAGE); li.classList.toggle("on", on); const a = li.querySelector("a"); if (on && a) a.setAttribute("aria-current", "page"); });
   tsButtons(); uiMenus();
   // section links: a "#" next to every section heading, and "On this page" on pages with several sections

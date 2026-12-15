@@ -1,0 +1,13 @@
+paper_id,title,venue,year,called_relevant_by,how_many_top_runs,human_votes,human_decision
+C5181,"Not just one, but many ‘Rights to be Forgotten’",IPR,2018,#1; #2,2,Coder D: no; Coder A: no,not relevant
+C5282,Internet interconnection infrastructure: lessons from the global South,IPR,2021,#1; #2; #3,3,Coder D: no; Coder A: no,not relevant
+C5283,Beyond ‘zero sum’: the case for context in regulating zero rating in the global South,IPR,2019,#1; #2; #3,3,Coder D: no; Coder A: no,not relevant
+C5880,A Calculus of Tracking: Theory and Practice,PoPETS,2021,#1; #2; #3,3,Coder D: no; Coder A: yes; tie-breaker Coder F: no,not relevant
+C6112,An Analysis of the Current State of the Consumer Credit Reporting System in China,PoPETS,2020,#1; #2; #3,3,Coder D: yes; Coder A: no; tie-breaker Coder F: no,not relevant
+C6485,A Large-scale Investigation into Geodifferences in Mobile Apps,USENIX,2022,#1; #2; #3,3,Coder D: no; Coder A: no,not relevant
+C6499,Practical Data Access Minimization in Trigger-Action Platforms,USENIX,2022,#1; #2; #3,3,Coder D: no; Coder A: no,not relevant
+C6695,50 Ways to Leak Your Data: An Exploration of Apps' Circumvention of the Android Permissions System,USENIX,2019,#1; #2; #3,3,Coder D: no; Coder A: no,not relevant
+C6765,Actions Speak Louder than Words: Entity-Sensitive Privacy Policy and Data Flow Analysis with PoliCheck,USENIX,2020,#1; #2; #3,3,Coder D: yes; Coder A: yes,relevant
+C9075,What Cookie Consent Notices Do Users Prefer: A Study In The Wild,(ACM DL keyword search),,#1; #2; #3,3,Coder D: no; Coder A: no,not relevant
+C9321,Best Practices for Transparency in Machine Generated Personalization,(ACM DL keyword search),,#1,1,Coder D: no; Coder A: no,not relevant
+C10187,Approaching the Data Protection Impact Assessment as a legal methodology to evaluate the degree of privacy by design achieved in technological proposals. A special reference to Identity Management systems,(ACM DL keyword search),,#1; #2; #3,3,Coder D: no; Coder A: no,not relevant
