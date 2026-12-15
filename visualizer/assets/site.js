@@ -332,7 +332,7 @@
       { key: "coded", href: "expansion.html#coded", label: "Fully deep-coded papers" },
       { key: "culling", href: "expansion.html#culling", label: "Culling" },
     ] },
-    { page: "recall", href: "recall.html", title: "Recall", what: "The recall check: a language model read the full text of culled papers to find relevant papers the culling missed. The top 3 runs, the papers they found and the people's votes on them, every run, the calibration set, the 1,090, the prompts (v1 to v9) and the scripts.", subs: [
+    { page: "recall", href: "recall.html", title: "Recall", what: "The recall check: An LLM read the full text of culled papers to find potentially relevant papers missed on a title/abstract read. The top 3 LLM runs, the papers identified, and the coders' votes are found here.", subs: [
       { key: "top", href: "recall.html#top", label: "The top 3 runs" },
       { key: "found", href: "recall.html#found", label: "The papers they found, and the people's votes" },
       { key: "runs", href: "recall.html#runs", label: "Every Phase 6 run" },
@@ -1577,10 +1577,10 @@
     const SMPHEAD = ["order", "paper_id", "title", "venue", "year", "found_via", "culling_votes", ...TN, "called_relevant_by", "human_votes", "human_decision"];
     main.innerHTML = `
       <h1>${sn("recall")}Recall</h1>
-      <p class="lead">How many relevant papers did the culling miss? A language model, run on our HPC cluster, read the full text of papers that the culling had voted not relevant. Each run was first graded on a <a href="#calibration">calibration set</a>: papers the coders had decided after reading them in full. In the same run (Phase 6) it decided <a href="#sample">the 1,090</a>: the first batch of a random order of the culled papers that both culling coders voted not relevant. Two people then read every paper that the top 3 runs called relevant. Data: <a href="downloads.html#d-6_recall">data/6_recall/</a>; scripts: <a href="downloads.html#d-recall">scripts/recall/</a>; recomputed by <code>python3 scripts/recall_tables.py</code>.</p>
+      <p class="lead">How many relevant papers did the culling miss? A language model, run on our HPC cluster, read the full text of papers that the culling had voted not relevant. Each run was first graded on a <a href="#calibration">calibration set</a>: papers the coders had decided after reading them in full. In the same run (Phase 6) it decided <a href="#sample">the 1,090</a>: the first 1,090 papers with a readable PDF in a random order of the culled papers that both culling coders voted not relevant. Two people then read every paper that the top 3 runs called relevant. Data: <a href="downloads.html#d-6_recall">data/6_recall/</a>; scripts: <a href="downloads.html#d-recall">scripts/recall/</a>; recomputed by <code>python3 scripts/recall_tables.py</code>.</p>
       <div class="stats">
         ${stat("Calibration set", `${fmt(nY)} + ${fmt(nN)}`, `relevant + not relevant papers${zsOnly.length ? `; the zero-shot test adds the ${zsOnly.length} not-relevant few-shot examples` : ""}`, "#calibration")}
-        ${stat("The 1,090", fmt(SMP.length), `papers decided${I.pool ? `: orders ${fmt(I.first)} to ${fmt(I.last)} of ${fmt(I.pool)} in random order` : ""}${I.skipped ? `; ${fmt(I.skipped)} had no readable PDF` : ""}`, "#sample")}
+        ${stat("The 1,090", fmt(SMP.length), `papers read in full and decided${I.pool ? `: those with a readable PDF among orders ${fmt(I.first)} to ${fmt(I.last)} of ${fmt(I.pool)} in random order` : ""}${I.skipped ? `; the other ${fmt(I.skipped)} were skipped` : ""}`, "#sample")}
         ${stat("Called relevant by a top run", fmt(F.length), TOP.map((t) => `${esc(t.place)}: ${esc(t.sample_1090_called_relevant)}`).join(" · ") + " of the 1,090", "#found")}
         ${stat("Relevant after the people's review", fmt(nRel), `of the ${fmt(F.length)}; two people read each paper`, "#found")}
       </div>
@@ -1628,7 +1628,7 @@
       </tbody></table></div>
 
       <h2 id="sample">${sn("recall", "sample")}The 1,090</h2>
-      <p class="lead">${fmt(SMP.length)} papers that both culling coders voted not relevant, in their random order${I.pool ? ` (orders ${fmt(I.first)} to ${fmt(I.last)} of the ${fmt(I.pool)} such papers)` : ""}; each top run's answer, and for the papers a top run called relevant, the people's votes. A row opens the paper's culling record.</p>
+      <p class="lead">${fmt(SMP.length)} papers that both culling coders voted not relevant, each read in full, in their random order${I.pool ? ` (those with a readable PDF among orders ${fmt(I.first)} to ${fmt(I.last)} of the ${fmt(I.pool)} such papers${R.skipped.length ? `; the other ${fmt(R.skipped.length)} are listed below the table` : ""})` : ""}; each top run's answer, and for the papers a top run called relevant, the people's votes. A row opens the paper's culling record.</p>
       <form class="controls" method="get" action="recall.html#sample" role="search">${hidden(["cs", "cq"])}
         <input type="text" name="sq" value="${esc(prm.sq)}" placeholder="Search titles, ids, venues" aria-label="Search the 1,090">
         <select name="sf" aria-label="Show">${SF.map(([k, l, f]) => `<option value="${esc(k)}"${k === prm.sf ? " selected" : ""}>${esc(l)} (${fmt(SMP.filter(f).length)})</option>`).join("")}</select>
@@ -1641,7 +1641,8 @@
       ${shown.map((o) => `<tr class="clickable" data-href="${L.cull(o.paper_id)}"><td class="n">${esc(o.order)}</td><td>${pchip(o.paper_id, L.cull(o.paper_id), o.title)}</td><td class="ttl">${hl(o.title, stoks)}<div class="small muted">${vy(o)} · PDF: ${esc(o.pdf_source)}</div></td><td class="votes">${voteChips(o.culling_votes)}</td>${ansCells(o, "")}<td class="votes">${o.human_decision ? peopleCell(o.paper_id, o.human_decision) : '<span class="muted">—</span>'}</td></tr>`).join("")}
       </tbody></table></div>
       ${pager("recall.html", prm, shit.length, "#sample", PER, "papers")}
-      <details class="texsrc"><summary>${plural(R.skipped.length, "paper")} of the same batch had no readable PDF</summary>
+      <details class="texsrc"><summary>The other ${plural(R.skipped.length, "paper")}${I.pool ? ` of orders ${fmt(I.first)} to ${fmt(I.last)}` : ""}: skipped, no readable PDF was obtained; not among the 1,090</summary>
+        <p class="small">${Object.entries(R.skipped.reduce((a, s) => ((a[s.why_skipped] = (a[s.why_skipped] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<b>${fmt(n)}</b> ${esc(w)}`).join(" · ")}</p>
         <div class="tablewrap box"><table><thead><tr><th class="n">Order</th><th>Paper</th><th>Title</th><th>Why</th></tr></thead><tbody>
         ${R.skipped.map((s) => `<tr><td class="n">${esc(s.order)}</td><td>${pchip(s.paper_id, L.cull(s.paper_id), s.title)}</td><td class="ttl">${esc(s.title)}<div class="small muted">${vy(s)}</div></td><td class="small">${esc(s.why_skipped)}</td></tr>`).join("")}
         </tbody></table></div><p class="small muted">${fileLink("6_recall/sample_1090_skipped.csv")}</p></details>

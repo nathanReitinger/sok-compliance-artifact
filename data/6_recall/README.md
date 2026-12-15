@@ -14,7 +14,7 @@
 
 ## What was done
 
-A language model read the full text of papers that the culling had voted not relevant, to estimate how many relevant papers the culling missed. The model was first graded on a **calibration set** of papers whose relevance the coders had decided after reading them in full, then run on **the 1,090**: a random sample of the culled papers that both culling coders voted not relevant (pool: 10,168 papers; batch 1 of the random order, orders 1 to 1169: 1,090 papers with a readable PDF, 79 skipped, see `sample_1090_skipped.csv`). Both sets were decided in one run (Phase 6) on our HPC cluster.
+A language model read the full text of papers that the culling had voted not relevant, to estimate how many relevant papers the culling missed. The model was first graded on a **calibration set** of papers whose relevance the coders had decided after reading them in full, then run on **the 1,090**: the first 1,090 papers with a readable PDF in a random order of the culled papers that both culling coders voted not relevant (pool: 10,168 papers). Orders 1 to 1,169 of that order hold the 1,090, each read in full, and 79 other papers that were skipped because no readable PDF was obtained (`sample_1090_skipped.csv`); those are not among the 1,090. Both sets were decided in one run (Phase 6) on our HPC cluster.
 
 Every finished Phase 6 run competes; runs are ranked by calibration sensitivity only (rule: `scripts/recall/calibration_report2.py`, also in `scripts/recall_tables.py`). The top 3 runs called 12 papers of the 1,090 relevant. Two people read each of them; a split was decided by a third person who had not reviewed it.
 
@@ -24,7 +24,7 @@ Every finished Phase 6 run competes; runs are ranked by calibration sensitivity 
 |---|---|---|
 | `calibration_set.csv` | paper | every paper considered for the calibration set: whether it is in it (both tests, zero-shot only, or left out, with why), its ground truth, how it entered coding, its coders and their relevance votes, its culling votes, and each top run's answer (`top_run_1` to `top_run_3`); also the 2 special papers (Phase 1 only, never scored) |
 | `sample_1090.csv` | paper | the 1,090: random order, culling votes and decision, where the PDF came from, each top run's answer, and, for the papers a top run called relevant, the people's votes and decision |
-| `sample_1090_skipped.csv` | paper | batch 1's papers without a readable PDF, and why |
+| `sample_1090_skipped.csv` | paper | the 79 other papers of orders 1 to 1,169, skipped because no readable PDF was obtained (not among the 1,090), and why |
 | `phase6_results.csv` | answer | every answer of every finished Phase 6 run (model, prompt version, test, set, paper, answer, ground truth; `how` = `constrained after thinking` when the answer was forced after the thinking ran out) |
 | `phase6_run_settings.csv` | run and answer | the model's files (revision), vLLM, sampling, seed, context, thinking budget |
 | `phase6_runs.csv` | run and answer | sensitivity, specificity, the papers of the 1,090 called relevant, the rank |
