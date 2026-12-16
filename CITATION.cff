@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it as below."
+title: "Artifact for SoK: Measuring Compliance With Privacy and Data Protection Laws After the GDPR"
+version: "1.0.0"
+date-released: 2026-12-16
+license: MIT
+authors:
+  - family-names: Reitinger
+    given-names: Nathan
+    # orcid: "https://orcid.org/0000-0001-8294-9946"
+repository-code: "https://github.com/nathanReitinger/sok-compliance-artifact"
