@@ -1,22 +1,47 @@
-# Artifact: SoK: Measuring Compliance With Privacy and Data Protection Laws After the GDPR
+# [artifact] SoK: Measuring Compliance With Privacy and Data Protection Laws After the GDPR
 
-**Open the visualizer: https://nathanreitinger.github.io/sok-compliance-artifact/visualizer/**
+> [!IMPORTANT]
+>
+> **Check out the visualizer: https://nathanreitinger.github.io/sok-compliance-artifact/visualizer/**
 
-## Check the paper's tables
+---
 
-From a copy of this repository (Python 3, nothing to install):
+This repository holds data, scripts, and visualization code. 
+
+***Data*** concerns: 
+
+- (1) the result of a web scrape producing a large set of paper titles/abstracts; 
+- (2) which papers were culled (i.e., coders read paper titles and abstracts to make a determination of relevance to the `Research Objective`) by our team of coders (i.e., votes) in the `initial corpus` and what the resulting votes were on each paper; 
+- (3) deep coding per paper (21 questions per paper) with detail on what codes were (answers to 21 questions) and what resolution was;
+- (4) themes produced after codes per question per paper were resolved. Themes were produced by first normalizing entered codes (e.g., n/a and none and N/A treated as the same) and then grouping similar codes 
+- (5) data concerning the a culling (7,172 records (6,953 distinct papers)) and coding (n=13) of an additional two years of papers. 
+- (6) a recall test to assess how often papers might have been missed in culling given that culling used paper titles/abstracts without a full paper read.
+
+***Scripts*** concerns: 
+
+- Reproduction code to reproduce results found in the paper. 
+
+***Visualization*** concerns: 
+
+- A GitHub pages website providing access to the data. 
+
+
+
+## Reproduction
 
 ```
-python3 scripts/paper_tables.py --check
+1. [clone repo]
+2. cd into scripts 
+3. python3 paper_tables.py
 ```
 
-To see each step for Tables 2 to 8 and 10 (the raw answers, a.py's themes, then the table), run `python3 scripts/show_tables.py` (or `python3 scripts/show_tables.py 2` for one table).
+To see each step for Tables 2 to 8 and 10 (the raw answers, a.py's themes, then the table), run `python3 show_tables.py` (or `python3 show_tables.py 2` for one table).
 
-It recomputes every table of the paper (Tables 1–10, Appendix F) and the numbers of Figure 1 from the CSV files in
-`data/`, and prints, for each, "same as the paper" or every difference from what the paper prints
-(`scripts/paper_values.json`, taken from the paper's PDF).
+It recomputes every table of the paper (Tables 1–10, Appendix F) and the numbers of Figure 1 from the CSV files in data/`, and prints, for each, "same as the paper" or every difference from what the paper prints (`scripts/paper_values.json`, taken from the paper's PDF).
 
-## Contents
+
+
+## Table of Contents
 
 | Folder | What it shows | Key files |
 |---|---|---|
@@ -32,13 +57,3 @@ It recomputes every table of the paper (Tables 1–10, Appendix F) and the numbe
 All CSV files are UTF-8, comma-separated, with a header row. List-valued codes are written as JSON arrays
 (e.g., `["web scrape", "document analysis"]`); single codes as plain text. Dates are UTC calendar dates.
 
-## Without the website
-
-`python3 visualizer/serve.py`, run from a copy of this repository (Python 3, nothing to install), opens the same pages
-on your own computer. `python3 scripts/reproduce_tables.py` recomputes every row of Tables 2–7 from
-`data/3_deep_coding/coding_decisions.csv`, prints it next to the percentage printed in the paper, and exits with an
-error if any row differs. `python3 scripts/paper_tables.py` computes every table of the paper (Tables 1–10,
-Appendix F) and the numbers of Figure 1, prints each next to the paper's values, and writes them as LaTeX and CSV into
-`visualizer/figures/paper_tables/`; in Python, `paper_tables.dataframes()` returns each table as a pandas DataFrame.
-`python3 scripts/recall_tables.py` recomputes the recall check (each run's sensitivity and specificity, the top 3 runs, the
-papers they called relevant) from `data/6_recall/`.

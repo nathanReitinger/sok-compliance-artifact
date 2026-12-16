@@ -1,85 +1,85 @@
-number,paper_id,title,tag,same_as_paper
-1,C7280,(Un)clear and (In)conspicuous: The Right to Opt-out of Sale under CCPA,,yes
-2,C308,(Un)informed Consent: Studying GDPR Consent Notices in the Field,,yes
-3,C5946,4 Years of EU Cookie Law: Results and Lessons Learned,Question Set,yes
-4,S2,A Study on Subject Data Access in Online Advertising After the GDPR,Seed,yes
-5,C9795,A combined rule-based and machine learning approach for automated GDPR compliance checking,,yes
-6,C6196,A Fait Accompli? An Empirical Study into the Absence of Consent to Third-Party Tracking in Android Apps,,yes
-7,C7229,All Eyes On Me: Inside Third Party Trackers' Exfiltration of PHI from Healthcare Providers' Online Systems,,yes
-8,C6067,Angel or Devil? A Privacy Study of Mobile Parental Control Apps,,yes
-9,C5623,"Apps, Trackers, Privacy, and Regulators: A Global Study of the Mobile Tracking Ecosystem",,yes
-10,C6023,Are iPhones Really Better for Privacy? A Comparative Study of iOS and Android Apps,,yes
-11,C9670,Assessing discrepancies between network traffic and privacy policies of public sector web services,,yes
-12,C6445,Attacks on Deidentification's Defenses,,yes
-13,C7904,Auditing for Discrimination in Algorithms Delivering Job Ads,,yes
-14,C6685,Automating Cookie Consent and GDPR Violation Detection,,yes
-15,C7632,Beyond the Front Page: Measuring Third Party Dynamics in the Field,,yes
-16,C317,Can Browser Add-Ons Protect Your Children from Online Tracking?,,yes
-17,C1703,Caring for Intimate Data in Fertility Technologies,,yes
-18,C9491,Casino royale: a deep exploration of illegal online gambling,,yes
-19,C9600,Characterising Third Party Cookie Usage in the EU after GDPR,,yes
-20,C6065,Checking Websites’ GDPR Consent Compliance for Marketing Emails,,yes
-21,C10197,Checking conformance of applications against GUI policies,,yes
-22,C9014,Circumvention by design - dark patterns in cookie consent for online news outlets,,yes
-23,C5219,"Collectively exercising the right of access: individual effort, societal effect",,yes
-24,C9589,Commitment on data privacy towards e-governance: The case of local government units,,yes
-25,C7237,"Cookie Banners, What's the Purpose?: Analyzing Cookie Banner Text Through a Legal Lens",,yes
-26,C9145,Dangerous Skills Got Certified: Measuring the Trustworthiness of Skill Certification in Voice Personal Assistant Platforms,,yes
-27,C1308,Dark Patterns after the GDPR: Scraping Consent Pop-ups and Demonstrating their Influence,,yes
-28,C1270,Dark Patterns and the Legal Requirements of Consent Banners: An Interaction Criticism Perspective,,yes
-29,C10475,Dark Patterns in the Wild: Review of Cookie Disclaimer Designs on Top 500 German Websites,,yes
-30,C9942,Data Portability as a Tool for Audit,,yes
-31,C5901,Data Portability between Online Services: An Empirical Analysis on the Effectiveness of GDPR Art. 20,,yes
-32,C6156,DataProVe: Fully Automated Conformance Verification Between Data Protection Policies and System Architectures,,yes
-33,C7880,Demystifying Illegal Mobile Gambling Apps,,yes
-34,S5,Developers Say the Darnedest Things: Privacy Compliance Processes Followed by Developers of Child-Directed Apps,Seed,yes
-35,S10,"Dissolving Privacy, One Merger at a Time: Competition, Data and Third Party Tracking",Seed,yes
-36,C4797,Do Cookie Banners Respect my Choice? : Measuring Legal Compliance of Banners from IAB Europe’s Transparency and Consent Framework,,yes
-37,C6881,"Effective Notification Campaigns on the Web: A Matter of Trust, Framing, and Support",,yes
-38,C7281,Fighting the Fog: Evaluating the Clarity of Privacy Disclosures in the Age of CCPA,Question Set,yes
-39,C774,Freely Given Consent?: Studying Consent Notice of Third-Party Tracking and Its Violations of GDPR in Android Apps,,yes
-40,C5483,From WHOIS to WHOWAS: A Large-Scale Measurement Study of Domain Registration Privacy under the GDPR,,yes
-41,C9354,GDPR Compliance in Cybersecurity Software: A Case Study of DPIA in Information Sharing Platform,,yes
-42,C10257,GDPR Security and Confidentiality compliance in LMS' a problem analysis and engineering solution proposal,,yes
-43,S9,GDPR: When the Right to Access Personal Data Becomes a Threat,Seed,yes
-44,S7,GDPiRated–stealing Personal Information on-and Offline,Seed,yes
-45,S8,Gdparrrrr: Using Privacy Laws to Steal Identities,Seed,yes
-46,C59,Have You been Properly Notified? Automatic Compliance Analysis of Privacy Policy Text with GDPR Article 13,,yes
-47,C9363,How Portable is Portable?: Exercising the GDPR's Right to Data Portability,Question Set,yes
-48,C9573,How do app vendors respond to subject access requests? A longitudinal privacy study on iOS and Android Apps,,yes
-49,C4881,How not to prove your election outcome,,yes
-50,C2616,Human-GDPR Interaction: Practical Experiences of Accessing Personal Data,Question Set,yes
-51,C7288,In-Depth Technical and Legal Analysis of Tracking on Health Related Websites with ERNIE Extension,,yes
-52,C1186,Is This An Ad?: Automatically Disclosing Online Endorsements On YouTube With AdIntuition,,yes
-53,C7224,Is Your Policy Compliant?: A Deep Learning-based Empirical Study of Privacy Policies' Compliance with GDPR,,yes
-54,C5951,Keeping Privacy Labels Honest,,yes
-55,C6123,Leave No Data Behind – Empirical Insights into Data Erasure from Online Services,,yes
-56,C9697,Listen to Your Heart: Evaluation of the Cardiologic Ecosystem,,yes
-57,C10444,Mathematical Reconciliation of Medical Privacy Policies,,yes
-58,C8969,Measuring the Emergence of Consent Management on the Web,,yes
-59,C6050,"My Cookie is a phoenix: detection, measurement, and lawfulness of cookie respawning with browser fingerprinting",,yes
-60,S3,Obtaining Personal Data and Asking for Erasure: Do App Vendors and Website Owners Honour Your Privacy Rights?,Seed,yes
-61,C6057,On dark patterns and manipulation of website publishers by CMPs,,yes
-62,S13,On the Ridiculousness of Notice and Consent: Contradictions in App Privacy Policies,Seed,yes
-63,S1,Online Tracking of Kids and Teens by Means of Invisible Images: COPPA vs. GDPR,Seed,yes
-64,C6269,Personal Information Leakage by Abusing the GDPR 'Right of Access',,yes
-65,C8991,Retrofitting GDPR compliance onto legacy databases,,yes
-66,C6102,Revisiting Identification Issues in GDPR ‘Right Of Access’ Policies: A Technical and Longitudinal Analysis,,yes
-67,C1133,"Security Certification in Payment Card Industry: Testbeds, Measurements, and Recommendations",,yes
-68,C6132,Setting the Bar Low: Are Websites Complying With the Minimum Requirements of the CCPA?,,yes
-69,C6666,"Share First, Ask Later (or Never?) Studying Violations of GDPR's Explicit Consent in Android Apps",,yes
-70,S11,Shattering One-Way Mirrors–Data Subject Access Rights in Practice,Seed,yes
-71,C6493,"Smart Home Privacy Policies Demystified: A Study of Availability, Content, and Coverage",,yes
-72,C8964,Tales from the Porn: A Comprehensive Privacy Analysis of the Web Porn Ecosystem,,yes
-73,C9207,The Effect of the GDPR on Privacy Policies: Recent Progress and Future Promise,,yes
-74,C6113,The Privacy Policy Landscape After the GDPR,,yes
-75,C9222,Towards a comprehensive analytical framework for smart toy privacy practices,,yes
-76,C9287,Understanding and benchmarking the impact of GDPR on database systems,,yes
-77,C6346,Unveiling and Quantifying Facebook Exploitation of Sensitive Personal Data for Advertising Purposes,,yes
-78,C8156,User Tracking in the Post-cookie Era: How Websites Bypass GDPR Consent to Track Users,,yes
-79,C10726,VerHealth: Vetting Medical Voice Applications through Policy Enforcement,,yes
-80,C9469,Viopolicy-Detector: An Automated Approach to Detecting GDPR Suspected Compliance Violations in Websites,,yes
-81,C5397,We Value Your Privacy ... Now Take Some Cookies: Measuring the GDPR’s Impact on Web Privacy,,yes
-82,C9692,Webtracking under the New Data Protection Law: Design Potentials at the Intersection of Jurisprudence and HCI,,yes
-83,C6045,“Won’t Somebody Think of the Children?” Examining COPPA Compliance at Scale,,yes
-84,C43,Your Consent Is Worth 75 Euros A Year - Measurement and Lawfulness of Cookie Paywalls,,yes
+number,paper_id,title,tag
+1,C7280,(Un)clear and (In)conspicuous: The Right to Opt-out of Sale under CCPA,
+2,C308,(Un)informed Consent: Studying GDPR Consent Notices in the Field,
+3,C5946,4 Years of EU Cookie Law: Results and Lessons Learned,Question Set
+4,S2,A Study on Subject Data Access in Online Advertising After the GDPR,Seed
+5,C9795,A combined rule-based and machine learning approach for automated GDPR compliance checking,
+6,C6196,A Fait Accompli? An Empirical Study into the Absence of Consent to Third-Party Tracking in Android Apps,
+7,C7229,All Eyes On Me: Inside Third Party Trackers' Exfiltration of PHI from Healthcare Providers' Online Systems,
+8,C6067,Angel or Devil? A Privacy Study of Mobile Parental Control Apps,
+9,C5623,"Apps, Trackers, Privacy, and Regulators: A Global Study of the Mobile Tracking Ecosystem",
+10,C6023,Are iPhones Really Better for Privacy? A Comparative Study of iOS and Android Apps,
+11,C9670,Assessing discrepancies between network traffic and privacy policies of public sector web services,
+12,C6445,Attacks on Deidentification's Defenses,
+13,C7904,Auditing for Discrimination in Algorithms Delivering Job Ads,
+14,C6685,Automating Cookie Consent and GDPR Violation Detection,
+15,C7632,Beyond the Front Page: Measuring Third Party Dynamics in the Field,
+16,C317,Can Browser Add-Ons Protect Your Children from Online Tracking?,
+17,C1703,Caring for Intimate Data in Fertility Technologies,
+18,C9491,Casino royale: a deep exploration of illegal online gambling,
+19,C9600,Characterising Third Party Cookie Usage in the EU after GDPR,
+20,C6065,Checking Websites’ GDPR Consent Compliance for Marketing Emails,
+21,C10197,Checking conformance of applications against GUI policies,
+22,C9014,Circumvention by design - dark patterns in cookie consent for online news outlets,
+23,C5219,"Collectively exercising the right of access: individual effort, societal effect",
+24,C9589,Commitment on data privacy towards e-governance: The case of local government units,
+25,C7237,"Cookie Banners, What's the Purpose?: Analyzing Cookie Banner Text Through a Legal Lens",
+26,C9145,Dangerous Skills Got Certified: Measuring the Trustworthiness of Skill Certification in Voice Personal Assistant Platforms,
+27,C1308,Dark Patterns after the GDPR: Scraping Consent Pop-ups and Demonstrating their Influence,
+28,C1270,Dark Patterns and the Legal Requirements of Consent Banners: An Interaction Criticism Perspective,
+29,C10475,Dark Patterns in the Wild: Review of Cookie Disclaimer Designs on Top 500 German Websites,
+30,C9942,Data Portability as a Tool for Audit,
+31,C5901,Data Portability between Online Services: An Empirical Analysis on the Effectiveness of GDPR Art. 20,
+32,C6156,DataProVe: Fully Automated Conformance Verification Between Data Protection Policies and System Architectures,
+33,C7880,Demystifying Illegal Mobile Gambling Apps,
+34,S5,Developers Say the Darnedest Things: Privacy Compliance Processes Followed by Developers of Child-Directed Apps,Seed
+35,S10,"Dissolving Privacy, One Merger at a Time: Competition, Data and Third Party Tracking",Seed
+36,C4797,Do Cookie Banners Respect my Choice? : Measuring Legal Compliance of Banners from IAB Europe’s Transparency and Consent Framework,
+37,C6881,"Effective Notification Campaigns on the Web: A Matter of Trust, Framing, and Support",
+38,C7281,Fighting the Fog: Evaluating the Clarity of Privacy Disclosures in the Age of CCPA,Question Set
+39,C774,Freely Given Consent?: Studying Consent Notice of Third-Party Tracking and Its Violations of GDPR in Android Apps,
+40,C5483,From WHOIS to WHOWAS: A Large-Scale Measurement Study of Domain Registration Privacy under the GDPR,
+41,C9354,GDPR Compliance in Cybersecurity Software: A Case Study of DPIA in Information Sharing Platform,
+42,C10257,GDPR Security and Confidentiality compliance in LMS' a problem analysis and engineering solution proposal,
+43,S9,GDPR: When the Right to Access Personal Data Becomes a Threat,Seed
+44,S7,GDPiRated–stealing Personal Information on-and Offline,Seed
+45,S8,Gdparrrrr: Using Privacy Laws to Steal Identities,Seed
+46,C59,Have You been Properly Notified? Automatic Compliance Analysis of Privacy Policy Text with GDPR Article 13,
+47,C9363,How Portable is Portable?: Exercising the GDPR's Right to Data Portability,Question Set
+48,C9573,How do app vendors respond to subject access requests? A longitudinal privacy study on iOS and Android Apps,
+49,C4881,How not to prove your election outcome,
+50,C2616,Human-GDPR Interaction: Practical Experiences of Accessing Personal Data,Question Set
+51,C7288,In-Depth Technical and Legal Analysis of Tracking on Health Related Websites with ERNIE Extension,
+52,C1186,Is This An Ad?: Automatically Disclosing Online Endorsements On YouTube With AdIntuition,
+53,C7224,Is Your Policy Compliant?: A Deep Learning-based Empirical Study of Privacy Policies' Compliance with GDPR,
+54,C5951,Keeping Privacy Labels Honest,
+55,C6123,Leave No Data Behind – Empirical Insights into Data Erasure from Online Services,
+56,C9697,Listen to Your Heart: Evaluation of the Cardiologic Ecosystem,
+57,C10444,Mathematical Reconciliation of Medical Privacy Policies,
+58,C8969,Measuring the Emergence of Consent Management on the Web,
+59,C6050,"My Cookie is a phoenix: detection, measurement, and lawfulness of cookie respawning with browser fingerprinting",
+60,S3,Obtaining Personal Data and Asking for Erasure: Do App Vendors and Website Owners Honour Your Privacy Rights?,Seed
+61,C6057,On dark patterns and manipulation of website publishers by CMPs,
+62,S13,On the Ridiculousness of Notice and Consent: Contradictions in App Privacy Policies,Seed
+63,S1,Online Tracking of Kids and Teens by Means of Invisible Images: COPPA vs. GDPR,Seed
+64,C6269,Personal Information Leakage by Abusing the GDPR 'Right of Access',
+65,C8991,Retrofitting GDPR compliance onto legacy databases,
+66,C6102,Revisiting Identification Issues in GDPR ‘Right Of Access’ Policies: A Technical and Longitudinal Analysis,
+67,C1133,"Security Certification in Payment Card Industry: Testbeds, Measurements, and Recommendations",
+68,C6132,Setting the Bar Low: Are Websites Complying With the Minimum Requirements of the CCPA?,
+69,C6666,"Share First, Ask Later (or Never?) Studying Violations of GDPR's Explicit Consent in Android Apps",
+70,S11,Shattering One-Way Mirrors–Data Subject Access Rights in Practice,Seed
+71,C6493,"Smart Home Privacy Policies Demystified: A Study of Availability, Content, and Coverage",
+72,C8964,Tales from the Porn: A Comprehensive Privacy Analysis of the Web Porn Ecosystem,
+73,C9207,The Effect of the GDPR on Privacy Policies: Recent Progress and Future Promise,
+74,C6113,The Privacy Policy Landscape After the GDPR,
+75,C9222,Towards a comprehensive analytical framework for smart toy privacy practices,
+76,C9287,Understanding and benchmarking the impact of GDPR on database systems,
+77,C6346,Unveiling and Quantifying Facebook Exploitation of Sensitive Personal Data for Advertising Purposes,
+78,C8156,User Tracking in the Post-cookie Era: How Websites Bypass GDPR Consent to Track Users,
+79,C10726,VerHealth: Vetting Medical Voice Applications through Policy Enforcement,
+80,C9469,Viopolicy-Detector: An Automated Approach to Detecting GDPR Suspected Compliance Violations in Websites,
+81,C5397,We Value Your Privacy ... Now Take Some Cookies: Measuring the GDPR’s Impact on Web Privacy,
+82,C9692,Webtracking under the New Data Protection Law: Design Potentials at the Intersection of Jurisprudence and HCI,
+83,C6045,“Won’t Somebody Think of the Children?” Examining COPPA Compliance at Scale,
+84,C43,Your Consent Is Worth 75 Euros A Year - Measurement and Lawfulness of Cookie Paywalls,

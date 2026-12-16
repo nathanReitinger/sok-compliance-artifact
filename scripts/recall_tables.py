@@ -35,7 +35,7 @@ YES, NO = "yes, is relevant", "no, not relevant"
 CAL, SAMPLE = "calibration", "1090"
 COMPETING_PROMPTS = ("v8", "v9")
 TOP = 3
-FORCED = "constrained after thinking"       # the model's thinking ran out: the answer was forced to one of the two
+FORCED = "constrained after thinking"       # the model's thinking ran out: the answer was forced based on done work
 RUN_COLUMNS = ["rank", "competes", "in_top_3", "place", "model", "prompt_version", "test", "run_id", "started",
                "run_of_this_answer", "calibration_TP", "calibration_FN", "sensitivity", "calibration_TN", "calibration_FP",
                "specificity", "calibration_forced", "sample_1090_decided", "sample_1090_called_relevant",

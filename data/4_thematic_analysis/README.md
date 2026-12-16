@@ -1,56 +1,37 @@
-# 04 — Thematic analysis (from consensus codes to the themes in the paper)
+# 04 — Thematic analysis
 
-Process (paper Section 3.5). After all consensus records were entered, one member of the research team went through
-every question of the Question Set, in two passes, and the coding team reviewed all groupings:
+After all consensus records were entered, one member of the research team went through every question of the Question Set, in two passes, and the coding team reviewed all groupings:
 
-1. **Collapse variants of the same code** — most answers are free text, so the same code was typed in different
-   ways (e.g., `None` vs `N/A`, upper/lower case, `--`).
-2. **Group similar codes into themes** — e.g., `web scrape`, `website analysis` and `advertising platform audit` →
-   *Website analysis*.
+1. **Collapse variants of the same code** — most answers are free text, so the same code was typed in different ways (e.g., `None` vs `N/A`, upper/lower case, `--`).
+2. **Group similar codes into themes** — e.g., `web scrape`, `website analysis` and `advertising platform audit` → Website analysis.
 
-These rules were written as code in the authors' analysis script. **The mapping in this folder was not re-typed:** it
-was produced by executing the analysis script's own collapsing functions on the 84 consensus records and
-recording every input → theme assignment. The resulting counts reproduce the paper's tables exactly
-(68 of 68 table rows; see below). Percentages use the denominator stated in the
-paper (all papers, papers that noted limitations, or papers that discussed ethics). A paper counts once per theme even
-if several of its codes fall into that theme.
+These rules were written as code in the authors' analysis script. This is reproduced by executing the analysis script's own collapsing functions on the 84 consensus records and recording every input → theme assignment. The resulting counts reproduce the paper's tables exactly (68 of 68 table rows; see below). 
 
-Flow: **Coder 1 code + Coder 2 code → consensus code (data/3_deep_coding) → collapsed variant → theme → row label printed in the paper**.
+Percentages use the denominator stated in the paper (all papers, papers that noted limitations, or papers that discussed ethics). A paper counts once per theme even if several of its codes fall into that theme.
+
+> Flow: Coder 1 code + Coder 2 code → consensus code (data/3_deep_coding) → collapsed variant → theme → row label printed in the paper.
 
 ## Files
 
-* **`code_to_theme_mapping.csv`** — every distinct consensus code (as passed to the collapsing step) → theme →
-  label printed in the paper, with the number of final-corpus papers that used the code and their ids.
-* **`theme_counts.csv`** — papers per theme, denominator, percentage from the data next to the percentage printed in
-  the paper, and the ids of the papers in each theme (look them up in `data/3_deep_coding/coded_papers.csv`).
+* **`code_to_theme_mapping.csv`** — every distinct consensus code (as passed to the collapsing step) → theme → label printed in the paper, with the number of final-corpus papers that used the code and their ids.
+* **`theme_counts.csv`** — papers per theme, denominator, percentage from the data next to the percentage printed in the paper, and the ids of the papers in each theme (look them up in `data/3_deep_coding/coded_papers.csv`).
 
 | Column | File | Meaning |
 |---|---|---|
 | `question`, `question_key` | both | the question of Table 1 (`question_key` as in `data/3_deep_coding/question_set.csv`) |
-| `code_as_entered (after a.py normalization)` | mapping | a consensus code as passed to the analysis script's collapsing step |
-| `theme (a.py)` | both | the theme the analysis script assigns |
+| `code_as_entered` | mapping | a consensus code as passed to the analysis script's collapsing step |
+| `theme` | both | the theme the analysis script assigns |
 | `label_in_paper` | both | the theme's label as printed in the paper (empty for themes reported only in the text) |
 | `where_in_paper` | both | the table or section that reports the theme |
 | `n_final_papers_with_this_code`, `final_papers_with_this_code` | mapping | how many final-corpus papers used the code, and their ids (`S<n>` seed papers, `C<n>` culled papers; separated by `; `) |
 | `n_papers`, `papers` | counts | papers in the theme (each paper once) and their ids |
 | `denominator`, `denominator_is` | counts | the papers the percentage is taken of (all 84, or those that noted limitations or discussed ethics) |
 | `percent_from_data`, `percent_printed_in_paper`, `check` | counts | the percentage computed here, the one printed in the paper, and whether they match |
-* **Flow diagrams** — one per question (codes on the left, themes on the right; band width = papers). They live with
-  the rest of the visual material in [`visualizer/figures/themes/`](../../visualizer/figures/themes/); the visualizer's
-  Themes page (`visualizer/themes.html`) and each question's page show the same flows as interactive figures (click a
-  code or a theme to list its papers), and each question's page lists the papers per theme:
 
-* [ethical_limitations_were](../../visualizer/figures/themes/ethical_limitations_were.svg)
-* [ethics_methods_were](../../visualizer/figures/themes/ethics_methods_were.svg)
-* [legal_application_of_definition_of_law_method](../../visualizer/figures/themes/legal_application_of_definition_of_law_method.svg)
-* [legal_definition_of_law](../../visualizer/figures/themes/legal_definition_of_law.svg)
-* [legal_limitations_were](../../visualizer/figures/themes/legal_limitations_were.svg)
-* [technical_limitations_were](../../visualizer/figures/themes/technical_limitations_were.svg)
-* [technical_target_resource_generation](../../visualizer/figures/themes/technical_target_resource_generation.svg)
-* [technical_tools_used](../../visualizer/figures/themes/technical_tools_used.svg)
-* [technical_type_of_study](../../visualizer/figures/themes/technical_type_of_study.svg)
 
-## Tables 2–7 recomputed from the data
+## Tables 2–7 
+
+
 
 ### Table 2 — Technical type of study (percent of 84 all papers)
 

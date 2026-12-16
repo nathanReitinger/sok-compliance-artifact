@@ -129,7 +129,7 @@ def build(root=None):
     mapping = cag.themes_of_codes()                # (question, code as the thematic analysis wrote it) -> themes
     reported = defaultdict(set)                    # question -> the themes the paper reports
     for t in cag.read("data/4_thematic_analysis/theme_counts.csv"):
-        reported[t["question_key"]].add(t["theme (a.py)"])
+        reported[t["question_key"]].add(t["theme"])
     out = []
     for q in qs:
         k = q["question_key"]

@@ -1,16 +1,16 @@
-row,example,papers,denominator,percent,percent_in_paper,same,example_papers,papers_counted,themes (a.py)
-"IRB, institutional guidance, or ethics committee",,14,34,41,41,yes,,C5219; C5623; C6102; C6269; C6346; C6445; C6881; C7229; C7280; C7904; C9600; S5; S7; S9,"IRB, institutional guidance, or ethics committee involved"
-Targeted entities’ information kept private,,10,34,29,29,yes,,C6065; C6102; C6123; C6269; C6445; C6666; C9573; S7; S8; S9,Targeted entities' information kept private
-Coordinated disclosure of non-compliance,,9,34,26,26,yes,,C5483; C6102; C6269; C6445; C9222; C9697; S7; S8; S9,Responsible disclosure (informing entity of non-compliance)
-Ethics review unnecessary,,7,34,21,21,yes,,C774; C4797; C6045; C6666; C7880; C8964; S2,IRB/ethics dismissed as unnecessary
-"No breaking laws (e.g., no falsified documents)",,6,34,18,18,yes,,C4881; C6065; C6102; S7; S8; S9,"Refrain from breaking laws or terms of use (e.g., no use of falsified documents)"
-Fictitious accounts or data used,,6,34,18,18,yes,,C6065; C6067; C6102; S3; S7; S8,Fictitious accounts or data used
-Minimization of data used or collected,,5,34,15,15,yes,,C6067; C6269; C7229; C8969; S7,Minimization of data used or collected in study
-Steps taken to minimize human risk or exposure,,4,34,12,12,yes,,C1133; C6123; C6269; C7904,Steps taken to minimize human risk or exposure
-Authors’ own accounts or data used,,4,34,12,12,yes,,C6067; C6269; C7229; S7,Authors' own accounts or data used
-"Secure data handling practices (e.g., encryption)",,3,34,9,9,yes,,C5219; C6102; S7,"Secure data handling practices observed (e.g., encryption)"
-Consent,,3,34,9,9,yes,,C5219; C6346; C7280,Consent
-Ensuring study does not deviate from standard workflow of company,,3,34,9,9,yes,,C6065; C6123; C7904,Ensuring study does not deviate from standard workflow of company
-Preemptively sharing purpose of study,,2,34,6,6,yes,,C6057; C8964,Preemptively sharing purpose of study
-Legal review of study,,2,34,6,6,yes,,C5483; C6269,Legal review of study to ensure no illegal methods in use
-Debriefing about study purpose,,1,34,3,3,yes,,C6881,Debriefing (informing entity of purposes of study)
+row,example,papers,denominator,percent,example_papers,papers_counted,themes
+"IRB, institutional guidance, or ethics committee",,14,34,41,,C5219; C5623; C6102; C6269; C6346; C6445; C6881; C7229; C7280; C7904; C9600; S5; S7; S9,"IRB, institutional guidance, or ethics committee involved"
+Targeted entities’ information kept private,,10,34,29,,C6065; C6102; C6123; C6269; C6445; C6666; C9573; S7; S8; S9,Targeted entities' information kept private
+Coordinated disclosure of non-compliance,,9,34,26,,C5483; C6102; C6269; C6445; C9222; C9697; S7; S8; S9,Responsible disclosure (informing entity of non-compliance)
+Ethics review unnecessary,,7,34,21,,C774; C4797; C6045; C6666; C7880; C8964; S2,IRB/ethics dismissed as unnecessary
+"No breaking laws (e.g., no falsified documents)",,6,34,18,,C4881; C6065; C6102; S7; S8; S9,"Refrain from breaking laws or terms of use (e.g., no use of falsified documents)"
+Fictitious accounts or data used,,6,34,18,,C6065; C6067; C6102; S3; S7; S8,Fictitious accounts or data used
+Minimization of data used or collected,,5,34,15,,C6067; C6269; C7229; C8969; S7,Minimization of data used or collected in study
+Steps taken to minimize human risk or exposure,,4,34,12,,C1133; C6123; C6269; C7904,Steps taken to minimize human risk or exposure
+Authors’ own accounts or data used,,4,34,12,,C6067; C6269; C7229; S7,Authors' own accounts or data used
+"Secure data handling practices (e.g., encryption)",,3,34,9,,C5219; C6102; S7,"Secure data handling practices observed (e.g., encryption)"
+Consent,,3,34,9,,C5219; C6346; C7280,Consent
+Ensuring study does not deviate from standard workflow of company,,3,34,9,,C6065; C6123; C7904,Ensuring study does not deviate from standard workflow of company
+Preemptively sharing purpose of study,,2,34,6,,C6057; C8964,Preemptively sharing purpose of study
+Legal review of study,,2,34,6,,C5483; C6269,Legal review of study to ensure no illegal methods in use
+Debriefing about study purpose,,1,34,3,,C6881,Debriefing (informing entity of purposes of study)

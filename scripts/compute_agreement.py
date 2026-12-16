@@ -373,8 +373,8 @@ def themes_of_codes():
     path = ROOT / "data/4_thematic_analysis/code_to_theme_mapping.csv"
     if path.exists():
         for r in read("data/4_thematic_analysis/code_to_theme_mapping.csv"):
-            code = html.unescape(" ".join(r["code_as_entered (after a.py normalization)"].lower().split()))
-            out[(r["question_key"], code)].add(r["theme (a.py)"])
+            code = html.unescape(" ".join(r["code_as_entered"].lower().split()))
+            out[(r["question_key"], code)].add(r["theme"])
     return out
 
 

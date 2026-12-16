@@ -29,24 +29,22 @@ Does this paper meet the criterion? Reply with exactly "yes, is relevant" or "no
 
 ### The few-shot examples, in the order shown
 
-| # | Paper | Answer shown | The coders' final decision |
-|---|---|---|---|
-| 1 | C10609: SecureLR: Secure Logistic Regression Model via a Hybrid Cryptographic Protocol | no, not relevant | culling: not relevant (round 1 agreement) |
-| 2 | C1570: Adapting User Interfaces with Model-based Reinforcement Learning | no, not relevant | culling: not relevant (round 1 agreement) |
-| 3 | C168: Compressed Oblivious Encoding for Homomorphically Encrypted Search | no, not relevant | culling: not relevant (round 1 agreement) |
-| 4 | C2516: Improving Comprehension of Measurements Using Concrete Re-expression Strategies | no, not relevant | culling: not relevant (round 1 agreement) |
-| 5 | C10257: GDPR Security and Confidentiality compliance in LMS' a problem analysis and engineering solution proposal | yes, is relevant | final corpus (84) |
-| 6 | S2: A Study on Subject Data Access in Online Advertising After the GDPR | yes, is relevant | final corpus (84) |
-| 7 | C10732: Minimizing the ambiguities in medical devices regulations based on software requirement engineering techniques | yes, is relevant | excluded after full read: not relevant |
-| 8 | C9964: An empirical study on the impact of GDPR and right to be forgotten - organisations and users perspective | yes, is relevant | excluded after full read: not relevant |
-| 9 | C495: Five Years of the Right to be Forgotten | yes, is relevant | excluded after full read: not relevant |
-| 10 | C5436: Please Forget Where I Was Last Summer: The Privacy Risks of Public Location (Meta)Data | no, not relevant | culling: not relevant (round 1 agreement) |
+| # | Paper | Answer shown |
+|---|---|---|
+| 1 | C10609: SecureLR: Secure Logistic Regression Model via a Hybrid Cryptographic Protocol | no, not relevant |
+| 2 | C1570: Adapting User Interfaces with Model-based Reinforcement Learning | no, not relevant |
+| 3 | C168: Compressed Oblivious Encoding for Homomorphically Encrypted Search | no, not relevant |
+| 4 | C2516: Improving Comprehension of Measurements Using Concrete Re-expression Strategies | no, not relevant |
+| 5 | C10257: GDPR Security and Confidentiality compliance in LMS' a problem analysis and engineering solution proposal | yes, is relevant |
+| 6 | S2: A Study on Subject Data Access in Online Advertising After the GDPR | yes, is relevant |
+| 7 | C10732: Minimizing the ambiguities in medical devices regulations based on software requirement engineering techniques | yes, is relevant |
+| 8 | C9964: An empirical study on the impact of GDPR and right to be forgotten - organisations and users perspective | yes, is relevant |
+| 9 | C495: Five Years of the Right to be Forgotten | yes, is relevant |
+| 10 | C5436: Please Forget Where I Was Last Summer: The Privacy Risks of Public Location (Meta)Data | no, not relevant |
 
-The paper texts are not included here (they are the publishers' text).
+
 
 ## v1
-
-**What changed** (the script's own notes): v1 = SYSTEM_PROMPTS above, unchanged: the prompt of every run before 2026-12-10 (its settings fingerprints stay the same). v2 to v9 add ONE paragraph after the instructions (in few-shot: before the sentence announcing the examples); the rest is v1's.
 
 ### v1, zero-shot system prompt
 
@@ -79,8 +77,6 @@ no, not relevant
 ```
 
 ## v2
-
-**What changed** (the script's own notes): check the three parts one at a time, in the thinking.
 
 ### v2, zero-shot system prompt
 
@@ -126,8 +122,6 @@ no, not relevant
 
 ## v3
 
-**What changed** (the script's own notes): v2 + the clarifications of the SoK paper itself: Table 10's refined exclusions (tools, privacy policies, participants' opinions), Appendix G (what counts as law), Section 3 (legal terms only in the abstract; partly relevant papers).
-
 ### v3, zero-shot system prompt
 
 ```
@@ -171,8 +165,6 @@ no, not relevant
 ```
 
 ## v4
-
-**What changed** (the script's own notes): SENSITIVITY FIRST (2026-12-10, evening): EVIDENCE FIRST. The model first writes down the strongest evidence for each part, from any study or section, read broadly (any real entity, also through a compliance-checking tool, authorities included; any type of law, or a rule the paper ties to a law; any finding on adherence, even hedged, partial or tool-produced). A part fails only if that evidence is missing or in its short "not enough" list (the definition's own negative cases); doubt is not failure, so the answer is yes unless a part fails. Written after reading why v1-v3 missed relevant Phase 1 papers: its Phase 1 sensitivity is a development figure, not a held-out test. More papers to read in Phases 3 and 4 is the expected cost.
 
 ### v4, zero-shot system prompt
 
@@ -218,8 +210,6 @@ no, not relevant
 
 ## v5
 
-**What changed** (the script's own notes): FEW FLAGS (2026-12-12): ONE CHECK. The model looks in the methods and results for one compliance check: the authors examined real entities against requirements of a law and report what they found for those entities. Each part keeps v4's broad reading (authorities and their decisions, tools run on real systems, rules tied to a law, hedged or tool-produced results), but all three must belong to that one check (v4 took each part's evidence from any section, so a law named in the introduction could join a technical result; in v5 a requirement set out elsewhere counts only if the study tests it, and a law raised only in a discussion section or an aside does not), each part has a longer "not enough" list, and the answer is yes only if the model can name the check's entities, law and result. In few-shot it is told to follow the rules, not the examples (each example shows only a paper's beginning). v4's "doubt is not failure" and "answer yes unless one fails" are gone. Written after reading the Phase 1 seeds and the 26 papers v4 flagged in the 1,090 (Phase 3): its Phase 1 and Phase 3 results are development figures; Phase 4 (other papers) is the held-out check of how many it flags.
-
 ### v5, zero-shot system prompt
 
 ```
@@ -263,8 +253,6 @@ no, not relevant
 ```
 
 ## v6
-
-**What changed** (the script's own notes): FEWER FLAGS, STRICTER (2026-12-12, later): v5 + three things. The check must be something the paper set out to do (a stated aim, research question or contribution, the purpose of a study or results section, or how entities answered legal requests the authors sent them). Before a yes the model copies the results sentence that states the check's result, names the case the check fits, and tests the check against every "not enough" item; only five named cases win over such an item (regulator guidance, a compliance tool tested with example policies, what a law requires for certification, an audit built around a legal test, an authority's legal mandate). A few "not enough" items are worded more exactly than in v5.
 
 ### v6, zero-shot system prompt
 
@@ -310,8 +298,6 @@ no, not relevant
 
 ## v7
 
-**What changed** (the script's own notes): FEWER FLAGS, THREE STEPS (2026-12-12, later): a new form, not v5 + more. 1. What the paper, or one of its studies or results sections, set out to do: (a) check real entities against a law or a rule tied to one, (b) build a compliance tool and run it on real entities, (c) code enforcement records, or (d) none of these (a law analysis, technical work that only names a law, a user study or survey, a proposal, the authors' own system, a review), which is a no. 2. The check's entities, law and result, with v5's "not a check" cases in short. 3. The results sentence that states it (one in a discussion, conclusion or related work does not count). v6 and v7 were written after the 22-run report of 2026-12-12 and the papers v4 flagged in the 1,090: their Phase 1 and Phase 3 results are development figures; Phase 4 (other papers) is the held-out check.
-
 ### v7, zero-shot system prompt
 
 ```
@@ -355,8 +341,6 @@ no, not relevant
 ```
 
 ## v8
-
-**What changed** (the script's own notes): v4 + THE CODERS' EXCLUSIONARY CRITERIA (2026-12-12, midday): v4's three parts word for word (the version with the best sensitivity), without its "doubt is not failure" ending, then the SoK's exclusionary criteria table as the coders used it, row by row: a tool not tested in a measurement study, no; tested at least minimally on a real-world entity, yes; participants' opinions, no; a technically defined part of a statute without a judgment on real-world compliance, no; an exploratory look at laws, no; a privacy policy as the yardstick, no, unless the paper explicitly states the policy's legal significance, yes. The catch-all (close papers go on to a full-paper review) is noted, not applied: the model has the full paper.
 
 ### v8, zero-shot system prompt
 
@@ -421,8 +405,6 @@ no, not relevant
 ```
 
 ## v9
-
-**What changed** (the script's own notes): v8 + ONE CHECK (2026-12-12, night): v8 word for word, with one paragraph between its three parts and the criteria. The three parts must come together in one compliance check that the paper reports in a study's methods or results: real entities examined against a law, or a rule the paper ties to one (directly, by legal requests, by a tool run on them, or by coding enforcement records), with the authors' own result for them, hedged or partial included; the requirement may be set out elsewhere if the study tests it. Not a check: law only as motivation, background, related work or a future use; a law, or a remark that something is or may be unlawful, only in a discussion or conclusion section, a footnote or an aside, when checking that law is not among the aims; only that a law applies (that they must comply), how it changed their documents, or how they dispute or work around it; a law only named next to technical results; a yardstick the paper does not tie to a law (platform rules, industry codes, seal or icon schemes, principles); only the authors' own system, facility or model. Before a yes the model names the check's entities, law and result. Tools and privacy policies stay as the coders' criteria say: v5-v7's rule against every privacy-policy yardstick is not taken (it goes against the coders' yes for a policy with stated legal significance). Written after reading the 12 papers B v8 few-shot flagged in the 1,090 (7 broke the definition or a criterion): its Phase 3 results are development figures.
 
 ### v9, zero-shot system prompt
 

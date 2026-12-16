@@ -46,13 +46,15 @@ import sys
 import tempfile
 import unicodedata
 
+print("NOT PART OF PAPER, repo-only")
+
 # ----------------------------------------------------------------------------------------------- inputs
 CODED = ("data", "3_deep_coding", "coded_papers.csv")
 DECISIONS = ("data", "3_deep_coding", "coding_decisions.csv")
 QUESTIONS = ("data", "3_deep_coding", "question_set.csv")
 THEME_COUNTS = ("data", "4_thematic_analysis", "theme_counts.csv")
 AUTHORS = "authors (final corpus, from the paper's bibliography)"
-THEME = "theme (a.py)"
+THEME = "theme"
 NOT_CODED = "papers_main_conclusion_is"     # a quotation recorded for reference: never part of the table
 
 # ----------------------------------------------------------------------------- mirrored from site.js
@@ -207,7 +209,7 @@ SHORT = {
     "Guidance or opinion by an authority or court on the regulation": "Guidance or opinion by authority or court",
 }
 # column headers: typical SoK headers stay at about 25 characters, so the long labels get a short form (the theme
-# name of a.py -> header). Where the paper prints another label (label_in_paper), the notes give it.
+# name of header). Where the paper prints another label (label_in_paper), the notes give it.
 HEADER = {
     "User study (qualitative or quantitative)": "User study",
     "Electronic communications with targets (e.g., email or online form submissions)": "Messages to targets",

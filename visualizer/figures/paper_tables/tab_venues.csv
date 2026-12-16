@@ -1,36 +1,36 @@
-venue,short_name,papers,count_in_paper,same,papers_counted
-Proceedings on Privacy Enhancing Technologies,PoPETS,15,15,yes,C5901; C5946; C5951; C6023; C6045; C6050; C6057; C6065; C6067; C6102; C6113; C6123; C6132; C6156; S5
-Workshop on Privacy in the Electronic Society,WPES,7,7,yes,C43; C7224; C7229; C7237; C7280; C7281; C7288
-USENIX Security Symposium,USENIX Sec.,6,6,yes,C6346; C6445; C6493; C6666; C6685; C6881
-ACM Web Conference,WWW,5,5,yes,C59; C7632; C7880; C7904; C8156
-ACM Computer and Communications Security Conference,CCS,5,5,yes,C308; C317; C774; C1133; C9145
-ACM Conference on Human Factors in Computing Systems,CHI,5,5,yes,C1186; C1270; C1308; C1703; C2616
-"Availability, Reliability and Security",ARES,4,4,yes,C9354; C9573; C9670; C9697
-Network and Distributed System Security,NDSS,3,3,yes,C5397; C5483; C5623
-IEEE Symposium on Security and Privacy,S&P,2,2,yes,C4797; C4881
-ACM Transaction of Management Information Systems,TMIS,2,2,yes,C9207; C10444
-Ubiquitous Computing,UbiComp,2,2,yes,C9363; C9942
-Very Large Data Bases,VLDB,2,2,yes,C8991; C9287
-Internet Measurement Conference,IMC,2,2,yes,C8964; C8969
-Symposium on Usable Privacy and Security,SOUPS,2,2,yes,C6196; C6269
-European Symposium on Research in Computer Security (ESORICS),ESORICS,2,,no,S2; S7
-Lecture Notes in Informatics,LNI,1,,no,S3
-Workshop on Technology and Consumer Protection,ConPro,1,1,yes,S13
-Black Hat,Black Hat,1,1,yes,S8
-IEEE International Conference on Web Services,ICWS,1,1,yes,S9
-"International Symposium on Research in Attacks, Intrusions and Defenses",RAID,1,1,yes,C9469
-Annual Computer Security Applications Conference,ACSAC,1,1,yes,C9491
-"Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",IMWUT,1,1,yes,C10726
-Technological Ecosystems for Enhancing Multiculturality,TEEM,1,1,yes,C10257
-Mensch und Computer 2019,MuC,1,1,yes,C9692
-International Conference on Artificial Intelligence and Law,ICAIL,1,1,yes,C9795
-International Data Privacy Law,IDPL,1,1,yes,S11
-Internet Policy Review Journal on Internet Regulation,IPR,1,1,yes,C5219
-European Symposium on Usable Security,EuroUSEC,1,1,yes,C10475
-Computer Law & Security Review,CLSR,1,1,yes,S10
-Proceedings of the ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering,ESEC/FSE,1,1,yes,C10197
-Socio-Technical Aspects in Security and Trust,STAST,1,1,yes,C9222
-Proceedings of the 2nd International Workshop on Multimedia Privacy and Security,MPS,1,1,yes,S1
-International Conference Series on Theory and Practice of Electronic Governance,ICEGOV,1,1,yes,C9589
-Nordic Conference on Human-Computer Interaction,NordiCHI,1,1,yes,C9014
-Web Science,WebSci,1,1,yes,C9600
+venue,short_name,papers,papers_counted
+Proceedings on Privacy Enhancing Technologies,PoPETS,15,C5901; C5946; C5951; C6023; C6045; C6050; C6057; C6065; C6067; C6102; C6113; C6123; C6132; C6156; S5
+Workshop on Privacy in the Electronic Society,WPES,7,C43; C7224; C7229; C7237; C7280; C7281; C7288
+USENIX Security Symposium,USENIX Sec.,6,C6346; C6445; C6493; C6666; C6685; C6881
+ACM Web Conference,WWW,5,C59; C7632; C7880; C7904; C8156
+ACM Computer and Communications Security Conference,CCS,5,C308; C317; C774; C1133; C9145
+ACM Conference on Human Factors in Computing Systems,CHI,5,C1186; C1270; C1308; C1703; C2616
+"Availability, Reliability and Security",ARES,4,C9354; C9573; C9670; C9697
+Network and Distributed System Security,NDSS,3,C5397; C5483; C5623
+IEEE Symposium on Security and Privacy,S&P,2,C4797; C4881
+ACM Transaction of Management Information Systems,TMIS,2,C9207; C10444
+Ubiquitous Computing,UbiComp,2,C9363; C9942
+Very Large Data Bases,VLDB,2,C8991; C9287
+Internet Measurement Conference,IMC,2,C8964; C8969
+Symposium on Usable Privacy and Security,SOUPS,2,C6196; C6269
+European Symposium on Research in Computer Security (ESORICS),ESORICS,2,S2; S7
+Lecture Notes in Informatics,LNI,1,S3
+Workshop on Technology and Consumer Protection,ConPro,1,S13
+Black Hat,Black Hat,1,S8
+IEEE International Conference on Web Services,ICWS,1,S9
+"International Symposium on Research in Attacks, Intrusions and Defenses",RAID,1,C9469
+Annual Computer Security Applications Conference,ACSAC,1,C9491
+"Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",IMWUT,1,C10726
+Technological Ecosystems for Enhancing Multiculturality,TEEM,1,C10257
+Mensch und Computer 2019,MuC,1,C9692
+International Conference on Artificial Intelligence and Law,ICAIL,1,C9795
+International Data Privacy Law,IDPL,1,S11
+Internet Policy Review Journal on Internet Regulation,IPR,1,C5219
+European Symposium on Usable Security,EuroUSEC,1,C10475
+Computer Law & Security Review,CLSR,1,S10
+Proceedings of the ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering,ESEC/FSE,1,C10197
+Socio-Technical Aspects in Security and Trust,STAST,1,C9222
+Proceedings of the 2nd International Workshop on Multimedia Privacy and Security,MPS,1,S1
+International Conference Series on Theory and Practice of Electronic Governance,ICEGOV,1,C9589
+Nordic Conference on Human-Computer Interaction,NordiCHI,1,C9014
+Web Science,WebSci,1,C9600

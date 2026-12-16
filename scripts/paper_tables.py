@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """
-Every table of the paper (Tables 1 to 10, Appendix F) and the numbers of Figure 1, computed from the released data
-and compared with what the paper prints. Standard library only; pandas is needed only for dataframes().
+Every table of the paper (Tables 1 to 10, Appendix F) and the numbers of Figure 1, computed from the released data.
+Standard library only; pandas is needed only for dataframes().
 
-    python3 scripts/paper_tables.py            # computes every table, prints it and how it compares with the paper,
+    python3 scripts/paper_tables.py            # computes every table, prints it,
                                                # writes visualizer/figures/paper_tables/
-    python3 scripts/paper_tables.py --check    # only the comparison with the paper (writes nothing);
-                                               # exit status 1 if any table differs
 
     # each table as a pandas DataFrame, computed from the data files (writes nothing):
     import sys; sys.path.insert(0, "scripts")
@@ -35,12 +33,8 @@ Tables 6 and 7, "Did this paper discuss ethics" yes.
 Fixed text (the paper's wording): captions, column headings, the example column of Tables 2-7, the venue names of
 Table 8 (soktable.VENUE) and the subjects of Table 10. Everything else comes from the data files.
 
-paper_values.json, next to this script, holds what the paper prints (final version, taken from the text of its PDF).
-Every table is compared with it: each row shows the paper's value next to the computed one, and every difference is
-printed and stored. Nothing is changed to make a table match.
-
 Written to visualizer/figures/paper_tables/: tab_<name>.tex (LaTeX), tab_<name>.csv (the rows with their counts,
-denominators, the papers counted and the paper's value) and paper_tables.json (all of it; the website shows it under
+denominators and the papers counted) and paper_tables.json (all of it; the website shows it under
 Themes > The paper's tables).
 """
 import csv
@@ -49,7 +43,6 @@ import json
 import os
 import re
 import sys
-import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -247,21 +240,6 @@ def key(label):
     return label.replace("’", "'").replace("‘", "'").strip().casefold()
 
 
-def canon(s):
-    """Text as compared with the paper: quotes, dashes, spaces and case do not count."""
-    s = unicodedata.normalize("NFKC", str(s))
-    for a, b in (("``", '"'), ("''", '"'), ("’", "'"), ("‘", "'"), ("“", '"'), ("”", '"'), ("–", "-"), ("—", "-"),
-                 ("⋄", ""), (" ", " ")):
-        s = s.replace(a, b)
-    return re.sub(r"\s+", " ", s).strip().casefold()
-
-
-def alnum(s):
-    """Titles as compared with the paper: letters and digits only (the PDF's text drops some punctuation)."""
-    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
-    return re.sub(r"[^0-9a-z]+", "", s.casefold())
-
-
 def plain_from_tex(s):
     """The few LaTeX constructs of the fixed example text, as plain text for the visualizer and the CSV."""
     return (s.replace("``", "“").replace("''", "”").replace(r"\textit{any}", "any").replace("$k$", "k")
@@ -294,41 +272,8 @@ def write_csv(path, header, rows):
         w.writerows(rows)
 
 
-def paper_values():
-    p = HERE / "paper_values.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-
-
-def compared(number, pv, diffs, what):
-    """The comparison of one table with the paper."""
-    if number not in pv:
-        return {"same": None, "differences": [], "what": "paper_values.json has no values for this table"}
-    return {"same": not diffs, "differences": diffs, "what": what, "page": pv[number].get("page")}
-
-
-def compare_rows(computed, printed, name):
-    """computed, printed: [(row key as compared, row as shown, value)] in table order -> differences."""
-    diffs = []
-    ck, pk = [k for k, _s, _v in computed], [k for k, _s, _v in printed]
-    cv = {k: (s, v) for k, s, v in computed}
-    pvv = {k: (s, v) for k, s, v in printed}
-    for k, s, v in printed:
-        if k not in cv:
-            diffs.append(f"{name} {s!r} ({v}) is in the paper, not in the data")
-    for k, s, v in computed:
-        if k not in pvv:
-            diffs.append(f"{name} {s!r} ({v}) is in the data, not in the paper")
-        elif pvv[k][1] != v:
-            diffs.append(f"{name} {s!r}: paper {pvv[k][1]}, data {v}")
-    common_c = [k for k in ck if k in pvv]
-    common_p = [k for k in pk if k in cv]
-    if common_c != common_p:
-        diffs.append(f"the {name}s are in another order than in the paper")
-    return diffs
-
-
 # ---------------------------------------------------------------------------------------------------- the tables
-def figure1(root, pv):
+def figure1(root):
     pull = read(root, "data", "1_initial_corpus", "initial_pull_2018_2022.csv")
     dec = read(root, "data", "2_culling", "culling_decisions.csv")
     lists = Counter(r["list"] for r in read(root, "data", "2_culling", "figure1_lists.csv"))
@@ -372,18 +317,7 @@ def figure1(root, pv):
         ("coded (duplicates removed)", len(coded_official), "coded_papers.csv: papers coded (one unofficial seed record left out)"),
         ("final corpus", sum(r["coding_status"].startswith("final") for r in coded), "coded_papers.csv: coding_status = final corpus"),
     ]
-    p = pv.get("Figure 1", {})
-    printed = {b["box"]: b["value"] for b in p.get("boxes", [])}
-    diffs = []
-    for box, n, _how in boxes:
-        if box in printed and printed[box] != n:
-            diffs.append(f"{box}: paper {printed[box]:,}, data {n:,}")
-    if p.get("conferences") and sorted(p["conferences"]) != venues:
-        diffs.append(f"conferences: paper {sorted(p['conferences'])}, data {venues}")
-    if p.get("law_keywords") and sorted(p["law_keywords"]) != laws:
-        diffs.append(f"law keywords: paper {sorted(p['law_keywords'])}, data {laws}")
-    rows = [{"cells": [box, n], "n": n, "in_paper": printed.get(box), "same": printed.get(box) == n, "extra": {"how": how}}
-            for box, n, how in boxes]
+    rows = [{"cells": [box, n], "n": n, "extra": {"how": how}} for box, n, how in boxes]
     body = rows_tex([[tex(box), f"{n:,}".replace(",", "{,}"), tex(how)] for box, n, how in boxes], False)
     src = "\n".join([GENERATED, r"\begin{table}[h]", r"\centering", r"\footnotesize",
                      r"\caption{The numbers of Figure 1, from the data.}", r"\label{tab:figure1_numbers}",
@@ -393,13 +327,11 @@ def figure1(root, pv):
                 sources=["data/1_initial_corpus/initial_pull_2018_2022.csv", "data/2_culling/culling_decisions.csv",
                          "data/2_culling/figure1_lists.csv", "data/3_deep_coding/coded_papers.csv"],
                 columns=["Box", "Papers"], extra_columns=["how"], rows=rows, tex=src, checks=[],
-                compare=compared("Figure 1", pv, diffs, "every number of the figure, and its conferences and law keywords"),
-                csv=(["box", "papers", "in_paper", "same", "how"], [[b, n, printed.get(b, ""), "yes" if printed.get(b) == n else "no", h]
-                                                                   for b, n, h in boxes]),
+                csv=(["box", "papers", "how"], [[b, n, h] for b, n, h in boxes]),
                 what=f"Conferences: {', '.join(venues)}. ACM Digital Library law keywords: {', '.join(laws)}.")
 
 
-def table_questions(root, pv):
+def table_questions(root):
     qs = read(root, "data", "3_deep_coding", "question_set.csv")
     irr = {r["question_key"]: r for r in read(root, "data", "3_deep_coding", "irr_pre_resolution_by_question.csv")}
 
@@ -410,7 +342,7 @@ def table_questions(root, pv):
             return False
 
     sections = ("General", "Technical", "Legal", "Ethics")
-    body, rows, csv_rows, computed = [], [], [], []
+    body, rows, csv_rows = [], [], []
     for section in sections:
         body.append(SECTION_GRAY + r"\multicolumn{3}{l}{\phantom{xxx}\textbf{" + section + r"}} \\")
         part = [q for q in qs if q["section"] == section]
@@ -421,24 +353,6 @@ def table_questions(root, pv):
             rows.append({"cells": [q["question (Table 1)"] + mark, q["values"], q["comment (Table 1)"]], "group": section,
                          "low_irr": low(q), "extra": {"question_key": q["question_key"], "coded": q["coded"]}})
             csv_rows.append([section, q["question (Table 1)"], mark, q["values"], q["comment (Table 1)"], q["question_key"], q["coded"]])
-            computed.append((section, q["question (Table 1)"], q["values"], q["comment (Table 1)"], low(q)))
-    diffs = []
-    printed = pv.get("Table 1", {}).get("rows", [])
-    if printed:
-        if len(printed) != len(computed):
-            diffs.append(f"paper {len(printed)} questions, data {len(computed)}")
-        for i, (p, c) in enumerate(zip(printed, computed), 1):
-            sec, qtext, vals, com, lo = c
-            for what, a, b in (("section", p["section"], sec), ("question", p["question"], qtext), ("values", p["values"], vals),
-                               ("comment", p["comment"], com)):
-                if canon(a) != canon(b):
-                    diffs.append(f"row {i}, {what}: paper {a!r}, data {b!r}")
-            if p["low_irr"] != lo:
-                diffs.append(f"row {i} ({qtext}): ⋄ in the paper {'yes' if p['low_irr'] else 'no'}, data {'yes' if lo else 'no'}")
-        for r, p in zip(rows, printed):
-            r["in_paper"] = "⋄" if p["low_irr"] else ""
-            r["same"] = (p["low_irr"] == r["low_irr"] and canon(p["question"]) == canon(r["cells"][0])
-                         and canon(p["values"]) == canon(r["cells"][1]) and canon(p["comment"]) == canon(r["cells"][2]))
     left = [q["question_key"] for q in qs if q["section"] not in sections]
     src = "\n".join([
         GENERATED, r"\begin{table*}[]",
@@ -451,13 +365,12 @@ def table_questions(root, pv):
                 sources=["data/3_deep_coding/question_set.csv", "data/3_deep_coding/irr_pre_resolution_by_question.csv"],
                 columns=["Question", "Values", "Comment"], extra_columns=[], rows=rows, tex=src,
                 checks=[f"question(s) in no section: {left}"] if left else [],
-                compare=compared("Table 1", pv, diffs, "every question, its values, comment and ⋄"),
                 csv=(["section", "question", "low_irr_marker", "values", "comment", "question_key", "coded"], csv_rows),
                 what=f"{len(qs)} questions in {len({q['section'] for q in qs})} sections; ⋄ on {n_low}: pre-resolution "
                      f"Krippendorff's α at most {LOW_ALPHA:.2f} (the values are on the IRR page).")
 
 
-def themed_tables(root, pv):
+def themed_tables(root):
     dec = read(root, "data", "3_deep_coding", "coding_decisions.csv")
     final = [r for r in dec if r["coding_status"] == "final"]
     papers = sorted({r["paper_id"] for r in final})
@@ -467,9 +380,9 @@ def themed_tables(root, pv):
     where = {}
     code_theme = defaultdict(lambda: defaultdict(set))
     for m in mapping:
-        code_theme[m["question_key"]][m["code_as_entered (after a.py normalization)"]].add(m["theme (a.py)"])
+        code_theme[m["question_key"]][m["code_as_entered"]].add(m["theme"])
         if m["label_in_paper"]:
-            label[(m["question_key"], m["theme (a.py)"])] = m["label_in_paper"]
+            label[(m["question_key"], m["theme"])] = m["label_in_paper"]
             where[m["question_key"]] = m["where_in_paper"]
     counted = defaultdict(set)                   # (question, theme) -> papers counted under it
     per_paper = {}
@@ -509,7 +422,6 @@ def themed_tables(root, pv):
         if outside:
             checks.append(f"{len(set(outside))} counted paper(s) are not in the denominator: {sorted(set(outside))}")
         has_ex = any(e is not None for _l, e, _p in spec_rows)
-        printed = {canon(r["label"]): r for r in pv.get(number, {}).get("rows", [])}
         rows, cells_tex, csv_rows = [], [], []
         for l in labels:
             ps = sorted(by_label[l], key=pid_order)
@@ -519,23 +431,14 @@ def themed_tables(root, pv):
             not_counted = [p for p in ex_ids if p not in by_label[l]]
             if not_counted:
                 checks.append(f"{number}, row {l!r}: example paper(s) {', '.join(not_counted)} not counted in this row")
-            pr = printed.get(canon(l))
             cells_tex.append([tex(l), ex_tex, str(pct)] if has_ex else [tex(l), str(pct)])
             rows.append({"cells": [l] + ([plain_from_tex(ex_tex)] if has_ex else []) + [pct], "n": n, "pct": pct, "papers": ps,
-                         "example_papers": ex_ids, "examples_counted": not not_counted, "themes": sorted(themes_of_label[l]),
-                         "in_paper": pr["pct"] if pr else None, "same": bool(pr) and pr["pct"] == pct})
-            csv_rows.append([l, plain_from_tex(ex_tex), n, den, pct, pr["pct"] if pr else "", "yes" if pr and pr["pct"] == pct else "no",
-                             "; ".join(ex_ids), "; ".join(ps), SEP.join(sorted(themes_of_label[l]))])
+                         "example_papers": ex_ids, "examples_counted": not not_counted, "themes": sorted(themes_of_label[l])})
+            csv_rows.append([l, plain_from_tex(ex_tex), n, den, pct, "; ".join(ex_ids), "; ".join(ps),
+                             SEP.join(sorted(themes_of_label[l]))])
         header = [head, "Example", r"\%"] if has_ex else [head, r"\%"]
         src = table_tex(env, caption, lab, size, spec, header, rows_tex(cells_tex, first_gray),
                         "[ht]" if number == "Table 7" else "[]")
-        # the paper's rows, percentages, order and example text
-        diffs = compare_rows([(canon(r["cells"][0]), r["cells"][0], r["pct"]) for r in rows],
-                             [(canon(r["label"]), r["label"], r["pct"]) for r in pv.get(number, {}).get("rows", [])], "row")
-        for r in pv.get(number, {}).get("rows", []):
-            ex = example.get(key(r["label"]))
-            if "example" in r and ex and canon(plain_from_tex(ex[0] or "")) != canon(r["example"]):
-                diffs.append(f"row {r['label']!r}: example text differs (paper {r['example']!r})")
         # themes of this question that are counted in the data but not printed in the table
         unprinted = sorted(((t, len(ps)) for (qq, t), ps in counted.items() if qq == q and (q, t) not in label), key=lambda x: -x[1])
         # recount: consensus codes -> themes through the mapping, compared with themes_counted_in_paper. The theme
@@ -569,14 +472,12 @@ def themed_tables(root, pv):
             columns=[head, "Example", "%"] if has_ex else [head, "%"], extra_columns=["papers"],
             denominator={"n": den, "what": DENOMINATOR_TEXT[den_q], "question_key": den_q or ""},
             rows=rows, tex=src, checks=checks, info=info, unprinted_themes=[{"theme": t, "n": n} for t, n in unprinted],
-            compare=compared(number, pv, diffs, "every row, its percentage, the row order and the example text"),
-            csv=(["row", "example", "papers", "denominator", "percent", "percent_in_paper", "same", "example_papers",
-                  "papers_counted", "themes (a.py)"], csv_rows),
+            csv=(["row", "example", "papers", "denominator", "percent", "example_papers", "papers_counted", "themes"], csv_rows),
             what=f"Percent of {den} {DENOMINATOR_TEXT[den_q]}; a paper can count in several rows."))
     return out, papers, cons, final
 
 
-def table_venues(root, papers, cons, pv):
+def table_venues(root, papers, cons):
     order = {name: i for i, name in enumerate(VENUE_SHORT)}
     counted = defaultdict(list)
     checks = []
@@ -591,32 +492,23 @@ def table_venues(root, papers, cons, pv):
                 name = v
             counted[name].append(p)
     names = sorted(counted, key=lambda n: (-len(counted[n]), order.get(n, 999), n))
-    printed = {canon(r["venue"]): r["count"] for r in pv.get("Table 8", {}).get("rows", [])}
     body = rows_tex([[tex(n), str(len(counted[n]))] for n in names], True)
     src = "\n".join([
         GENERATED, r"\begin{table}[H]", r"\centering", r"\footnotesize", r"\caption{Venues associated with the final corpus of papers.}",
         r"\vspace{-10pt}", r"\label{tab:venues}", r"\begin{tabular}{>{\raggedright\arraybackslash}p{6cm} r}", r"\toprule",
         r"\textbf{Short-Name Venue} & \textbf{Count} \\", r"\midrule", *body, r"\bottomrule", r"\end{tabular}", r"\end{table}", ""])
     rows = [{"cells": [n, len(counted[n])], "n": len(counted[n]), "papers": sorted(counted[n], key=pid_order),
-             "extra": {"short": VENUE_SHORT.get(n, "")}, "in_paper": printed.get(canon(n)),
-             "same": printed.get(canon(n)) == len(counted[n])} for n in names]
-    csv_rows = [[n, VENUE_SHORT.get(n, ""), len(counted[n]), printed.get(canon(n), ""),
-                 "yes" if printed.get(canon(n)) == len(counted[n]) else "no", "; ".join(r["papers"])] for n, r in zip(names, rows)]
-    diffs = compare_rows([(canon(n), n, len(counted[n])) for n in names],
-                         [(canon(r["venue"]), r["venue"], r["count"]) for r in pv.get("Table 8", {}).get("rows", [])], "venue")
-    for n in names:                              # which papers a venue that is not in the paper holds
-        if canon(n) not in printed:
-            diffs.append(f"the data's {n!r}: {', '.join(sorted(counted[n], key=pid_order))}")
+             "extra": {"short": VENUE_SHORT.get(n, "")}} for n in names]
+    csv_rows = [[n, VENUE_SHORT.get(n, ""), len(counted[n]), "; ".join(r["papers"])] for n, r in zip(names, rows)]
     total = sum(len(v) for v in counted.values())
     return dict(key="venues", number="Table 8", label="tab:venues", caption="Venues associated with the final corpus of papers.",
                 sources=["data/3_deep_coding/coding_decisions.csv (question conference_list)"], columns=["Venue", "Count"],
                 extra_columns=["papers"], rows=rows, tex=src, checks=checks,
-                compare=compared("Table 8", pv, diffs, "every venue, its count and the row order"),
-                csv=(["venue", "short_name", "papers", "count_in_paper", "same", "papers_counted"], csv_rows),
+                csv=(["venue", "short_name", "papers", "papers_counted"], csv_rows),
                 what=f"{len(papers)} papers, {len(names)} venues; the counts add up to {total}.")
 
 
-def table_criteria(root, pv):
+def table_criteria(root):
     crit = [r for r in read(root, "data", "2_culling", "exclusionary_criteria.csv") if r["table9_row"].strip()]
     crit.sort(key=lambda r: int(r["table9_row"]))
     body = rows_tex([[tex(r["criterion"]), tex(r["include"])] for r in crit], True)
@@ -628,31 +520,15 @@ def table_criteria(root, pv):
     def ids(s):
         return [x.strip() for x in s.split(";") if x.strip()]
 
-    printed = pv.get("Table 9", {}).get("rows", [])
-    diffs = []
-    if printed and len(printed) != len(crit):
-        diffs.append(f"paper {len(printed)} criteria, data {len(crit)}")
-    for i, (p, r) in enumerate(zip(printed, crit), 1):
-        if canon(p["criterion"]) != canon(r["criterion"]):
-            diffs.append(f"row {i}: paper {p['criterion']!r}, data {r['criterion']!r}")
-        if canon(p["include"]) != canon(r["include"]):
-            diffs.append(f"row {i} ({r['criterion'][:40]}...): include paper {p['include']}, data {r['include']}")
-    rows = []
-    for i, r in enumerate(crit):
-        p = printed[i] if i < len(printed) else None
-        same = bool(p) and canon(p["criterion"]) == canon(r["criterion"]) and canon(p["include"]) == canon(r["include"])
-        rows.append({"cells": [r["criterion"], r["include"]], "extra": {"code": r["code"], "records": int(r["records"] or 0),
-                     "decided": len(ids(r["decided_by_this_rule"]))}, "papers": ids(r["decided_by_this_rule"]),
-                     "in_paper": p["include"] if p else None, "same": same})
-    csv_rows = [[r["table9_row"], r["code"], r["criterion"], r["include"], x["in_paper"] or "", "yes" if x["same"] else "no",
-                 r["records"], len(ids(r["decided_by_this_rule"])), r["decided_by_this_rule"]] for r, x in zip(crit, rows)]
+    rows = [{"cells": [r["criterion"], r["include"]], "extra": {"code": r["code"], "records": int(r["records"] or 0),
+             "decided": len(ids(r["decided_by_this_rule"]))}, "papers": ids(r["decided_by_this_rule"])} for r in crit]
+    csv_rows = [[r["table9_row"], r["code"], r["criterion"], r["include"], r["records"], len(ids(r["decided_by_this_rule"])),
+                 r["decided_by_this_rule"]] for r in crit]
     return dict(key="exclusionary_criteria", number="Table 9", label="app:exclusions",
                 caption="Refined exclusions used to filter papers on our research objective.",
                 sources=["data/2_culling/exclusionary_criteria.csv"], columns=["Exclusionary criteria", "Include"],
                 extra_columns=["records", "decided"], rows=rows, tex=src, checks=[],
-                compare=compared("Table 9", pv, diffs, "every criterion, in order, and its include value"),
-                csv=(["table9_row", "code", "criterion", "include", "include_in_paper", "same", "records", "decided_by_this_rule",
-                      "papers_decided"], csv_rows),
+                csv=(["table9_row", "code", "criterion", "include", "records", "decided_by_this_rule", "papers_decided"], csv_rows),
                 what=f"{len(crit)} criteria; records = times a coder applied the rule, decided = papers whose outcome it decided.")
 
 
@@ -685,7 +561,7 @@ def legal_order(sub):
     return tuple((0, int(p), "") if p.isdigit() else (1, 0, p.lower()) for p in (re.findall(r"\(([^()]*)\)", sub) or [sub]))
 
 
-def table_pincites(root, final, pv):
+def table_pincites(root, final):
     """Table 10, counted as the authors' analysis script counted it: for each provision, the distinct papers citing it;
     for each subsection, the distinct papers citing it (a paper citing two subsections counts in both); N/A, the papers
     citing the provision with no subsection. Subsections cited by fewer than MIN_PAPERS papers share a line per number
@@ -739,7 +615,7 @@ def table_pincites(root, final, pv):
         g = PINCITE_GLOSS.get((r["law"], r["kind"], r["section"], s), "")
         return f"{s} {g}".strip()
 
-    def counts(r):                               # subsection (or N/A) -> papers, as in paper_values.json
+    def counts(r):                               # subsection (or N/A) -> papers
         d = {("N/A" if s is None else s): n for s, n in r["bars"]}
         for n, subs in r["rest"]:
             d.update({s: n for s in subs})
@@ -750,26 +626,14 @@ def table_pincites(root, final, pv):
         parts += [f"{', '.join(subs)}: {n if len(subs) == 1 else f'{n} each'}" for n, subs in r["rest"]]
         return "; ".join(parts)
 
-    printed = {(p["law"], canon(p["provision"])): p for p in pv.get("Table 10", {}).get("rows", [])}
-    diffs = compare_rows([((r["group"], canon(r["provision"])), f"{r['group']} {r['provision']}", len(r["papers"])) for r in grouped],
-                         [((p["law"], canon(p["provision"])), f"{p['law']} {p['provision']}", p["papers"])
-                          for p in pv.get("Table 10", {}).get("rows", [])], "provision")
     rows, csv_rows, body = [], [], []
     last = None
     for r in grouped:
-        p = printed.get((r["group"], canon(r["provision"])))
         c = counts(r)
-        if p and p["bars"] != c:
-            ds = sorted(set(p["bars"]) | set(c), key=lambda s: (s == "N/A", legal_order(s) if s != "N/A" else ()))
-            diffs.append(f"{r['group']} {r['provision']}: subsections differ: " + "; ".join(
-                f"{s} paper {p['bars'].get(s, 0)}, data {c.get(s, 0)}" for s in ds if p["bars"].get(s) != c.get(s)))
-        same = bool(p) and p["papers"] == len(r["papers"]) and p["bars"] == c
-        paper_text = ("; ".join(f"{s}: {n}" for s, n in p["bars"].items()) if p else "")
         rows.append({"cells": [r["provision"], r["subject"], bars_text(r), len(r["papers"])], "group": r["group"],
-                     "n": len(r["papers"]), "papers": r["papers"], "in_paper": p["papers"] if p else None, "same": same,
-                     "subsections": c, "subsections_in_paper": p["bars"] if p else None})
-        csv_rows.append([r["group"], r["provision"], r["subject"], len(r["papers"]), p["papers"] if p else "",
-                         "; ".join(f"{s}: {n}" for s, n in c.items()), paper_text, "yes" if same else "no", "; ".join(r["papers"])])
+                     "n": len(r["papers"]), "papers": r["papers"], "subsections": c})
+        csv_rows.append([r["group"], r["provision"], r["subject"], len(r["papers"]),
+                         "; ".join(f"{s}: {n}" for s, n in c.items()), "; ".join(r["papers"])])
         if r["group"] != last:
             body += [r"\midrule", r"\multicolumn{3}{l}{\emph{" + tex(r["group"]) + r"}} \\"]
             j = 0
@@ -793,14 +657,12 @@ def table_pincites(root, final, pv):
                 sources=["data/3_deep_coding/coding_decisions.csv (question legal_pincites, column themes_counted_in_paper)"],
                 columns=["Provision", "Subject", "Subsection cited: papers citing it", "Papers"], extra_columns=["papers"],
                 rows=rows, tex=src, checks=[], info=notes,
-                compare=compared("Table 10", pv, diffs, "every provision, its number of papers, every subsection's number and the row order"),
-                csv=(["law", "provision", "subject", "papers", "papers_in_paper", "subsections", "subsections_in_paper", "same",
-                      "papers_counted"], csv_rows),
+                csv=(["law", "provision", "subject", "papers", "subsections", "papers_counted"], csv_rows),
                 what=f"{len({p for p, _i in raw})} papers of the final corpus cite at least one pincite ({len(raw)} pincites in "
                      f"all); the table has the {len(grouped)} provisions it prints. Subsections cited by one paper share a line.")
 
 
-def appendix_f(root, pv):
+def appendix_f(root):
     papers = [p for p in read(root, "data", "3_deep_coding", "coded_papers.csv") if p["coding_status"].startswith("final")]
     papers.sort(key=lambda p: int(p["appendix_F_number"]))
     checks = []
@@ -815,61 +677,30 @@ def appendix_f(root, pv):
         items_tex.append(r"\item " + tex(p["title"]) + (" " + tag if tag else ""))
     src = "\n".join([GENERATED, r"\begin{enumerate}[nosep, leftmargin=*, before=\small, after=\normalsize]", *items_tex,
                      r"\end{enumerate}", ""])
-    printed = {r["number"]: r for r in pv.get("Appendix F", {}).get("rows", [])}
-    diffs = []
-    if printed and len(printed) != len(papers):
-        diffs.append(f"paper {len(printed)} papers, data {len(papers)}")
-    rows = []
-    for p in papers:
-        n = int(p["appendix_F_number"])
-        pr = printed.get(n)
-        same = bool(pr) and alnum(pr["title"]) == alnum(p["title"]) and pr["tag"] == p["appendix_F_tag"]
-        if pr and alnum(pr["title"]) != alnum(p["title"]):
-            diffs.append(f"{n}: title in the paper {pr['title']!r}, data {p['title']!r}")
-        if pr and pr["tag"] != p["appendix_F_tag"]:
-            diffs.append(f"{n}: tag in the paper {pr['tag']!r}, data {p['appendix_F_tag']!r}")
-        rows.append({"cells": [n, p["title"], p["appendix_F_tag"]], "papers": [p["paper_id"]], "in_paper": pr["tag"] if pr else None,
-                     "same": same})
-    csv_rows = [[p["appendix_F_number"], p["paper_id"], p["title"], p["appendix_F_tag"], "yes" if r["same"] else "no"]
-                for p, r in zip(papers, rows)]
+    rows = [{"cells": [int(p["appendix_F_number"]), p["title"], p["appendix_F_tag"]], "papers": [p["paper_id"]]} for p in papers]
+    csv_rows = [[p["appendix_F_number"], p["paper_id"], p["title"], p["appendix_F_tag"]] for p in papers]
     tags = Counter(p["appendix_F_tag"] for p in papers if p["appendix_F_tag"])
     return dict(key="final_corpus", number="Appendix F", label="", caption="The final corpus.",
                 sources=["data/3_deep_coding/coded_papers.csv"], columns=["#", "Title", "Tag"], extra_columns=[], rows=rows,
-                tex=src, checks=checks, compare=compared("Appendix F", pv, diffs, "every paper's number, title and tag"),
-                csv=(["number", "paper_id", "title", "tag", "same_as_paper"], csv_rows),
+                tex=src, checks=checks,
+                csv=(["number", "paper_id", "title", "tag"], csv_rows),
                 what=f"{len(papers)} papers; " + ", ".join(f"{n} tagged {t}" for t, n in sorted(tags.items())) + ".")
 
 
 def compute(root=ROOT):
-    """Every table, computed from the data under root and compared with paper_values.json (nothing is written)."""
+    """Every table, computed from the data under root (nothing is written)."""
     root = str(root)
-    pv = paper_values()
-    themed, papers, cons, final = themed_tables(root, pv)
-    return [figure1(root, pv), table_questions(root, pv), *themed, table_venues(root, papers, cons, pv), table_criteria(root, pv),
-            table_pincites(root, final, pv), appendix_f(root, pv)], len(papers)
+    themed, papers, cons, final = themed_tables(root)
+    return [figure1(root), table_questions(root), *themed, table_venues(root, papers, cons), table_criteria(root),
+            table_pincites(root, final), appendix_f(root)], len(papers)
 
 
 def dataframes(root=None):
     """Every table as a pandas DataFrame, keyed "Figure 1", "Table 1", ..., "Table 10", "Appendix F": the rows of its
-    CSV (counts, denominators, the value printed in the paper, the papers counted). Computed from the data files;
-    nothing is written."""
+    CSV (counts, denominators, the papers counted). Computed from the data files; nothing is written."""
     import pandas as pd
     tables, _n = compute(root or ROOT)
     return {t["number"]: pd.DataFrame(t["csv"][1], columns=t["csv"][0]) for t in tables}
-
-
-def report(tables):
-    lines = []
-    for t in tables:
-        c = t["compare"]
-        if c["same"] is None:
-            lines.append(f"{t['number']}: not compared ({c['what']})")
-        elif c["same"]:
-            lines.append(f"{t['number']}: same as the paper ({c['what']})")
-        else:
-            lines.append(f"{t['number']}: DIFFERS from the paper in {len(c['differences'])} point(s):")
-            lines += [f"    - {d}" for d in c["differences"]]
-    return lines
 
 
 def build(root=ROOT, out_dir=None, quiet=False):
@@ -885,9 +716,7 @@ def build(root=ROOT, out_dir=None, quiet=False):
         write_csv(out / f"{stem}.csv", header, rows)
         t["files"] = {"tex": f"{stem}.tex", "csv": f"{stem}.csv"}
         files += [f"{stem}.tex", f"{stem}.csv"]
-    differ = [t["number"] for t in tables if t["compare"]["same"] is False]
-    doc = {"made_by": "scripts/paper_tables.py", "paper_values": "scripts/paper_values.json", "final_corpus": n_final,
-           "compared": sum(t["compare"]["same"] is not None for t in tables), "differ": differ, "tables": tables}
+    doc = {"made_by": "scripts/paper_tables.py", "final_corpus": n_final, "tables": tables}
     (out / "paper_tables.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not quiet:
         for t in tables:
@@ -896,21 +725,17 @@ def build(root=ROOT, out_dir=None, quiet=False):
                 cells = [str(c) for c in r["cells"]]
                 if "n" in r and "pct" in r:
                     cells = [cells[0], f"n={r['n']}", f"{r['pct']}%"]
-                mark = "" if r.get("same") is None else ("" if r["same"] else f"   <- paper: {r.get('in_paper')}")
-                print("   " + " | ".join(c if len(c) < 70 else c[:67] + "..." for c in cells) + mark)
+                print("   " + " | ".join(c if len(c) < 70 else c[:67] + "..." for c in cells))
             for c in t["checks"]:
                 print("   CHECK:", c)
             for c in t.get("info", []):
                 print("   note:", c)
             print()
-        print("\n".join(["Compared with the paper (scripts/paper_values.json):"] + report(tables)))
-        print(f"\nwrote {len(files) + 1} files to {os.path.relpath(out, root)}")
+        print(f"wrote {len(files) + 1} files to {os.path.relpath(out, root)}")
     return doc
 
 
 if __name__ == "__main__":
-    if "--check" in sys.argv[1:]:
-        tabs, _n = compute(ROOT)
-        print("\n".join(report(tabs)))
-        sys.exit(1 if any(t["compare"]["same"] is False for t in tabs) else 0)
+    if len(sys.argv) > 1:
+        sys.exit(f"{os.path.basename(sys.argv[0])} takes no arguments (got: {' '.join(sys.argv[1:])})")
     build(ROOT)

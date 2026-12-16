@@ -1,14 +1,6 @@
 # Visualizer
 
-Web pages for browsing all of the data in this repository. Nothing is loaded from the internet (no external
-fonts, trackers or CDNs): the pages read the data in `visualizer/data/`, which is generated from the CSV files in
-`../data/`, draw their charts with a bundled copy of [Highcharts](https://www.highcharts.com)
-(`assets/highcharts/`, used under the Highcharts non-commercial license), and set their text in YaleNew (Carter & Cone
-Type) and their headings in Roslindale (David Jonathan Ross), both used with permission and embedded in `assets/site.css`.
-The menus at the top right set the theme (Light, Paper, Dark, Night, Glass, High contrast), the font (YaleNew, Source
-Serif 4, Libre Caslon Text, EB Garamond, Alegreya or Inter; each of the last five in `assets/font-<name>.css`, SIL Open
-Font License, see `assets/fonts/`) and the text size; the choice is kept in your browser only and carried in the address
-of the site's links (`?ui=`).
+Web pages for browsing all of the data in this repository.
 
 ## How to open it
 
@@ -20,10 +12,7 @@ From a copy of the repository, run
 python3 visualizer/serve.py
 ```
 
-It needs only Python 3 (nothing to install). It starts a small web server on your own computer (127.0.0.1; nothing is
-sent anywhere) and opens the start page in your browser. Stop it with Ctrl+C.
-
-Opening the `.html` files directly from the disk is not supported; the pages then show the command above.
+It starts a small web server on your own computer (127.0.0.1; nothing is sent anywhere) and opens the start page in your browser. 
 
 ## Pages
 
@@ -43,11 +32,7 @@ Opening the `.html` files directly from the disk is not supported; the pages the
 | `list.html?g=...` | the papers behind one number of Figure 1 or another group (e.g., `list.html?g=cal80`) |
 | `search.html?q=...` | search across papers, questions, themes and codes |
 
-The data tables have a "Download this table (CSV)" button for the rows they show, and a link to the full data file.
-Each page's address holds everything that is shown (filters, sorting, page of results, the questions opened on the
-Themes page), so a view can be bookmarked or shared, and the browser's Back button returns to it. The "Smaller" and
-"Bigger" buttons at the top of every page make all text smaller or larger; the choice is kept in your browser only. A box that
-scrolls inside shows "Scroll for more"; an "i" button explains the number next to it.
+The data tables have a "Download this table (CSV)" button for the rows they show, and a link to the full data file. Each page's address holds everything that is shown (filters, sorting, page of results, the questions opened on the Themes page), so a view can be bookmarked or shared, and the browser's Back button returns to it. The "Smaller" and "Bigger" buttons at the top of every page make all text smaller or larger; the choice is kept in your browser only. A box that scrolls inside shows "Scroll for more"; an "i" button explains the number next to it.
 
 ## Files
 

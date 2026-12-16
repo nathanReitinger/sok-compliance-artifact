@@ -3,7 +3,7 @@
 Show, step by step, how the paper's Tables 2 to 8 and 10 come out of the raw data.
 
   Step 1  the raw data: each coder's answer and the agreed (consensus) answer, per paper and question
-  Step 2  a.py, the authors' analysis script, merges the agreed answers (codes) into themes
+  Step 2  merges the agreed answers (codes) into themes
   Step 3  the table: for each row, the codes merged into it, the papers counted, the denominator and the percent,
           then the column totals, so every percent can be recomputed by hand (papers / of, rounded half up)
 
@@ -27,14 +27,12 @@ ROOT = os.path.dirname(HERE)                 # the repository folder
 #        one row per paper and question (3,058 rows; the 84 papers of the final corpus are the rows whose
 #        coding_status starts with "final": 84 papers x 22 questions = 1,848 rows). Columns used here:
 #        paper_id, question_key, coder_1 + coder_1_code and coder_2 + coder_2_code (the two coders' own answers),
-#        consensus_code (the answer they agreed on), and themes_counted_in_paper (the theme or themes a.py puts
+#        consensus_code (the answer they agreed on), and themes_counted_in_paper (the theme or themes per
 #        that agreed answer under, separated by " | ").
 #    data/4_thematic_analysis/code_to_theme_mapping.csv
-#        one row per distinct answer (code) and question: the code as a.py normalized it, its theme (a.py),
+#        one row per distinct answer (code) and question: the code as normalized, its theme,
 #        the label the paper prints for that theme (label_in_paper), where it is printed (where_in_paper,
 #        e.g. "Table 2") and the final-corpus papers that gave that answer.
-#    Both columns of a.py's result were written by the build, which ran a.py's own code on every answer;
-#    a.py itself is not in this repository.
 CODING = os.path.join("data", "3_deep_coding", "coding_decisions.csv")
 MAPPING = os.path.join("data", "4_thematic_analysis", "code_to_theme_mapping.csv")
 
@@ -82,7 +80,7 @@ def main(which):
     for r in final:
         by[r["paper_id"]][r["question_key"]] = r
     mapping = read(MAPPING)
-    print(f"Step 2  a.py's themes: column themes_counted_in_paper of {CODING}, and {MAPPING} ({len(mapping):,} codes)")
+    print(f"Step 2  themes: column themes_counted_in_paper of {CODING}, and {MAPPING} ({len(mapping):,} codes)")
 
     for n in which:
         print("\n" + "=" * 100)
@@ -90,14 +88,14 @@ def main(which):
             q, den_q = THEMED[n]
             # the denominator: all papers, or those whose agreed answer to den_q is yes
             den = [p for p in papers if den_q is None or yes(by[p].get(den_q, {}).get("consensus_code", ""))]
-            # a.py's theme -> the row label the paper prints, for the rows of this table
-            label_of = {m["theme (a.py)"]: m["label_in_paper"] for m in mapping
+            # theme -> the row label the paper prints, for the rows of this table
+            label_of = {m["theme"]: m["label_in_paper"] for m in mapping
                         if m["question_key"] == q and m["where_in_paper"].startswith(f"Table {n}") and m["label_in_paper"]}
-            # THE MERGING OF CODES: every distinct agreed answer of a final-corpus paper that a.py puts under a row
+            # THE MERGING OF CODES: every distinct agreed answer of a final-corpus paper that were put under a row
             merged = defaultdict(set)
             for m in mapping:
-                if m["question_key"] == q and m["theme (a.py)"] in label_of and int(m["n_final_papers_with_this_code"] or 0) > 0:
-                    merged[label_of[m["theme (a.py)"]]].add(m["code_as_entered (after a.py normalization)"])
+                if m["question_key"] == q and m["theme"] in label_of and int(m["n_final_papers_with_this_code"] or 0) > 0:
+                    merged[label_of[m["theme"]]].add(m["code_as_entered"])
             # the count: a paper counts once in a row if any of its themes is that row's theme
             count = defaultdict(set)
             for p in den:
@@ -110,9 +108,9 @@ def main(which):
             show([[p, by[p][q]["coder_1"], by[p][q]["coder_1_code"][:40], by[p][q]["coder_2"], by[p][q]["coder_2_code"][:40],
                    by[p][q]["consensus_code"][:45]] for p in den[:3]],
                  ["paper", "coder", "answer", "coder", "answer", "agreed answer"])
-            print("Step 2  a.py merges codes into themes; for those papers:")
+            print("Step 2  merges codes into themes; for those papers:")
             show([[p, by[p][q]["consensus_code"][:55], by[p][q]["themes_counted_in_paper"][:60]] for p in den[:3]],
-                 ["paper", "agreed answer", "theme(s) a.py counts it under"])
+                 ["paper", "agreed answer", "theme(s) counts it under"])
             rows = sorted(([lab, len(merged[lab]), len(s), len(den), f"{pct(len(s), len(den))}%"] for lab, s in count.items()),
                           key=lambda r: (-r[2], r[0]))
             for lab, *_ in rows[:3]:
@@ -136,12 +134,12 @@ def main(which):
                  ["paper", "coder answer", "coder answer", "agreed answer"])
             if n == 8:
                 print("Step 2  each paper's agreed venue, named as the paper names it (scripts/soktable.py VENUE); "
-                      "a.py does not theme venues. One venue per paper, so the papers column totals 84.")
+                      "venues not themed. One venue per paper, so the papers column totals 84.")
             else:
-                print("Step 2  a.py's form of each pincite (themes_counted_in_paper), counted as a.py's write_pincite_table does "
+                print("Step 2  pincite (themes_counted_in_paper), counted as write_pincite_table does "
                       "(ported in scripts/paper_tables.py): papers per provision, and per subsection of it; GDPR Art. 5(3) "
                       "is counted under the ePrivacy Directive, as the table's caption says")
-                show([[p, by[p][q]["themes_counted_in_paper"][:80]] for p in papers[:3]], ["paper", "a.py's pincites"])
+                show([[p, by[p][q]["themes_counted_in_paper"][:80]] for p in papers[:3]], ["paper", "pincites"])
             df = paper_tables.dataframes(ROOT)
             d = df[next(k for k in df if str(k).replace("Table ", "") == str(n))]
             print(f"Step 3  Table {n}:")

@@ -1,13 +1,13 @@
-box,papers,in_paper,same,how
-records from 10 conferences,8893,8893,yes,initial_pull_2018_2022.csv: source_type = conference (10 conferences)
-records from 6 ACM Digital Library law keywords,2898,2898,yes,initial_pull_2018_2022.csv: ACM DL keyword search (6 keywords)
-culled (title and abstract),10894,10894,yes,culling_decisions.csv: one row per record of the culling tool
-round 1: relevant,108,108,yes,culling_decisions.csv: round1_outcome = all voters: relevant (figure1_lists.csv: 108)
-round 1: split,206,206,yes,"culling_decisions.csv: 211 papers split one to one in round 1 (a duplicate group is one paper), less 5 already relevant in round 1 through a duplicate record"
-revote: relevant,24,24,yes,figure1_lists.csv: fig1_relevant_after_revote
-exclusionary criteria applied,65,65,yes,figure1_lists.csv: fig1_criteria_applied
-exclusionary criteria: relevant,12,12,yes,figure1_lists.csv: fig1_relevant_via_criteria (culling_decisions.csv: 12 decided relevant)
-seed set,13,13,yes,figure1_lists.csv: seed_set (coded_papers.csv: 13 entered coding as seed papers)
-total,157,157,yes,108 + 24 + 12 + 13: the sum of the boxes
-coded (duplicates removed),138,138,yes,coded_papers.csv: papers coded (one unofficial seed record left out)
-final corpus,84,84,yes,coded_papers.csv: coding_status = final corpus
+box,papers,how
+records from 10 conferences,8893,initial_pull_2018_2022.csv: source_type = conference (10 conferences)
+records from 6 ACM Digital Library law keywords,2898,initial_pull_2018_2022.csv: ACM DL keyword search (6 keywords)
+culled (title and abstract),10894,culling_decisions.csv: one row per record of the culling tool
+round 1: relevant,108,culling_decisions.csv: round1_outcome = all voters: relevant (figure1_lists.csv: 108)
+round 1: split,206,"culling_decisions.csv: 211 papers split one to one in round 1 (a duplicate group is one paper), less 5 already relevant in round 1 through a duplicate record"
+revote: relevant,24,figure1_lists.csv: fig1_relevant_after_revote
+exclusionary criteria applied,65,figure1_lists.csv: fig1_criteria_applied
+exclusionary criteria: relevant,12,figure1_lists.csv: fig1_relevant_via_criteria (culling_decisions.csv: 12 decided relevant)
+seed set,13,figure1_lists.csv: seed_set (coded_papers.csv: 13 entered coding as seed papers)
+total,157,108 + 24 + 12 + 13: the sum of the boxes
+coded (duplicates removed),138,coded_papers.csv: papers coded (one unofficial seed record left out)
+final corpus,84,coded_papers.csv: coding_status = final corpus
