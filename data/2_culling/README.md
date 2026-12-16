@@ -5,13 +5,13 @@ each voted *relevant* or *not relevant* to the Research Objective — did the pa
 The first 80 papers (ids 1–80, a random subset) were culled by all five culling members to calibrate the criteria.
 If both coders voted relevant the paper was included; if both voted not relevant it was excluded. Split papers were
 discussed and **re-voted by the same two coders**; papers still split were decided by **Coder D, applying the
-exclusionary criteria** of Appendix Table 10. Records can also be marked *not a paper* (front matter, workshop
+exclusionary criteria** of Appendix E, Table 9. Records can also be marked *not a paper* (front matter, workshop
 summaries, etc.).
 
 Each criterion has a rule code (`1a`, `1b`, `2`, `3`, `4`, `5`, `6a`, `6b`, `7`), recorded per paper in
-`exclusionary_criterion_code`. Table 10 prints the criteria without these codes, in the order 1a, 1b, 2, 4, 3, 5, 6a,
-6b, 7. **`exclusionary_criteria.csv`** has one row per criterion in that order: `code`, `table10_row`, `criterion`,
-`include` (Table 10's Yes/No), `records` (how many records have the rule), `decided_by_this_rule` (the records whose
+`exclusionary_criterion_code`. Table 9 prints the criteria without these codes, in the order 1a, 1b, 2, 4, 3, 5, 6a,
+6b, 7. **`exclusionary_criteria.csv`** has one row per criterion in that order: `code`, `table9_row`, `criterion`,
+`include` (Table 9's Yes/No), `records` (how many records have the rule), `decided_by_this_rule` (the records whose
 final decision came from the rule) and `recorded_but_decided_otherwise` (records that also have a rule but were decided
 by the revote, as a seed paper, or through a duplicate record, with that decision). The visualizer shows the same
 table with the titles (culling-table, 1.4).
@@ -29,7 +29,7 @@ table with the titles (culling-table, 1.4).
 | `n_votes`, `votes` | each vote cast, as `Coder X: relevant` / `not relevant` / `not a paper` |
 | `round1_outcome` | `all voters: relevant`, `all voters: not relevant`, `split (…)`, or `not a paper` |
 | `revote_votes (original -> revised)`, `revote_outcome` | the revote of split papers |
-| `exclusionary_criterion_code`, `exclusionary_criterion (Table 10)`, `exclusionary_criterion_decision` | the rule code, its criterion as worded in Table 10, and the decision under it (mostly papers still split after the revote; see `exclusionary_criteria.csv` for the records decided otherwise) |
+| `exclusionary_criterion_code`, `exclusionary_criterion (Table 9)`, `exclusionary_criterion_decision` | the rule code, its criterion as worded in Table 9, and the decision under it (mostly papers still split after the revote; see `exclusionary_criteria.csv` for the records decided otherwise) |
 | `outcome_from_this_ids_votes` | the outcome implied by this id's own votes |
 | `listed_in_authors_relevant_list` | where the paper appears in the authors' recorded list of relevant papers |
 | `final_culling_decision` | the decision used for the paper |

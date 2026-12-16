@@ -479,7 +479,7 @@ def coding():
             mismatch += 1
     per_q, shown_q, collapsed, now_same, themes = {}, {}, [], 0, themes_of_codes()
     for q, rows in rows_q.items():
-        per_q[q], listed, shown_q[q] = collapse(q, qinfo[q]["question (Table 2)"], rows, themes)
+        per_q[q], listed, shown_q[q] = collapse(q, qinfo[q]["question (Table 1)"], rows, themes)
         collapsed += listed
         now_same += sum(1 for (_p, a, b), (_p2, ka, kb) in zip(rows, per_q[q]) if norm_set(a) != norm_set(b) and ka == kb)
     qrows, de_q, tot_do, tot_de = [], {}, 0.0, 0.0
@@ -492,7 +492,7 @@ def coding():
         de_q[q] = expected_disagreement([a for _, a, _b in us] + [b for _, _a, b in us])
         tot_do += sum(masi(a, b) for _, a, b in us)
         tot_de += len(us) * de_q[q]
-        qrows.append(dict(question_key=q, section=qinfo[q]["section"], question=qinfo[q]["question (Table 2)"], answer_type=kind,
+        qrows.append(dict(question_key=q, section=qinfo[q]["section"], question=qinfo[q]["question (Table 1)"], answer_type=kind,
                           n_papers_compared=len(us), krippendorff_alpha=r3(kripp_alpha([[a, b] for _, a, b in us]))))
     n_used = sum(1 for r in qrows if r["krippendorff_alpha"] != "")
     compared_rows = []                  # each compared paper's two answers, as compared (after the merging)

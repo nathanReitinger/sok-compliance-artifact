@@ -12,7 +12,7 @@ Writes (data/6_recall/):
   top_runs.csv               the top 3 (the rule below)
   papers_found.csv           the papers of the 1,090 that a top-3 run called relevant, with the human decision
   calibration_set.csv        its columns top_run_1 .. top_run_3 (each top run's answer; the other columns are kept)
-  sample_1090.csv            the same columns, and which top runs called the paper relevant and what the people decided
+  sample_1090.csv            the same columns, and which top runs called the paper relevant and what the coders decided
 Running it again gives the same files.
 
 THE RULE (as in scripts/recall/calibration_report2.py, which ranked the runs on the cluster):
@@ -200,7 +200,7 @@ def build(root, quiet=False):
         dec = defaultdict(list)
         for p in found:
             dec[human[p]["decision"] if p in human else "not reviewed"].append(p)
-        print(f"papers of the 1,090 found by the top {TOP}: {len(found)}; people's decision: " +
+        print(f"papers of the 1,090 found by the top {TOP}: {len(found)}; coders' decision: " +
               "; ".join(f"{k}: {len(v)} ({', '.join(v)})" for k, v in sorted(dec.items())))
         if reviewed_not_found or found_not_reviewed:
             print(f"CHECK: reviewed but not found {reviewed_not_found}; found but not reviewed {found_not_reviewed}")

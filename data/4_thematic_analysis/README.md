@@ -26,7 +26,7 @@ Flow: **Coder 1 code + Coder 2 code → consensus code (data/3_deep_coding) → 
 
 | Column | File | Meaning |
 |---|---|---|
-| `question`, `question_key` | both | the question of Table 2 (`question_key` as in `data/3_deep_coding/question_set.csv`) |
+| `question`, `question_key` | both | the question of Table 1 (`question_key` as in `data/3_deep_coding/question_set.csv`) |
 | `code_as_entered (after a.py normalization)` | mapping | a consensus code as passed to the analysis script's collapsing step |
 | `theme (a.py)` | both | the theme the analysis script assigns |
 | `label_in_paper` | both | the theme's label as printed in the paper (empty for themes reported only in the text) |
@@ -50,9 +50,9 @@ Flow: **Coder 1 code + Coder 2 code → consensus code (data/3_deep_coding) → 
 * [technical_tools_used](../../visualizer/figures/themes/technical_tools_used.svg)
 * [technical_type_of_study](../../visualizer/figures/themes/technical_type_of_study.svg)
 
-## Tables 3–8 recomputed from the data
+## Tables 2–7 recomputed from the data
 
-### Table 3 — Technical type of study (percent of 84 all papers)
+### Table 2 — Technical type of study (percent of 84 all papers)
 
 | Row in paper | Theme in analysis script | Papers | % (data) | % (paper) | Check |
 |---|---|---|---|---|---|
@@ -69,7 +69,7 @@ Flow: **Coder 1 code + Coder 2 code → consensus code (data/3_deep_coding) → 
 | Re-identification attack | Re-identification attack | 1 | 1 | 1 | match |
 | Theory-based proofs | Theory-based proofs | 1 | 1 | 1 | match |
 | VPA analysis | Virtual Personal Assistant analysis | 1 | 1 | 1 | match |
-### Table 4 — Technical limitations were (percent of 61 papers noting technical limitations)
+### Table 3 — Technical limitations were (percent of 61 papers noting technical limitations)
 
 | Row in paper | Theme in analysis script | Papers | % (data) | % (paper) | Check |
 |---|---|---|---|---|---|
@@ -87,7 +87,7 @@ Flow: **Coder 1 code + Coder 2 code → consensus code (data/3_deep_coding) → 
 | No optimizations implemented | No optimizations implemented | 1 | 2 | 2 | match |
 | Unstudied factors impacted results | Unstudied factors may have impacted results | 1 | 2 | 2 | match |
 | Unverified external data used | Unverified external data used | 1 | 2 | 2 | match |
-### Table 5 — Method for law-to-technical translation (percent of 84 all papers)
+### Table 4 — Method for law-to-technical translation (percent of 84 all papers)
 
 | Row in paper | Theme in analysis script | Papers | % (data) | % (paper) | Check |
 |---|---|---|---|---|---|
@@ -101,7 +101,7 @@ Flow: **Coder 1 code + Coder 2 code → consensus code (data/3_deep_coding) → 
 | Formal logic, proof, or graph | Formal logic, proof, or graph | 3 | 4 | 4 | match |
 | User opinion | User opinion (e.g., whether a subject access request seemed complete to a user) | 2 | 2 | 2 | match |
 | Medical opinion | Medical opinion | 1 | 1 | 1 | match |
-### Table 6 — Legal limitations were (percent of 39 papers noting legal limitations)
+### Table 5 — Legal limitations were (percent of 39 papers noting legal limitations)
 
 | Row in paper | Theme in analysis script | Papers | % (data) | % (paper) | Check |
 |---|---|---|---|---|---|
@@ -114,8 +114,8 @@ Flow: **Coder 1 code + Coder 2 code → consensus code (data/3_deep_coding) → 
 | Finding compliance, but non-compliance may exist | False negatives (e.g., targeted entity might not be compliant even if study found compliance) | 1 | 3 | 3 | match |
 | Non-legal interpretation of legal instruments | Non-legal interpretation of legal instruments | 1 | 3 | 3 | match |
 | Results based on current law and law might change | Results based on current law and law might change | 1 | 3 | 3 | match |
-| Who non-compliant entity is is unclear | Who non-compliant entity is is unclear (multiple parties could have violated the law) | 1 | 3 | 3 | match |
-### Table 7 — Methods used to address ethics (percent of 34 papers discussing ethics)
+| The identity of the non-compliant entity is unclear | Who non-compliant entity is is unclear (multiple parties could have violated the law) | 1 | 3 | 3 | match |
+### Table 6 — Methods used to address ethics (percent of 34 papers discussing ethics)
 
 | Row in paper | Theme in analysis script | Papers | % (data) | % (paper) | Check |
 |---|---|---|---|---|---|
@@ -134,7 +134,7 @@ Flow: **Coder 1 code + Coder 2 code → consensus code (data/3_deep_coding) → 
 | Legal review of study | Legal review of study to ensure no illegal methods in use | 2 | 6 | 6 | match |
 | Preemptively sharing purpose of study | Preemptively sharing purpose of study | 2 | 6 | 6 | match |
 | Debriefing about study purpose | Debriefing (informing entity of purposes of study) | 1 | 3 | 3 | match |
-### Table 8 — Ethical limitations were (percent of 34 papers discussing ethics)
+### Table 7 — Ethical limitations were (percent of 34 papers discussing ethics)
 
 | Row in paper | Theme in analysis script | Papers | % (data) | % (paper) | Check |
 |---|---|---|---|---|---|

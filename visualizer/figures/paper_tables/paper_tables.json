@@ -1,249 +1,198 @@
 {
  "made_by": "scripts/paper_tables.py",
+ "paper_values": "scripts/paper_values.json",
  "final_corpus": 84,
+ "compared": 12,
+ "differ": [
+  "Table 8"
+ ],
  "tables": [
   {
-   "key": "targets",
-   "number": "Table 1",
-   "label": "tab:targets",
-   "caption": "Conferences and keywords for literature search.",
+   "key": "figure1",
+   "number": "Figure 1",
+   "label": "fig:overview",
+   "caption": "The numbers of Figure 1 (an overview of our process).",
    "sources": [
-    "data/1_initial_corpus/initial_pull_2018_2022.csv"
+    "data/1_initial_corpus/initial_pull_2018_2022.csv",
+    "data/2_culling/culling_decisions.csv",
+    "data/2_culling/figure1_lists.csv",
+    "data/3_deep_coding/coded_papers.csv"
    ],
    "columns": [
-    "Conference / target law",
-    "Short name / keyword"
+    "Box",
+    "Papers"
    ],
    "extra_columns": [
-    "records in the initial pull",
-    "years"
+    "how"
    ],
    "rows": [
     {
      "cells": [
-      "ACM Conference on Computer and Communications Security",
-      "CCS"
+      "records from 10 conferences",
+      8893
      ],
-     "n": 1070,
+     "n": 8893,
+     "in_paper": 8893,
+     "same": true,
      "extra": {
-      "in the data": "CCS",
-      "records in the initial pull": 1070,
-      "years": "2018-2022"
-     },
-     "group": "Conference"
+      "how": "initial_pull_2018_2022.csv: source_type = conference (10 conferences)"
+     }
     },
     {
      "cells": [
-      "ACM Conference on Human Factors in Computing Systems",
-      "CHI"
+      "records from 6 ACM Digital Library law keywords",
+      2898
      ],
-     "n": 3512,
+     "n": 2898,
+     "in_paper": 2898,
+     "same": true,
      "extra": {
-      "in the data": "CHI",
-      "records in the initial pull": 3512,
-      "years": "2018-2022"
-     },
-     "group": "Conference"
+      "how": "initial_pull_2018_2022.csv: ACM DL keyword search (6 keywords)"
+     }
     },
     {
      "cells": [
-      "ACM The Web Conference",
-      "WWW"
+      "culled (title and abstract)",
+      10894
      ],
-     "n": 1629,
+     "n": 10894,
+     "in_paper": 10894,
+     "same": true,
      "extra": {
-      "in the data": "WWW",
-      "records in the initial pull": 1629,
-      "years": "2018-2022"
-     },
-     "group": "Conference"
+      "how": "culling_decisions.csv: one row per record of the culling tool"
+     }
     },
     {
      "cells": [
-      "ACM Workshop on Privacy in the Electronic Society",
-      "WPES"
+      "round 1: relevant",
+      108
      ],
-     "n": 98,
+     "n": 108,
+     "in_paper": 108,
+     "same": true,
      "extra": {
-      "in the data": "WPES",
-      "records in the initial pull": 98,
-      "years": "2018-2022"
-     },
-     "group": "Conference"
+      "how": "culling_decisions.csv: round1_outcome = all voters: relevant (figure1_lists.csv: 108)"
+     }
     },
     {
      "cells": [
-      "IEEE Symposium on Security and Privacy",
-      "S&P"
+      "round 1: split",
+      206
      ],
-     "n": 518,
+     "n": 206,
+     "in_paper": 206,
+     "same": true,
      "extra": {
-      "in the data": "IEEE",
-      "records in the initial pull": 518,
-      "years": "2018-2022"
-     },
-     "group": "Conference"
+      "how": "culling_decisions.csv: 211 papers split one to one in round 1 (a duplicate group is one paper), less 5 already relevant in round 1 through a duplicate record"
+     }
     },
     {
      "cells": [
-      "Internet Policy Review",
-      "IPR"
+      "revote: relevant",
+      24
      ],
-     "n": 193,
+     "n": 24,
+     "in_paper": 24,
+     "same": true,
      "extra": {
-      "in the data": "IPR",
-      "records in the initial pull": 193,
-      "years": "2018-2022"
-     },
-     "group": "Conference"
+      "how": "figure1_lists.csv: fig1_relevant_after_revote"
+     }
     },
     {
      "cells": [
-      "Network and Distributed System Security Symposium",
-      "NDSS"
-     ],
-     "n": 424,
-     "extra": {
-      "in the data": "NDSS",
-      "records in the initial pull": 424,
-      "years": "2018-2022"
-     },
-     "group": "Conference"
-    },
-    {
-     "cells": [
-      "Privacy Enhancing Technologies Symposium",
-      "PoPETS"
-     ],
-     "n": 409,
-     "extra": {
-      "in the data": "PoPETS",
-      "records in the initial pull": 409,
-      "years": "2018-2022"
-     },
-     "group": "Conference"
-    },
-    {
-     "cells": [
-      "Symposium on Usable Privacy and Security",
-      "SOUPS"
-     ],
-     "n": 159,
-     "extra": {
-      "in the data": "SOUPS",
-      "records in the initial pull": 159,
-      "years": "2018-2022"
-     },
-     "group": "Conference"
-    },
-    {
-     "cells": [
-      "USENIX Security Symposium",
-      "USENIX"
-     ],
-     "n": 881,
-     "extra": {
-      "in the data": "USENIX",
-      "records in the initial pull": 881,
-      "years": "2018-2022"
-     },
-     "group": "Conference"
-    },
-    {
-     "cells": [
-      "California Consumer Privacy Act",
-      "CCPA"
-     ],
-     "n": 293,
-     "extra": {
-      "in the data": "CCPA",
-      "records in the initial pull": 293,
-      "years": ""
-     },
-     "group": "ACM Digital Library keyword"
-    },
-    {
-     "cells": [
-      "Children's Online Privacy Protection Act",
-      "COPPA"
-     ],
-     "n": 106,
-     "extra": {
-      "in the data": "COPPA",
-      "records in the initial pull": 106,
-      "years": ""
-     },
-     "group": "ACM Digital Library keyword"
-    },
-    {
-     "cells": [
-      "California Privacy Rights Act",
-      "CPRA"
-     ],
-     "n": 29,
-     "extra": {
-      "in the data": "CPRA",
-      "records in the initial pull": 29,
-      "years": ""
-     },
-     "group": "ACM Digital Library keyword"
-    },
-    {
-     "cells": [
-      "Family Educational Rights and Privacy Act",
-      "FERPA"
+      "exclusionary criteria applied",
+      65
      ],
      "n": 65,
+     "in_paper": 65,
+     "same": true,
      "extra": {
-      "in the data": "FERPA",
-      "records in the initial pull": 65,
-      "years": ""
-     },
-     "group": "ACM Digital Library keyword"
+      "how": "figure1_lists.csv: fig1_criteria_applied"
+     }
     },
     {
      "cells": [
-      "General Data Protection Regulation",
-      "GDPR"
+      "exclusionary criteria: relevant",
+      12
      ],
-     "n": 1976,
+     "n": 12,
+     "in_paper": 12,
+     "same": true,
      "extra": {
-      "in the data": "GDPR",
-      "records in the initial pull": 1976,
-      "years": ""
-     },
-     "group": "ACM Digital Library keyword"
+      "how": "figure1_lists.csv: fig1_relevant_via_criteria (culling_decisions.csv: 12 decided relevant)"
+     }
     },
     {
      "cells": [
-      "Health Insurance Portability and Accountability Act",
-      "HIPAA"
+      "seed set",
+      13
      ],
-     "n": 429,
+     "n": 13,
+     "in_paper": 13,
+     "same": true,
      "extra": {
-      "in the data": "HIPAA",
-      "records in the initial pull": 429,
-      "years": ""
-     },
-     "group": "ACM Digital Library keyword"
+      "how": "figure1_lists.csv: seed_set (coded_papers.csv: 13 entered coding as seed papers)"
+     }
+    },
+    {
+     "cells": [
+      "total",
+      157
+     ],
+     "n": 157,
+     "in_paper": 157,
+     "same": true,
+     "extra": {
+      "how": "108 + 24 + 12 + 13: the sum of the boxes"
+     }
+    },
+    {
+     "cells": [
+      "coded (duplicates removed)",
+      138
+     ],
+     "n": 138,
+     "in_paper": 138,
+     "same": true,
+     "extra": {
+      "how": "coded_papers.csv: papers coded (one unofficial seed record left out)"
+     }
+    },
+    {
+     "cells": [
+      "final corpus",
+      84
+     ],
+     "n": 84,
+     "in_paper": 84,
+     "same": true,
+     "extra": {
+      "how": "coded_papers.csv: coding_status = final corpus"
+     }
     }
    ],
-   "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table}[]\n\\caption{Conferences and keywords for literature search.}\n\\vspace{-10pt}\n\\label{tab:targets}\n\\resizebox{\\columnwidth}{!}{%\n\\centering\n\\begin{tabular}{lr}\n\\toprule\n\\textbf{Conference} & \\textbf{Short Name} \\\\\n\\midrule\nACM Conference on Computer and Communications Security & CCS \\\\\n\\rowcolor[HTML]{EFEFEF} ACM Conference on Human Factors in Computing Systems & CHI \\\\\nACM The Web Conference & WWW \\\\\n\\rowcolor[HTML]{EFEFEF} ACM Workshop on Privacy in the Electronic Society & WPES \\\\\nIEEE Symposium on Security and Privacy & S\\&P \\\\\n\\rowcolor[HTML]{EFEFEF} Internet Policy Review & IPR \\\\\nNetwork and Distributed System Security Symposium & NDSS \\\\\n\\rowcolor[HTML]{EFEFEF} Privacy Enhancing Technologies Symposium & PoPETS \\\\\nSymposium on Usable Privacy and Security & SOUPS \\\\\n\\rowcolor[HTML]{EFEFEF} USENIX Security Symposium & USENIX \\\\\n\\multicolumn{1}{l}{} & \\multicolumn{1}{l}{} \\\\\n\\toprule\n\\textbf{ACM Digital Library---Target Law} & \\textbf{Keyword} \\\\\n\\midrule\nCalifornia Consumer Privacy Act & CCPA \\\\\n\\rowcolor[HTML]{EFEFEF} Children's Online Privacy Protection Act & COPPA \\\\\nCalifornia Privacy Rights Act & CPRA \\\\\n\\rowcolor[HTML]{EFEFEF} Family Educational Rights and Privacy Act & FERPA \\\\\nGeneral Data Protection Regulation & GDPR \\\\\n\\rowcolor[HTML]{EFEFEF} Health Insurance Portability and Accountability Act & HIPAA \\\\\n\\bottomrule\n\\end{tabular}%\n}\n\\end{table}\n",
+   "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table}[h]\n\\centering\n\\footnotesize\n\\caption{The numbers of Figure 1, from the data.}\n\\label{tab:figure1_numbers}\n\\begin{tabular}{lrp{3.5in}}\n\\toprule\n\\textbf{Box} & \\textbf{Papers} & \\textbf{From} \\\\\n\\midrule\nrecords from 10 conferences & 8{,}893 & initial\\_pull\\_2018\\_2022.csv: source\\_type = conference (10 conferences) \\\\\n\\rowcolor[HTML]{EFEFEF} records from 6 ACM Digital Library law keywords & 2{,}898 & initial\\_pull\\_2018\\_2022.csv: ACM DL keyword search (6 keywords) \\\\\nculled (title and abstract) & 10{,}894 & culling\\_decisions.csv: one row per record of the culling tool \\\\\n\\rowcolor[HTML]{EFEFEF} round 1: relevant & 108 & culling\\_decisions.csv: round1\\_outcome = all voters: relevant (figure1\\_lists.csv: 108) \\\\\nround 1: split & 206 & culling\\_decisions.csv: 211 papers split one to one in round 1 (a duplicate group is one paper), less 5 already relevant in round 1 through a duplicate record \\\\\n\\rowcolor[HTML]{EFEFEF} revote: relevant & 24 & figure1\\_lists.csv: fig1\\_relevant\\_after\\_revote \\\\\nexclusionary criteria applied & 65 & figure1\\_lists.csv: fig1\\_criteria\\_applied \\\\\n\\rowcolor[HTML]{EFEFEF} exclusionary criteria: relevant & 12 & figure1\\_lists.csv: fig1\\_relevant\\_via\\_criteria (culling\\_decisions.csv: 12 decided relevant) \\\\\nseed set & 13 & figure1\\_lists.csv: seed\\_set (coded\\_papers.csv: 13 entered coding as seed papers) \\\\\n\\rowcolor[HTML]{EFEFEF} total & 157 & 108 + 24 + 12 + 13: the sum of the boxes \\\\\ncoded (duplicates removed) & 138 & coded\\_papers.csv: papers coded (one unofficial seed record left out) \\\\\n\\rowcolor[HTML]{EFEFEF} final corpus & 84 & coded\\_papers.csv: coding\\_status = final corpus \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
    "checks": [],
-   "total": 11791,
-   "what": "11,791 records: 8,893 from 10 conferences, 2,898 from 6 ACM Digital Library keyword searches.",
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every number of the figure, and its conferences and law keywords",
+    "page": 4
+   },
+   "what": "Conferences: CCS, CHI, IPR, NDSS, PoPETS, S&P, SOUPS, USENIX, WPES, WWW. ACM Digital Library law keywords: CCPA, COPPA, CPRA, FERPA, GDPR, HIPAA.",
    "files": {
-    "tex": "tab_targets.tex",
-    "csv": "tab_targets.csv"
+    "tex": "figure1_numbers.tex",
+    "csv": "figure1_numbers.csv"
    }
   },
   {
    "key": "questions",
-   "number": "Table 2",
+   "number": "Table 1",
    "label": "tab:questions",
-   "caption": "The final Question Set answered by coders per paper.",
+   "caption": "The final Question Set. The ⋄ means low pre-resolution inter-rater reliability scores (α ≤ 0.40).",
    "sources": [
-    "data/3_deep_coding/question_set.csv"
+    "data/3_deep_coding/question_set.csv",
+    "data/3_deep_coding/irr_pre_resolution_by_question.csv"
    ],
    "columns": [
     "Question",
@@ -259,10 +208,13 @@
       "Conference name (short-hand)"
      ],
      "group": "General",
+     "low_irr": false,
      "extra": {
       "question_key": "conference_list",
       "coded": "yes"
-     }
+     },
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -271,10 +223,13 @@
       "Year of publication (noted by conference)"
      ],
      "group": "General",
+     "low_irr": false,
      "extra": {
       "question_key": "years_list",
       "coded": "yes"
-     }
+     },
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -283,10 +238,13 @@
       "Legal expertise noted in author block"
      ],
      "group": "General",
+     "low_irr": false,
      "extra": {
       "question_key": "legal_expertise_noted_options",
       "coded": "yes"
-     }
+     },
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -295,10 +253,13 @@
       "Law the paper focused on overall"
      ],
      "group": "General",
+     "low_irr": false,
      "extra": {
       "question_key": "main_regulations_list",
       "coded": "yes"
-     }
+     },
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -307,10 +268,13 @@
       "Did the paper find any evidence of non-compliance"
      ],
      "group": "General",
+     "low_irr": false,
      "extra": {
       "question_key": "evidence_of_noncompliance_options",
       "coded": "yes"
-     }
+     },
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -319,10 +283,13 @@
       "Did the paper study more than one law"
      ],
      "group": "General",
+     "low_irr": false,
      "extra": {
       "question_key": "multiRegulation_paper",
       "coded": "yes"
-     }
+     },
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -331,142 +298,178 @@
       "Use a quote from the paper"
      ],
      "group": "General",
+     "low_irr": false,
      "extra": {
       "question_key": "papers_main_conclusion_is",
       "coded": "no (quotation recorded for reference; not coded, not negotiated, not in any statistic)"
-     }
+     },
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
-      "Partially relevant",
+      "Partially relevant⋄",
       "Yes–No",
       "Only portions of the research meet our qualifying criteria"
      ],
      "group": "General",
+     "low_irr": true,
      "extra": {
       "question_key": "multiMethods_paperFlag",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
-      "Technical type of study",
+      "Technical type of study⋄",
       "[free text]",
       "Broad category of methodology"
      ],
      "group": "Technical",
+     "low_irr": true,
      "extra": {
       "question_key": "technical_type_of_study",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
-      "Resource used to find companies to audit",
+      "Resource used to find companies to audit⋄",
       "[free text]",
       "How did the authors pick which entities to measure"
      ],
      "group": "Technical",
+     "low_irr": true,
      "extra": {
       "question_key": "technical_target_resource_generation",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
-      "Tools used to assess compliance",
+      "Tools used to assess compliance⋄",
       "[free text]",
       "High-level tools used"
      ],
      "group": "Technical",
+     "low_irr": true,
      "extra": {
       "question_key": "technical_tools_used",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
-      "Technical limitations noted",
+      "Technical limitations noted⋄",
       "Yes–No",
       "What technical limitations impacted compliance"
      ],
      "group": "Technical",
+     "low_irr": true,
      "extra": {
       "question_key": "technical_limitations_noted",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
-      "Technical limitations were",
+      "Technical limitations were⋄",
       "[free text]",
       "List multiple if several were mentioned"
      ],
      "group": "Technical",
+     "low_irr": true,
      "extra": {
       "question_key": "technical_limitations_were",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
-      "Pincite used",
+      "Pincite used⋄",
       "[free text]",
-      "Substantive focus on specific law"
+      "Substantive focus on specific law (pincite means exact section of law)"
      ],
      "group": "Legal",
+     "low_irr": true,
      "extra": {
       "question_key": "legal_pincites",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
-      "Resources used to define law",
+      "Resources used to define law⋄",
       "[free text]",
       "Resources used to understand what law means"
      ],
      "group": "Legal",
+     "low_irr": true,
      "extra": {
       "question_key": "legal_definition_of_law",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
-      "Method for law-to-technical translation",
+      "Method for law-to-technical translation⋄",
       "[free text]",
       "Operationalization of law to measure-able quantity"
      ],
      "group": "Legal",
+     "low_irr": true,
      "extra": {
       "question_key": "legal_application_of_definition_of_law_method",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
-      "Were legal limitations noted",
+      "Were legal limitations noted⋄",
       "Yes–No",
       "Paper noted legal limitation impacting compliance"
      ],
      "group": "Legal",
+     "low_irr": true,
      "extra": {
       "question_key": "legal_limitations_noted",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
-      "Legal limitations were",
+      "Legal limitations were⋄",
       "[free text]",
       "List multiple if several were mentioned"
      ],
      "group": "Legal",
+     "low_irr": true,
      "extra": {
       "question_key": "legal_limitations_were",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
@@ -475,22 +478,28 @@
       "Any consideration of ethics"
      ],
      "group": "Ethics",
+     "low_irr": false,
      "extra": {
       "question_key": "discuss_ethics",
       "coded": "yes"
-     }
+     },
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
-      "Methods used to address ethics",
+      "Methods used to address ethics⋄",
       "[free text]",
       "List multiple if several were used"
      ],
      "group": "Ethics",
+     "low_irr": true,
      "extra": {
       "question_key": "ethics_methods_were",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     },
     {
      "cells": [
@@ -499,27 +508,39 @@
       "Authors noted unaddressed ethical concerns"
      ],
      "group": "Ethics",
+     "low_irr": false,
      "extra": {
       "question_key": "ethical_limitations_noted",
       "coded": "yes"
-     }
+     },
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
-      "Ethical limitations were",
+      "Ethical limitations were⋄",
       "[free text]",
       "List multiple if several were used"
      ],
      "group": "Ethics",
+     "low_irr": true,
      "extra": {
       "question_key": "ethical_limitations_were",
       "coded": "yes"
-     }
+     },
+     "in_paper": "⋄",
+     "same": true
     }
    ],
-   "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table*}[]\n\\caption{The final \\questionSet{} answered by coders per paper. }\n\\vspace{-10pt}\n\\centering\n\\footnotesize\n\\label{tab:questions}\n\\begin{tabular}{lll}\n\\toprule\n\\textbf{} & \\textbf{Values} & \\textbf{Comment} \\\\ \\midrule\n\\rowcolor[HTML]{A9A9A9} \\multicolumn{3}{l}{\\phantom{xxx}\\textbf{General}} \\\\\nConference & [free text] & Conference name (short-hand) \\\\\n\\rowcolor[HTML]{EFEFEF} Year & [free text] & Year of publication (noted by conference) \\\\\nLegal Expertise & Yes--No & Legal expertise noted in author block \\\\\n\\rowcolor[HTML]{EFEFEF} Primary law being studied & [free text] & Law the paper focused on overall \\\\\nEvidence of non-compliance & Yes--No & Did the paper find any evidence of non-compliance \\\\\n\\rowcolor[HTML]{EFEFEF} Multi-law paper & Yes--No & Did the paper study more than one law \\\\\nPaper’s primary conclusion & [free text] & Use a quote from the paper \\\\\n\\rowcolor[HTML]{EFEFEF} Partially relevant & Yes--No & Only portions of the research meet our qualifying criteria \\\\\n\\rowcolor[HTML]{A9A9A9} \\multicolumn{3}{l}{\\phantom{xxx}\\textbf{Technical}} \\\\\nTechnical type of study & [free text] & Broad category of methodology \\\\\n\\rowcolor[HTML]{EFEFEF} Resource used to find companies to audit & [free text] & How did the authors pick which entities to measure \\\\\nTools used to assess compliance & [free text] & High-level tools used \\\\\n\\rowcolor[HTML]{EFEFEF} Technical limitations noted & Yes--No & What technical limitations impacted compliance \\\\\nTechnical limitations were & [free text] & List multiple if several were mentioned \\\\\n\\rowcolor[HTML]{A9A9A9} \\multicolumn{3}{l}{\\phantom{xxx}\\textbf{Legal}} \\\\\nPincite used & [free text] & Substantive focus on specific law \\\\\n\\rowcolor[HTML]{EFEFEF} Resources used to define law & [free text] & Resources used to understand what law means \\\\\nMethod for law-to-technical translation & [free text] & Operationalization of law to measure-able quantity \\\\\n\\rowcolor[HTML]{EFEFEF} Were legal limitations noted & Yes--No & Paper noted legal limitation impacting compliance \\\\\nLegal limitations were & [free text] & List multiple if several were mentioned \\\\\n\\rowcolor[HTML]{A9A9A9} \\multicolumn{3}{l}{\\phantom{xxx}\\textbf{Ethics}} \\\\\nDid this paper discuss ethics & Yes--No & Any consideration of ethics \\\\\n\\rowcolor[HTML]{EFEFEF} Methods used to address ethics & [free text] & List multiple if several were used \\\\\nEthical limitations noted & Yes--No & Authors noted unaddressed ethical concerns \\\\\n\\rowcolor[HTML]{EFEFEF} Ethical limitations were & [free text] & List multiple if several were used \\\\\n\\bottomrule\n\\end{tabular}%\n\\end{table*}\n",
+   "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table*}[]\n\\caption{The final \\questionSet{}. The $\\diamond$ means low pre-resolution inter-rater reliability scores ($\\alpha \\leq 0.40$).}\n\\vspace{-10pt}\n\\centering\n\\footnotesize\n\\label{tab:questions}\n\\begin{tabular}{lll}\n\\toprule\n\\textbf{} & \\textbf{Values} & \\textbf{Comment} \\\\ \\midrule\n\\rowcolor[HTML]{A9A9A9} \\multicolumn{3}{l}{\\phantom{xxx}\\textbf{General}} \\\\\nConference & [free text] & Conference name (short-hand) \\\\\n\\rowcolor[HTML]{EFEFEF} Year & [free text] & Year of publication (noted by conference) \\\\\nLegal Expertise & Yes--No & Legal expertise noted in author block \\\\\n\\rowcolor[HTML]{EFEFEF} Primary law being studied & [free text] & Law the paper focused on overall \\\\\nEvidence of non-compliance & Yes--No & Did the paper find any evidence of non-compliance \\\\\n\\rowcolor[HTML]{EFEFEF} Multi-law paper & Yes--No & Did the paper study more than one law \\\\\nPaper’s primary conclusion & [free text] & Use a quote from the paper \\\\\n\\rowcolor[HTML]{EFEFEF} Partially relevant\\textsuperscript{$\\diamond$} & Yes--No & Only portions of the research meet our qualifying criteria \\\\\n\\rowcolor[HTML]{A9A9A9} \\multicolumn{3}{l}{\\phantom{xxx}\\textbf{Technical}} \\\\\nTechnical type of study\\textsuperscript{$\\diamond$} & [free text] & Broad category of methodology \\\\\n\\rowcolor[HTML]{EFEFEF} Resource used to find companies to audit\\textsuperscript{$\\diamond$} & [free text] & How did the authors pick which entities to measure \\\\\nTools used to assess compliance\\textsuperscript{$\\diamond$} & [free text] & High-level tools used \\\\\n\\rowcolor[HTML]{EFEFEF} Technical limitations noted\\textsuperscript{$\\diamond$} & Yes--No & What technical limitations impacted compliance \\\\\nTechnical limitations were\\textsuperscript{$\\diamond$} & [free text] & List multiple if several were mentioned \\\\\n\\rowcolor[HTML]{A9A9A9} \\multicolumn{3}{l}{\\phantom{xxx}\\textbf{Legal}} \\\\\nPincite used\\textsuperscript{$\\diamond$} & [free text] & Substantive focus on specific law (pincite means exact section of law) \\\\\n\\rowcolor[HTML]{EFEFEF} Resources used to define law\\textsuperscript{$\\diamond$} & [free text] & Resources used to understand what law means \\\\\nMethod for law-to-technical translation\\textsuperscript{$\\diamond$} & [free text] & Operationalization of law to measure-able quantity \\\\\n\\rowcolor[HTML]{EFEFEF} Were legal limitations noted\\textsuperscript{$\\diamond$} & Yes--No & Paper noted legal limitation impacting compliance \\\\\nLegal limitations were\\textsuperscript{$\\diamond$} & [free text] & List multiple if several were mentioned \\\\\n\\rowcolor[HTML]{A9A9A9} \\multicolumn{3}{l}{\\phantom{xxx}\\textbf{Ethics}} \\\\\nDid this paper discuss ethics & Yes--No & Any consideration of ethics \\\\\n\\rowcolor[HTML]{EFEFEF} Methods used to address ethics\\textsuperscript{$\\diamond$} & [free text] & List multiple if several were used \\\\\nEthical limitations noted & Yes--No & Authors noted unaddressed ethical concerns \\\\\n\\rowcolor[HTML]{EFEFEF} Ethical limitations were\\textsuperscript{$\\diamond$} & [free text] & List multiple if several were used \\\\\n\\bottomrule\n\\end{tabular}%\n\\end{table*}\n",
    "checks": [],
-   "what": "22 questions in 4 sections.",
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every question, its values, comment and ⋄",
+    "page": 5
+   },
+   "what": "22 questions in 4 sections; ⋄ on 13: pre-resolution Krippendorff's α at most 0.40 (the values are on the IRR page).",
    "files": {
     "tex": "tab_questions.tex",
     "csv": "tab_questions.csv"
@@ -527,7 +548,7 @@
   },
   {
    "key": "technical_methods",
-   "number": "Table 3",
+   "number": "Table 2",
    "label": "tab:technical_methods",
    "caption": "Technical approaches used by papers in our corpus. Individual papers may use more than one method.",
    "question_key": "technical_type_of_study",
@@ -601,7 +622,9 @@
      "examples_counted": true,
      "themes": [
       "Website analysis"
-     ]
+     ],
+     "in_paper": 43,
+     "same": true
     },
     {
      "cells": [
@@ -641,7 +664,9 @@
      "examples_counted": true,
      "themes": [
       "Document analysis (e.g., privacy policy text)"
-     ]
+     ],
+     "in_paper": 26,
+     "same": true
     },
     {
      "cells": [
@@ -676,7 +701,9 @@
      "examples_counted": true,
      "themes": [
       "Self-management request (e.g., access)"
-     ]
+     ],
+     "in_paper": 20,
+     "same": true
     },
     {
      "cells": [
@@ -709,7 +736,9 @@
      "examples_counted": true,
      "themes": [
       "Tool developed (e.g., automated compliance check)"
-     ]
+     ],
+     "in_paper": 18,
+     "same": true
     },
     {
      "cells": [
@@ -739,7 +768,9 @@
      "examples_counted": true,
      "themes": [
       "Mobile app analysis"
-     ]
+     ],
+     "in_paper": 14,
+     "same": true
     },
     {
      "cells": [
@@ -767,7 +798,9 @@
      "examples_counted": true,
      "themes": [
       "User study (qualitative or quantitative)"
-     ]
+     ],
+     "in_paper": 12,
+     "same": true
     },
     {
      "cells": [
@@ -788,7 +821,9 @@
      "examples_counted": true,
      "themes": [
       "Custom resource analysis (e.g., WHOIS records)"
-     ]
+     ],
+     "in_paper": 4,
+     "same": true
     },
     {
      "cells": [
@@ -809,7 +844,9 @@
      "examples_counted": true,
      "themes": [
       "Adversarial experiment"
-     ]
+     ],
+     "in_paper": 4,
+     "same": true
     },
     {
      "cells": [
@@ -830,7 +867,9 @@
      "examples_counted": true,
      "themes": [
       "Software tool analysis"
-     ]
+     ],
+     "in_paper": 4,
+     "same": true
     },
     {
      "cells": [
@@ -850,7 +889,9 @@
      "examples_counted": true,
      "themes": [
       "Static or dynamic analysis"
-     ]
+     ],
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -869,7 +910,9 @@
      "examples_counted": true,
      "themes": [
       "Re-identification attack"
-     ]
+     ],
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -888,7 +931,9 @@
      "examples_counted": true,
      "themes": [
       "Theory-based proofs"
-     ]
+     ],
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -907,13 +952,21 @@
      "examples_counted": true,
      "themes": [
       "Virtual Personal Assistant analysis"
-     ]
+     ],
+     "in_paper": 1,
+     "same": true
     }
    ],
    "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table*}[]\n\\centering\n\\caption{Technical approaches used by papers in our corpus. Individual papers may use more than one method.}\n\\vspace{-10pt}\n\\label{tab:technical_methods}\n\\footnotesize\n\\begin{tabular}{lp{4.5in}r}\n\\toprule\n\\textbf{Method} & \\textbf{Example} & \\textbf{\\%} \\\\\n\\midrule\n\\rowcolor[HTML]{EFEFEF} Website analysis & Crawling many websites to check for the presence of a required hyperlink & 43 \\\\\nDocument analysis & Smart home device privacy policy text analyzed for data collection disclosures & 26 \\\\\n\\rowcolor[HTML]{EFEFEF} Self-management request & Sending right to portability requests via an automated email program & 20 \\\\\nTool developed & Developing tool to automatically analyze cookies, assessing tool on web corpora & 18 \\\\\n\\rowcolor[HTML]{EFEFEF} Mobile app analysis & Analyzing compliance on a large set of mobile apps & 14 \\\\\nQualitative or quantitative work & Survey used to learn more from certain companies following a direct measurement & 12 \\\\\n\\rowcolor[HTML]{EFEFEF} Custom resource analysis & Domain registrations checked for GDPR-required redaction & 4 \\\\\nAdversarial experiment & Sending simulated SARs to targeted entities & 4 \\\\\n\\rowcolor[HTML]{EFEFEF} Software tool analysis & Analyzing database software for compliance & 4 \\\\\nStatic or dynamic analysis & Using static analysis to analyze compliance & 2 \\\\\n\\rowcolor[HTML]{EFEFEF} Re-identification attack & Proof of concept re-identification attack on $k$-anonymized dataset & 1 \\\\\nTheory-based proofs & Using cryptographic analysis to show how an attacker could undermine legal requirements & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} VPA analysis & Analyzing voice assistant skills for vulnerabilities affecting consent & 1 \\\\\n\\bottomrule\n\\end{tabular}%\n\\end{table*}\n",
    "checks": [],
    "info": [],
    "unprinted_themes": [],
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every row, its percentage, the row order and the example text",
+    "page": 9
+   },
    "what": "Percent of 84 papers in the final corpus; a paper can count in several rows.",
    "files": {
     "tex": "tab_technical_methods.tex",
@@ -922,7 +975,7 @@
   },
   {
    "key": "technical_limitations",
-   "number": "Table 4",
+   "number": "Table 3",
    "label": "tab:technical_limitations",
    "caption": "Technical limitations noted by papers in our corpus; individual papers may include more than one limitation.",
    "question_key": "technical_limitations_were",
@@ -1000,7 +1053,9 @@
      "examples_counted": true,
      "themes": [
       "Dataset issues (e.g., limited in scope, bias, convenience sample, language exclusions)"
-     ]
+     ],
+     "in_paper": 62,
+     "same": true
     },
     {
      "cells": [
@@ -1035,7 +1090,9 @@
      "examples_counted": true,
      "themes": [
       "False negatives and false positives in results due to imperfect measurement technique"
-     ]
+     ],
+     "in_paper": 28,
+     "same": true
     },
     {
      "cells": [
@@ -1066,7 +1123,9 @@
      "examples_counted": true,
      "themes": [
       "Lower bound identified, but not upper (e.g., no fewer than n targets non-compliant)"
-     ]
+     ],
+     "in_paper": 21,
+     "same": true
     },
     {
      "cells": [
@@ -1092,7 +1151,9 @@
      "examples_counted": true,
      "themes": [
       "Tool-based imperfections (e.g., web scraping corner case errors, layered privacy policies fail)"
-     ]
+     ],
+     "in_paper": 13,
+     "same": true
     },
     {
      "cells": [
@@ -1118,7 +1179,9 @@
      "examples_counted": true,
      "themes": [
       "Ecological validity issues (e.g., simulated users, help given during subject access requests)"
-     ]
+     ],
+     "in_paper": 13,
+     "same": true
     },
     {
      "cells": [
@@ -1144,7 +1207,9 @@
      "examples_counted": true,
      "themes": [
       "Imperfect ML/NLP performance metrics"
-     ]
+     ],
+     "in_paper": 13,
+     "same": true
     },
     {
      "cells": [
@@ -1167,7 +1232,9 @@
      "examples_counted": true,
      "themes": [
       "Unsure how data used by targeted entity"
-     ]
+     ],
+     "in_paper": 8,
+     "same": true
     },
     {
      "cells": [
@@ -1190,7 +1257,9 @@
      "examples_counted": true,
      "themes": [
       "Anti-audit techniques may have impacted results (e.g., web scraping study noted anti-crawler effects)"
-     ]
+     ],
+     "in_paper": 8,
+     "same": true
     },
     {
      "cells": [
@@ -1213,7 +1282,9 @@
      "examples_counted": false,
      "themes": [
       "Manual limits (e.g., hard to scale due to manual effort required)"
-     ]
+     ],
+     "in_paper": 8,
+     "same": true
     },
     {
      "cells": [
@@ -1234,7 +1305,9 @@
      "examples_counted": true,
      "themes": [
       "Ground truth unknown (e.g., unsure what a complete data access request is)"
-     ]
+     ],
+     "in_paper": 5,
+     "same": true
     },
     {
      "cells": [
@@ -1253,7 +1326,9 @@
      "examples_counted": true,
      "themes": [
       "Current events may have normal operations (e.g., COVID impacted business operations)"
-     ]
+     ],
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -1272,7 +1347,9 @@
      "examples_counted": true,
      "themes": [
       "Unstudied factors may have impacted results"
-     ]
+     ],
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -1291,7 +1368,9 @@
      "examples_counted": true,
      "themes": [
       "Unverified external data used"
-     ]
+     ],
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -1310,15 +1389,23 @@
      "examples_counted": true,
      "themes": [
       "No optimizations implemented"
-     ]
+     ],
+     "in_paper": 2,
+     "same": true
     }
    ],
    "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table*}[]\n\\centering\n\\caption{Technical limitations noted by papers in our corpus; individual papers may include more than one limitation.}\n\\vspace{-10pt}\n\\label{tab:technical_limitations}\n\\footnotesize\n\\begin{tabular}{lp{4.2in}r}\n\\toprule\n\\textbf{Limitation} & \\textbf{Example} & \\textbf{\\%} \\\\\n\\midrule\nDataset issues & Limited in scope, convenience sample, language exclusions & 62 \\\\\n\\rowcolor[HTML]{EFEFEF} False negatives/positives & Keyword matching creates false positives in classification & 28 \\\\\nLower bound identified, but not upper & Network traffic time window observed, more data possibly sent outside window & 21 \\\\\n\\rowcolor[HTML]{EFEFEF} Tool-based imperfections & Tool used to collect privacy policies could have missed ``layered'' policies & 13 \\\\\nEcological validity issues & Help given by authors to participants to successfully complete a SAR request & 13 \\\\\n\\rowcolor[HTML]{EFEFEF} Imperfect ML/NLP & Noting machine learning imprecision in classifier that infers purposes from cookies & 13 \\\\\nPartial observations & Traffic analysis limited to knowledge of what happens client-side & 8 \\\\\n\\rowcolor[HTML]{EFEFEF} Anti-audit techniques possible & Mobile apps may detect and react to testing device (i.e., jailbroken phone) & 8 \\\\\nManual limits & Targeting a limited number of entities because of the manual effort each one required & 8 \\\\\n\\rowcolor[HTML]{EFEFEF} Ground truth unknown & Unsure what a complete data access request consists of & 5 \\\\\nAbnormal circumstances & COVID impacted business operations & 2 \\\\\n\\rowcolor[HTML]{EFEFEF} Unstudied factors impacted results & Study conditions did not cover all features that may impact participant decisions & 2 \\\\\nUnverified external data used & Relying on tracking blocklists that were not fully validated & 2 \\\\\n\\rowcolor[HTML]{EFEFEF} No optimizations implemented & Performance degradation in speed of relational database not investigated & 2 \\\\\n\\bottomrule\n\\end{tabular}%\n\\end{table*}\n",
    "checks": [
-    "Table 4, row 'Manual limits': example paper(s) C5951 not counted in this row"
+    "Table 3, row 'Manual limits': example paper(s) C5951 not counted in this row"
    ],
    "info": [],
    "unprinted_themes": [],
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every row, its percentage, the row order and the example text",
+    "page": 10
+   },
    "what": "Percent of 61 papers that noted technical limitations; a paper can count in several rows.",
    "files": {
     "tex": "tab_technical_limitations.tex",
@@ -1327,7 +1414,7 @@
   },
   {
    "key": "legal_translation",
-   "number": "Table 5",
+   "number": "Table 4",
    "label": "tab:legal_translation",
    "caption": "Operationalization of the law (e.g., how legal terms were measured). One paper may use multiple methods.",
    "question_key": "legal_application_of_definition_of_law_method",
@@ -1397,7 +1484,9 @@
      "examples_counted": true,
      "themes": [
       "Presence of information (e.g., phrase/hyperlink in privacy policy, app settings, SAR completness)"
-     ]
+     ],
+     "in_paper": 38,
+     "same": true
     },
     {
      "cells": [
@@ -1444,7 +1533,9 @@
      "examples_counted": true,
      "themes": [
       "Behavior of app, website, or virtual personal assistant (e.g., website followed privacy policy)"
-     ]
+     ],
+     "in_paper": 35,
+     "same": true
     },
     {
      "cells": [
@@ -1480,7 +1571,9 @@
      "examples_counted": true,
      "themes": [
       "Author created their own legal-to-technical definition (e.g., right to portability requires csv or json)"
-     ]
+     ],
+     "in_paper": 21,
+     "same": true
     },
     {
      "cells": [
@@ -1505,7 +1598,9 @@
      "examples_counted": true,
      "themes": [
       "Legal opinion"
-     ]
+     ],
+     "in_paper": 8,
+     "same": true
     },
     {
      "cells": [
@@ -1526,7 +1621,9 @@
      "examples_counted": true,
      "themes": [
       "N/A -- the authors did not specify"
-     ]
+     ],
+     "in_paper": 6,
+     "same": true
     },
     {
      "cells": [
@@ -1549,7 +1646,9 @@
      "examples_counted": true,
      "themes": [
       "Application of a tool, software, or analytical template (e.g., qual. coding, ML classifier, impact assessment)"
-     ]
+     ],
+     "in_paper": 6,
+     "same": true
     },
     {
      "cells": [
@@ -1571,7 +1670,9 @@
      "examples_counted": true,
      "themes": [
       "Timing (e.g., failing or adhering to legal time limits)"
-     ]
+     ],
+     "in_paper": 5,
+     "same": true
     },
     {
      "cells": [
@@ -1592,7 +1693,9 @@
      "examples_counted": true,
      "themes": [
       "Formal logic, proof, or graph"
-     ]
+     ],
+     "in_paper": 4,
+     "same": true
     },
     {
      "cells": [
@@ -1613,7 +1716,9 @@
      "examples_counted": true,
      "themes": [
       "User opinion (e.g., whether a subject access request seemed complete to a user)"
-     ]
+     ],
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -1632,7 +1737,9 @@
      "examples_counted": true,
      "themes": [
       "Medical opinion"
-     ]
+     ],
+     "in_paper": 1,
+     "same": true
     }
    ],
    "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table*}[]\n\\centering\n\\caption{Operationalization of the law (e.g., how legal terms were measured). One paper may use multiple methods.}\n\\vspace{-10pt}\n\\label{tab:legal_translation}\n\\footnotesize\n\\begin{tabular}{llr}\n\\toprule\n\\textbf{Method} & \\textbf{Example} & \\textbf{\\%} \\\\\n\\midrule\n\\rowcolor[HTML]{EFEFEF} Presence of information & Privacy policy failing to mention specific information sharing practices & 38 \\\\\nMeasured behavior & Covert data collection from children & 35 \\\\\n\\rowcolor[HTML]{EFEFEF} Custom legal-to-technical & Interpreting the GDPR's right to portability to require CSV, JSON or a similar format & 21 \\\\\nLegal opinion & Using an expert to determine specific requirements of a law & 8 \\\\\n\\rowcolor[HTML]{EFEFEF} N/A & The authors did not specify & 6 \\\\\nTool determined compliance & Classifying privacy policy text (ML) into categories deemed necessary for compliance & 6 \\\\\n\\rowcolor[HTML]{EFEFEF} Timing & Checking adherence to time limits set by law & 5 \\\\\nFormal logic, proof, or graph & Process used to analyze system architecture against legal requirements & 4 \\\\\n\\rowcolor[HTML]{EFEFEF} User opinion & Whether a SAR seemed complete to a user & 2 \\\\\nMedical opinion & Opinions from medical students about validity of app-based medical diagnosis & 1 \\\\\n\\bottomrule\n\\end{tabular}%\n\\end{table*}\n",
@@ -1641,6 +1748,12 @@
     "4 paper(s) answered “na”, which the theme analysis recorded as “none” or “not mentioned” (counted under N/A where the table has that row): C9491, C9573, C9589, C9600"
    ],
    "unprinted_themes": [],
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every row, its percentage, the row order and the example text",
+    "page": 11
+   },
    "what": "Percent of 84 papers in the final corpus; a paper can count in several rows.",
    "files": {
     "tex": "tab_legal_translation.tex",
@@ -1649,7 +1762,7 @@
   },
   {
    "key": "legal_limitations",
-   "number": "Table 6",
+   "number": "Table 5",
    "label": "tab:legal_limitations",
    "caption": "Legal limitations noted. One paper may note several limitations. Percentages out of papers noting legal limitations.",
    "question_key": "legal_limitations_were",
@@ -1705,7 +1818,9 @@
      "examples_counted": true,
      "themes": [
       "Court or authority has not yet considered or defined terms exactly"
-     ]
+     ],
+     "in_paper": 46,
+     "same": true
     },
     {
      "cells": [
@@ -1735,7 +1850,9 @@
      "examples_counted": true,
      "themes": [
       "Unsure of how data actually processed by targeted entity"
-     ]
+     ],
+     "in_paper": 31,
+     "same": true
     },
     {
      "cells": [
@@ -1763,7 +1880,9 @@
      "examples_counted": true,
      "themes": [
       "Exceptions not considered or only considered in part (e.g., law may not apply)"
-     ]
+     ],
+     "in_paper": 26,
+     "same": true
     },
     {
      "cells": [
@@ -1784,7 +1903,9 @@
      "examples_counted": true,
      "themes": [
       "Targeted entity may be non-compliant in other ways"
-     ]
+     ],
+     "in_paper": 8,
+     "same": true
     },
     {
      "cells": [
@@ -1804,7 +1925,9 @@
      "examples_counted": true,
      "themes": [
       "Law studied is not in force (e.g., grace period)"
-     ]
+     ],
+     "in_paper": 5,
+     "same": true
     },
     {
      "cells": [
@@ -1823,7 +1946,9 @@
      "examples_counted": true,
      "themes": [
       "Non-legal interpretation of legal instruments"
-     ]
+     ],
+     "in_paper": 3,
+     "same": true
     },
     {
      "cells": [
@@ -1842,7 +1967,9 @@
      "examples_counted": true,
      "themes": [
       "Biases in comparing multiple methods to fulfill law (filling out form versus sending letter)"
-     ]
+     ],
+     "in_paper": 3,
+     "same": true
     },
     {
      "cells": [
@@ -1861,11 +1988,13 @@
      "examples_counted": true,
      "themes": [
       "False negatives (e.g., targeted entity might not be compliant even if study found compliance)"
-     ]
+     ],
+     "in_paper": 3,
+     "same": true
     },
     {
      "cells": [
-      "Who non-compliant entity is is unclear",
+      "The identity of the non-compliant entity is unclear",
       "Multiple parties could have violated the law",
       3
      ],
@@ -1880,7 +2009,9 @@
      "examples_counted": true,
      "themes": [
       "Who non-compliant entity is is unclear (multiple parties could have violated the law)"
-     ]
+     ],
+     "in_paper": 3,
+     "same": true
     },
     {
      "cells": [
@@ -1899,15 +2030,23 @@
      "examples_counted": true,
      "themes": [
       "Results based on current law and law might change"
-     ]
+     ],
+     "in_paper": 3,
+     "same": true
     }
    ],
-   "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table*}[]\n\\centering\n\\caption{Legal limitations noted. One paper may note several limitations. Percentages out of papers noting legal limitations.}\n\\vspace{-10pt}\n\\label{tab:legal_limitations}\n\\small\n\\begin{tabular}{p{2.8in}p{3.4in}r}\n\\toprule\n\\textbf{Limitation} & \\textbf{Example} & \\textbf{\\%} \\\\\n\\midrule\n\\rowcolor[HTML]{EFEFEF} Court/authority not yet considered terms exactly & Noting only judicial assessment can provide legal certainty & 46 \\\\\nHow data processed by entity changes legal outcome & Purposes for processing data are unknown & 31 \\\\\n\\rowcolor[HTML]{EFEFEF} Exceptions not analyzed & Permissible purposes for processing data unknown & 26 \\\\\nOther non-compliance may exist & Study focused on one type of compliance assessment; others exist & 8 \\\\\n\\rowcolor[HTML]{EFEFEF} Law studied not in force yet & Leaving changes after the law goes into effect for future work & 5 \\\\\nNon-legal interpretation of legal instruments & Noting how legal advice is not being offered & 3 \\\\\n\\rowcolor[HTML]{EFEFEF} Biases in comparing multiple methods to fulfill law & Noting how the law may be fulfilled in multiple ways & 3 \\\\\nFinding compliance, but non-compliance may exist & Satisfied studied law, not \\textit{any} law & 3 \\\\\n\\rowcolor[HTML]{EFEFEF} Who non-compliant entity is is unclear & Multiple parties could have violated the law & 3 \\\\\nResults based on current law and law might change & Noting how legal interpretations could change in future & 3 \\\\\n\\bottomrule\n\\end{tabular}%\n\\end{table*}\n",
+   "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table*}[]\n\\centering\n\\caption{Legal limitations noted. One paper may note several limitations. Percentages out of papers noting legal limitations.}\n\\vspace{-10pt}\n\\label{tab:legal_limitations}\n\\small\n\\begin{tabular}{p{2.8in}p{3.4in}r}\n\\toprule\n\\textbf{Limitation} & \\textbf{Example} & \\textbf{\\%} \\\\\n\\midrule\n\\rowcolor[HTML]{EFEFEF} Court/authority not yet considered terms exactly & Noting only judicial assessment can provide legal certainty & 46 \\\\\nHow data processed by entity changes legal outcome & Purposes for processing data are unknown & 31 \\\\\n\\rowcolor[HTML]{EFEFEF} Exceptions not analyzed & Permissible purposes for processing data unknown & 26 \\\\\nOther non-compliance may exist & Study focused on one type of compliance assessment; others exist & 8 \\\\\n\\rowcolor[HTML]{EFEFEF} Law studied not in force yet & Leaving changes after the law goes into effect for future work & 5 \\\\\nNon-legal interpretation of legal instruments & Noting how legal advice is not being offered & 3 \\\\\n\\rowcolor[HTML]{EFEFEF} Biases in comparing multiple methods to fulfill law & Noting how the law may be fulfilled in multiple ways & 3 \\\\\nFinding compliance, but non-compliance may exist & Satisfied studied law, not \\textit{any} law & 3 \\\\\n\\rowcolor[HTML]{EFEFEF} The identity of the non-compliant entity is unclear & Multiple parties could have violated the law & 3 \\\\\nResults based on current law and law might change & Noting how legal interpretations could change in future & 3 \\\\\n\\bottomrule\n\\end{tabular}%\n\\end{table*}\n",
    "checks": [],
    "info": [
     "11 paper(s) answered “na”, which the theme analysis recorded as “none” or “not mentioned” (counted under N/A where the table has that row): C1270, C308, C317, C43, C4881, C6023, C8991, C9222, C9692, S2, S5"
    ],
    "unprinted_themes": [],
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every row, its percentage, the row order and the example text",
+    "page": 12
+   },
    "what": "Percent of 39 papers that noted legal limitations; a paper can count in several rows.",
    "files": {
     "tex": "tab_legal_limitations.tex",
@@ -1916,7 +2055,7 @@
   },
   {
    "key": "ethics_methods",
-   "number": "Table 7",
+   "number": "Table 6",
    "label": "tab:ethics_methods",
    "caption": "Methods addressing ethics. Percentages of papers considering ethics (not total papers). One paper may use several methods.",
    "question_key": "ethics_methods_were",
@@ -1964,7 +2103,9 @@
      "examples_counted": true,
      "themes": [
       "IRB, institutional guidance, or ethics committee involved"
-     ]
+     ],
+     "in_paper": 41,
+     "same": true
     },
     {
      "cells": [
@@ -1989,7 +2130,9 @@
      "examples_counted": true,
      "themes": [
       "Targeted entities' information kept private"
-     ]
+     ],
+     "in_paper": 29,
+     "same": true
     },
     {
      "cells": [
@@ -2013,7 +2156,9 @@
      "examples_counted": true,
      "themes": [
       "Responsible disclosure (informing entity of non-compliance)"
-     ]
+     ],
+     "in_paper": 26,
+     "same": true
     },
     {
      "cells": [
@@ -2035,7 +2180,9 @@
      "examples_counted": true,
      "themes": [
       "IRB/ethics dismissed as unnecessary"
-     ]
+     ],
+     "in_paper": 21,
+     "same": true
     },
     {
      "cells": [
@@ -2056,7 +2203,9 @@
      "examples_counted": true,
      "themes": [
       "Refrain from breaking laws or terms of use (e.g., no use of falsified documents)"
-     ]
+     ],
+     "in_paper": 18,
+     "same": true
     },
     {
      "cells": [
@@ -2077,7 +2226,9 @@
      "examples_counted": true,
      "themes": [
       "Fictitious accounts or data used"
-     ]
+     ],
+     "in_paper": 18,
+     "same": true
     },
     {
      "cells": [
@@ -2097,7 +2248,9 @@
      "examples_counted": true,
      "themes": [
       "Minimization of data used or collected in study"
-     ]
+     ],
+     "in_paper": 15,
+     "same": true
     },
     {
      "cells": [
@@ -2116,7 +2269,9 @@
      "examples_counted": true,
      "themes": [
       "Steps taken to minimize human risk or exposure"
-     ]
+     ],
+     "in_paper": 12,
+     "same": true
     },
     {
      "cells": [
@@ -2135,7 +2290,9 @@
      "examples_counted": true,
      "themes": [
       "Authors' own accounts or data used"
-     ]
+     ],
+     "in_paper": 12,
+     "same": true
     },
     {
      "cells": [
@@ -2153,7 +2310,9 @@
      "examples_counted": true,
      "themes": [
       "Secure data handling practices observed (e.g., encryption)"
-     ]
+     ],
+     "in_paper": 9,
+     "same": true
     },
     {
      "cells": [
@@ -2171,7 +2330,9 @@
      "examples_counted": true,
      "themes": [
       "Consent"
-     ]
+     ],
+     "in_paper": 9,
+     "same": true
     },
     {
      "cells": [
@@ -2189,7 +2350,9 @@
      "examples_counted": true,
      "themes": [
       "Ensuring study does not deviate from standard workflow of company"
-     ]
+     ],
+     "in_paper": 9,
+     "same": true
     },
     {
      "cells": [
@@ -2206,7 +2369,9 @@
      "examples_counted": true,
      "themes": [
       "Preemptively sharing purpose of study"
-     ]
+     ],
+     "in_paper": 6,
+     "same": true
     },
     {
      "cells": [
@@ -2223,7 +2388,9 @@
      "examples_counted": true,
      "themes": [
       "Legal review of study to ensure no illegal methods in use"
-     ]
+     ],
+     "in_paper": 6,
+     "same": true
     },
     {
      "cells": [
@@ -2239,13 +2406,21 @@
      "examples_counted": true,
      "themes": [
       "Debriefing (informing entity of purposes of study)"
-     ]
+     ],
+     "in_paper": 3,
+     "same": true
     }
    ],
    "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table}[]\n\\centering\n\\caption{Methods addressing ethics. Percentages of papers considering ethics (not total papers). One paper may use several methods.}\n\\vspace{-10pt}\n\\label{tab:ethics_methods}\n\\small\n\\begin{tabular}{p{2.8in}r}\n\\toprule\n\\textbf{Method} & \\textbf{\\%} \\\\\n\\midrule\nIRB, institutional guidance, or ethics committee & 41 \\\\\n\\rowcolor[HTML]{EFEFEF} Targeted entities’ information kept private & 29 \\\\\nCoordinated disclosure of non-compliance & 26 \\\\\n\\rowcolor[HTML]{EFEFEF} Ethics review unnecessary & 21 \\\\\nNo breaking laws (e.g., no falsified documents) & 18 \\\\\n\\rowcolor[HTML]{EFEFEF} Fictitious accounts or data used & 18 \\\\\nMinimization of data used or collected & 15 \\\\\n\\rowcolor[HTML]{EFEFEF} Steps taken to minimize human risk or exposure & 12 \\\\\nAuthors’ own accounts or data used & 12 \\\\\n\\rowcolor[HTML]{EFEFEF} Secure data handling practices (e.g., encryption) & 9 \\\\\nConsent & 9 \\\\\n\\rowcolor[HTML]{EFEFEF} Ensuring study does not deviate from standard workflow of company & 9 \\\\\nPreemptively sharing purpose of study & 6 \\\\\n\\rowcolor[HTML]{EFEFEF} Legal review of study & 6 \\\\\nDebriefing about study purpose & 3 \\\\\n\\bottomrule\n\\end{tabular}%\n\\end{table}\n",
    "checks": [],
    "info": [],
    "unprinted_themes": [],
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every row, its percentage, the row order and the example text",
+    "page": 12
+   },
    "what": "Percent of 34 papers that discussed ethics; a paper can count in several rows.",
    "files": {
     "tex": "tab_ethics_methods.tex",
@@ -2254,7 +2429,7 @@
   },
   {
    "key": "ethics_limitations",
-   "number": "Table 8",
+   "number": "Table 7",
    "label": "tab:ethics_limitations",
    "caption": "Ethical limitations noted in papers. Individual papers may include multiple limitations.",
    "question_key": "ethical_limitations_were",
@@ -2298,7 +2473,9 @@
      "examples_counted": true,
      "themes": [
       "No consent obtained (e.g., deception deemed necessary), but noted desirability of consent"
-     ]
+     ],
+     "in_paper": 18,
+     "same": true
     },
     {
      "cells": [
@@ -2320,7 +2497,9 @@
      "examples_counted": true,
      "themes": [
       "Research caused stress or additional work for targeted organizations, but unavoidable"
-     ]
+     ],
+     "in_paper": 12,
+     "same": true
     },
     {
      "cells": [
@@ -2340,7 +2519,9 @@
      "examples_counted": true,
      "themes": [
       "Limited efficacy of malicious attack, but felt it necessary to follow the law"
-     ]
+     ],
+     "in_paper": 6,
+     "same": true
     },
     {
      "cells": [
@@ -2359,7 +2540,9 @@
      "examples_counted": true,
      "themes": [
       "No IRB review, but none available at researchers' institution"
-     ]
+     ],
+     "in_paper": 3,
+     "same": true
     },
     {
      "cells": [
@@ -2378,7 +2561,9 @@
      "examples_counted": true,
      "themes": [
       "Breaking terms of use considered necessary to study, but not ideal"
-     ]
+     ],
+     "in_paper": 3,
+     "same": true
     },
     {
      "cells": [
@@ -2397,13 +2582,21 @@
      "examples_counted": true,
      "themes": [
       "Attempted a method to help with ethical aspects of study, but method failed"
-     ]
+     ],
+     "in_paper": 3,
+     "same": true
     }
    ],
    "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table*}[ht]\n\\centering\n\\caption{Ethical limitations noted in papers. Individual papers may include multiple limitations.}\n\\vspace{-10pt}\n\\label{tab:ethics_limitations}\n\\small\n\\begin{tabular}{llr}\n\\toprule\n\\textbf{Limitation} & \\textbf{Example} & \\textbf{\\%} \\\\\n\\midrule\n\\rowcolor[HTML]{EFEFEF} No consent obtained & Deception deemed necessary, but consent was desirable & 18 \\\\\nResearch caused company effort & Study may have caused more work or stress for website owners & 12 \\\\\n\\rowcolor[HTML]{EFEFEF} Felt it necessary to follow the law & Avoided falsifying government documents to ``prove'' identity of SAR author & 6 \\\\\nNo ethics review available & Noting that ethics review does not exist at researchers' institution & 3 \\\\\n\\rowcolor[HTML]{EFEFEF} Breaking entities’ terms of use & Untruthful information used to sign up for a service & 3 \\\\\nFailed ethical method & Attempted coordinated disclosure failed because of failed email contact points & 3 \\\\\n\\bottomrule\n\\end{tabular}%\n\\end{table*}\n",
    "checks": [],
    "info": [],
    "unprinted_themes": [],
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every row, its percentage, the row order and the example text",
+    "page": 13
+   },
    "what": "Percent of 34 papers that discussed ethics; a paper can count in several rows.",
    "files": {
     "tex": "tab_ethics_limitations.tex",
@@ -2412,7 +2605,7 @@
   },
   {
    "key": "venues",
-   "number": "Table 9",
+   "number": "Table 8",
    "label": "tab:venues",
    "caption": "Venues associated with the final corpus of papers.",
    "sources": [
@@ -2451,7 +2644,9 @@
      ],
      "extra": {
       "short": "PoPETS"
-     }
+     },
+     "in_paper": 15,
+     "same": true
     },
     {
      "cells": [
@@ -2470,11 +2665,13 @@
      ],
      "extra": {
       "short": "WPES"
-     }
+     },
+     "in_paper": 7,
+     "same": true
     },
     {
      "cells": [
-      "USENIX Conference on Security Symposium",
+      "USENIX Security Symposium",
       6
      ],
      "n": 6,
@@ -2488,7 +2685,9 @@
      ],
      "extra": {
       "short": "USENIX Sec."
-     }
+     },
+     "in_paper": 6,
+     "same": true
     },
     {
      "cells": [
@@ -2505,7 +2704,9 @@
      ],
      "extra": {
       "short": "WWW"
-     }
+     },
+     "in_paper": 5,
+     "same": true
     },
     {
      "cells": [
@@ -2522,7 +2723,9 @@
      ],
      "extra": {
       "short": "CCS"
-     }
+     },
+     "in_paper": 5,
+     "same": true
     },
     {
      "cells": [
@@ -2539,7 +2742,9 @@
      ],
      "extra": {
       "short": "CHI"
-     }
+     },
+     "in_paper": 5,
+     "same": true
     },
     {
      "cells": [
@@ -2555,7 +2760,9 @@
      ],
      "extra": {
       "short": "ARES"
-     }
+     },
+     "in_paper": 4,
+     "same": true
     },
     {
      "cells": [
@@ -2570,7 +2777,9 @@
      ],
      "extra": {
       "short": "NDSS"
-     }
+     },
+     "in_paper": 3,
+     "same": true
     },
     {
      "cells": [
@@ -2584,7 +2793,9 @@
      ],
      "extra": {
       "short": "S&P"
-     }
+     },
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -2598,7 +2809,9 @@
      ],
      "extra": {
       "short": "TMIS"
-     }
+     },
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -2612,7 +2825,9 @@
      ],
      "extra": {
       "short": "UbiComp"
-     }
+     },
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -2626,7 +2841,9 @@
      ],
      "extra": {
       "short": "VLDB"
-     }
+     },
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -2640,7 +2857,9 @@
      ],
      "extra": {
       "short": "IMC"
-     }
+     },
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -2654,7 +2873,9 @@
      ],
      "extra": {
       "short": "SOUPS"
-     }
+     },
+     "in_paper": 2,
+     "same": true
     },
     {
      "cells": [
@@ -2668,7 +2889,9 @@
      ],
      "extra": {
       "short": "ESORICS"
-     }
+     },
+     "in_paper": null,
+     "same": false
     },
     {
      "cells": [
@@ -2681,7 +2904,9 @@
      ],
      "extra": {
       "short": "LNI"
-     }
+     },
+     "in_paper": null,
+     "same": false
     },
     {
      "cells": [
@@ -2694,7 +2919,9 @@
      ],
      "extra": {
       "short": "ConPro"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2707,7 +2934,9 @@
      ],
      "extra": {
       "short": "Black Hat"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2720,7 +2949,9 @@
      ],
      "extra": {
       "short": "ICWS"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2733,7 +2964,9 @@
      ],
      "extra": {
       "short": "RAID"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2746,7 +2979,9 @@
      ],
      "extra": {
       "short": "ACSAC"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2759,7 +2994,9 @@
      ],
      "extra": {
       "short": "IMWUT"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2772,7 +3009,9 @@
      ],
      "extra": {
       "short": "TEEM"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2785,7 +3024,9 @@
      ],
      "extra": {
       "short": "MuC"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2798,7 +3039,9 @@
      ],
      "extra": {
       "short": "ICAIL"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2811,7 +3054,9 @@
      ],
      "extra": {
       "short": "IDPL"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2824,7 +3069,9 @@
      ],
      "extra": {
       "short": "IPR"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2837,7 +3084,9 @@
      ],
      "extra": {
       "short": "EuroUSEC"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2850,7 +3099,9 @@
      ],
      "extra": {
       "short": "CLSR"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2863,7 +3114,9 @@
      ],
      "extra": {
       "short": "ESEC/FSE"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2876,7 +3129,9 @@
      ],
      "extra": {
       "short": "STAST"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2889,7 +3144,9 @@
      ],
      "extra": {
       "short": "MPS"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2902,7 +3159,9 @@
      ],
      "extra": {
       "short": "ICEGOV"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2915,7 +3174,9 @@
      ],
      "extra": {
       "short": "NordiCHI"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     },
     {
      "cells": [
@@ -2928,11 +3189,25 @@
      ],
      "extra": {
       "short": "WebSci"
-     }
+     },
+     "in_paper": 1,
+     "same": true
     }
    ],
-   "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table}[H]\n\\centering\n\\footnotesize\n\\caption{Venues associated with the final corpus of papers.}\n\\vspace{-10pt}\n\\label{tab:venues}\n\\begin{tabular}{>{\\raggedright\\arraybackslash}p{6cm} r}\n\\toprule\n\\textbf{Short-Name Venue} & \\textbf{Count} \\\\\n\\midrule\n\\rowcolor[HTML]{EFEFEF} Proceedings on Privacy Enhancing Technologies & 15 \\\\\nWorkshop on Privacy in the Electronic Society & 7 \\\\\n\\rowcolor[HTML]{EFEFEF} USENIX Conference on Security Symposium & 6 \\\\\nACM Web Conference & 5 \\\\\n\\rowcolor[HTML]{EFEFEF} ACM Computer and Communications Security Conference & 5 \\\\\nACM Conference on Human Factors in Computing Systems & 5 \\\\\n\\rowcolor[HTML]{EFEFEF} Availability, Reliability and Security & 4 \\\\\nNetwork and Distributed System Security & 3 \\\\\n\\rowcolor[HTML]{EFEFEF} IEEE Symposium on Security and Privacy & 2 \\\\\nACM Transaction of Management Information Systems & 2 \\\\\n\\rowcolor[HTML]{EFEFEF} Ubiquitous Computing & 2 \\\\\nVery Large Data Bases & 2 \\\\\n\\rowcolor[HTML]{EFEFEF} Internet Measurement Conference & 2 \\\\\nSymposium on Usable Privacy and Security & 2 \\\\\n\\rowcolor[HTML]{EFEFEF} European Symposium on Research in Computer Security (ESORICS) & 2 \\\\\nLecture Notes in Informatics & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Workshop on Technology and Consumer Protection & 1 \\\\\nBlack Hat & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} IEEE International Conference on Web Services & 1 \\\\\nInternational Symposium on Research in Attacks, Intrusions and Defenses & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Annual Computer Security Applications Conference & 1 \\\\\nProceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Technological Ecosystems for Enhancing Multiculturality & 1 \\\\\nMensch und Computer 2019 & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} International Conference on Artificial Intelligence and Law & 1 \\\\\nInternational Data Privacy Law & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Internet Policy Review Journal on Internet Regulation & 1 \\\\\nEuropean Symposium on Usable Security & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Computer Law \\& Security Review & 1 \\\\\nProceedings of the ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Socio-Technical Aspects in Security and Trust & 1 \\\\\nProceedings of the 2nd International Workshop on Multimedia Privacy and Security & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} International Conference Series on Theory and Practice of Electronic Governance & 1 \\\\\nNordic Conference on Human-Computer Interaction & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Web Science & 1 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
+   "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table}[H]\n\\centering\n\\footnotesize\n\\caption{Venues associated with the final corpus of papers.}\n\\vspace{-10pt}\n\\label{tab:venues}\n\\begin{tabular}{>{\\raggedright\\arraybackslash}p{6cm} r}\n\\toprule\n\\textbf{Short-Name Venue} & \\textbf{Count} \\\\\n\\midrule\n\\rowcolor[HTML]{EFEFEF} Proceedings on Privacy Enhancing Technologies & 15 \\\\\nWorkshop on Privacy in the Electronic Society & 7 \\\\\n\\rowcolor[HTML]{EFEFEF} USENIX Security Symposium & 6 \\\\\nACM Web Conference & 5 \\\\\n\\rowcolor[HTML]{EFEFEF} ACM Computer and Communications Security Conference & 5 \\\\\nACM Conference on Human Factors in Computing Systems & 5 \\\\\n\\rowcolor[HTML]{EFEFEF} Availability, Reliability and Security & 4 \\\\\nNetwork and Distributed System Security & 3 \\\\\n\\rowcolor[HTML]{EFEFEF} IEEE Symposium on Security and Privacy & 2 \\\\\nACM Transaction of Management Information Systems & 2 \\\\\n\\rowcolor[HTML]{EFEFEF} Ubiquitous Computing & 2 \\\\\nVery Large Data Bases & 2 \\\\\n\\rowcolor[HTML]{EFEFEF} Internet Measurement Conference & 2 \\\\\nSymposium on Usable Privacy and Security & 2 \\\\\n\\rowcolor[HTML]{EFEFEF} European Symposium on Research in Computer Security (ESORICS) & 2 \\\\\nLecture Notes in Informatics & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Workshop on Technology and Consumer Protection & 1 \\\\\nBlack Hat & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} IEEE International Conference on Web Services & 1 \\\\\nInternational Symposium on Research in Attacks, Intrusions and Defenses & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Annual Computer Security Applications Conference & 1 \\\\\nProceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Technological Ecosystems for Enhancing Multiculturality & 1 \\\\\nMensch und Computer 2019 & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} International Conference on Artificial Intelligence and Law & 1 \\\\\nInternational Data Privacy Law & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Internet Policy Review Journal on Internet Regulation & 1 \\\\\nEuropean Symposium on Usable Security & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Computer Law \\& Security Review & 1 \\\\\nProceedings of the ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Socio-Technical Aspects in Security and Trust & 1 \\\\\nProceedings of the 2nd International Workshop on Multimedia Privacy and Security & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} International Conference Series on Theory and Practice of Electronic Governance & 1 \\\\\nNordic Conference on Human-Computer Interaction & 1 \\\\\n\\rowcolor[HTML]{EFEFEF} Web Science & 1 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n",
    "checks": [],
+   "compare": {
+    "same": false,
+    "differences": [
+     "venue 'Data Privacy Management, Cryptocurrencies and Blockchain Technology' (3) is in the paper, not in the data",
+     "venue 'European Symposium on Research in Computer Security (ESORICS)' (2) is in the data, not in the paper",
+     "venue 'Lecture Notes in Informatics' (1) is in the data, not in the paper",
+     "the data's 'European Symposium on Research in Computer Security (ESORICS)': S2, S7",
+     "the data's 'Lecture Notes in Informatics': S3"
+    ],
+    "what": "every venue, its count and the row order",
+    "page": 24
+   },
    "what": "84 papers, 35 venues; the counts add up to 84.",
    "files": {
     "tex": "tab_venues.tex",
@@ -2941,7 +3216,7 @@
   },
   {
    "key": "exclusionary_criteria",
-   "number": "Table 10",
+   "number": "Table 9",
    "label": "app:exclusions",
    "caption": "Refined exclusions used to filter papers on our research objective.",
    "sources": [
@@ -2978,7 +3253,9 @@
       "C10281",
       "C10653",
       "C10822"
-     ]
+     ],
+     "in_paper": "No",
+     "same": true
     },
     {
      "cells": [
@@ -2996,7 +3273,9 @@
       "C7880",
       "C8619",
       "C9181"
-     ]
+     ],
+     "in_paper": "Yes",
+     "same": true
     },
     {
      "cells": [
@@ -3019,7 +3298,9 @@
       "C10079",
       "C10288",
       "C10448"
-     ]
+     ],
+     "in_paper": "No",
+     "same": true
     },
     {
      "cells": [
@@ -3034,7 +3315,9 @@
      "papers": [
       "C5696",
       "C10490"
-     ]
+     ],
+     "in_paper": "No",
+     "same": true
     },
     {
      "cells": [
@@ -3056,7 +3339,9 @@
       "C9665",
       "C9678",
       "C10145"
-     ]
+     ],
+     "in_paper": "No",
+     "same": true
     },
     {
      "cells": [
@@ -3078,7 +3363,9 @@
       "C10092",
       "C10204",
       "C10552"
-     ]
+     ],
+     "in_paper": "No",
+     "same": true
     },
     {
      "cells": [
@@ -3098,7 +3385,9 @@
       "C6733",
       "C8153",
       "C9335"
-     ]
+     ],
+     "in_paper": "No",
+     "same": true
     },
     {
      "cells": [
@@ -3114,7 +3403,9 @@
       "C1703",
       "C5951",
       "C10625"
-     ]
+     ],
+     "in_paper": "Yes",
+     "same": true
     },
     {
      "cells": [
@@ -3128,15 +3419,636 @@
      },
      "papers": [
       "C4881"
-     ]
+     ],
+     "in_paper": "Yes",
+     "same": true
     }
    ],
    "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{table}[h!]\n\\centering\n\\footnotesize\n\\caption{Refined exclusions used to filter papers on our \\researchObjective.}\n\\vspace{-10pt}\n\\label{app:exclusions}\n\\begin{tabular}{p{6cm}c}\n\\toprule\n\\textbf{Exclusionary Criteria} & \\textbf{Include} \\\\\n\\midrule\n\\rowcolor[HTML]{EFEFEF} Paper developed a tool that relates to compliance, but authors did not test the tool in a measurement study & No \\\\\nPaper developed a tool that relates to compliance, and tested it at least minimally on a real-world entity & Yes \\\\\n\\rowcolor[HTML]{EFEFEF} Participants’ opinions on compliance is not a judgment of compliance without explicit legal reference & No \\\\\nParticipants’ opinions, even those tasked with ensuring compliance, is not a judgment of compliance & No \\\\\n\\rowcolor[HTML]{EFEFEF} Technically defined part of a statute, but did not make a judgment on real-world compliance & No \\\\\nExploratory look on laws in the compliance setting without explicit analysis of compliance & No \\\\\n\\rowcolor[HTML]{EFEFEF} Assessing compliance to a privacy policy without explicit reference to legal significance of privacy policy & No \\\\\nAssessing compliance to a privacy policy, but with explicit reference to the legal significance of the policy & Yes \\\\\n\\rowcolor[HTML]{EFEFEF} Catch-all: Preference given to inclusion, paper is close to relevant and should be determined in full paper review & Yes \\\\\n\\bottomrule\n\\end{tabular}%\n\\end{table}\n",
    "checks": [],
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every criterion, in order, and its include value",
+    "page": 25
+   },
    "what": "9 criteria; records = times a coder applied the rule, decided = papers whose outcome it decided.",
    "files": {
     "tex": "tab_exclusionary_criteria.tex",
     "csv": "tab_exclusionary_criteria.csv"
+   }
+  },
+  {
+   "key": "pincites",
+   "number": "Table 10",
+   "label": "tab:pincites",
+   "caption": "Legal provisions cited by pincite. Some pincites, with clear errors, were corrected (e.g., GDPR Art. 13(1)(a)(b) counted as 13(1)(a) and 13(1)(b) (n = 1); Art. 29 (WP) as Article 29 Working Party (Directive 95/46/EC), not GDPR Art. 29; GDPR Art. 5(3) is counted as ePrivacy Directive Art. 5(3) (n = 2)).",
+   "sources": [
+    "data/3_deep_coding/coding_decisions.csv (question legal_pincites, column themes_counted_in_paper)"
+   ],
+   "columns": [
+    "Provision",
+    "Subject",
+    "Subsection cited: papers citing it",
+    "Papers"
+   ],
+   "extra_columns": [
+    "papers"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Art. 6",
+      "Lawful grounds for data processing",
+      "N/A: 5; (1) needs a lawful ground: 4; (1)(a) consent: 3; (1)(f) legitimate interests: 2; (1)(b), (1)(c), (1)(d), (1)(e): 1 each",
+      12
+     ],
+     "group": "GDPR",
+     "n": 12,
+     "papers": [
+      "C43",
+      "C308",
+      "C4797",
+      "C5397",
+      "C6050",
+      "C6057",
+      "C6156",
+      "C6196",
+      "C7288",
+      "C8969",
+      "C10257",
+      "S2"
+     ],
+     "in_paper": 12,
+     "same": true,
+     "subsections": {
+      "N/A": 5,
+      "(1)": 4,
+      "(1)(a)": 3,
+      "(1)(f)": 2,
+      "(1)(b)": 1,
+      "(1)(c)": 1,
+      "(1)(d)": 1,
+      "(1)(e)": 1
+     },
+     "subsections_in_paper": {
+      "N/A": 5,
+      "(1)": 4,
+      "(1)(a)": 3,
+      "(1)(f)": 2,
+      "(1)(b)": 1,
+      "(1)(c)": 1,
+      "(1)(d)": 1,
+      "(1)(e)": 1
+     }
+    },
+    {
+     "cells": [
+      "Art. 13",
+      "Information requirements for data collected directly from the data subject",
+      "(1)(c) purposes, legal basis: 4; (1)(a) controller identity: 3; (1)(e) recipients: 3; (2)(a) storage period: 3; (1)(b) DPO contact: 2; (2)(b) data subject rights: 2; (3) new purpose: 2; N/A: 2; (1), (1)(f), (2)(d), (2)(f): 1 each",
+      10
+     ],
+     "group": "GDPR",
+     "n": 10,
+     "papers": [
+      "C59",
+      "C6023",
+      "C6113",
+      "C6493",
+      "C6685",
+      "C7224",
+      "C7237",
+      "C7288",
+      "C9795",
+      "S13"
+     ],
+     "in_paper": 10,
+     "same": true,
+     "subsections": {
+      "(1)(c)": 4,
+      "(1)(a)": 3,
+      "(1)(e)": 3,
+      "(2)(a)": 3,
+      "(1)(b)": 2,
+      "(2)(b)": 2,
+      "(3)": 2,
+      "N/A": 2,
+      "(1)": 1,
+      "(1)(f)": 1,
+      "(2)(d)": 1,
+      "(2)(f)": 1
+     },
+     "subsections_in_paper": {
+      "(1)(c)": 4,
+      "(1)(a)": 3,
+      "(1)(e)": 3,
+      "(2)(a)": 3,
+      "(1)(b)": 2,
+      "(2)(b)": 2,
+      "(3)": 2,
+      "N/A": 2,
+      "(1)": 1,
+      "(1)(f)": 1,
+      "(2)(d)": 1,
+      "(2)(f)": 1
+     }
+    },
+    {
+     "cells": [
+      "Art. 4",
+      "Definitions section",
+      "(11) “consent”: 7; (1), (2): 1 each",
+      8
+     ],
+     "group": "GDPR",
+     "n": 8,
+     "papers": [
+      "C774",
+      "C1270",
+      "C4797",
+      "C6057",
+      "C6065",
+      "C6196",
+      "C7288",
+      "C9469"
+     ],
+     "in_paper": 8,
+     "same": true,
+     "subsections": {
+      "(11)": 7,
+      "(1)": 1,
+      "(2)": 1
+     },
+     "subsections_in_paper": {
+      "(11)": 7,
+      "(1)": 1,
+      "(2)": 1
+     }
+    },
+    {
+     "cells": [
+      "Art. 7",
+      "Conditions for valid consent",
+      "(2) distinguishable request: 3; (3) right to withdraw: 3; N/A: 3; (4) freely given: 2",
+      8
+     ],
+     "group": "GDPR",
+     "n": 8,
+     "papers": [
+      "C774",
+      "C1270",
+      "C1308",
+      "C5397",
+      "C5951",
+      "C6057",
+      "C6065",
+      "C6685"
+     ],
+     "in_paper": 8,
+     "same": true,
+     "subsections": {
+      "(2)": 3,
+      "(3)": 3,
+      "N/A": 3,
+      "(4)": 2
+     },
+     "subsections_in_paper": {
+      "(2)": 3,
+      "(3)": 3,
+      "N/A": 3,
+      "(4)": 2
+     }
+    },
+    {
+     "cells": [
+      "Art. 15",
+      "Subject access right (SAR)",
+      "N/A: 7; (1), (1)(g): 1 each",
+      8
+     ],
+     "group": "GDPR",
+     "n": 8,
+     "papers": [
+      "C6113",
+      "C6123",
+      "C6269",
+      "C9469",
+      "C9697",
+      "S7",
+      "S9",
+      "S11"
+     ],
+     "in_paper": 8,
+     "same": true,
+     "subsections": {
+      "N/A": 7,
+      "(1)": 1,
+      "(1)(g)": 1
+     },
+     "subsections_in_paper": {
+      "N/A": 7,
+      "(1)": 1,
+      "(1)(g)": 1
+     }
+    },
+    {
+     "cells": [
+      "Rec. 32",
+      "Consent = clear affirmative act",
+      "N/A: 8",
+      8
+     ],
+     "group": "GDPR",
+     "n": 8,
+     "papers": [
+      "C308",
+      "C774",
+      "C1270",
+      "C1308",
+      "C6065",
+      "C6666",
+      "C6685",
+      "C8969"
+     ],
+     "in_paper": 8,
+     "same": true,
+     "subsections": {
+      "N/A": 8
+     },
+     "subsections_in_paper": {
+      "N/A": 8
+     }
+    },
+    {
+     "cells": [
+      "Art. 5",
+      "Lawful, fair, and transparent processing",
+      "(1)(a) lawfulness, fairness, transparency: 3; N/A: 2; (1)(b), (1)(e): 1 each",
+      6
+     ],
+     "group": "GDPR",
+     "n": 6,
+     "papers": [
+      "C6023",
+      "C6050",
+      "C6156",
+      "C7237",
+      "C7288",
+      "C9692"
+     ],
+     "in_paper": 6,
+     "same": true,
+     "subsections": {
+      "(1)(a)": 3,
+      "N/A": 2,
+      "(1)(b)": 1,
+      "(1)(e)": 1
+     },
+     "subsections_in_paper": {
+      "(1)(a)": 3,
+      "N/A": 2,
+      "(1)(b)": 1,
+      "(1)(e)": 1
+     }
+    },
+    {
+     "cells": [
+      "Art. 12",
+      "How information must be communicated to data subjects",
+      "N/A: 3; (1), (2), (3), (4), (6): 1 each",
+      6
+     ],
+     "group": "GDPR",
+     "n": 6,
+     "papers": [
+      "C774",
+      "C5397",
+      "C6102",
+      "C6123",
+      "S7",
+      "S9"
+     ],
+     "in_paper": 6,
+     "same": true,
+     "subsections": {
+      "N/A": 3,
+      "(1)": 1,
+      "(2)": 1,
+      "(3)": 1,
+      "(4)": 1,
+      "(6)": 1
+     },
+     "subsections_in_paper": {
+      "N/A": 3,
+      "(1)": 1,
+      "(2)": 1,
+      "(3)": 1,
+      "(4)": 1,
+      "(6)": 1
+     }
+    },
+    {
+     "cells": [
+      "Art. 29 (WP)",
+      "Article 29 Working Party guidance",
+      "N/A: 6",
+      6
+     ],
+     "group": "GDPR",
+     "n": 6,
+     "papers": [
+      "C774",
+      "C1270",
+      "C5397",
+      "C5946",
+      "C6196",
+      "C7237"
+     ],
+     "in_paper": 6,
+     "same": true,
+     "subsections": {
+      "N/A": 6
+     },
+     "subsections_in_paper": {
+      "N/A": 6
+     }
+    },
+    {
+     "cells": [
+      "Art. 20",
+      "Right to portability",
+      "N/A: 3; (1) receive and transmit: 2; (2) direct transfer: 2",
+      5
+     ],
+     "group": "GDPR",
+     "n": 5,
+     "papers": [
+      "C5901",
+      "C9363",
+      "C9697",
+      "C9942",
+      "S9"
+     ],
+     "in_paper": 5,
+     "same": true,
+     "subsections": {
+      "N/A": 3,
+      "(1)": 2,
+      "(2)": 2
+     },
+     "subsections_in_paper": {
+      "N/A": 3,
+      "(1)": 2,
+      "(2)": 2
+     }
+    },
+    {
+     "cells": [
+      "Art. 9",
+      "Processing of sensitive data",
+      "N/A: 2; (1), (2)(a): 1 each",
+      4
+     ],
+     "group": "GDPR",
+     "n": 4,
+     "papers": [
+      "C6346",
+      "C7288",
+      "C8964",
+      "C9697"
+     ],
+     "in_paper": 4,
+     "same": true,
+     "subsections": {
+      "N/A": 2,
+      "(1)": 1,
+      "(2)(a)": 1
+     },
+     "subsections_in_paper": {
+      "N/A": 2,
+      "(1)": 1,
+      "(2)(a)": 1
+     }
+    },
+    {
+     "cells": [
+      "Art. 14",
+      "Information requirements for data obtained indirectly from other sources",
+      "(1)(d) categories of data: 3; (1)(e) recipients: 2; (2)(c) data subject rights: 2; N/A: 1; (1)(a), (1)(c), (1)(f), (2)(a), (2)(g), (5)(b): 1 each",
+      4
+     ],
+     "group": "GDPR",
+     "n": 4,
+     "papers": [
+      "C6113",
+      "C6493",
+      "C7224",
+      "C9795"
+     ],
+     "in_paper": 4,
+     "same": true,
+     "subsections": {
+      "(1)(d)": 3,
+      "(1)(e)": 2,
+      "(2)(c)": 2,
+      "N/A": 1,
+      "(1)(a)": 1,
+      "(1)(c)": 1,
+      "(1)(f)": 1,
+      "(2)(a)": 1,
+      "(2)(g)": 1,
+      "(5)(b)": 1
+     },
+     "subsections_in_paper": {
+      "(1)(d)": 3,
+      "(1)(e)": 2,
+      "(2)(c)": 2,
+      "N/A": 1,
+      "(1)(a)": 1,
+      "(1)(c)": 1,
+      "(1)(f)": 1,
+      "(2)(a)": 1,
+      "(2)(g)": 1,
+      "(5)(b)": 1
+     }
+    },
+    {
+     "cells": [
+      "Art. 17",
+      "Right to erasure",
+      "N/A: 2; (1)(a), (1)(b), (1)(e): 1 each",
+      4
+     ],
+     "group": "GDPR",
+     "n": 4,
+     "papers": [
+      "C6113",
+      "C6123",
+      "C6156",
+      "S1"
+     ],
+     "in_paper": 4,
+     "same": true,
+     "subsections": {
+      "N/A": 2,
+      "(1)(a)": 1,
+      "(1)(b)": 1,
+      "(1)(e)": 1
+     },
+     "subsections_in_paper": {
+      "N/A": 2,
+      "(1)(a)": 1,
+      "(1)(b)": 1,
+      "(1)(e)": 1
+     }
+    },
+    {
+     "cells": [
+      "Art. 32",
+      "Secure handling of data",
+      "N/A: 3",
+      3
+     ],
+     "group": "GDPR",
+     "n": 3,
+     "papers": [
+      "C8964",
+      "C9014",
+      "S13"
+     ],
+     "in_paper": 3,
+     "same": true,
+     "subsections": {
+      "N/A": 3
+     },
+     "subsections_in_paper": {
+      "N/A": 3
+     }
+    },
+    {
+     "cells": [
+      "Art. 35",
+      "Data protection impact assessment",
+      "N/A: 2; (3)(b): 1",
+      3
+     ],
+     "group": "GDPR",
+     "n": 3,
+     "papers": [
+      "C5219",
+      "C7288",
+      "C9354"
+     ],
+     "in_paper": 3,
+     "same": true,
+     "subsections": {
+      "N/A": 2,
+      "(3)(b)": 1
+     },
+     "subsections_in_paper": {
+      "N/A": 2,
+      "(3)(b)": 1
+     }
+    },
+    {
+     "cells": [
+      "Art. 5",
+      "Consent mechanisms (art. 5(3))",
+      "(3) consent to store or read data on devices: 8",
+      8
+     ],
+     "group": "ePrivacy Directive",
+     "n": 8,
+     "papers": [
+      "C1270",
+      "C4797",
+      "C5397",
+      "C5946",
+      "C6050",
+      "C6196",
+      "C6685",
+      "C7288"
+     ],
+     "in_paper": 8,
+     "same": true,
+     "subsections": {
+      "(3)": 8
+     },
+     "subsections_in_paper": {
+      "(3)": 8
+     }
+    },
+    {
+     "cells": [
+      "§ 1798.140",
+      "Definitions section",
+      "(c)(1), (e), (o), (v): 1 each",
+      2
+     ],
+     "group": "CCPA",
+     "n": 2,
+     "papers": [
+      "C6132",
+      "C6493"
+     ],
+     "in_paper": 2,
+     "same": true,
+     "subsections": {
+      "(c)(1)": 1,
+      "(e)": 1,
+      "(o)": 1,
+      "(v)": 1
+     },
+     "subsections_in_paper": {
+      "(c)(1)": 1,
+      "(e)": 1,
+      "(o)": 1,
+      "(v)": 1
+     }
+    },
+    {
+     "cells": [
+      "§ 999.325",
+      "Verifying identity",
+      "(b), (f), (g): 1 each",
+      1
+     ],
+     "group": "CCPA",
+     "n": 1,
+     "papers": [
+      "C7281"
+     ],
+     "in_paper": 1,
+     "same": true,
+     "subsections": {
+      "(b)": 1,
+      "(f)": 1,
+      "(g)": 1
+     },
+     "subsections_in_paper": {
+      "(b)": 1,
+      "(f)": 1,
+      "(g)": 1
+     }
+    }
+   ],
+   "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n% needs \\usepackage{booktabs}, \\usepackage{tabularx} and \\usepackage[table]{xcolor}\n\\begin{table}[!t]\n\\centering\n\\footnotesize\n\\caption{Legal provisions cited by pincite. Some pincites, with clear errors, were corrected (e.g., GDPR Art. 13(1)(a)(b) counted as 13(1)(a) and 13(1)(b) (n = 1); Art. 29 (WP) as Article 29 Working Party (Directive 95/46/EC), not GDPR Art. 29; GDPR Art. 5(3) is counted as ePrivacy Directive Art. 5(3) (n = 2)).}\n\\label{tab:pincites}\n\\scriptsize\n\\begin{tabularx}{\\linewidth}{>{\\raggedright\\arraybackslash}p{1.25in}>{\\raggedright\\arraybackslash}Xr}\n\\toprule\nProvision & Subsection cited: papers citing it & Papers \\\\\n\\midrule\n\\multicolumn{3}{l}{\\emph{GDPR}} \\\\\n\\rowcolor[HTML]{EFEFEF} Art.~6\\par{\\scriptsize Lawful grounds for data processing} & \\emph{N/A---no pincite reference}: 5; (1) needs a lawful ground: 4; (1)(a) consent: 3; (1)(f) legitimate interests: 2; (1)(b), (1)(c), (1)(d), (1)(e): 1 each & 12 \\\\\nArt.~13\\par{\\scriptsize Information requirements for data collected directly from the data subject} & (1)(c) purposes, legal basis: 4; (1)(a) controller identity: 3; (1)(e) recipients: 3; (2)(a) storage period: 3; (1)(b) DPO contact: 2; (2)(b) data subject rights: 2; (3) new purpose: 2; \\emph{N/A---no pincite reference}: 2; (1), (1)(f), (2)(d), (2)(f): 1 each & 10 \\\\\n\\rowcolor[HTML]{EFEFEF} Art.~4\\par{\\scriptsize Definitions section} & (11) ``consent'': 7; (1), (2): 1 each & 8 \\\\\nArt.~7\\par{\\scriptsize Conditions for valid consent} & (2) distinguishable request: 3; (3) right to withdraw: 3; \\emph{N/A---no pincite reference}: 3; (4) freely given: 2 & 8 \\\\\n\\rowcolor[HTML]{EFEFEF} Art.~15\\par{\\scriptsize Subject access right (SAR)} & \\emph{N/A---no pincite reference}: 7; (1), (1)(g): 1 each & 8 \\\\\nRec.~32\\par{\\scriptsize Consent = clear affirmative act} & \\emph{N/A---no pincite reference}: 8 & 8 \\\\\n\\rowcolor[HTML]{EFEFEF} Art.~5\\par{\\scriptsize Lawful, fair, and transparent processing} & (1)(a) lawfulness, fairness, transparency: 3; \\emph{N/A---no pincite reference}: 2; (1)(b), (1)(e): 1 each & 6 \\\\\nArt.~12\\par{\\scriptsize How information must be communicated to data subjects} & \\emph{N/A---no pincite reference}: 3; (1), (2), (3), (4), (6): 1 each & 6 \\\\\n\\rowcolor[HTML]{EFEFEF} Art.~29 (WP)\\par{\\scriptsize Article 29 Working Party guidance} & \\emph{N/A---no pincite reference}: 6 & 6 \\\\\nArt.~20\\par{\\scriptsize Right to portability} & \\emph{N/A---no pincite reference}: 3; (1) receive and transmit: 2; (2) direct transfer: 2 & 5 \\\\\n\\rowcolor[HTML]{EFEFEF} Art.~9\\par{\\scriptsize Processing of sensitive data} & \\emph{N/A---no pincite reference}: 2; (1), (2)(a): 1 each & 4 \\\\\nArt.~14\\par{\\scriptsize Information requirements for data obtained indirectly from other sources} & (1)(d) categories of data: 3; (1)(e) recipients: 2; (2)(c) data subject rights: 2; \\emph{N/A---no pincite reference}: 1; (1)(a), (1)(c), (1)(f), (2)(a), (2)(g), (5)(b): 1 each & 4 \\\\\n\\rowcolor[HTML]{EFEFEF} Art.~17\\par{\\scriptsize Right to erasure} & \\emph{N/A---no pincite reference}: 2; (1)(a), (1)(b), (1)(e): 1 each & 4 \\\\\nArt.~32\\par{\\scriptsize Secure handling of data} & \\emph{N/A---no pincite reference}: 3 & 3 \\\\\n\\rowcolor[HTML]{EFEFEF} Art.~35\\par{\\scriptsize Data protection impact assessment} & \\emph{N/A---no pincite reference}: 2; (3)(b): 1 & 3 \\\\\n\\midrule\n\\multicolumn{3}{l}{\\emph{ePrivacy Directive}} \\\\\n\\rowcolor[HTML]{EFEFEF} Art.~5\\par{\\scriptsize Consent mechanisms (art. 5(3))} & (3) consent to store or read data on devices: 8 & 8 \\\\\n\\midrule\n\\multicolumn{3}{l}{\\emph{CCPA}} \\\\\n\\rowcolor[HTML]{EFEFEF} \\S\\,1798.140\\par{\\scriptsize Definitions section} & (c)(1), (e), (o), (v): 1 each & 2 \\\\\n\\S\\,999.325\\par{\\scriptsize Verifying identity} & (b), (f), (g): 1 each & 1 \\\\\n\\bottomrule\n\\end{tabularx}\n\\end{table}\n",
+   "checks": [],
+   "info": [
+    "GDPR Art. 13(1)(a)(b) counted as 13(1)(a) and 13(1)(b) (n = 1)",
+    "GDPR Art. 5(3) counted as ePrivacy Directive Art. 5(3) (n = 2)"
+   ],
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every provision, its number of papers, every subsection's number and the row order",
+    "page": 27
+   },
+   "what": "55 papers of the final corpus cite at least one pincite (202 pincites in all); the table has the 18 provisions it prints. Subsections cited by one paper share a line.",
+   "files": {
+    "tex": "tab_pincites.tex",
+    "csv": "tab_pincites.csv"
    }
   },
   {
@@ -3162,7 +4074,9 @@
      ],
      "papers": [
       "C7280"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3172,7 +4086,9 @@
      ],
      "papers": [
       "C308"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3182,7 +4098,9 @@
      ],
      "papers": [
       "C5946"
-     ]
+     ],
+     "in_paper": "Question Set",
+     "same": true
     },
     {
      "cells": [
@@ -3192,7 +4110,9 @@
      ],
      "papers": [
       "S2"
-     ]
+     ],
+     "in_paper": "Seed",
+     "same": true
     },
     {
      "cells": [
@@ -3202,7 +4122,9 @@
      ],
      "papers": [
       "C9795"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3212,7 +4134,9 @@
      ],
      "papers": [
       "C6196"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3222,7 +4146,9 @@
      ],
      "papers": [
       "C7229"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3232,7 +4158,9 @@
      ],
      "papers": [
       "C6067"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3242,7 +4170,9 @@
      ],
      "papers": [
       "C5623"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3252,7 +4182,9 @@
      ],
      "papers": [
       "C6023"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3262,7 +4194,9 @@
      ],
      "papers": [
       "C9670"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3272,7 +4206,9 @@
      ],
      "papers": [
       "C6445"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3282,7 +4218,9 @@
      ],
      "papers": [
       "C7904"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3292,7 +4230,9 @@
      ],
      "papers": [
       "C6685"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3302,7 +4242,9 @@
      ],
      "papers": [
       "C7632"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3312,7 +4254,9 @@
      ],
      "papers": [
       "C317"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3322,7 +4266,9 @@
      ],
      "papers": [
       "C1703"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3332,7 +4278,9 @@
      ],
      "papers": [
       "C9491"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3342,7 +4290,9 @@
      ],
      "papers": [
       "C9600"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3352,7 +4302,9 @@
      ],
      "papers": [
       "C6065"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3362,7 +4314,9 @@
      ],
      "papers": [
       "C10197"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3372,7 +4326,9 @@
      ],
      "papers": [
       "C9014"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3382,7 +4338,9 @@
      ],
      "papers": [
       "C5219"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3392,7 +4350,9 @@
      ],
      "papers": [
       "C9589"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3402,7 +4362,9 @@
      ],
      "papers": [
       "C7237"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3412,7 +4374,9 @@
      ],
      "papers": [
       "C9145"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3422,7 +4386,9 @@
      ],
      "papers": [
       "C1308"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3432,7 +4398,9 @@
      ],
      "papers": [
       "C1270"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3442,7 +4410,9 @@
      ],
      "papers": [
       "C10475"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3452,7 +4422,9 @@
      ],
      "papers": [
       "C9942"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3462,7 +4434,9 @@
      ],
      "papers": [
       "C5901"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3472,7 +4446,9 @@
      ],
      "papers": [
       "C6156"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3482,7 +4458,9 @@
      ],
      "papers": [
       "C7880"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3492,7 +4470,9 @@
      ],
      "papers": [
       "S5"
-     ]
+     ],
+     "in_paper": "Seed",
+     "same": true
     },
     {
      "cells": [
@@ -3502,7 +4482,9 @@
      ],
      "papers": [
       "S10"
-     ]
+     ],
+     "in_paper": "Seed",
+     "same": true
     },
     {
      "cells": [
@@ -3512,7 +4494,9 @@
      ],
      "papers": [
       "C4797"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3522,7 +4506,9 @@
      ],
      "papers": [
       "C6881"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3532,7 +4518,9 @@
      ],
      "papers": [
       "C7281"
-     ]
+     ],
+     "in_paper": "Question Set",
+     "same": true
     },
     {
      "cells": [
@@ -3542,7 +4530,9 @@
      ],
      "papers": [
       "C774"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3552,7 +4542,9 @@
      ],
      "papers": [
       "C5483"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3562,7 +4554,9 @@
      ],
      "papers": [
       "C9354"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3572,7 +4566,9 @@
      ],
      "papers": [
       "C10257"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3582,7 +4578,9 @@
      ],
      "papers": [
       "S9"
-     ]
+     ],
+     "in_paper": "Seed",
+     "same": true
     },
     {
      "cells": [
@@ -3592,7 +4590,9 @@
      ],
      "papers": [
       "S7"
-     ]
+     ],
+     "in_paper": "Seed",
+     "same": true
     },
     {
      "cells": [
@@ -3602,7 +4602,9 @@
      ],
      "papers": [
       "S8"
-     ]
+     ],
+     "in_paper": "Seed",
+     "same": true
     },
     {
      "cells": [
@@ -3612,7 +4614,9 @@
      ],
      "papers": [
       "C59"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3622,7 +4626,9 @@
      ],
      "papers": [
       "C9363"
-     ]
+     ],
+     "in_paper": "Question Set",
+     "same": true
     },
     {
      "cells": [
@@ -3632,7 +4638,9 @@
      ],
      "papers": [
       "C9573"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3642,7 +4650,9 @@
      ],
      "papers": [
       "C4881"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3652,7 +4662,9 @@
      ],
      "papers": [
       "C2616"
-     ]
+     ],
+     "in_paper": "Question Set",
+     "same": true
     },
     {
      "cells": [
@@ -3662,7 +4674,9 @@
      ],
      "papers": [
       "C7288"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3672,7 +4686,9 @@
      ],
      "papers": [
       "C1186"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3682,7 +4698,9 @@
      ],
      "papers": [
       "C7224"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3692,7 +4710,9 @@
      ],
      "papers": [
       "C5951"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3702,7 +4722,9 @@
      ],
      "papers": [
       "C6123"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3712,7 +4734,9 @@
      ],
      "papers": [
       "C9697"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3722,7 +4746,9 @@
      ],
      "papers": [
       "C10444"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3732,7 +4758,9 @@
      ],
      "papers": [
       "C8969"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3742,7 +4770,9 @@
      ],
      "papers": [
       "C6050"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3752,7 +4782,9 @@
      ],
      "papers": [
       "S3"
-     ]
+     ],
+     "in_paper": "Seed",
+     "same": true
     },
     {
      "cells": [
@@ -3762,7 +4794,9 @@
      ],
      "papers": [
       "C6057"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3772,7 +4806,9 @@
      ],
      "papers": [
       "S13"
-     ]
+     ],
+     "in_paper": "Seed",
+     "same": true
     },
     {
      "cells": [
@@ -3782,7 +4818,9 @@
      ],
      "papers": [
       "S1"
-     ]
+     ],
+     "in_paper": "Seed",
+     "same": true
     },
     {
      "cells": [
@@ -3792,7 +4830,9 @@
      ],
      "papers": [
       "C6269"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3802,7 +4842,9 @@
      ],
      "papers": [
       "C8991"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3812,7 +4854,9 @@
      ],
      "papers": [
       "C6102"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3822,7 +4866,9 @@
      ],
      "papers": [
       "C1133"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3832,7 +4878,9 @@
      ],
      "papers": [
       "C6132"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3842,7 +4890,9 @@
      ],
      "papers": [
       "C6666"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3852,7 +4902,9 @@
      ],
      "papers": [
       "S11"
-     ]
+     ],
+     "in_paper": "Seed",
+     "same": true
     },
     {
      "cells": [
@@ -3862,7 +4914,9 @@
      ],
      "papers": [
       "C6493"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3872,7 +4926,9 @@
      ],
      "papers": [
       "C8964"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3882,7 +4938,9 @@
      ],
      "papers": [
       "C9207"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3892,7 +4950,9 @@
      ],
      "papers": [
       "C6113"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3902,7 +4962,9 @@
      ],
      "papers": [
       "C9222"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3912,7 +4974,9 @@
      ],
      "papers": [
       "C9287"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3922,7 +4986,9 @@
      ],
      "papers": [
       "C6346"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3932,7 +4998,9 @@
      ],
      "papers": [
       "C8156"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3942,7 +5010,9 @@
      ],
      "papers": [
       "C10726"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3952,7 +5022,9 @@
      ],
      "papers": [
       "C9469"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3962,7 +5034,9 @@
      ],
      "papers": [
       "C5397"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3972,7 +5046,9 @@
      ],
      "papers": [
       "C9692"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3982,7 +5058,9 @@
      ],
      "papers": [
       "C6045"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     },
     {
      "cells": [
@@ -3992,11 +5070,19 @@
      ],
      "papers": [
       "C43"
-     ]
+     ],
+     "in_paper": "",
+     "same": true
     }
    ],
    "tex": "% generated by scripts/paper_tables.py from the released data -- do not edit by hand\n\\begin{enumerate}[nosep, leftmargin=*, before=\\small, after=\\normalsize]\n\\item (Un)clear and (In)conspicuous: The Right to Opt-out of Sale under CCPA\n\\item (Un)informed Consent: Studying GDPR Consent Notices in the Field\n\\item 4 Years of EU Cookie Law: Results and Lessons Learned \\colorbox[HTML]{FFEAE9}{\\questionSet}\n\\item A Study on Subject Data Access in Online Advertising After the GDPR \\colorbox[HTML]{E5F2FF}{Seed}\n\\item A combined rule-based and machine learning approach for automated GDPR compliance checking\n\\item A Fait Accompli? An Empirical Study into the Absence of Consent to Third-Party Tracking in Android Apps\n\\item All Eyes On Me: Inside Third Party Trackers' Exfiltration of PHI from Healthcare Providers' Online Systems\n\\item Angel or Devil? A Privacy Study of Mobile Parental Control Apps\n\\item Apps, Trackers, Privacy, and Regulators: A Global Study of the Mobile Tracking Ecosystem\n\\item Are iPhones Really Better for Privacy? A Comparative Study of iOS and Android Apps\n\\item Assessing discrepancies between network traffic and privacy policies of public sector web services\n\\item Attacks on Deidentification's Defenses\n\\item Auditing for Discrimination in Algorithms Delivering Job Ads\n\\item Automating Cookie Consent and GDPR Violation Detection\n\\item Beyond the Front Page: Measuring Third Party Dynamics in the Field\n\\item Can Browser Add-Ons Protect Your Children from Online Tracking?\n\\item Caring for Intimate Data in Fertility Technologies\n\\item Casino royale: a deep exploration of illegal online gambling\n\\item Characterising Third Party Cookie Usage in the EU after GDPR\n\\item Checking Websites’ GDPR Consent Compliance for Marketing Emails\n\\item Checking conformance of applications against GUI policies\n\\item Circumvention by design - dark patterns in cookie consent for online news outlets\n\\item Collectively exercising the right of access: individual effort, societal effect\n\\item Commitment on data privacy towards e-governance: The case of local government units\n\\item Cookie Banners, What's the Purpose?: Analyzing Cookie Banner Text Through a Legal Lens\n\\item Dangerous Skills Got Certified: Measuring the Trustworthiness of Skill Certification in Voice Personal Assistant Platforms\n\\item Dark Patterns after the GDPR: Scraping Consent Pop-ups and Demonstrating their Influence\n\\item Dark Patterns and the Legal Requirements of Consent Banners: An Interaction Criticism Perspective\n\\item Dark Patterns in the Wild: Review of Cookie Disclaimer Designs on Top 500 German Websites\n\\item Data Portability as a Tool for Audit\n\\item Data Portability between Online Services: An Empirical Analysis on the Effectiveness of GDPR Art. 20\n\\item DataProVe: Fully Automated Conformance Verification Between Data Protection Policies and System Architectures\n\\item Demystifying Illegal Mobile Gambling Apps\n\\item Developers Say the Darnedest Things: Privacy Compliance Processes Followed by Developers of Child-Directed Apps \\colorbox[HTML]{E5F2FF}{Seed}\n\\item Dissolving Privacy, One Merger at a Time: Competition, Data and Third Party Tracking \\colorbox[HTML]{E5F2FF}{Seed}\n\\item Do Cookie Banners Respect my Choice? : Measuring Legal Compliance of Banners from IAB Europe’s Transparency and Consent Framework\n\\item Effective Notification Campaigns on the Web: A Matter of Trust, Framing, and Support\n\\item Fighting the Fog: Evaluating the Clarity of Privacy Disclosures in the Age of CCPA \\colorbox[HTML]{FFEAE9}{\\questionSet}\n\\item Freely Given Consent?: Studying Consent Notice of Third-Party Tracking and Its Violations of GDPR in Android Apps\n\\item From WHOIS to WHOWAS: A Large-Scale Measurement Study of Domain Registration Privacy under the GDPR\n\\item GDPR Compliance in Cybersecurity Software: A Case Study of DPIA in Information Sharing Platform\n\\item GDPR Security and Confidentiality compliance in LMS' a problem analysis and engineering solution proposal\n\\item GDPR: When the Right to Access Personal Data Becomes a Threat \\colorbox[HTML]{E5F2FF}{Seed}\n\\item GDPiRated–stealing Personal Information on-and Offline \\colorbox[HTML]{E5F2FF}{Seed}\n\\item Gdparrrrr: Using Privacy Laws to Steal Identities \\colorbox[HTML]{E5F2FF}{Seed}\n\\item Have You been Properly Notified? Automatic Compliance Analysis of Privacy Policy Text with GDPR Article 13\n\\item How Portable is Portable?: Exercising the GDPR's Right to Data Portability \\colorbox[HTML]{FFEAE9}{\\questionSet}\n\\item How do app vendors respond to subject access requests? A longitudinal privacy study on iOS and Android Apps\n\\item How not to prove your election outcome\n\\item Human-GDPR Interaction: Practical Experiences of Accessing Personal Data \\colorbox[HTML]{FFEAE9}{\\questionSet}\n\\item In-Depth Technical and Legal Analysis of Tracking on Health Related Websites with ERNIE Extension\n\\item Is This An Ad?: Automatically Disclosing Online Endorsements On YouTube With AdIntuition\n\\item Is Your Policy Compliant?: A Deep Learning-based Empirical Study of Privacy Policies' Compliance with GDPR\n\\item Keeping Privacy Labels Honest\n\\item Leave No Data Behind – Empirical Insights into Data Erasure from Online Services\n\\item Listen to Your Heart: Evaluation of the Cardiologic Ecosystem\n\\item Mathematical Reconciliation of Medical Privacy Policies\n\\item Measuring the Emergence of Consent Management on the Web\n\\item My Cookie is a phoenix: detection, measurement, and lawfulness of cookie respawning with browser fingerprinting\n\\item Obtaining Personal Data and Asking for Erasure: Do App Vendors and Website Owners Honour Your Privacy Rights? \\colorbox[HTML]{E5F2FF}{Seed}\n\\item On dark patterns and manipulation of website publishers by CMPs\n\\item On the Ridiculousness of Notice and Consent: Contradictions in App Privacy Policies \\colorbox[HTML]{E5F2FF}{Seed}\n\\item Online Tracking of Kids and Teens by Means of Invisible Images: COPPA vs. GDPR \\colorbox[HTML]{E5F2FF}{Seed}\n\\item Personal Information Leakage by Abusing the GDPR 'Right of Access'\n\\item Retrofitting GDPR compliance onto legacy databases\n\\item Revisiting Identification Issues in GDPR ‘Right Of Access’ Policies: A Technical and Longitudinal Analysis\n\\item Security Certification in Payment Card Industry: Testbeds, Measurements, and Recommendations\n\\item Setting the Bar Low: Are Websites Complying With the Minimum Requirements of the CCPA?\n\\item Share First, Ask Later (or Never?) Studying Violations of GDPR's Explicit Consent in Android Apps\n\\item Shattering One-Way Mirrors–Data Subject Access Rights in Practice \\colorbox[HTML]{E5F2FF}{Seed}\n\\item Smart Home Privacy Policies Demystified: A Study of Availability, Content, and Coverage\n\\item Tales from the Porn: A Comprehensive Privacy Analysis of the Web Porn Ecosystem\n\\item The Effect of the GDPR on Privacy Policies: Recent Progress and Future Promise\n\\item The Privacy Policy Landscape After the GDPR\n\\item Towards a comprehensive analytical framework for smart toy privacy practices\n\\item Understanding and benchmarking the impact of GDPR on database systems\n\\item Unveiling and Quantifying Facebook Exploitation of Sensitive Personal Data for Advertising Purposes\n\\item User Tracking in the Post-cookie Era: How Websites Bypass GDPR Consent to Track Users\n\\item VerHealth: Vetting Medical Voice Applications through Policy Enforcement\n\\item Viopolicy-Detector: An Automated Approach to Detecting GDPR Suspected Compliance Violations in Websites\n\\item We Value Your Privacy ... Now Take Some Cookies: Measuring the GDPR’s Impact on Web Privacy\n\\item Webtracking under the New Data Protection Law: Design Potentials at the Intersection of Jurisprudence and HCI\n\\item “Won’t Somebody Think of the Children?” Examining COPPA Compliance at Scale\n\\item Your Consent Is Worth 75 Euros A Year - Measurement and Lawfulness of Cookie Paywalls\n\\end{enumerate}\n",
    "checks": [],
+   "compare": {
+    "same": true,
+    "differences": [],
+    "what": "every paper's number, title and tag",
+    "page": "25-26"
+   },
    "what": "84 papers; 4 tagged Question Set, 10 tagged Seed.",
    "files": {
     "tex": "appendix_F_final_corpus.tex",

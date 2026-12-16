@@ -227,7 +227,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='-66.02242' y='70.309566' height='.298791' width='677.209868'/>
 <text class='soktable-f5' x='-54.764634' y='78.279633'>2018</text>
 <a xlink:href='https://www.usenix.org/conference/usenixsecurity18/presentation/cabanas' xlink:title='https://www.usenix.org/conference/usenixsecurity18/presentation/cabanas'>
-<text class='soktable-f5' x='-32.747193' y='78.279633' fill='#1f4e8c'>González<tspan x='-4.670474'>Cabañas</tspan><tspan x='20.700389'>et</tspan><tspan x='27.47897'>al.</tspan><tspan x='36.001013'>[29]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='78.279633' fill='#1f4e8c'>González<tspan x='-4.670474'>Cabañas</tspan><tspan x='20.700389'>et</tspan><tspan x='27.47897'>al.</tspan><tspan x='36.001013'>[31]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='78.279633'>USENIX<tspan x='99.107336'>Sec.</tspan></text>
 <rect x='113.710579' y='70.608357' height='10.062333' width='.498132' fill='#8c8c8c'/>
@@ -269,7 +269,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='86.249745'>2018</text>
 <rect x='-33.544207' y='80.67069' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3243734.3278498' xlink:title='https://doi.org/10.1145/3243734.3278498'>
-<text class='soktable-f5' x='-32.747193' y='86.249745' fill='#1f4e8c'>Matthe<tspan x='-13.199502'>w</tspan><tspan x='-8.338732'>s</tspan><tspan x='-3.882444'>and</tspan><tspan x='7.931256'>Vla</tspan><tspan x='17.827145'>jic</tspan><tspan x='26.544455'>[108]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='86.249745' fill='#1f4e8c'>Matthe<tspan x='-13.199502'>w</tspan><tspan x='-8.338732'>s</tspan><tspan x='-3.882444'>and</tspan><tspan x='7.931256'>Vla</tspan><tspan x='17.827145'>jic</tspan><tspan x='26.544455'>[122]</tspan></text>
 </a>
 <rect x='71.00073' y='80.67069' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='86.249745'>CCS</text>
@@ -408,7 +408,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='80.67069' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='86.249745'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='94.219857'>2018</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3267357.3267370' xlink:title='https://doi.org/10.1145/3267357.3267370'>
-<text class='soktable-f5' x='-32.747193' y='94.219857' fill='#1f4e8c'>Vla<tspan x='-22.851304'>jic</tspan><tspan x='-14.133994'>et</tspan><tspan x='-7.355413'>al.</tspan><tspan x='1.16663'>[167]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='94.219857' fill='#1f4e8c'>Vla<tspan x='-22.851304'>jic</tspan><tspan x='-14.133994'>et</tspan><tspan x='-7.355413'>al.</tspan><tspan x='1.16663'>[186]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='94.219857'>MPS</text>
 <rect x='113.710571' y='88.640803' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -453,7 +453,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='102.189969'>2019</text>
 <rect x='-33.544207' y='96.610915' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://www.ndss-symposium.org/ndss-paper/we-value-your-privacy-now-take-some-cookies-measuring-the-gdprs-impact-on-web-privacy/' xlink:title='https://www.ndss-symposium.org/ndss-paper/we-value-your-privacy-now-take-some-cookies-measuring-the-gdprs-impact-on-web-privacy/'>
-<text class='soktable-f5' x='-32.747193' y='102.189969' fill='#1f4e8c'>Deg<tspan x='-21.303109'>eling</tspan><tspan x='-5.611951'>et</tspan><tspan x='1.16663'>al.</tspan><tspan x='9.688674'>[44]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='102.189969' fill='#1f4e8c'>Deg<tspan x='-21.303109'>eling</tspan><tspan x='-5.611951'>et</tspan><tspan x='1.16663'>al.</tspan><tspan x='9.688674'>[50]</tspan></text>
 </a>
 <rect x='71.00073' y='96.610915' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='102.189969'>NDSS</text>
@@ -592,7 +592,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='96.610915' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='102.189969'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='110.160081'>2019</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3292522.3326039' xlink:title='https://doi.org/10.1145/3292522.3326039'>
-<text class='soktable-f5' x='-32.747193' y='110.160081' fill='#1f4e8c'>Hu<tspan x='-22.481688'>and</tspan><tspan x='-10.667988'>Sas</tspan><tspan x='-1.085932'>tr</tspan><tspan x='3.314566'>y</tspan><tspan x='8.544952'>[78]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='110.160081' fill='#1f4e8c'>Hu<tspan x='-22.481688'>and</tspan><tspan x='-10.667988'>Sas</tspan><tspan x='-1.085932'>tr</tspan><tspan x='3.314566'>y</tspan><tspan x='8.544952'>[88]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='110.160081'>W<tspan x='77.892884'>ebSci</tspan></text>
 <rect x='113.710564' y='104.581027' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -636,7 +636,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='118.130193'>2019</text>
 <rect x='-33.544207' y='112.551139' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3319535.3363195' xlink:title='https://doi.org/10.1145/3319535.3363195'>
-<text class='soktable-f5' x='-32.747193' y='118.130193' fill='#1f4e8c'>Rahaman<tspan x='-4.663504'>et</tspan><tspan x='2.115077'>al.</tspan><tspan x='10.63712'>[135]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='118.130193' fill='#1f4e8c'>Rahaman<tspan x='-4.663504'>et</tspan><tspan x='2.115077'>al.</tspan><tspan x='10.63712'>[151]</tspan></text>
 </a>
 <rect x='71.00073' y='112.551139' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='118.130193'>CCS</text>
@@ -776,7 +776,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='118.130193' fill='#8c8c8c'></text>
 <text class='soktable-f5' x='-54.764634' y='126.100305'>2019</text>
 <a xlink:href='https://doi.org/10.2478/popets-2019-0023' xlink:title='https://doi.org/10.2478/popets-2019-0023'>
-<text class='soktable-f5' x='-32.747193' y='126.100305' fill='#1f4e8c'>T<tspan x='-28.83487'>re</tspan><tspan x='-23.590536'>visan</tspan><tspan x='-7.125281'>et</tspan><tspan x='-.346699'>al.</tspan><tspan x='8.175344'>[161]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='126.100305' fill='#1f4e8c'>T<tspan x='-28.83487'>re</tspan><tspan x='-23.590536'>visan</tspan><tspan x='-7.125281'>et</tspan><tspan x='-.346699'>al.</tspan><tspan x='8.175344'>[179]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='126.100305'>P<tspan x='75.500853'>oPETS</tspan></text>
 <rect x='113.710579' y='120.521251' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -817,7 +817,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='134.070417'>2019</text>
 <rect x='-33.544207' y='128.491363' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3319535.3354212' xlink:title='https://doi.org/10.1145/3319535.3354212'>
-<text class='soktable-f5' x='-32.747193' y='134.070417' fill='#1f4e8c'>Utz<tspan x='-20.933493'>et</tspan><tspan x='-14.154912'>al.</tspan><tspan x='-5.632868'>[164]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='134.070417' fill='#1f4e8c'>Utz<tspan x='-20.933493'>et</tspan><tspan x='-14.154912'>al.</tspan><tspan x='-5.632868'>[182]</tspan></text>
 </a>
 <rect x='71.00073' y='128.491363' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='134.070417'>CCS</text>
@@ -956,7 +956,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='128.491363' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='134.070417'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='142.040529'>2019</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3355369.3355583' xlink:title='https://doi.org/10.1145/3355369.3355583'>
-<text class='soktable-f5' x='-32.747193' y='142.040529' fill='#1f4e8c'>V<tspan x='-28.339725'>allina</tspan><tspan x='-11.100372'>et</tspan><tspan x='-4.321791'>al.</tspan><tspan x='4.200252'>[165]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='142.040529' fill='#1f4e8c'>V<tspan x='-28.339725'>allina</tspan><tspan x='-11.100372'>et</tspan><tspan x='-4.321791'>al.</tspan><tspan x='4.200252'>[183]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='142.040529'>IMC</text>
 <rect x='113.710586' y='136.461475' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -1000,7 +1000,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='150.010641'>2019</text>
 <rect x='-33.544207' y='144.431587' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3359789.3359817' xlink:title='https://doi.org/10.1145/3359789.3359817'>
-<text class='soktable-f5' x='-32.747193' y='150.010641' fill='#1f4e8c'>Y<tspan x='-28.409471'>ang</tspan><tspan x='-16.595771'>et</tspan><tspan x='-9.817189'>al.</tspan><tspan x='-1.295146'>[176]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='150.010641' fill='#1f4e8c'>Y<tspan x='-28.409471'>ang</tspan><tspan x='-16.595771'>et</tspan><tspan x='-9.817189'>al.</tspan><tspan x='-1.295146'>[196]</tspan></text>
 </a>
 <rect x='71.00073' y='144.431587' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='150.010641'>A<tspan x='76.449292'>CS</tspan><tspan x='84.734211'>A</tspan><tspan x='89.385758'>C</tspan></text>
@@ -1139,7 +1139,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='144.431587' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='150.010641'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='157.980753'>2020</tspan></text>
 <a xlink:href='https://doi.org/10.1016/j.clsr.2019.105369' xlink:title='https://doi.org/10.1016/j.clsr.2019.105369'>
-<text class='soktable-f5' x='-32.747193' y='157.980753' fill='#1f4e8c'>Binns<tspan x='-14.726772'>and</tspan><tspan x='-2.913072'>Bietti</tspan><tspan x='14.333251'>[20]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='157.980753' fill='#1f4e8c'>Binns<tspan x='-14.726772'>and</tspan><tspan x='-2.913072'>Bietti</tspan><tspan x='14.333251'>[21]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='157.980753'>CLSR</text>
 <rect x='113.710586' y='152.401699' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -1183,7 +1183,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='165.950865'>2020</text>
 <rect x='-33.544207' y='160.371811' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3419394.3423647' xlink:title='https://doi.org/10.1145/3419394.3423647'>
-<text class='soktable-f5' x='-32.747193' y='165.950865' fill='#1f4e8c'>Hils<tspan x='-19.378328'>et</tspan><tspan x='-12.599746'>al.</tspan><tspan x='-4.077703'>[73]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='165.950865' fill='#1f4e8c'>Hils<tspan x='-19.378328'>et</tspan><tspan x='-12.599746'>al.</tspan><tspan x='-4.077703'>[82]</tspan></text>
 </a>
 <rect x='71.00073' y='160.371811' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='165.950865'>IMC</text>
@@ -1323,7 +1323,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='165.950865'></text>
 <text class='soktable-f5' x='-54.764634' y='173.920977'>2020</text>
 <a xlink:href='https://doi.org/10.1145/3340764.3340790' xlink:title='https://doi.org/10.1145/3340764.3340790'>
-<text class='soktable-f5' x='-32.747193' y='173.920977' fill='#1f4e8c'>Jak<tspan x='-23.660275'>obi</tspan><tspan x='-13.004236'>et</tspan><tspan x='-6.225654'>al.</tspan><tspan x='2.296389'>[81]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='173.920977' fill='#1f4e8c'>Jak<tspan x='-23.660275'>obi</tspan><tspan x='-13.004236'>et</tspan><tspan x='-6.225654'>al.</tspan><tspan x='2.296389'>[93]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='173.920977'>MuC</text>
 <rect x='113.710579' y='168.341923' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -1368,7 +1368,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='181.89109'>2020</text>
 <rect x='-33.544207' y='176.312035' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.2478/popets-2020-0004' xlink:title='https://doi.org/10.2478/popets-2020-0004'>
-<text class='soktable-f5' x='-32.747193' y='181.89109' fill='#1f4e8c'>Linden<tspan x='-11.246818'>et</tspan><tspan x='-4.468237'>al.</tspan><tspan x='4.053806'>[94]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='181.89109' fill='#1f4e8c'>Linden<tspan x='-11.246818'>et</tspan><tspan x='-4.468237'>al.</tspan><tspan x='4.053806'>[108]</tspan></text>
 </a>
 <rect x='71.00073' y='176.312035' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='181.89109'>P<tspan x='75.500853'>oPETS</tspan></text>
@@ -1507,7 +1507,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='176.312035' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='181.89109'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='189.861202'>2020</tspan></text>
 <a xlink:href='https://doi.org/10.1109/sp40000.2020.00076' xlink:title='https://doi.org/10.1109/sp40000.2020.00076'>
-<text class='soktable-f5' x='-32.747193' y='189.861202' fill='#1f4e8c'>Matte<tspan x='-14.733742'>et</tspan><tspan x='-7.955161'>al.</tspan><tspan x='.566882'>[107]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='189.861202' fill='#1f4e8c'>Matte<tspan x='-14.733742'>et</tspan><tspan x='-7.955161'>al.</tspan><tspan x='.566882'>[121]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='189.861202'>S&amp;P</text>
 <rect x='113.710564' y='184.282148' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -1546,7 +1546,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='197.831314'>2020</text>
 <rect x='-33.544207' y='192.25226' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3313831.3376321' xlink:title='https://doi.org/10.1145/3313831.3376321'>
-<text class='soktable-f5' x='-32.747193' y='197.831314' fill='#1f4e8c'>N<tspan x='-27.851566'>ouw</tspan><tspan x='-16.05182'>ens</tspan><tspan x='-5.012218'>et</tspan><tspan x='1.766364'>al.</tspan><tspan x='10.288407'>[121]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='197.831314' fill='#1f4e8c'>N<tspan x='-27.851566'>ouw</tspan><tspan x='-16.05182'>ens</tspan><tspan x='-5.012218'>et</tspan><tspan x='1.766364'>al.</tspan><tspan x='10.288407'>[137]</tspan></text>
 </a>
 <rect x='71.00073' y='192.25226' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='197.831314'>CHI</text>
@@ -1685,7 +1685,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='192.25226' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='197.831314'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='205.801426'>2020</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3419249.3420132' xlink:title='https://doi.org/10.1145/3419249.3420132'>
-<text class='soktable-f5' x='-32.747193' y='205.801426' fill='#1f4e8c'>Soe<tspan x='-20.542959'>et</tspan><tspan x='-13.764378'>al.</tspan><tspan x='-5.242335'>[149]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='205.801426' fill='#1f4e8c'>Soe<tspan x='-20.542959'>et</tspan><tspan x='-13.764378'>al.</tspan><tspan x='-5.242335'>[168]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='205.801426'>N<tspan x='76.693372'>ordiCHI</tspan></text>
 <rect x='113.710586' y='200.222372' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -1729,7 +1729,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='213.771538'>2020</text>
 <rect x='-33.544207' y='208.192484' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3366423.3380203' xlink:title='https://doi.org/10.1145/3366423.3380203'>
-<text class='soktable-f5' x='-32.747193' y='213.771538' fill='#1f4e8c'>U<tspan x='-27.886423'>rban</tspan><tspan x='-13.75043'>et</tspan><tspan x='-6.971849'>al.</tspan><tspan x='1.550194'>[162]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='213.771538' fill='#1f4e8c'>U<tspan x='-27.886423'>rban</tspan><tspan x='-13.75043'>et</tspan><tspan x='-6.971849'>al.</tspan><tspan x='1.550194'>[180]</tspan></text>
 </a>
 <rect x='71.00073' y='208.192484' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='213.771538'>WWW</text>
@@ -1868,7 +1868,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='208.192484' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='213.771538'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='221.74165'>2021</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3442381.3449932' xlink:title='https://doi.org/10.1145/3442381.3449932'>
-<text class='soktable-f5' x='-32.747193' y='221.74165' fill='#1f4e8c'>Gao<tspan x='-19.385298'>et</tspan><tspan x='-12.606717'>al.</tspan><tspan x='-4.084673'>[56]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='221.74165' fill='#1f4e8c'>Gao<tspan x='-19.385298'>et</tspan><tspan x='-12.606717'>al.</tspan><tspan x='-4.084673'>[65]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='221.74165'>WWW</text>
 <rect x='113.710564' y='216.162596' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -1912,7 +1912,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='229.711762'>2021</text>
 <rect x='-33.544207' y='224.132708' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3442381.3450077' xlink:title='https://doi.org/10.1145/3442381.3450077'>
-<text class='soktable-f5' x='-32.747193' y='229.711762' fill='#1f4e8c'>Imana<tspan x='-13.576081'>et</tspan><tspan x='-6.7975'>al.</tspan><tspan x='1.724543'>[80]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='229.711762' fill='#1f4e8c'>Imana<tspan x='-13.576081'>et</tspan><tspan x='-6.7975'>al.</tspan><tspan x='1.724543'>[91]</tspan></text>
 </a>
 <rect x='71.00073' y='224.132708' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='229.711762'>WWW</text>
@@ -2052,7 +2052,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='229.711762' fill='#8c8c8c'></text>
 <text class='soktable-f5' x='-54.764634' y='237.681874'>2021</text>
 <a xlink:href='https://doi.org/10.1145/3481357.3481516' xlink:title='https://doi.org/10.1145/3481357.3481516'>
-<text class='soktable-f5' x='-32.747193' y='237.681874' fill='#1f4e8c'>Kr<tspan x='-25.250305'>isam</tspan><tspan x='-10.333244'>et</tspan><tspan x='-3.554663'>al.</tspan><tspan x='4.96738'>[90]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='237.681874' fill='#1f4e8c'>Kr<tspan x='-25.250305'>isam</tspan><tspan x='-10.333244'>et</tspan><tspan x='-3.554663'>al.</tspan><tspan x='4.96738'>[103]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='237.681874'>EuroUSEC</text>
 <rect x='113.710594' y='232.10282' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -2095,7 +2095,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='245.651986'>2021</text>
 <rect x='-33.544207' y='240.072932' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3463676.3485598' xlink:title='https://doi.org/10.1145/3463676.3485598'>
-<text class='soktable-f5' x='-32.747193' y='245.651986' fill='#1f4e8c'>O’Connor<tspan x='-2.724775'>et</tspan><tspan x='4.053806'>al.</tspan><tspan x='12.575849'>[122]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='245.651986' fill='#1f4e8c'>O’Connor<tspan x='-2.724775'>et</tspan><tspan x='4.053806'>al.</tspan><tspan x='12.575849'>[138]</tspan></text>
 </a>
 <rect x='71.00073' y='240.072932' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='245.651986'>WPES</text>
@@ -2235,7 +2235,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='245.651986'></text>
 <text class='soktable-f5' x='-54.764634' y='253.622098'>2021</text>
 <a xlink:href='https://doi.org/10.1145/3442381.3450056' xlink:title='https://doi.org/10.1145/3442381.3450056'>
-<text class='soktable-f5' x='-32.747193' y='253.622098' fill='#1f4e8c'>P<tspan x='-29.009227'>apadogiannakis</tspan><tspan x='16.118549'>et</tspan><tspan x='22.89713'>al.</tspan><tspan x='31.419173'>[126]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='253.622098' fill='#1f4e8c'>P<tspan x='-29.009227'>apadogiannakis</tspan><tspan x='16.118549'>et</tspan><tspan x='22.89713'>al.</tspan><tspan x='31.419173'>[142]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='253.622098'>WWW</text>
 <rect x='113.710564' y='248.043044' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -2278,7 +2278,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='261.59221'>2021</text>
 <rect x='-33.544207' y='256.013156' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3463676.3485611' xlink:title='https://doi.org/10.1145/3463676.3485611'>
-<text class='soktable-f5' x='-32.747193' y='261.59221' fill='#1f4e8c'>Santos<tspan x='-12.40448'>et</tspan><tspan x='-5.625898'>al.</tspan><tspan x='2.896145'>[145]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='261.59221' fill='#1f4e8c'>Santos<tspan x='-12.40448'>et</tspan><tspan x='-5.625898'>al.</tspan><tspan x='2.896145'>[161]</tspan></text>
 </a>
 <rect x='71.00073' y='256.013156' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='261.59221'>WPES</text>
@@ -2417,7 +2417,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='256.013156' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='261.59221'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='269.562322'>2021</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3463676.3485603' xlink:title='https://doi.org/10.1145/3463676.3485603'>
-<text class='soktable-f5' x='-32.747193' y='269.562322' fill='#1f4e8c'>W<tspan x='-26.652054'>esselkamp</tspan><tspan x='4.144462'>et</tspan><tspan x='10.923043'>al.</tspan><tspan x='19.445086'>[170]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='269.562322' fill='#1f4e8c'>W<tspan x='-26.652054'>esselkamp</tspan><tspan x='4.144462'>et</tspan><tspan x='10.923043'>al.</tspan><tspan x='19.445086'>[190]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='269.562322'>WPES</text>
 <rect x='113.710571' y='263.983268' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -2458,7 +2458,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='277.532435'>2022</text>
 <rect x='-33.544207' y='271.95338' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3559613.3563195' xlink:title='https://doi.org/10.1145/3559613.3563195'>
-<text class='soktable-f5' x='-32.747193' y='277.532435' fill='#1f4e8c'>Al<tspan x='-24.029883'>Rahat</tspan><tspan x='-6.016432'>et</tspan><tspan x='.762149'>al.</tspan><tspan x='9.284192'>[136]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='277.532435' fill='#1f4e8c'>Al<tspan x='-24.029883'>Rahat</tspan><tspan x='-6.016432'>et</tspan><tspan x='.762149'>al.</tspan><tspan x='9.284192'>[152]</tspan></text>
 </a>
 <rect x='71.00073' y='271.95338' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='277.532435'>WPES</text>
@@ -2597,7 +2597,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='271.95338' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='277.532435'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='285.502547'>2022</tspan></text>
 <a xlink:href='https://www.usenix.org/conference/usenixsecurity22/presentation/bollinger' xlink:title='https://www.usenix.org/conference/usenixsecurity22/presentation/bollinger'>
-<text class='soktable-f5' x='-32.747193' y='285.502547' fill='#1f4e8c'>Bolling<tspan x='-11.993028'>er</tspan><tspan x='-4.830883'>et</tspan><tspan x='1.947698'>al.</tspan><tspan x='10.469741'>[22]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='285.502547' fill='#1f4e8c'>Bolling<tspan x='-11.993028'>er</tspan><tspan x='-4.830883'>et</tspan><tspan x='1.947698'>al.</tspan><tspan x='10.469741'>[24]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='285.502547'>USENIX<tspan x='99.107336'>Sec.</tspan></text>
 <rect x='113.710579' y='279.923492' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -2638,7 +2638,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='293.472659'>2022</text>
 <rect x='-33.544207' y='287.893605' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.56553/popets-2022-0063' xlink:title='https://doi.org/10.56553/popets-2022-0063'>
-<text class='soktable-f5' x='-32.747193' y='293.472659' fill='#1f4e8c'>F<tspan x='-29.009227'>ouad</tspan><tspan x='-13.708603'>et</tspan><tspan x='-6.930021'>al.</tspan><tspan x='1.592022'>[55]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='293.472659' fill='#1f4e8c'>F<tspan x='-29.009227'>ouad</tspan><tspan x='-13.708603'>et</tspan><tspan x='-6.930021'>al.</tspan><tspan x='1.592022'>[63]</tspan></text>
 </a>
 <rect x='71.00073' y='287.893605' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='293.472659'>P<tspan x='75.500853'>oPETS</tspan></text>
@@ -2777,7 +2777,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='287.893605' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='293.472659'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='301.442771'>2022</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3538969.3539003' xlink:title='https://doi.org/10.1145/3538969.3539003'>
-<text class='soktable-f5' x='-32.747193' y='301.442771' fill='#1f4e8c'>Heino<tspan x='-13.959645'>et</tspan><tspan x='-7.181064'>al.</tspan><tspan x='1.34098'>[69]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='301.442771' fill='#1f4e8c'>Heino<tspan x='-13.959645'>et</tspan><tspan x='-7.181064'>al.</tspan><tspan x='1.34098'>[78]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='301.442771'>ARES</text>
 <rect x='113.710579' y='295.863717' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -2820,7 +2820,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='309.412883'>2022</text>
 <rect x='-33.544207' y='303.833829' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3559613.3563190' xlink:title='https://doi.org/10.1145/3559613.3563190'>
-<text class='soktable-f5' x='-32.747193' y='309.412883' fill='#1f4e8c'>Huo<tspan x='-18.994764'>et</tspan><tspan x='-12.216183'>al.</tspan><tspan x='-3.69414'>[79]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='309.412883' fill='#1f4e8c'>Huo<tspan x='-18.994764'>et</tspan><tspan x='-12.216183'>al.</tspan><tspan x='-3.69414'>[90]</tspan></text>
 </a>
 <rect x='71.00073' y='303.833829' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='309.412883'>WPES</text>
@@ -2960,7 +2960,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='309.412883' fill='#8c8c8c'></text>
 <text class='soktable-f5' x='-54.764634' y='317.382995'>2022</text>
 <a xlink:href='https://doi.org/10.2478/popets-2022-0046' xlink:title='https://doi.org/10.2478/popets-2022-0046'>
-<text class='soktable-f5' x='-32.747193' y='317.382995' fill='#1f4e8c'>K<tspan x='-27.851566'>ubíček</tspan><tspan x='-7.515822'>et</tspan><tspan x='-.737241'>al.</tspan><tspan x='7.784802'>[92]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='317.382995' fill='#1f4e8c'>K<tspan x='-27.851566'>ubíček</tspan><tspan x='-7.515822'>et</tspan><tspan x='-.737241'>al.</tspan><tspan x='7.784802'>[105]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='317.382995'>P<tspan x='75.500853'>oPETS</tspan></text>
 <rect x='113.710579' y='311.803941' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -3002,7 +3002,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='325.353107'>2022</text>
 <rect x='-33.544207' y='319.774053' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://www.usenix.org/conference/usenixsecurity22/presentation/manandhar' xlink:title='https://www.usenix.org/conference/usenixsecurity22/presentation/manandhar'>
-<text class='soktable-f5' x='-32.747193' y='325.353107' fill='#1f4e8c'>Manandhar<tspan x='.755179'>et</tspan><tspan x='7.53376'>al.</tspan><tspan x='16.055803'>[103]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='325.353107' fill='#1f4e8c'>Manandhar<tspan x='.755179'>et</tspan><tspan x='7.53376'>al.</tspan><tspan x='16.055803'>[117]</tspan></text>
 </a>
 <rect x='71.00073' y='319.774053' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='325.353107'>USENIX<tspan x='99.107336'>Sec.</tspan></text>
@@ -3141,7 +3141,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='319.774053' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='325.353107'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='333.323219'>2022</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3559613.3563205' xlink:title='https://doi.org/10.1145/3559613.3563205'>
-<text class='soktable-f5' x='-32.747193' y='333.323219' fill='#1f4e8c'>Morel<tspan x='-13.959645'>et</tspan><tspan x='-7.181064'>al.</tspan><tspan x='1.34098'>[114]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='333.323219' fill='#1f4e8c'>Morel<tspan x='-13.959645'>et</tspan><tspan x='-7.181064'>al.</tspan><tspan x='1.34098'>[130]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='333.323219'>WPES</text>
 <rect x='113.710571' y='327.744165' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -3183,7 +3183,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='341.293331'>2022</text>
 <rect x='-33.544207' y='335.714277' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3548606.3560564' xlink:title='https://doi.org/10.1145/3548606.3560564'>
-<text class='soktable-f5' x='-32.747193' y='341.293331' fill='#1f4e8c'>Nguy<tspan x='-17.495397'>en</tspan><tspan x='-9.168621'>et</tspan><tspan x='-2.390039'>al.</tspan><tspan x='6.132004'>[118]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='341.293331' fill='#1f4e8c'>Nguy<tspan x='-17.495397'>en</tspan><tspan x='-9.168621'>et</tspan><tspan x='-2.390039'>al.</tspan><tspan x='6.132004'>[134]</tspan></text>
 </a>
 <rect x='71.00073' y='335.714277' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='341.293331'>CCS</text>
@@ -3323,7 +3323,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='341.293331' fill='#8c8c8c'></text>
 <text class='soktable-f5' x='-54.764634' y='349.263443'>2022</text>
 <a xlink:href='https://doi.org/10.1145/3545948.3545952' xlink:title='https://doi.org/10.1145/3545948.3545952'>
-<text class='soktable-f5' x='-32.747193' y='349.263443' fill='#1f4e8c'>Ou<tspan x='-22.481688'>et</tspan><tspan x='-15.703107'>al.</tspan><tspan x='-7.181064'>[125]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='349.263443' fill='#1f4e8c'>Ou<tspan x='-22.481688'>et</tspan><tspan x='-15.703107'>al.</tspan><tspan x='-7.181064'>[141]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='349.263443'>RAID</text>
 <rect x='113.710579' y='343.684389' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -3366,7 +3366,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='357.233555'>2022</text>
 <rect x='-33.544207' y='351.654501' height='9.065978' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.2478/popets-2022-0030' xlink:title='https://doi.org/10.2478/popets-2022-0030'>
-<text class='soktable-f5' x='-32.747193' y='357.233555' fill='#1f4e8c'>V<tspan x='-28.339725'>an</tspan><tspan x='-20.012949'>N</tspan><tspan x='-15.117321'>or</tspan><tspan x='-9.133771'>twic</tspan><tspan x='2.735705'>k</tspan><tspan x='7.966091'>and</tspan><tspan x='19.779792'>W</tspan><tspan x='26.258487'>ilson</tspan><tspan x='41.566082'>[166]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='357.233555' fill='#1f4e8c'>V<tspan x='-28.339725'>an</tspan><tspan x='-20.012949'>N</tspan><tspan x='-15.117321'>or</tspan><tspan x='-9.133771'>twic</tspan><tspan x='2.735705'>k</tspan><tspan x='7.966091'>and</tspan><tspan x='19.779792'>W</tspan><tspan x='26.258487'>ilson</tspan><tspan x='41.566082'>[185]</tspan></text>
 </a>
 <rect x='71.00073' y='351.654501' height='9.065978' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='357.233555'>P<tspan x='75.500853'>oPETS</tspan></text>
@@ -3519,7 +3519,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='-66.02242' y='370.73289' height='.298791' width='677.209868'/>
 <text class='soktable-f5' x='-54.764634' y='378.702957'>2016*</text>
 <a xlink:href='https://arxiv.org/abs/1602.01804' xlink:title='https://arxiv.org/abs/1602.01804'>
-<text class='soktable-f5' x='-32.747193' y='378.702957' fill='#1f4e8c'>Her<tspan x='-22.119057'>r</tspan><tspan x='-19.657288'>mann</tspan><tspan x='-2.417935'>and</tspan><tspan x='9.395766'>Lindemann</tspan><tspan x='42.905108'>[72]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='378.702957' fill='#1f4e8c'>Her<tspan x='-22.119057'>r</tspan><tspan x='-19.657288'>mann</tspan><tspan x='-2.417935'>and</tspan><tspan x='9.395766'>Lindemann</tspan><tspan x='42.905108'>[81]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='378.702957'>LNI</text>
 <rect x='113.710579' y='371.031681' height='10.062333' width='.498132' fill='#8c8c8c'/>
@@ -3702,7 +3702,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='381.094015' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='386.673069'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='394.643181'>2018</tspan></text>
 <a xlink:href='https://doi.org/10.14763/2018.3.927' xlink:title='https://doi.org/10.14763/2018.3.927'>
-<text class='soktable-f5' x='-32.747193' y='394.643181' fill='#1f4e8c'>Mahieu<tspan x='-9.698623'>et</tspan><tspan x='-2.920042'>al.</tspan><tspan x='5.602001'>[101]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='394.643181' fill='#1f4e8c'>Mahieu<tspan x='-9.698623'>et</tspan><tspan x='-2.920042'>al.</tspan><tspan x='5.602001'>[115]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='394.643181'>IPR</text>
 <rect x='113.710579' y='389.064127' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -3745,7 +3745,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='402.613293'>2018</text>
 <rect x='-33.544207' y='397.034239' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3267305.3274152' xlink:title='https://doi.org/10.1145/3267305.3274152'>
-<text class='soktable-f5' x='-32.747193' y='402.613293' fill='#1f4e8c'>W<tspan x='-26.686927'>ong</tspan><tspan x='-14.482692'>and</tspan><tspan x='-2.668992'>Henderson</tspan><tspan x='29.285185'>[173]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='402.613293' fill='#1f4e8c'>W<tspan x='-26.686927'>ong</tspan><tspan x='-14.482692'>and</tspan><tspan x='-2.668992'>Henderson</tspan><tspan x='29.285185'>[193]</tspan></text>
 </a>
 <rect x='71.00073' y='397.034239' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='402.613293'>UbiComp</text>
@@ -3884,7 +3884,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='397.034239' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='402.613293'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='410.583405'>2019</tspan></text>
 <a xlink:href='https://doi.org/10.1007/978-3-030-29962-0_18' xlink:title='https://doi.org/10.1007/978-3-030-29962-0_18'>
-<text class='soktable-f5' x='-32.747193' y='410.583405' fill='#1f4e8c'>Cagnazzo<tspan x='-3.505843'>et</tspan><tspan x='3.272739'>al.</tspan><tspan x='11.794782'>[30]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='410.583405' fill='#1f4e8c'>Cagnazzo<tspan x='-3.505843'>et</tspan><tspan x='3.272739'>al.</tspan><tspan x='11.794782'>[32]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='410.583405'>ESORICS</text>
 <rect x='113.710594' y='405.004351' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -3930,7 +3930,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='418.553517'>2019</text>
 <rect x='-33.544207' y='412.974463' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://www.usenix.org/conference/soups2019/presentation/dimartino' xlink:title='https://www.usenix.org/conference/soups2019/presentation/dimartino'>
-<text class='soktable-f5' x='-32.747193' y='418.553517' fill='#1f4e8c'>Di<tspan x='-24.029883'>Mar</tspan><tspan x='-12.237116'>tino</tspan><tspan x='.357652'>et</tspan><tspan x='7.136234'>al.</tspan><tspan x='15.658277'>[47]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='418.553517' fill='#1f4e8c'>Di<tspan x='-24.029883'>Mar</tspan><tspan x='-12.237116'>tino</tspan><tspan x='.357652'>et</tspan><tspan x='7.136234'>al.</tspan><tspan x='15.658277'>[53]</tspan></text>
 </a>
 <rect x='71.00073' y='412.974463' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='418.553517'>SOUPS</text>
@@ -4070,7 +4070,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='418.553517'></text>
 <text class='soktable-f5' x='-54.764634' y='426.523629'>2019</text>
 <a xlink:href='https://arxiv.org/abs/1912.00731' xlink:title='https://arxiv.org/abs/1912.00731'>
-<text class='soktable-f5' x='-32.747193' y='426.523629' fill='#1f4e8c'>P<tspan x='-29.009227'>a</tspan><tspan x='-26.122059'>vur</tspan><tspan x='-15.082456'>and</tspan><tspan x='-3.268756'>Kner</tspan><tspan x='10.846305'>r</tspan><tspan x='14.912059'>[128]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='426.523629' fill='#1f4e8c'>P<tspan x='-29.009227'>a</tspan><tspan x='-26.122059'>vur</tspan><tspan x='-15.082456'>and</tspan><tspan x='-3.268756'>Kner</tspan><tspan x='10.846305'>r</tspan><tspan x='14.912059'>[145]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='426.523629'>Blac<tspan x='84.441318'>k</tspan><tspan x='89.671704'>Hat</tspan></text>
 <rect x='113.710571' y='420.944575' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -4113,7 +4113,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='434.493741'>2019</text>
 <rect x='-33.544207' y='428.914687' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1007/978-3-030-31500-9_5' xlink:title='https://doi.org/10.1007/978-3-030-31500-9_5'>
-<text class='soktable-f5' x='-32.747193' y='434.493741' fill='#1f4e8c'>U<tspan x='-27.886423'>rban</tspan><tspan x='-13.75043'>et</tspan><tspan x='-6.971849'>al.</tspan><tspan x='1.550194'>[163]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='434.493741' fill='#1f4e8c'>U<tspan x='-27.886423'>rban</tspan><tspan x='-13.75043'>et</tspan><tspan x='-6.971849'>al.</tspan><tspan x='1.550194'>[181]</tspan></text>
 </a>
 <rect x='71.00073' y='428.914687' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='434.493741'>ESORICS</text>
@@ -4253,7 +4253,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='434.493741' fill='#8c8c8c'></text>
 <text class='soktable-f5' x='-54.764634' y='442.463853'>2020</text>
 <a xlink:href='https://doi.org/10.1109/icws49710.2020.00017' xlink:title='https://doi.org/10.1109/icws49710.2020.00017'>
-<text class='soktable-f5' x='-32.747193' y='442.463853' fill='#1f4e8c'>Buf<tspan x='-22.46077'>alier</tspan><tspan x='-9.928763'>i</tspan><tspan x='-6.246572'>et</tspan><tspan x='.532009'>al.</tspan><tspan x='9.054052'>[28]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='442.463853' fill='#1f4e8c'>Buf<tspan x='-22.46077'>alier</tspan><tspan x='-9.928763'>i</tspan><tspan x='-6.246572'>et</tspan><tspan x='.532009'>al.</tspan><tspan x='9.054052'>[30]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='442.463853'>ICW<tspan x='85.075939'>S</tspan></text>
 <rect x='113.710579' y='436.884799' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -4298,7 +4298,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='450.433965'>2020</text>
 <rect x='-33.544207' y='444.854911' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3407023.3407057' xlink:title='https://doi.org/10.1145/3407023.3407057'>
-<text class='soktable-f5' x='-32.747193' y='450.433965' fill='#1f4e8c'>Krög<tspan x='-18.590282'>er</tspan><tspan x='-11.428138'>et</tspan><tspan x='-4.649556'>al.</tspan><tspan x='3.872487'>[91]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='450.433965' fill='#1f4e8c'>Krög<tspan x='-18.590282'>er</tspan><tspan x='-11.428138'>et</tspan><tspan x='-4.649556'>al.</tspan><tspan x='3.872487'>[104]</tspan></text>
 </a>
 <rect x='71.00073' y='444.854911' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='450.433965'>ARES</text>
@@ -4438,7 +4438,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='450.433965'></text>
 <text class='soktable-f5' x='-54.764634' y='458.404077'>2021</text>
 <a xlink:href='https://doi.org/10.1145/3465481.3465753' xlink:title='https://doi.org/10.1145/3465481.3465753'>
-<text class='soktable-f5' x='-32.747193' y='458.404077' fill='#1f4e8c'>Pusc<tspan x='-19.678213'>hner</tspan><tspan x='-5.54222'>et</tspan><tspan x='1.236361'>al.</tspan><tspan x='9.758404'>[134]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='458.404077' fill='#1f4e8c'>Pusc<tspan x='-19.678213'>hner</tspan><tspan x='-5.54222'>et</tspan><tspan x='1.236361'>al.</tspan><tspan x='9.758404'>[150]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='458.404077'>ARES</text>
 <rect x='113.710579' y='452.825023' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -4481,7 +4481,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='466.374189'>2021</text>
 <rect x='-33.544207' y='460.795135' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.2478/popets-2021-0051' xlink:title='https://doi.org/10.2478/popets-2021-0051'>
-<text class='soktable-f5' x='-32.747193' y='466.374189' fill='#1f4e8c'>Syr<tspan x='-22.921042'>moudis</tspan><tspan x='-.6396'>et</tspan><tspan x='6.138981'>al.</tspan><tspan x='14.661025'>[156]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='466.374189' fill='#1f4e8c'>Syr<tspan x='-22.921042'>moudis</tspan><tspan x='-.6396'>et</tspan><tspan x='6.138981'>al.</tspan><tspan x='14.661025'>[174]</tspan></text>
 </a>
 <rect x='71.00073' y='460.795135' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='466.374189'>P<tspan x='75.500853'>oPETS</tspan></text>
@@ -4620,7 +4620,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='460.795135' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='466.374189'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='474.344302'>2021</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3460418.3479343' xlink:title='https://doi.org/10.1145/3460418.3479343'>
-<text class='soktable-f5' x='-32.747193' y='474.344302' fill='#1f4e8c'>Zwiebelmann<tspan x='7.345463'>and</tspan><tspan x='19.159164'>Henderson</tspan><tspan x='51.113341'>[181]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='474.344302' fill='#1f4e8c'>Zwiebelmann<tspan x='7.345463'>and</tspan><tspan x='19.159164'>Henderson</tspan><tspan x='51.113341'>[202]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='474.344302'>UbiComp</text>
 <rect x='113.710571' y='468.765247' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -4664,7 +4664,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='482.314414'>2022</text>
 <rect x='-33.544207' y='476.735359' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.14778/3503585.3503603' xlink:title='https://doi.org/10.14778/3503585.3503603'>
-<text class='soktable-f5' x='-32.747193' y='482.314414' fill='#1f4e8c'>A<tspan x='-27.851566'>g</tspan><tspan x='-24.504133'>ar</tspan><tspan x='-18.945974'>w</tspan><tspan x='-14.085204'>al</tspan><tspan x='-7.306623'>et</tspan><tspan x='-.528042'>al.</tspan><tspan x='7.994002'>[11]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='482.314414' fill='#1f4e8c'>A<tspan x='-27.851566'>g</tspan><tspan x='-24.504133'>ar</tspan><tspan x='-18.945974'>w</tspan><tspan x='-14.085204'>al</tspan><tspan x='-7.306623'>et</tspan><tspan x='-.528042'>al.</tspan><tspan x='7.994002'>[10]</tspan></text>
 </a>
 <rect x='71.00073' y='476.735359' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='482.314414'>VLDB</text>
@@ -4803,7 +4803,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='476.735359' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='482.314414'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='490.284526'>2022</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3491102.3501947' xlink:title='https://doi.org/10.1145/3491102.3501947'>
-<text class='soktable-f5' x='-32.747193' y='490.284526' fill='#1f4e8c'>Bo<tspan x='-24.852809'>wy</tspan><tspan x='-16.574861'>er</tspan><tspan x='-9.412716'>et</tspan><tspan x='-2.634134'>al.</tspan><tspan x='5.887909'>[26]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='490.284526' fill='#1f4e8c'>Bo<tspan x='-24.852809'>wy</tspan><tspan x='-16.574861'>er</tspan><tspan x='-9.412716'>et</tspan><tspan x='-2.634134'>al.</tspan><tspan x='5.887909'>[28]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='490.284526'>CHI</text>
 <rect x='113.710579' y='484.705472' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -4847,7 +4847,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='498.254638'>2022</text>
 <rect x='-33.544207' y='492.675584' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.2478/popets-2022-0037' xlink:title='https://doi.org/10.2478/popets-2022-0037'>
-<text class='soktable-f5' x='-32.747193' y='498.254638' fill='#1f4e8c'>Di<tspan x='-24.029883'>Mar</tspan><tspan x='-12.237116'>tino</tspan><tspan x='.357652'>et</tspan><tspan x='7.136234'>al.</tspan><tspan x='15.658277'>[46]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='498.254638' fill='#1f4e8c'>Di<tspan x='-24.029883'>Mar</tspan><tspan x='-12.237116'>tino</tspan><tspan x='.357652'>et</tspan><tspan x='7.136234'>al.</tspan><tspan x='15.658277'>[52]</tspan></text>
 </a>
 <rect x='71.00073' y='492.675584' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='498.254638'>P<tspan x='75.500853'>oPETS</tspan></text>
@@ -4987,7 +4987,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='498.254638' fill='#8c8c8c'></text>
 <text class='soktable-f5' x='-54.764634' y='506.22475'>2022</text>
 <a xlink:href='https://doi.org/10.56553/popets-2022-0080' xlink:title='https://doi.org/10.56553/popets-2022-0080'>
-<text class='soktable-f5' x='-32.747193' y='506.22475' fill='#1f4e8c'>R<tspan x='-28.269987'>upp</tspan><tspan x='-16.065753'>et</tspan><tspan x='-9.287172'>al.</tspan><tspan x='-.765129'>[144]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='506.22475' fill='#1f4e8c'>R<tspan x='-28.269987'>upp</tspan><tspan x='-16.065753'>et</tspan><tspan x='-9.287172'>al.</tspan><tspan x='-.765129'>[160]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='506.22475'>P<tspan x='75.500853'>oPETS</tspan></text>
 <rect x='113.710579' y='500.645696' height='9.065978' width='.498132' fill='#8c8c8c'/>
@@ -5039,7 +5039,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='-66.02242' y='519.724085' height='.298791' width='677.209868'/>
 <text class='soktable-f5' x='-54.764634' y='527.694151'>2018</text>
 <a xlink:href='https://doi.org/10.14722/ndss.2018.23353' xlink:title='https://doi.org/10.14722/ndss.2018.23353'>
-<text class='soktable-f5' x='-32.747193' y='527.694151' fill='#1f4e8c'>Razaghpanah<tspan x='6.564396'>et</tspan><tspan x='13.342977'>al.</tspan><tspan x='21.86502'>[138]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='527.694151' fill='#1f4e8c'>Razaghpanah<tspan x='6.564396'>et</tspan><tspan x='13.342977'>al.</tspan><tspan x='21.86502'>[154]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='527.694151'>NDSS</text>
 <rect x='113.710564' y='520.022876' height='10.062333' width='.498132' fill='#8c8c8c'/>
@@ -5082,7 +5082,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='535.664263'>2018</text>
 <rect x='-33.544207' y='530.085209' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1515/popets-2018-0021' xlink:title='https://doi.org/10.1515/popets-2018-0021'>
-<text class='soktable-f5' x='-32.747193' y='535.664263' fill='#1f4e8c'>R<tspan x='-28.269987'>e</tspan><tspan x='-25.382819'>y</tspan><tspan x='-22.13999'>es</tspan><tspan x='-14.587311'>et</tspan><tspan x='-7.80873'>al.</tspan><tspan x='.713313'>[142]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='535.664263' fill='#1f4e8c'>R<tspan x='-28.269987'>e</tspan><tspan x='-25.382819'>y</tspan><tspan x='-22.13999'>es</tspan><tspan x='-14.587311'>et</tspan><tspan x='-7.80873'>al.</tspan><tspan x='.713313'>[158]</tspan></text>
 </a>
 <rect x='71.00073' y='530.085209' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='535.664263'>P<tspan x='75.500853'>oPETS</tspan></text>
@@ -5222,7 +5222,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='535.664263' fill='#8c8c8c'></text>
 <text class='soktable-f5' x='-54.764634' y='543.634375'>2019</text>
 <a xlink:href='https://www.ieee-security.org/TC/SPW2019/ConPro/papers/okoyomon-conpro19.pdf' xlink:title='https://www.ieee-security.org/TC/SPW2019/ConPro/papers/okoyomon-conpro19.pdf'>
-<text class='soktable-f5' x='-32.747193' y='543.634375' fill='#1f4e8c'>Ok<tspan x='-24.434372'>o</tspan><tspan x='-21.226416'>y</tspan><tspan x='-18.01846'>omon</tspan><tspan x='-.388573'>et</tspan><tspan x='6.390008'>al.</tspan><tspan x='14.912052'>[124]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='543.634375' fill='#1f4e8c'>Ok<tspan x='-24.434372'>o</tspan><tspan x='-21.226416'>y</tspan><tspan x='-18.01846'>omon</tspan><tspan x='-.388573'>et</tspan><tspan x='6.390008'>al.</tspan><tspan x='14.912052'>[140]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='543.634375'>ConPro</text>
 <rect x='113.710579' y='538.055321' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -5267,7 +5267,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='551.604487'>2020</text>
 <rect x='-33.544207' y='546.025433' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.2478/popets-2020-0029' xlink:title='https://doi.org/10.2478/popets-2020-0029'>
-<text class='soktable-f5' x='-32.747193' y='551.604487' fill='#1f4e8c'>F<tspan x='-29.009227'>eal</tspan><tspan x='-19.134255'>et</tspan><tspan x='-12.355674'>al.</tspan><tspan x='-3.833631'>[51]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='551.604487' fill='#1f4e8c'>F<tspan x='-29.009227'>eal</tspan><tspan x='-19.134255'>et</tspan><tspan x='-12.355674'>al.</tspan><tspan x='-3.833631'>[58]</tspan></text>
 </a>
 <rect x='71.00073' y='546.025433' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='551.604487'>P<tspan x='75.500853'>oPETS</tspan></text>
@@ -5407,7 +5407,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='551.604487' fill='#8c8c8c'></text>
 <text class='soktable-f5' x='-54.764634' y='559.574599'>2021</text>
 <a xlink:href='https://www.usenix.org/conference/soups2021/presentation/kollnig' xlink:title='https://www.usenix.org/conference/soups2021/presentation/kollnig'>
-<text class='soktable-f5' x='-32.747193' y='559.574599' fill='#1f4e8c'>K<tspan x='-27.921296'>ollnig</tspan><tspan x='-9.900875'>et</tspan><tspan x='-3.122294'>al.</tspan><tspan x='5.399749'>[88]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='559.574599' fill='#1f4e8c'>K<tspan x='-27.921296'>ollnig</tspan><tspan x='-9.900875'>et</tspan><tspan x='-3.122294'>al.</tspan><tspan x='5.399749'>[100]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='559.574599'>SOUPS</text>
 <rect x='113.710564' y='553.995545' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -5446,7 +5446,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='567.544711'>2021</text>
 <rect x='-33.544207' y='561.965657' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3411764.3445132' xlink:title='https://doi.org/10.1145/3411764.3445132'>
-<text class='soktable-f5' x='-32.747193' y='567.544711' fill='#1f4e8c'>Mehr<tspan x='-17.502359'>nezhad</tspan><tspan x='3.991046'>and</tspan><tspan x='15.804746'>Almeida</tspan><tspan x='41.566142'>[109]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='567.544711' fill='#1f4e8c'>Mehr<tspan x='-17.502359'>nezhad</tspan><tspan x='3.991046'>and</tspan><tspan x='15.804746'>Almeida</tspan><tspan x='41.566142'>[125]</tspan></text>
 </a>
 <rect x='71.00073' y='561.965657' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='567.544711'>CHI</text>
@@ -5585,7 +5585,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='561.965657' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='567.544711'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='575.514824'>2021</tspan></text>
 <a xlink:href='https://www.usenix.org/conference/usenixsecurity21/presentation/nguyen' xlink:title='https://www.usenix.org/conference/usenixsecurity21/presentation/nguyen'>
-<text class='soktable-f5' x='-32.747193' y='575.514824' fill='#1f4e8c'>Nguy<tspan x='-17.495397'>en</tspan><tspan x='-9.168621'>et</tspan><tspan x='-2.390039'>al.</tspan><tspan x='6.132004'>[117]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='575.514824' fill='#1f4e8c'>Nguy<tspan x='-17.495397'>en</tspan><tspan x='-9.168621'>et</tspan><tspan x='-2.390039'>al.</tspan><tspan x='6.132004'>[133]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='575.514824'>USENIX<tspan x='99.107336'>Sec.</tspan></text>
 <rect x='113.710579' y='569.935769' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -5626,7 +5626,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='583.484936'>2021</text>
 <rect x='-33.544207' y='577.905882' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3468264.3468561' xlink:title='https://doi.org/10.1145/3468264.3468561'>
-<text class='soktable-f5' x='-32.747193' y='583.484936' fill='#1f4e8c'>Zhang<tspan x='-13.185547'>et</tspan><tspan x='-6.406966'>al.</tspan><tspan x='2.115077'>[179]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='583.484936' fill='#1f4e8c'>Zhang<tspan x='-13.185547'>et</tspan><tspan x='-6.406966'>al.</tspan><tspan x='2.115077'>[200]</tspan></text>
 </a>
 <rect x='71.00073' y='577.905882' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='583.484936'>ESEC/FSE</text>
@@ -5765,7 +5765,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='577.905882' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='583.484936'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='591.455048'>2022</tspan></text>
 <a xlink:href='https://doi.org/10.56553/popets-2022-0108' xlink:title='https://doi.org/10.56553/popets-2022-0108'>
-<text class='soktable-f5' x='-32.747193' y='591.455048' fill='#1f4e8c'>Alomar<tspan x='-9.698623'>and</tspan><tspan x='2.115077'>Eg</tspan><tspan x='9.688674'>elman</tspan><tspan x='28.476222'>[12]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='591.455048' fill='#1f4e8c'>Alomar<tspan x='-9.698623'>and</tspan><tspan x='2.115077'>Eg</tspan><tspan x='9.688674'>elman</tspan><tspan x='28.476222'>[11]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='591.455048'>P<tspan x='75.500853'>oPETS</tspan></text>
 <rect x='113.710579' y='585.875994' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -5807,7 +5807,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='599.42516'>2022</text>
 <rect x='-33.544207' y='593.846106' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.56553/popets-2022-0119' xlink:title='https://doi.org/10.56553/popets-2022-0119'>
-<text class='soktable-f5' x='-32.747193' y='599.42516' fill='#1f4e8c'>K<tspan x='-27.921296'>oc</tspan><tspan x='-21.442601'>h</tspan><tspan x='-16.212214'>et</tspan><tspan x='-9.433633'>al.</tspan><tspan x='-.91159'>[87]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='599.42516' fill='#1f4e8c'>K<tspan x='-27.921296'>oc</tspan><tspan x='-21.442601'>h</tspan><tspan x='-16.212214'>et</tspan><tspan x='-9.433633'>al.</tspan><tspan x='-.91159'>[98]</tspan></text>
 </a>
 <rect x='71.00073' y='593.846106' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='599.42516'>P<tspan x='75.500853'>oPETS</tspan></text>
@@ -5946,7 +5946,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='593.846106' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='599.42516'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='607.395272'>2022</tspan></text>
 <a xlink:href='https://doi.org/10.2478/popets-2022-0033' xlink:title='https://doi.org/10.2478/popets-2022-0033'>
-<text class='soktable-f5' x='-32.747193' y='607.395272' fill='#1f4e8c'>K<tspan x='-27.921296'>ollnig</tspan><tspan x='-9.900875'>et</tspan><tspan x='-3.122294'>al.</tspan><tspan x='5.399749'>[89]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='607.395272' fill='#1f4e8c'>K<tspan x='-27.921296'>ollnig</tspan><tspan x='-9.900875'>et</tspan><tspan x='-3.122294'>al.</tspan><tspan x='5.399749'>[101]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='607.395272'>P<tspan x='75.500853'>oPETS</tspan></text>
 <rect x='113.710579' y='601.816218' height='9.065978' width='.498132' fill='#8c8c8c'/>
@@ -6002,7 +6002,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='628.864673'>2017</text>
 <text class='soktable-f1' x='-40.816938' y='628.864673'>†</text>
 <a xlink:href='https://doi.org/10.1145/3167996.3168002' xlink:title='https://doi.org/10.1145/3167996.3168002'>
-<text class='soktable-f5' x='-32.747193' y='628.864673' fill='#1f4e8c'>Mahmoud<tspan x='-2.334241'>et</tspan><tspan x='4.44434'>al.</tspan><tspan x='12.966383'>[102]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='628.864673' fill='#1f4e8c'>Mahmoud<tspan x='-2.334241'>et</tspan><tspan x='4.44434'>al.</tspan><tspan x='12.966383'>[116]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='628.864673'>S<tspan x='75.535711'>T</tspan><tspan x='79.413161'>AS</tspan><tspan x='88.186246'>T</tspan></text>
 <rect x='113.710579' y='621.193398' height='10.062333' width='.498132' fill='#8c8c8c'/>
@@ -6047,7 +6047,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='636.834785'>2020</text>
 <rect x='-33.544207' y='631.255731' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3389685' xlink:title='https://doi.org/10.1145/3389685'>
-<text class='soktable-f5' x='-32.747193' y='636.834785' fill='#1f4e8c'>N<tspan x='-27.851566'>okhbeh</tspan><tspan x='-5.577093'>Zaeem</tspan><tspan x='15.142214'>and</tspan><tspan x='26.955915'>Barber</tspan><tspan x='47.675222'>[178]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='636.834785' fill='#1f4e8c'>N<tspan x='-27.851566'>okhbeh</tspan><tspan x='-5.577093'>Zaeem</tspan><tspan x='15.142214'>and</tspan><tspan x='26.955915'>Barber</tspan><tspan x='47.675222'>[198]</tspan></text>
 </a>
 <rect x='71.00073' y='631.255731' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='636.834785'>TMIS</text>
@@ -6186,7 +6186,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='631.255731' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='636.834785'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='644.804897'>2020</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3397520' xlink:title='https://doi.org/10.1145/3397520'>
-<text class='soktable-f5' x='-32.747193' y='644.804897' fill='#1f4e8c'>Ranathung<tspan x='-2.669'>a</tspan><tspan x='2.170853'>et</tspan><tspan x='8.949434'>al.</tspan><tspan x='17.471477'>[137]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='644.804897' fill='#1f4e8c'>Ranathung<tspan x='-2.669'>a</tspan><tspan x='2.170853'>et</tspan><tspan x='8.949434'>al.</tspan><tspan x='17.471477'>[153]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='644.804897'>TMIS</text>
 <rect x='113.710586' y='639.225843' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -6229,7 +6229,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='652.775009'>2021</text>
 <rect x='-33.544207' y='647.195955' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3463676.3485601' xlink:title='https://doi.org/10.1145/3463676.3485601'>
-<text class='soktable-f5' x='-32.747193' y='652.775009' fill='#1f4e8c'>Chen<tspan x='-16.281937'>et</tspan><tspan x='-9.503356'>al.</tspan><tspan x='-.981313'>[38]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='652.775009' fill='#1f4e8c'>Chen<tspan x='-16.281937'>et</tspan><tspan x='-9.503356'>al.</tspan><tspan x='-.981313'>[41]</tspan></text>
 </a>
 <rect x='71.00073' y='647.195955' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='652.775009'>WPES</text>
@@ -6368,7 +6368,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='647.195955' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='652.775009'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='660.745121'>2021</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3462757.3466081' xlink:title='https://doi.org/10.1145/3462757.3466081'>
-<text class='soktable-f5' x='-32.747193' y='660.745121' fill='#1f4e8c'>El<tspan x='-24.803981'>Hamdani</tspan><tspan x='2.505611'>et</tspan><tspan x='9.284192'>al.</tspan><tspan x='17.806235'>[67]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='660.745121' fill='#1f4e8c'>El<tspan x='-24.803981'>Hamdani</tspan><tspan x='2.505611'>et</tspan><tspan x='9.284192'>al.</tspan><tspan x='17.806235'>[55]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='660.745121'>IC<tspan x='78.597243'>AIL</tspan></text>
 <rect x='113.710594' y='655.166067' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -6410,7 +6410,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='668.715234'>2021</text>
 <rect x='-33.544207' y='663.136179' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3411764.3445779' xlink:title='https://doi.org/10.1145/3411764.3445779'>
-<text class='soktable-f5' x='-32.747193' y='668.715234' fill='#1f4e8c'>Gra<tspan x='-22.502613'>y</tspan><tspan x='-17.272227'>et</tspan><tspan x='-10.493646'>al.</tspan><tspan x='-1.971603'>[61]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='668.715234' fill='#1f4e8c'>Gra<tspan x='-22.502613'>y</tspan><tspan x='-17.272227'>et</tspan><tspan x='-10.493646'>al.</tspan><tspan x='-1.971603'>[69]</tspan></text>
 </a>
 <rect x='71.00073' y='663.136179' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='668.715234'>CHI</text>
@@ -6549,7 +6549,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='663.136179' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='668.715234'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='676.685346'>2021</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3442381.3450022' xlink:title='https://doi.org/10.1145/3442381.3450022'>
-<text class='soktable-f5' x='-32.747193' y='676.685346' fill='#1f4e8c'>Liu<tspan x='-21.317057'>et</tspan><tspan x='-14.538475'>al.</tspan><tspan x='-6.016432'>[95]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='676.685346' fill='#1f4e8c'>Liu<tspan x='-21.317057'>et</tspan><tspan x='-14.538475'>al.</tspan><tspan x='-6.016432'>[109]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='676.685346'>WWW</text>
 <rect x='113.710564' y='671.106291' height='9.065978' width='.498132' fill='#8c8c8c'/>
@@ -6647,7 +6647,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='706.124859'>2020</text>
 <rect x='-33.544207' y='700.545805' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.14778/3384345.3384354' xlink:title='https://doi.org/10.14778/3384345.3384354'>
-<text class='soktable-f5' x='-32.747193' y='706.124859' fill='#1f4e8c'>Shas<tspan x='-19.678213'>tr</tspan><tspan x='-15.277715'>i</tspan><tspan x='-11.595524'>et</tspan><tspan x='-4.816943'>al.</tspan><tspan x='3.7051'>[146]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='706.124859' fill='#1f4e8c'>Shas<tspan x='-19.678213'>tr</tspan><tspan x='-15.277715'>i</tspan><tspan x='-11.595524'>et</tspan><tspan x='-4.816943'>al.</tspan><tspan x='3.7051'>[164]</tspan></text>
 </a>
 <rect x='71.00073' y='700.545805' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='706.124859'>VLDB</text>
@@ -6786,7 +6786,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='700.545805' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='706.124859'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='714.094971'>2020</tspan></text>
 <a xlink:href='https://doi.org/10.1145/3313831.3376178' xlink:title='https://doi.org/10.1145/3313831.3376178'>
-<text class='soktable-f5' x='-32.747193' y='714.094971' fill='#1f4e8c'>Sw<tspan x='-24.008965'>ar</tspan><tspan x='-18.415948'>t</tspan><tspan x='-14.733758'>et</tspan><tspan x='-7.955176'>al.</tspan><tspan x='.566867'>[155]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='714.094971' fill='#1f4e8c'>Sw<tspan x='-24.008965'>ar</tspan><tspan x='-18.415948'>t</tspan><tspan x='-14.733758'>et</tspan><tspan x='-7.955176'>al.</tspan><tspan x='.566867'>[173]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='714.094971'>CHI</text>
 <rect x='113.710579' y='708.515917' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -6828,7 +6828,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='722.065083'>2021</text>
 <rect x='-33.544207' y='716.486029' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://www.usenix.org/conference/usenixsecurity21/presentation/maass' xlink:title='https://www.usenix.org/conference/usenixsecurity21/presentation/maass'>
-<text class='soktable-f5' x='-32.747193' y='722.065083' fill='#1f4e8c'>Maass<tspan x='-13.185547'>et</tspan><tspan x='-6.406966'>al.</tspan><tspan x='2.115077'>[100]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='722.065083' fill='#1f4e8c'>Maass<tspan x='-13.185547'>et</tspan><tspan x='-6.406966'>al.</tspan><tspan x='2.115077'>[114]</tspan></text>
 </a>
 <rect x='71.00073' y='716.486029' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='722.065083'>USENIX<tspan x='99.107336'>Sec.</tspan></text>
@@ -6968,7 +6968,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='722.065083'></text>
 <text class='soktable-f5' x='-54.764634' y='730.035195'>2022</text>
 <a xlink:href='https://doi.org/10.2478/popets-2022-0028' xlink:title='https://doi.org/10.2478/popets-2022-0028'>
-<text class='soktable-f5' x='-32.747193' y='730.035195' fill='#1f4e8c'>T<tspan x='-29.009219'>a</tspan><tspan x='-24.169367'>and</tspan><tspan x='-12.355667'>Eiza</tspan><tspan x='1.780326'>[157]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='730.035195' fill='#1f4e8c'>T<tspan x='-29.009219'>a</tspan><tspan x='-24.169367'>and</tspan><tspan x='-12.355667'>Eiza</tspan><tspan x='1.780326'>[175]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='730.035195'>P<tspan x='75.500853'>oPETS</tspan></text>
 <rect x='113.710579' y='724.456141' height='9.065978' width='.498132' fill='#8c8c8c'/>
@@ -7023,7 +7023,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='-66.02242' y='743.53453' height='.298791' width='677.209868'/>
 <text class='soktable-f5' x='-54.764634' y='751.504596'>2019</text>
 <a xlink:href='https://doi.org/10.1145/3326365.3326404' xlink:title='https://doi.org/10.1145/3326365.3326404'>
-<text class='soktable-f5' x='-32.747193' y='751.504596' fill='#1f4e8c'>Pitogo<tspan x='-12.788043'>[130]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='751.504596' fill='#1f4e8c'>Pitogo<tspan x='-12.788043'>[147]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='751.504596'>ICEGO<tspan x='92.614678'>V</tspan></text>
 <rect x='113.710586' y='743.833321' height='10.062333' width='.498132' fill='#8c8c8c'/>
@@ -7068,7 +7068,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='759.474708'>2020</text>
 <rect x='-33.544207' y='753.895654' height='9.065978' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3432233' xlink:title='https://doi.org/10.1145/3432233'>
-<text class='soktable-f5' x='-32.747193' y='759.474708' fill='#1f4e8c'>Shezan<tspan x='-10.863254'>et</tspan><tspan x='-4.084673'>al.</tspan><tspan x='4.43737'>[147]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='759.474708' fill='#1f4e8c'>Shezan<tspan x='-10.863254'>et</tspan><tspan x='-4.084673'>al.</tspan><tspan x='4.43737'>[165]</tspan></text>
 </a>
 <rect x='71.00073' y='753.895654' height='9.065978' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='759.474708'>IMWUT</text>
@@ -7221,7 +7221,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='-66.02242' y='772.974043' height='.298791' width='677.209868'/>
 <text class='soktable-f5' x='-54.764634' y='780.94411'>2019</text>
 <a xlink:href='https://doi.org/10.1145/3339252.3340516' xlink:title='https://doi.org/10.1145/3339252.3340516'>
-<text class='soktable-f5' x='-32.747193' y='780.94411' fill='#1f4e8c'>Horák<tspan x='-13.576081'>et</tspan><tspan x='-6.7975'>al.</tspan><tspan x='1.724543'>[77]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='780.94411' fill='#1f4e8c'>Horák<tspan x='-13.576081'>et</tspan><tspan x='-6.7975'>al.</tspan><tspan x='1.724543'>[87]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='780.94411'>ARES</text>
 <rect x='113.710579' y='773.272834' height='10.062333' width='.498132' fill='#8c8c8c'/>
@@ -7263,7 +7263,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='788.914222'>2020</text>
 <rect x='-33.544207' y='783.335168' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.1145/3372297.3423339' xlink:title='https://doi.org/10.1145/3372297.3423339'>
-<text class='soktable-f5' x='-32.747193' y='788.914222' fill='#1f4e8c'>Cheng<tspan x='-12.795013'>et</tspan><tspan x='-6.016432'>al.</tspan><tspan x='2.505611'>[39]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='788.914222' fill='#1f4e8c'>Cheng<tspan x='-12.795013'>et</tspan><tspan x='-6.016432'>al.</tspan><tspan x='2.505611'>[42]</tspan></text>
 </a>
 <rect x='71.00073' y='783.335168' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='788.914222'>CCS</text>
@@ -7402,7 +7402,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <rect x='599.087756' y='783.335168' height='7.970112' width='12.099691' fill='#f2f2f2'/>
 <text class='soktable-f5' x='603.394148' y='788.914222'><tspan fill='#737373'>–</tspan><tspan x='-54.764634' y='796.884334'>2020</tspan></text>
 <a xlink:href='https://doi.org/10.1109/sp40000.2020.00048' xlink:title='https://doi.org/10.1109/sp40000.2020.00048'>
-<text class='soktable-f5' x='-32.747193' y='796.884334' fill='#1f4e8c'>Haines<tspan x='-11.637352'>et</tspan><tspan x='-4.858771'>al.</tspan><tspan x='3.663272'>[65]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='796.884334' fill='#1f4e8c'>Haines<tspan x='-11.637352'>et</tspan><tspan x='-4.858771'>al.</tspan><tspan x='3.663272'>[75]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='796.884334'>S&amp;P</text>
 <rect x='113.710564' y='791.30528' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -7446,7 +7446,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='804.854446'>2021</text>
 <rect x='-33.544207' y='799.275392' height='7.970112' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://www.ndss-symposium.org/ndss-paper/from-whois-to-whowas-a-large-scale-measurement-study-of-domain-registration-privacy-under-the-gdpr/' xlink:title='https://www.ndss-symposium.org/ndss-paper/from-whois-to-whowas-a-large-scale-measurement-study-of-domain-registration-privacy-under-the-gdpr/'>
-<text class='soktable-f5' x='-32.747193' y='804.854446' fill='#1f4e8c'>Lu<tspan x='-23.255785'>et</tspan><tspan x='-16.477204'>al.</tspan><tspan x='-7.955161'>[97]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='804.854446' fill='#1f4e8c'>Lu<tspan x='-23.255785'>et</tspan><tspan x='-16.477204'>al.</tspan><tspan x='-7.955161'>[111]</tspan></text>
 </a>
 <rect x='71.00073' y='799.275392' height='7.970112' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='804.854446'>NDSS</text>
@@ -7586,7 +7586,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f4' x='602.079619' y='804.854446' fill='#8c8c8c'></text>
 <text class='soktable-f5' x='-54.764634' y='812.824558'>2022</text>
 <a xlink:href='https://www.usenix.org/conference/usenixsecurity22/presentation/cohen' xlink:title='https://www.usenix.org/conference/usenixsecurity22/presentation/cohen'>
-<text class='soktable-f5' x='-32.747193' y='812.824558' fill='#1f4e8c'>Cohen<tspan x='-12.795013'>[41]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='812.824558' fill='#1f4e8c'>Cohen<tspan x='-12.795013'>[46]</tspan></text>
 </a>
 <text class='soktable-f5' x='71.797745' y='812.824558'>USENIX<tspan x='99.107336'>Sec.</tspan></text>
 <rect x='113.710579' y='807.245504' height='7.970112' width='.498132' fill='#8c8c8c'/>
@@ -7630,7 +7630,7 @@ text.soktable-f5 {font-family:soktable-ntx-Regular-tlf-t1;font-size:6.973848px}
 <text class='soktable-f5' x='-54.764634' y='820.79467'>2022</text>
 <rect x='-33.544207' y='815.215616' height='9.065978' width='104.544938' fill='#f2f2f2'/>
 <a xlink:href='https://doi.org/10.56553/popets-2022-0082' xlink:title='https://doi.org/10.56553/popets-2022-0082'>
-<text class='soktable-f5' x='-32.747193' y='820.79467' fill='#1f4e8c'>T<tspan x='-29.113823'>oth</tspan><tspan x='-18.457784'>et</tspan><tspan x='-11.679203'>al.</tspan><tspan x='-3.157159'>[160]</tspan></text>
+<text class='soktable-f5' x='-32.747193' y='820.79467' fill='#1f4e8c'>T<tspan x='-29.113823'>oth</tspan><tspan x='-18.457784'>et</tspan><tspan x='-11.679203'>al.</tspan><tspan x='-3.157159'>[178]</tspan></text>
 </a>
 <rect x='71.00073' y='815.215616' height='9.065978' width='42.709833' fill='#f2f2f2'/>
 <text class='soktable-f5' x='71.797745' y='820.79467'>P<tspan x='75.500853'>oPETS</tspan></text>

@@ -1,14 +1,14 @@
-row,example,papers,denominator,percent,example_papers,papers_counted,themes (a.py)
-Website analysis,Crawling many websites to check for the presence of a required hyperlink,36,84,43,C6132,C43; C308; C317; C774; C1133; C1308; C4797; C5397; C5946; C6050; C6065; C6113; C6132; C6346; C6493; C6685; C7224; C7229; C7237; C7280; C7288; C7632; C7880; C7904; C8156; C8964; C8969; C9014; C9469; C9491; C9600; C9670; C9692; C10475; S1; S10,Website analysis
-Document analysis,Smart home device privacy policy text analyzed for data collection disclosures,22,84,26,C6493,C59; C1270; C5397; C5623; C5951; C6065; C6067; C6113; C6196; C6493; C7237; C7281; C8964; C9207; C9222; C9363; C9469; C9670; C9795; C10444; S5; S13,"Document analysis (e.g., privacy policy text)"
-Self-management request,Sending right to portability requests via an automated email program,17,84,20,C9363,C2616; C5219; C5901; C6102; C6123; C6269; C8991; C9363; C9573; C9697; C9942; S2; S3; S7; S8; S9; S11,"Self-management request (e.g., access)"
-Tool developed,"Developing tool to automatically analyze cookies, assessing tool on web corpora",15,84,18,C6685,C59; C774; C1186; C5946; C6113; C6156; C6346; C6685; C6881; C7224; C9287; C9469; C10197; C10257; C10444,"Tool developed (e.g., automated compliance check)"
-Mobile app analysis,Analyzing compliance on a large set of mobile apps,12,84,14,C6045,C1703; C5623; C5951; C6023; C6045; C6067; C6196; C6666; C10197; S3; S5; S13,Mobile app analysis
-Qualitative or quantitative work,Survey used to learn more from certain companies following a direct measurement,10,84,12,C6123,C5219; C6123; C6666; C6881; C7224; C7280; C9014; C9589; C10726; S5,User study (qualitative or quantitative)
-Custom resource analysis,Domain registrations checked for GDPR-required redaction,3,84,4,C5483,C5483; C6023; C9354,"Custom resource analysis (e.g., WHOIS records)"
-Adversarial experiment,Sending simulated SARs to targeted entities,3,84,4,S8,C6102; C6269; S8,Adversarial experiment
-Software tool analysis,Analyzing database software for compliance,3,84,4,C9287,C6057; C9287; C10257,Software tool analysis
-Static or dynamic analysis,Using static analysis to analyze compliance,2,84,2,C9222,C9222; C10726,Static or dynamic analysis
-Re-identification attack,Proof of concept re-identification attack on k-anonymized dataset,1,84,1,C6445,C6445,Re-identification attack
-Theory-based proofs,Using cryptographic analysis to show how an attacker could undermine legal requirements,1,84,1,C4881,C4881,Theory-based proofs
-VPA analysis,Analyzing voice assistant skills for vulnerabilities affecting consent,1,84,1,C9145,C9145,Virtual Personal Assistant analysis
+row,example,papers,denominator,percent,percent_in_paper,same,example_papers,papers_counted,themes (a.py)
+Website analysis,Crawling many websites to check for the presence of a required hyperlink,36,84,43,43,yes,C6132,C43; C308; C317; C774; C1133; C1308; C4797; C5397; C5946; C6050; C6065; C6113; C6132; C6346; C6493; C6685; C7224; C7229; C7237; C7280; C7288; C7632; C7880; C7904; C8156; C8964; C8969; C9014; C9469; C9491; C9600; C9670; C9692; C10475; S1; S10,Website analysis
+Document analysis,Smart home device privacy policy text analyzed for data collection disclosures,22,84,26,26,yes,C6493,C59; C1270; C5397; C5623; C5951; C6065; C6067; C6113; C6196; C6493; C7237; C7281; C8964; C9207; C9222; C9363; C9469; C9670; C9795; C10444; S5; S13,"Document analysis (e.g., privacy policy text)"
+Self-management request,Sending right to portability requests via an automated email program,17,84,20,20,yes,C9363,C2616; C5219; C5901; C6102; C6123; C6269; C8991; C9363; C9573; C9697; C9942; S2; S3; S7; S8; S9; S11,"Self-management request (e.g., access)"
+Tool developed,"Developing tool to automatically analyze cookies, assessing tool on web corpora",15,84,18,18,yes,C6685,C59; C774; C1186; C5946; C6113; C6156; C6346; C6685; C6881; C7224; C9287; C9469; C10197; C10257; C10444,"Tool developed (e.g., automated compliance check)"
+Mobile app analysis,Analyzing compliance on a large set of mobile apps,12,84,14,14,yes,C6045,C1703; C5623; C5951; C6023; C6045; C6067; C6196; C6666; C10197; S3; S5; S13,Mobile app analysis
+Qualitative or quantitative work,Survey used to learn more from certain companies following a direct measurement,10,84,12,12,yes,C6123,C5219; C6123; C6666; C6881; C7224; C7280; C9014; C9589; C10726; S5,User study (qualitative or quantitative)
+Custom resource analysis,Domain registrations checked for GDPR-required redaction,3,84,4,4,yes,C5483,C5483; C6023; C9354,"Custom resource analysis (e.g., WHOIS records)"
+Adversarial experiment,Sending simulated SARs to targeted entities,3,84,4,4,yes,S8,C6102; C6269; S8,Adversarial experiment
+Software tool analysis,Analyzing database software for compliance,3,84,4,4,yes,C9287,C6057; C9287; C10257,Software tool analysis
+Static or dynamic analysis,Using static analysis to analyze compliance,2,84,2,2,yes,C9222,C9222; C10726,Static or dynamic analysis
+Re-identification attack,Proof of concept re-identification attack on k-anonymized dataset,1,84,1,1,yes,C6445,C6445,Re-identification attack
+Theory-based proofs,Using cryptographic analysis to show how an attacker could undermine legal requirements,1,84,1,1,yes,C4881,C4881,Theory-based proofs
+VPA analysis,Analyzing voice assistant skills for vulnerabilities affecting consent,1,84,1,1,yes,C9145,C9145,Virtual Personal Assistant analysis

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="417" viewBox="0 0 1180 417" role="img" aria-label="Ethical limitations were: codes → themes">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="10" y="22" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:600" fill="#1C1C21">Ethical limitations were: codes → themes</text>
-<text x="10" y="40" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px" fill="#5E5E66">Table 8. Left: consensus codes (count = final-corpus papers using that code). Right: theme as counted in the paper (papers counted once per theme).</text>
+<text x="10" y="40" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px" fill="#5E5E66">Table 7. Left: consensus codes (count = final-corpus papers using that code). Right: theme as counted in the paper (papers counted once per theme).</text>
 <text x="407" y="60" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#5E5E66">Code (as resolved by coders)</text>
 <text x="785" y="60" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#5E5E66">Theme (as reported)</text>
 <path d="M407,71.5 C586.0,71.5 586.0,94.5 765,94.5 L765,121.5 C586.0,121.5 586.0,98.5 407,98.5 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>

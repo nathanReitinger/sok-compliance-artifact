@@ -1,79 +1,78 @@
 #!/usr/bin/env python3
 """
-The paper's data-driven tables, computed from the released data. Standard library only.
+Every table of the paper (Tables 1 to 10, Appendix F) and the numbers of Figure 1, computed from the released data
+and compared with what the paper prints. Standard library only; pandas is needed only for dataframes().
 
-    python3 scripts/paper_tables.py            # writes visualizer/figures/paper_tables/ and prints every table
+    python3 scripts/paper_tables.py            # computes every table, prints it and how it compares with the paper,
+                                               # writes visualizer/figures/paper_tables/
+    python3 scripts/paper_tables.py --check    # only the comparison with the paper (writes nothing);
+                                               # exit status 1 if any table differs
 
-For each table it writes tab_<name>.tex (LaTeX, in the paper's layout) and tab_<name>.csv (the same rows with their
-counts, denominators and the papers counted), and all tables together in paper_tables.json, which the visualizer
-shows (Themes > The paper's tables). Rows, counts and percentages come from the data files below; only the captions,
-the column headings and the example column of Tables 3 to 8 are fixed text (the paper's wording).
+    # each table as a pandas DataFrame, computed from the data files (writes nothing):
+    import sys; sys.path.insert(0, "scripts")
+    import paper_tables
+    t = paper_tables.dataframes()      # {"Figure 1": ..., "Table 1": ..., ..., "Table 10": ..., "Appendix F": ...}
+    t["Table 2"]
 
-  Table 1    tab:targets                 data/1_initial_corpus/initial_pull_2018_2022.csv (the sources of the pull)
-  Table 2    tab:questions               data/3_deep_coding/question_set.csv
-  Table 3    tab:technical_methods       data/3_deep_coding/coding_decisions.csv, final corpus: the theme(s) each
-  Table 4    tab:technical_limitations       paper was counted under (column themes_counted_in_paper), with each
-  Table 5    tab:legal_translation           theme's label in the paper from
-  Table 6    tab:legal_limitations           data/4_thematic_analysis/code_to_theme_mapping.csv
-  Table 7    tab:ethics_methods
-  Table 8    tab:ethics_limitations
-  Table 9    tab:venues                  data/3_deep_coding/coding_decisions.csv (consensus answer to "Conference")
-  Table 10   app:exclusions              data/2_culling/exclusionary_criteria.csv
-  App. F     the final corpus            data/3_deep_coding/coded_papers.csv (appendix_F_number, appendix_F_tag)
+What each table is computed from (all under data/):
+  Figure 1     1_initial_corpus/initial_pull_2018_2022.csv, 2_culling/culling_decisions.csv,
+               2_culling/figure1_lists.csv, 3_deep_coding/coded_papers.csv
+  Table 1      3_deep_coding/question_set.csv; the ⋄ marks a question whose pre-resolution Krippendorff's alpha is at
+               most 0.40 in 3_deep_coding/irr_pre_resolution_by_question.csv
+  Tables 2-7   3_deep_coding/coding_decisions.csv, final corpus: the theme(s) each paper was counted under (column
+               themes_counted_in_paper), with each theme's label in the paper from
+               4_thematic_analysis/code_to_theme_mapping.csv
+  Table 8      3_deep_coding/coding_decisions.csv (consensus answer to "Conference")
+  Table 9      2_culling/exclusionary_criteria.csv
+  Table 10     3_deep_coding/coding_decisions.csv, final corpus, "Pincite used": counted as the authors' analysis
+               script counted them (distinct papers per provision and per subsection; see table_pincites)
+  Appendix F   3_deep_coding/coded_papers.csv (appendix_F_number, appendix_F_tag)
 
-Percentages are whole numbers, rounded half up. Denominators: Tables 3 and 5, all papers of the final corpus;
-Table 4, papers whose consensus answer to "Technical limitations noted" is yes; Table 6, "Were legal limitations
-noted" yes; Tables 7 and 8, "Did this paper discuss ethics" yes.
+Percentages are whole numbers, rounded half up. Denominators: Tables 2 and 4, all papers of the final corpus; Table 3,
+papers whose consensus answer to "Technical limitations noted" is yes; Table 5, "Were legal limitations noted" yes;
+Tables 6 and 7, "Did this paper discuss ethics" yes.
 
-Checks printed at the end (nothing is changed to make them pass):
-  * Tables 3 to 8: each paper's themes are recomputed from its consensus codes through code_to_theme_mapping.csv
-    and compared with themes_counted_in_paper;
-  * Tables 3 to 8: the paper used as the example of a row is counted in that row.
+Fixed text (the paper's wording): captions, column headings, the example column of Tables 2-7, the venue names of
+Table 8 (soktable.VENUE) and the subjects of Table 10. Everything else comes from the data files.
+
+paper_values.json, next to this script, holds what the paper prints (final version, taken from the text of its PDF).
+Every table is compared with it: each row shows the paper's value next to the computed one, and every difference is
+printed and stored. Nothing is changed to make a table match.
+
+Written to visualizer/figures/paper_tables/: tab_<name>.tex (LaTeX), tab_<name>.csv (the rows with their counts,
+denominators, the papers counted and the paper's value) and paper_tables.json (all of it; the website shows it under
+Themes > The paper's tables).
 """
 import csv
 import html
 import json
 import os
+import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 from soktable import VENUE, VENUE_SHORT, items, norm, percent, tex   # noqa: E402  (the same venue names as the summary table)
 
 SEP = " | "
 GRAY = r"\rowcolor[HTML]{EFEFEF} "
 SECTION_GRAY = r"\rowcolor[HTML]{A9A9A9} "
+LOW_ALPHA = 0.40               # Table 1: ⋄ = pre-resolution alpha at most this
+GENERATED = "% generated by scripts/paper_tables.py from the released data -- do not edit by hand"
 
 # ---------------------------------------------------------------------------------------------------- fixed text
-# Table 1: the full names of the sources of the initial pull (the data holds their short names)
-CONFERENCES = {
-    "CCS": ("ACM Conference on Computer and Communications Security", "CCS"),
-    "CHI": ("ACM Conference on Human Factors in Computing Systems", "CHI"),
-    "WWW": ("ACM The Web Conference", "WWW"),
-    "WPES": ("ACM Workshop on Privacy in the Electronic Society", "WPES"),
-    "IEEE": ("IEEE Symposium on Security and Privacy", "S&P"),
-    "IPR": ("Internet Policy Review", "IPR"),
-    "NDSS": ("Network and Distributed System Security Symposium", "NDSS"),
-    "PoPETS": ("Privacy Enhancing Technologies Symposium", "PoPETS"),
-    "SOUPS": ("Symposium on Usable Privacy and Security", "SOUPS"),
-    "USENIX": ("USENIX Security Symposium", "USENIX"),
-}
-LAWS = {
-    "CCPA": "California Consumer Privacy Act",
-    "COPPA": "Children's Online Privacy Protection Act",
-    "CPRA": "California Privacy Rights Act",
-    "FERPA": "Family Educational Rights and Privacy Act",
-    "GDPR": "General Data Protection Regulation",
-    "HIPAA": "Health Insurance Portability and Accountability Act",
-}
+# Figure 1: the data's names of the sources of the initial pull -> the names printed in the figure
+SOURCE_NAME = {"IEEE": "S&P"}
 
-# Tables 3 to 8: (table, LaTeX label, question, denominator question or None for all papers, first column, caption,
+# Tables 2 to 7: (table, LaTeX label, question, denominator question or None for all papers, first column, caption,
 # LaTeX environment, size, column spec, first row gray?, the rows in the paper's order with their examples)
 # An example is (LaTeX text, the released ids of the papers it describes).
 THEMED = [
-    ("Table 3", "tab:technical_methods", "technical_type_of_study", None, "Method",
+    ("Table 2", "tab:technical_methods", "technical_type_of_study", None, "Method",
      "Technical approaches used by papers in our corpus. Individual papers may use more than one method.",
      "table*", r"\footnotesize", "lp{4.5in}r", True, [
          ("Website analysis", "Crawling many websites to check for the presence of a required hyperlink", ["C6132"]),
@@ -90,7 +89,7 @@ THEMED = [
          ("Theory-based proofs", "Using cryptographic analysis to show how an attacker could undermine legal requirements", ["C4881"]),
          ("VPA analysis", "Analyzing voice assistant skills for vulnerabilities affecting consent", ["C9145"]),
      ]),
-    ("Table 4", "tab:technical_limitations", "technical_limitations_were", "technical_limitations_noted", "Limitation",
+    ("Table 3", "tab:technical_limitations", "technical_limitations_were", "technical_limitations_noted", "Limitation",
      "Technical limitations noted by papers in our corpus; individual papers may include more than one limitation.",
      "table*", r"\footnotesize", "lp{4.2in}r", False, [
          ("Dataset issues", "Limited in scope, convenience sample, language exclusions", ["C9014", "C2616", "C6132"]),
@@ -108,7 +107,7 @@ THEMED = [
          ("Unverified external data used", "Relying on tracking blocklists that were not fully validated", ["C5623"]),
          ("No optimizations implemented", "Performance degradation in speed of relational database not investigated", ["C9287"]),
      ]),
-    ("Table 5", "tab:legal_translation", "legal_application_of_definition_of_law_method", None, "Method",
+    ("Table 4", "tab:legal_translation", "legal_application_of_definition_of_law_method", None, "Method",
      "Operationalization of the law (e.g., how legal terms were measured). One paper may use multiple methods.",
      "table*", r"\footnotesize", "llr", True, [
          ("Presence of information", "Privacy policy failing to mention specific information sharing practices", ["S11"]),
@@ -122,7 +121,7 @@ THEMED = [
          ("User opinion", "Whether a SAR seemed complete to a user", ["C2616", "C59"]),
          ("Medical opinion", "Opinions from medical students about validity of app-based medical diagnosis", ["C10726"]),
      ]),
-    ("Table 6", "tab:legal_limitations", "legal_limitations_were", "legal_limitations_noted", "Limitation",
+    ("Table 5", "tab:legal_limitations", "legal_limitations_were", "legal_limitations_noted", "Limitation",
      "Legal limitations noted. One paper may note several limitations. Percentages out of papers noting legal limitations.",
      "table*", r"\small", "p{2.8in}p{3.4in}r", True, [
          ("Court/authority not yet considered terms exactly", "Noting only judicial assessment can provide legal certainty", ["C9469"]),
@@ -133,10 +132,10 @@ THEMED = [
          ("Non-legal interpretation of legal instruments", "Noting how legal advice is not being offered", ["C6045"]),
          ("Biases in comparing multiple methods to fulfill law", "Noting how the law may be fulfilled in multiple ways", ["C6123"]),
          ("Finding compliance, but non-compliance may exist", r"Satisfied studied law, not \textit{any} law", ["C1308"]),
-         ("Who non-compliant entity is is unclear", "Multiple parties could have violated the law", ["C7904"]),
+         ("The identity of the non-compliant entity is unclear", "Multiple parties could have violated the law", ["C7904"]),
          ("Results based on current law and law might change", "Noting how legal interpretations could change in future", ["C9287"]),
      ]),
-    ("Table 7", "tab:ethics_methods", "ethics_methods_were", "discuss_ethics", "Method",
+    ("Table 6", "tab:ethics_methods", "ethics_methods_were", "discuss_ethics", "Method",
      "Methods addressing ethics. Percentages of papers considering ethics (not total papers). One paper may use several methods.",
      "table", r"\small", "p{2.8in}r", False, [
          (label, None, []) for label in (
@@ -147,7 +146,7 @@ THEMED = [
              "Ensuring study does not deviate from standard workflow of company", "Preemptively sharing purpose of study",
              "Legal review of study", "Debriefing about study purpose")
      ]),
-    ("Table 8", "tab:ethics_limitations", "ethical_limitations_were", "discuss_ethics", "Limitation",
+    ("Table 7", "tab:ethics_limitations", "ethical_limitations_were", "discuss_ethics", "Limitation",
      "Ethical limitations noted in papers. Individual papers may include multiple limitations.",
      "table*", r"\small", "llr", True, [
          ("No consent obtained", "Deception deemed necessary, but consent was desirable", ["S3"]),
@@ -162,6 +161,80 @@ DENOMINATOR_TEXT = {None: "papers in the final corpus", "technical_limitations_n
                     "legal_limitations_noted": "papers that noted legal limitations", "discuss_ethics": "papers that discussed ethics"}
 TAG_TEX = {"Seed": r"\colorbox[HTML]{E5F2FF}{Seed}", "Question Set": r"\colorbox[HTML]{FFEAE9}{\questionSet}"}
 
+# Table 10. The counting of the authors' analysis script (its write_pincite_table): the rows of the table, in this
+# order, as (law, kind, number) -> the subject printed under the provision
+PINCITE_TOPICS = [
+    (("GDPR", "Article", "4"), "Definitions section"),
+    (("GDPR", "Article", "5"), "Lawful, fair, and transparent processing"),
+    (("GDPR", "Article", "6"), "Lawful grounds for data processing"),
+    (("GDPR", "Article", "7"), "Conditions for valid consent"),
+    (("GDPR", "Article", "9"), "Processing of sensitive data"),
+    (("GDPR", "Article", "12"), "How information must be communicated to data subjects"),
+    (("GDPR", "Article", "13"), "Information requirements for data collected directly from the data subject"),
+    (("GDPR", "Article", "14"), "Information requirements for data obtained indirectly from other sources"),
+    (("GDPR", "Article", "15"), "Subject access right (SAR)"),
+    (("GDPR", "Article", "17"), "Right to erasure"),
+    (("GDPR", "Article", "20"), "Right to portability"),
+    (("GDPR", "Article", "32"), "Secure handling of data"),
+    (("GDPR", "Article", "35"), "Data protection impact assessment"),
+    (("GDPR", "Recital", "32"), "Consent = clear affirmative act"),
+    (("GDPR WP", "Article", "29"), "Article 29 Working Party guidance"),
+    (("CCPA", "Section", "1798.140"), "Definitions section"),
+    (("CCPA", "Section", "999.325"), "Verifying identity"),
+    (("E-Privacy Directive", "Article", "5"), "Consent mechanisms (art. 5(3))"),
+]
+# what each subsection covers, as printed next to its bar: (law, kind, number, subsection) -> text
+PINCITE_GLOSS = {
+    ("GDPR", "Article", "4", "(1)"): "“personal data”", ("GDPR", "Article", "4", "(2)"): "“processing”",
+    ("GDPR", "Article", "4", "(11)"): "“consent”",
+    ("GDPR", "Article", "5", "(1)(a)"): "lawfulness, fairness, transparency", ("GDPR", "Article", "5", "(1)(b)"): "purpose limitation",
+    ("GDPR", "Article", "5", "(1)(e)"): "storage limitation",
+    ("GDPR", "Article", "6", "(1)"): "needs a lawful ground", ("GDPR", "Article", "6", "(1)(a)"): "consent",
+    ("GDPR", "Article", "6", "(1)(b)"): "contract", ("GDPR", "Article", "6", "(1)(c)"): "legal obligation",
+    ("GDPR", "Article", "6", "(1)(d)"): "vital interests", ("GDPR", "Article", "6", "(1)(e)"): "public task",
+    ("GDPR", "Article", "6", "(1)(f)"): "legitimate interests",
+    ("GDPR", "Article", "7", "(2)"): "distinguishable request", ("GDPR", "Article", "7", "(3)"): "right to withdraw",
+    ("GDPR", "Article", "7", "(4)"): "freely given",
+    ("GDPR", "Article", "9", "(1)"): "prohibition", ("GDPR", "Article", "9", "(2)(a)"): "explicit consent",
+    ("GDPR", "Article", "12", "(1)"): "concise, plain language", ("GDPR", "Article", "12", "(2)"): "facilitate rights",
+    ("GDPR", "Article", "12", "(3)"): "respond within a month", ("GDPR", "Article", "12", "(4)"): "reasons for inaction",
+    ("GDPR", "Article", "12", "(6)"): "confirm identity",
+    ("GDPR", "Article", "13", "(1)"): "inform at collection", ("GDPR", "Article", "13", "(1)(a)"): "controller identity",
+    ("GDPR", "Article", "13", "(1)(b)"): "DPO contact", ("GDPR", "Article", "13", "(1)(c)"): "purposes, legal basis",
+    ("GDPR", "Article", "13", "(1)(e)"): "recipients", ("GDPR", "Article", "13", "(1)(f)"): "third-country transfers",
+    ("GDPR", "Article", "13", "(2)(a)"): "storage period", ("GDPR", "Article", "13", "(2)(b)"): "data subject rights",
+    ("GDPR", "Article", "13", "(2)(d)"): "right to complain", ("GDPR", "Article", "13", "(2)(f)"): "automated decisions",
+    ("GDPR", "Article", "13", "(3)"): "new purpose",
+    ("GDPR", "Article", "14", "(1)(a)"): "controller identity", ("GDPR", "Article", "14", "(1)(c)"): "purposes, legal basis",
+    ("GDPR", "Article", "14", "(1)(d)"): "categories of data", ("GDPR", "Article", "14", "(1)(e)"): "recipients",
+    ("GDPR", "Article", "14", "(1)(f)"): "third-country transfers", ("GDPR", "Article", "14", "(2)(a)"): "storage period",
+    ("GDPR", "Article", "14", "(2)(c)"): "data subject rights", ("GDPR", "Article", "14", "(2)(g)"): "automated decisions",
+    ("GDPR", "Article", "14", "(5)(b)"): "exemption: disproportionate effort",
+    ("GDPR", "Article", "15", "(1)"): "confirmation and access", ("GDPR", "Article", "15", "(1)(g)"): "source of the data",
+    ("GDPR", "Article", "17", "(1)(a)"): "no longer necessary", ("GDPR", "Article", "17", "(1)(b)"): "consent withdrawn",
+    ("GDPR", "Article", "17", "(1)(e)"): "legal obligation",
+    ("GDPR", "Article", "20", "(1)"): "receive and transmit", ("GDPR", "Article", "20", "(2)"): "direct transfer",
+    ("GDPR", "Article", "35", "(3)(b)"): "large-scale sensitive data",
+    ("E-Privacy Directive", "Article", "5", "(3)"): "consent to store or read data on devices",
+    ("CCPA", "Section", "1798.140", "(c)(1)"): "“business”", ("CCPA", "Section", "1798.140", "(e)"): "“collects”",
+    ("CCPA", "Section", "1798.140", "(o)"): "“personal information”", ("CCPA", "Section", "1798.140", "(v)"): "“service provider”",
+    ("CCPA", "Section", "999.325", "(b)"): "know categories: two data points",
+    ("CCPA", "Section", "999.325", "(f)"): "know specific pieces: deny if unverified",
+    ("CCPA", "Section", "999.325", "(g)"): "no reasonable method: say why",
+}
+STATUTE_TO_LAW = {"gdpr": "GDPR", "gdpr working party": "GDPR WP", "ccpa": "CCPA", "epd": "E-Privacy Directive"}
+PINCITE_GROUPS = [("GDPR", ["GDPR", "GDPR WP"]), ("ePrivacy Directive", ["E-Privacy Directive"]), ("CCPA", ["CCPA"])]
+KIND_LABEL = {"Article": "Art. ", "Recital": "Rec. ", "Section": "§ "}
+KIND_TEX = {"Article": r"Art.~", "Recital": r"Rec.~", "Section": r"\S\,"}
+PROVISION_SUFFIX = {"GDPR WP": " (WP)"}
+# corrections the table makes (its caption says so): a pincite counted under another law than coded, and a
+# subsection naming two points at once
+PINCITE_RECODE = {("gdpr", "Article", "5", "(3)"): "epd"}
+COMPOUND_SUBSECTIONS = {"(1)(a)(b)": ("(1)(a)", "(1)(b)")}
+NO_SUBSECTION = {"--", "", "none", "nan"}
+MIN_PAPERS = 2           # a subsection cited by fewer papers is listed on a "1 each" line, not as a bar of its own
+NA_BAR = "N/A"           # the bar of the papers citing the provision with no subsection
+
 
 # ---------------------------------------------------------------------------------------------------- helpers
 def read(root, *parts):
@@ -174,10 +247,29 @@ def key(label):
     return label.replace("’", "'").replace("‘", "'").strip().casefold()
 
 
+def canon(s):
+    """Text as compared with the paper: quotes, dashes, spaces and case do not count."""
+    s = unicodedata.normalize("NFKC", str(s))
+    for a, b in (("``", '"'), ("''", '"'), ("’", "'"), ("‘", "'"), ("“", '"'), ("”", '"'), ("–", "-"), ("—", "-"),
+                 ("⋄", ""), (" ", " ")):
+        s = s.replace(a, b)
+    return re.sub(r"\s+", " ", s).strip().casefold()
+
+
+def alnum(s):
+    """Titles as compared with the paper: letters and digits only (the PDF's text drops some punctuation)."""
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
+    return re.sub(r"[^0-9a-z]+", "", s.casefold())
+
+
 def plain_from_tex(s):
     """The few LaTeX constructs of the fixed example text, as plain text for the visualizer and the CSV."""
     return (s.replace("``", "“").replace("''", "”").replace(r"\textit{any}", "any").replace("$k$", "k")
             .replace(r"\&", "&"))
+
+
+def pid_order(p):
+    return (p[0], int(p[1:]))
 
 
 def rows_tex(cells_list, first_gray):
@@ -190,8 +282,7 @@ def rows_tex(cells_list, first_gray):
 
 def table_tex(env, caption, label, size, spec, header, body, place=""):
     return "\n".join([
-        "% generated by scripts/paper_tables.py from the released data -- do not edit by hand",
-        rf"\begin{{{env}}}{place}", r"\centering", rf"\caption{{{caption}}}", r"\vspace{-10pt}", rf"\label{{{label}}}", size,
+        GENERATED, rf"\begin{{{env}}}{place}", r"\centering", rf"\caption{{{caption}}}", r"\vspace{-10pt}", rf"\label{{{label}}}", size,
         rf"\begin{{tabular}}{{{spec}}}", r"\toprule", " & ".join(rf"\textbf{{{h}}}" for h in header) + r" \\", r"\midrule",
         *body, r"\bottomrule", r"\end{tabular}%", rf"\end{{{env}}}", ""])
 
@@ -203,79 +294,170 @@ def write_csv(path, header, rows):
         w.writerows(rows)
 
 
+def paper_values():
+    p = HERE / "paper_values.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def compared(number, pv, diffs, what):
+    """The comparison of one table with the paper."""
+    if number not in pv:
+        return {"same": None, "differences": [], "what": "paper_values.json has no values for this table"}
+    return {"same": not diffs, "differences": diffs, "what": what, "page": pv[number].get("page")}
+
+
+def compare_rows(computed, printed, name):
+    """computed, printed: [(row key as compared, row as shown, value)] in table order -> differences."""
+    diffs = []
+    ck, pk = [k for k, _s, _v in computed], [k for k, _s, _v in printed]
+    cv = {k: (s, v) for k, s, v in computed}
+    pvv = {k: (s, v) for k, s, v in printed}
+    for k, s, v in printed:
+        if k not in cv:
+            diffs.append(f"{name} {s!r} ({v}) is in the paper, not in the data")
+    for k, s, v in computed:
+        if k not in pvv:
+            diffs.append(f"{name} {s!r} ({v}) is in the data, not in the paper")
+        elif pvv[k][1] != v:
+            diffs.append(f"{name} {s!r}: paper {pvv[k][1]}, data {v}")
+    common_c = [k for k in ck if k in pvv]
+    common_p = [k for k in pk if k in cv]
+    if common_c != common_p:
+        diffs.append(f"the {name}s are in another order than in the paper")
+    return diffs
+
+
 # ---------------------------------------------------------------------------------------------------- the tables
-def table_targets(root):
+def figure1(root, pv):
     pull = read(root, "data", "1_initial_corpus", "initial_pull_2018_2022.csv")
-    n = Counter((r["source_type"], r["venue_or_keyword"]) for r in pull)
-    years = defaultdict(set)
-    for r in pull:
-        years[(r["source_type"], r["venue_or_keyword"])].add(r["year"])
-    checks = []
-    conf, law = [], []
-    for (stype, name), cnt in n.items():
-        yrs = sorted(y for y in years[(stype, name)] if y)
-        span = f"{yrs[0]}-{yrs[-1]}" if yrs else ""
-        if stype == "conference":
-            full, short = CONFERENCES.get(name, (name, name))
-            if name not in CONFERENCES:
-                checks.append(f"source {name!r} has no full name in this script")
-            conf.append((full, short, name, cnt, span))
-        else:
-            full = LAWS.get(name, name)
-            if name not in LAWS:
-                checks.append(f"keyword {name!r} has no full name in this script")
-            law.append((full, name, name, cnt, span))
-    conf.sort(key=lambda r: r[0].casefold())
-    law.sort(key=lambda r: r[1])
-    body = rows_tex([[tex(f), tex(s)] for f, s, *_ in conf], False)
-    body += [r"\multicolumn{1}{l}{} & \multicolumn{1}{l}{} \\", r"\toprule",
-             r"\textbf{ACM Digital Library---Target Law} & \textbf{Keyword} \\", r"\midrule"]
-    body += rows_tex([[tex(f), tex(s)] for f, s, *_ in law], False)
-    src = "\n".join([
-        "% generated by scripts/paper_tables.py from the released data -- do not edit by hand",
-        r"\begin{table}[]", r"\caption{Conferences and keywords for literature search.}", r"\vspace{-10pt}", r"\label{tab:targets}",
-        r"\resizebox{\columnwidth}{!}{%", r"\centering", r"\begin{tabular}{lr}", r"\toprule",
-        r"\textbf{Conference} & \textbf{Short Name} \\", r"\midrule", *body, r"\bottomrule", r"\end{tabular}%", "}", r"\end{table}", ""])
-    rows = [{"cells": [f, s], "n": cnt, "extra": {"in the data": code, "records in the initial pull": cnt, "years": span},
-             "group": "Conference"} for f, s, code, cnt, span in conf]
-    rows += [{"cells": [f, s], "n": cnt, "extra": {"in the data": code, "records in the initial pull": cnt, "years": span},
-              "group": "ACM Digital Library keyword"} for f, s, code, cnt, span in law]
-    csv_rows = [[r["group"], r["cells"][0], r["cells"][1], r["extra"]["in the data"], r["n"], r["extra"]["years"]] for r in rows]
-    return dict(key="targets", number="Table 1", label="tab:targets", caption="Conferences and keywords for literature search.",
-                sources=["data/1_initial_corpus/initial_pull_2018_2022.csv"], columns=["Conference / target law", "Short name / keyword"],
-                extra_columns=["records in the initial pull", "years"], rows=rows, tex=src, checks=checks,
-                total=sum(n.values()),
-                csv=(["group", "name", "short_name_or_keyword", "venue_or_keyword (data)", "records_in_initial_pull", "years"], csv_rows),
-                what=f"{sum(n.values()):,} records: {sum(c[3] for c in conf):,} from {len(conf)} conferences, "
-                     f"{sum(c[3] for c in law):,} from {len(law)} ACM Digital Library keyword searches.")
+    dec = read(root, "data", "2_culling", "culling_decisions.csv")
+    lists = Counter(r["list"] for r in read(root, "data", "2_culling", "figure1_lists.csv"))
+    coded = read(root, "data", "3_deep_coding", "coded_papers.csv")
+
+    def listed(prefix):
+        names = [k for k in lists if k.startswith(prefix)]
+        return lists[names[0]] if len(names) == 1 else None
+
+    conf = [r for r in pull if r["source_type"] == "conference"]
+    kw = [r for r in pull if r["source_type"] != "conference"]
+    venues = sorted({SOURCE_NAME.get(r["venue_or_keyword"], r["venue_or_keyword"]) for r in conf})
+    laws = sorted({r["venue_or_keyword"] for r in kw})
+    # round 1 split (206): papers split one to one in round 1 (a duplicate group is one paper), less those already
+    # relevant in round 1 through a duplicate record that went no further (no exclusionary criterion applied)
+    grp = {r["paper_id"]: r["duplicate_group"] or r["paper_id"] for r in dec}
+    split_all = {grp[r["paper_id"]] for r in dec if r["round1_outcome"] == "split (1 relevant, 1 not relevant)"}
+    rel_r1 = {grp[r["paper_id"]] for r in dec if r["round1_outcome"] == "all voters: relevant"}
+    crit = {grp[r["paper_id"]] for r in dec if r["exclusionary_criterion_code"]}
+    split_gone = (split_all & rel_r1) - crit
+    r108 = sum(r["round1_outcome"] == "all voters: relevant" for r in dec)
+    r24, r65, r12, seed = (listed("fig1_relevant_after_revote"), listed("fig1_criteria_applied"),
+                           listed("fig1_relevant_via_criteria"), listed("seed_set"))
+    coded_official = [r for r in coded if "unofficial" not in r["coding_status"]]
+    boxes = [
+        ("records from 10 conferences", len(conf), f"initial_pull_2018_2022.csv: source_type = conference ({len(venues)} conferences)"),
+        ("records from 6 ACM Digital Library law keywords", len(kw), f"initial_pull_2018_2022.csv: ACM DL keyword search ({len(laws)} keywords)"),
+        ("culled (title and abstract)", len(dec), "culling_decisions.csv: one row per record of the culling tool"),
+        ("round 1: relevant", r108, "culling_decisions.csv: round1_outcome = all voters: relevant (figure1_lists.csv: "
+                                    f"{listed('fig1_round1_both_relevant')})"),
+        ("round 1: split", len(split_all - split_gone), f"culling_decisions.csv: {len(split_all)} papers split one to one in round 1 "
+                                                         f"(a duplicate group is one paper), less {len(split_gone)} already relevant "
+                                                         "in round 1 through a duplicate record"),
+        ("revote: relevant", r24, "figure1_lists.csv: fig1_relevant_after_revote"),
+        ("exclusionary criteria applied", r65, "figure1_lists.csv: fig1_criteria_applied"),
+        ("exclusionary criteria: relevant", r12, "figure1_lists.csv: fig1_relevant_via_criteria (culling_decisions.csv: "
+                                                 f"{sum(r['exclusionary_criterion_decision'] == 'relevant' for r in dec)} decided relevant)"),
+        ("seed set", seed, "figure1_lists.csv: seed_set (coded_papers.csv: "
+                           f"{sum(r['how_it_entered_coding'].startswith('seed') for r in coded)} entered coding as seed papers)"),
+        ("total", (r108 or 0) + (r24 or 0) + (r12 or 0) + (seed or 0), "108 + 24 + 12 + 13: the sum of the boxes"),
+        ("coded (duplicates removed)", len(coded_official), "coded_papers.csv: papers coded (one unofficial seed record left out)"),
+        ("final corpus", sum(r["coding_status"].startswith("final") for r in coded), "coded_papers.csv: coding_status = final corpus"),
+    ]
+    p = pv.get("Figure 1", {})
+    printed = {b["box"]: b["value"] for b in p.get("boxes", [])}
+    diffs = []
+    for box, n, _how in boxes:
+        if box in printed and printed[box] != n:
+            diffs.append(f"{box}: paper {printed[box]:,}, data {n:,}")
+    if p.get("conferences") and sorted(p["conferences"]) != venues:
+        diffs.append(f"conferences: paper {sorted(p['conferences'])}, data {venues}")
+    if p.get("law_keywords") and sorted(p["law_keywords"]) != laws:
+        diffs.append(f"law keywords: paper {sorted(p['law_keywords'])}, data {laws}")
+    rows = [{"cells": [box, n], "n": n, "in_paper": printed.get(box), "same": printed.get(box) == n, "extra": {"how": how}}
+            for box, n, how in boxes]
+    body = rows_tex([[tex(box), f"{n:,}".replace(",", "{,}"), tex(how)] for box, n, how in boxes], False)
+    src = "\n".join([GENERATED, r"\begin{table}[h]", r"\centering", r"\footnotesize",
+                     r"\caption{The numbers of Figure 1, from the data.}", r"\label{tab:figure1_numbers}",
+                     r"\begin{tabular}{lrp{3.5in}}", r"\toprule", r"\textbf{Box} & \textbf{Papers} & \textbf{From} \\", r"\midrule",
+                     *body, r"\bottomrule", r"\end{tabular}", r"\end{table}", ""])
+    return dict(key="figure1", number="Figure 1", label="fig:overview", caption="The numbers of Figure 1 (an overview of our process).",
+                sources=["data/1_initial_corpus/initial_pull_2018_2022.csv", "data/2_culling/culling_decisions.csv",
+                         "data/2_culling/figure1_lists.csv", "data/3_deep_coding/coded_papers.csv"],
+                columns=["Box", "Papers"], extra_columns=["how"], rows=rows, tex=src, checks=[],
+                compare=compared("Figure 1", pv, diffs, "every number of the figure, and its conferences and law keywords"),
+                csv=(["box", "papers", "in_paper", "same", "how"], [[b, n, printed.get(b, ""), "yes" if printed.get(b) == n else "no", h]
+                                                                   for b, n, h in boxes]),
+                what=f"Conferences: {', '.join(venues)}. ACM Digital Library law keywords: {', '.join(laws)}.")
 
 
-def table_questions(root):
+def table_questions(root, pv):
     qs = read(root, "data", "3_deep_coding", "question_set.csv")
-    body, rows, csv_rows = [], [], []
-    for section in ("General", "Technical", "Legal", "Ethics"):
+    irr = {r["question_key"]: r for r in read(root, "data", "3_deep_coding", "irr_pre_resolution_by_question.csv")}
+
+    def low(q):
+        try:
+            return float(irr.get(q["question_key"], {}).get("krippendorff_alpha", "")) <= LOW_ALPHA
+        except ValueError:
+            return False
+
+    sections = ("General", "Technical", "Legal", "Ethics")
+    body, rows, csv_rows, computed = [], [], [], []
+    for section in sections:
         body.append(SECTION_GRAY + r"\multicolumn{3}{l}{\phantom{xxx}\textbf{" + section + r"}} \\")
         part = [q for q in qs if q["section"] == section]
-        body += rows_tex([[tex(q["question (Table 2)"]), tex(q["values"].replace("–", "--")), tex(q["comment (Table 2)"])]
-                          for q in part], False)
+        body += rows_tex([[tex(q["question (Table 1)"]) + (r"\textsuperscript{$\diamond$}" if low(q) else ""),
+                           tex(q["values"].replace("–", "--")), tex(q["comment (Table 1)"])] for q in part], False)
         for q in part:
-            rows.append({"cells": [q["question (Table 2)"], q["values"], q["comment (Table 2)"]], "group": section,
-                         "extra": {"question_key": q["question_key"], "coded": q["coded"]}})
-            csv_rows.append([section, q["question (Table 2)"], q["values"], q["comment (Table 2)"], q["question_key"], q["coded"]])
-    left = [q["question_key"] for q in qs if q["section"] not in ("General", "Technical", "Legal", "Ethics")]
+            mark = "⋄" if low(q) else ""
+            rows.append({"cells": [q["question (Table 1)"] + mark, q["values"], q["comment (Table 1)"]], "group": section,
+                         "low_irr": low(q), "extra": {"question_key": q["question_key"], "coded": q["coded"]}})
+            csv_rows.append([section, q["question (Table 1)"], mark, q["values"], q["comment (Table 1)"], q["question_key"], q["coded"]])
+            computed.append((section, q["question (Table 1)"], q["values"], q["comment (Table 1)"], low(q)))
+    diffs = []
+    printed = pv.get("Table 1", {}).get("rows", [])
+    if printed:
+        if len(printed) != len(computed):
+            diffs.append(f"paper {len(printed)} questions, data {len(computed)}")
+        for i, (p, c) in enumerate(zip(printed, computed), 1):
+            sec, qtext, vals, com, lo = c
+            for what, a, b in (("section", p["section"], sec), ("question", p["question"], qtext), ("values", p["values"], vals),
+                               ("comment", p["comment"], com)):
+                if canon(a) != canon(b):
+                    diffs.append(f"row {i}, {what}: paper {a!r}, data {b!r}")
+            if p["low_irr"] != lo:
+                diffs.append(f"row {i} ({qtext}): ⋄ in the paper {'yes' if p['low_irr'] else 'no'}, data {'yes' if lo else 'no'}")
+        for r, p in zip(rows, printed):
+            r["in_paper"] = "⋄" if p["low_irr"] else ""
+            r["same"] = (p["low_irr"] == r["low_irr"] and canon(p["question"]) == canon(r["cells"][0])
+                         and canon(p["values"]) == canon(r["cells"][1]) and canon(p["comment"]) == canon(r["cells"][2]))
+    left = [q["question_key"] for q in qs if q["section"] not in sections]
     src = "\n".join([
-        "% generated by scripts/paper_tables.py from the released data -- do not edit by hand",
-        r"\begin{table*}[]", r"\caption{The final \questionSet{} answered by coders per paper. }", r"\vspace{-10pt}", r"\centering",
-        r"\footnotesize", r"\label{tab:questions}", r"\begin{tabular}{lll}", r"\toprule",
+        GENERATED, r"\begin{table*}[]",
+        r"\caption{The final \questionSet{}. The $\diamond$ means low pre-resolution inter-rater reliability scores ($\alpha \leq 0.40$).}",
+        r"\vspace{-10pt}", r"\centering", r"\footnotesize", r"\label{tab:questions}", r"\begin{tabular}{lll}", r"\toprule",
         r"\textbf{} & \textbf{Values} & \textbf{Comment} \\ \midrule", *body, r"\bottomrule", r"\end{tabular}%", r"\end{table*}", ""])
-    return dict(key="questions", number="Table 2", label="tab:questions", caption="The final Question Set answered by coders per paper.",
-                sources=["data/3_deep_coding/question_set.csv"], columns=["Question", "Values", "Comment"], extra_columns=[],
-                rows=rows, tex=src, checks=[f"question(s) in no section: {left}"] if left else [],
-                csv=(["section", "question", "values", "comment", "question_key", "coded"], csv_rows),
-                what=f"{len(qs)} questions in {len({q['section'] for q in qs})} sections.")
+    n_low = sum(r["low_irr"] for r in rows)
+    return dict(key="questions", number="Table 1", label="tab:questions",
+                caption="The final Question Set. The ⋄ means low pre-resolution inter-rater reliability scores (α ≤ 0.40).",
+                sources=["data/3_deep_coding/question_set.csv", "data/3_deep_coding/irr_pre_resolution_by_question.csv"],
+                columns=["Question", "Values", "Comment"], extra_columns=[], rows=rows, tex=src,
+                checks=[f"question(s) in no section: {left}"] if left else [],
+                compare=compared("Table 1", pv, diffs, "every question, its values, comment and ⋄"),
+                csv=(["section", "question", "low_irr_marker", "values", "comment", "question_key", "coded"], csv_rows),
+                what=f"{len(qs)} questions in {len({q['section'] for q in qs})} sections; ⋄ on {n_low}: pre-resolution "
+                     f"Krippendorff's α at most {LOW_ALPHA:.2f} (the values are on the IRR page).")
 
 
-def themed_tables(root):
+def themed_tables(root, pv):
     dec = read(root, "data", "3_deep_coding", "coding_decisions.csv")
     final = [r for r in dec if r["coding_status"] == "final"]
     papers = sorted({r["paper_id"] for r in final})
@@ -327,23 +509,33 @@ def themed_tables(root):
         if outside:
             checks.append(f"{len(set(outside))} counted paper(s) are not in the denominator: {sorted(set(outside))}")
         has_ex = any(e is not None for _l, e, _p in spec_rows)
+        printed = {canon(r["label"]): r for r in pv.get(number, {}).get("rows", [])}
         rows, cells_tex, csv_rows = [], [], []
         for l in labels:
-            ps = sorted(by_label[l], key=lambda p: (p[0], int(p[1:])))
+            ps = sorted(by_label[l], key=pid_order)
             n, pct = len(ps), percent(len(ps), den)
             ex_tex, ex_ids = example.get(key(l), ("", []))
             ex_tex, ex_ids = ex_tex or "", list(ex_ids or [])
             not_counted = [p for p in ex_ids if p not in by_label[l]]
             if not_counted:
                 checks.append(f"{number}, row {l!r}: example paper(s) {', '.join(not_counted)} not counted in this row")
+            pr = printed.get(canon(l))
             cells_tex.append([tex(l), ex_tex, str(pct)] if has_ex else [tex(l), str(pct)])
             rows.append({"cells": [l] + ([plain_from_tex(ex_tex)] if has_ex else []) + [pct], "n": n, "pct": pct, "papers": ps,
-                         "example_papers": ex_ids, "examples_counted": not not_counted, "themes": sorted(themes_of_label[l])})
-            csv_rows.append([l, plain_from_tex(ex_tex), n, den, pct, "; ".join(ex_ids), "; ".join(ps),
-                             SEP.join(sorted(themes_of_label[l]))])
+                         "example_papers": ex_ids, "examples_counted": not not_counted, "themes": sorted(themes_of_label[l]),
+                         "in_paper": pr["pct"] if pr else None, "same": bool(pr) and pr["pct"] == pct})
+            csv_rows.append([l, plain_from_tex(ex_tex), n, den, pct, pr["pct"] if pr else "", "yes" if pr and pr["pct"] == pct else "no",
+                             "; ".join(ex_ids), "; ".join(ps), SEP.join(sorted(themes_of_label[l]))])
         header = [head, "Example", r"\%"] if has_ex else [head, r"\%"]
         src = table_tex(env, caption, lab, size, spec, header, rows_tex(cells_tex, first_gray),
-                        "[ht]" if number == "Table 8" else "[]")
+                        "[ht]" if number == "Table 7" else "[]")
+        # the paper's rows, percentages, order and example text
+        diffs = compare_rows([(canon(r["cells"][0]), r["cells"][0], r["pct"]) for r in rows],
+                             [(canon(r["label"]), r["label"], r["pct"]) for r in pv.get(number, {}).get("rows", [])], "row")
+        for r in pv.get(number, {}).get("rows", []):
+            ex = example.get(key(r["label"]))
+            if "example" in r and ex and canon(plain_from_tex(ex[0] or "")) != canon(r["example"]):
+                diffs.append(f"row {r['label']!r}: example text differs (paper {r['example']!r})")
         # themes of this question that are counted in the data but not printed in the table
         unprinted = sorted(((t, len(ps)) for (qq, t), ps in counted.items() if qq == q and (q, t) not in label), key=lambda x: -x[1])
         # recount: consensus codes -> themes through the mapping, compared with themes_counted_in_paper. The theme
@@ -369,20 +561,22 @@ def themed_tables(root):
                           f"counted under: {', '.join(diff)}")
         info = []
         if aliased:
-            info.append(f"{len(aliased)} paper(s) answered \u201cna\u201d, which the theme analysis recorded as \u201cnone\u201d "
-                        f"or \u201cnot mentioned\u201d (counted under N/A where the table has that row): {', '.join(aliased)}")
+            info.append(f"{len(aliased)} paper(s) answered “na”, which the theme analysis recorded as “none” "
+                        f"or “not mentioned” (counted under N/A where the table has that row): {', '.join(aliased)}")
         out.append(dict(
             key=lab.split(":")[1], number=number, label=lab, caption=caption, question_key=q,
             sources=["data/3_deep_coding/coding_decisions.csv", "data/4_thematic_analysis/code_to_theme_mapping.csv"],
             columns=[head, "Example", "%"] if has_ex else [head, "%"], extra_columns=["papers"],
             denominator={"n": den, "what": DENOMINATOR_TEXT[den_q], "question_key": den_q or ""},
             rows=rows, tex=src, checks=checks, info=info, unprinted_themes=[{"theme": t, "n": n} for t, n in unprinted],
-            csv=(["row", "example", "papers", "denominator", "percent", "example_papers", "papers_counted", "themes (a.py)"], csv_rows),
+            compare=compared(number, pv, diffs, "every row, its percentage, the row order and the example text"),
+            csv=(["row", "example", "papers", "denominator", "percent", "percent_in_paper", "same", "example_papers",
+                  "papers_counted", "themes (a.py)"], csv_rows),
             what=f"Percent of {den} {DENOMINATOR_TEXT[den_q]}; a paper can count in several rows."))
-    return out, papers, cons
+    return out, papers, cons, final
 
 
-def table_venues(root, papers, cons):
+def table_venues(root, papers, cons, pv):
     order = {name: i for i, name in enumerate(VENUE_SHORT)}
     counted = defaultdict(list)
     checks = []
@@ -397,47 +591,216 @@ def table_venues(root, papers, cons):
                 name = v
             counted[name].append(p)
     names = sorted(counted, key=lambda n: (-len(counted[n]), order.get(n, 999), n))
+    printed = {canon(r["venue"]): r["count"] for r in pv.get("Table 8", {}).get("rows", [])}
     body = rows_tex([[tex(n), str(len(counted[n]))] for n in names], True)
     src = "\n".join([
-        "% generated by scripts/paper_tables.py from the released data -- do not edit by hand",
-        r"\begin{table}[H]", r"\centering", r"\footnotesize", r"\caption{Venues associated with the final corpus of papers.}",
+        GENERATED, r"\begin{table}[H]", r"\centering", r"\footnotesize", r"\caption{Venues associated with the final corpus of papers.}",
         r"\vspace{-10pt}", r"\label{tab:venues}", r"\begin{tabular}{>{\raggedright\arraybackslash}p{6cm} r}", r"\toprule",
         r"\textbf{Short-Name Venue} & \textbf{Count} \\", r"\midrule", *body, r"\bottomrule", r"\end{tabular}", r"\end{table}", ""])
-    rows = [{"cells": [n, len(counted[n])], "n": len(counted[n]), "papers": sorted(counted[n], key=lambda p: (p[0], int(p[1:]))),
-             "extra": {"short": VENUE_SHORT.get(n, "")}} for n in names]
-    csv_rows = [[n, VENUE_SHORT.get(n, ""), len(counted[n]), "; ".join(r["papers"])] for n, r in zip(names, rows)]
+    rows = [{"cells": [n, len(counted[n])], "n": len(counted[n]), "papers": sorted(counted[n], key=pid_order),
+             "extra": {"short": VENUE_SHORT.get(n, "")}, "in_paper": printed.get(canon(n)),
+             "same": printed.get(canon(n)) == len(counted[n])} for n in names]
+    csv_rows = [[n, VENUE_SHORT.get(n, ""), len(counted[n]), printed.get(canon(n), ""),
+                 "yes" if printed.get(canon(n)) == len(counted[n]) else "no", "; ".join(r["papers"])] for n, r in zip(names, rows)]
+    diffs = compare_rows([(canon(n), n, len(counted[n])) for n in names],
+                         [(canon(r["venue"]), r["venue"], r["count"]) for r in pv.get("Table 8", {}).get("rows", [])], "venue")
+    for n in names:                              # which papers a venue that is not in the paper holds
+        if canon(n) not in printed:
+            diffs.append(f"the data's {n!r}: {', '.join(sorted(counted[n], key=pid_order))}")
     total = sum(len(v) for v in counted.values())
-    return dict(key="venues", number="Table 9", label="tab:venues", caption="Venues associated with the final corpus of papers.",
+    return dict(key="venues", number="Table 8", label="tab:venues", caption="Venues associated with the final corpus of papers.",
                 sources=["data/3_deep_coding/coding_decisions.csv (question conference_list)"], columns=["Venue", "Count"],
                 extra_columns=["papers"], rows=rows, tex=src, checks=checks,
-                csv=(["venue", "short_name", "papers", "papers_counted"], csv_rows),
+                compare=compared("Table 8", pv, diffs, "every venue, its count and the row order"),
+                csv=(["venue", "short_name", "papers", "count_in_paper", "same", "papers_counted"], csv_rows),
                 what=f"{len(papers)} papers, {len(names)} venues; the counts add up to {total}.")
 
 
-def table_criteria(root):
-    crit = [r for r in read(root, "data", "2_culling", "exclusionary_criteria.csv") if r["table10_row"].strip()]
-    crit.sort(key=lambda r: int(r["table10_row"]))
+def table_criteria(root, pv):
+    crit = [r for r in read(root, "data", "2_culling", "exclusionary_criteria.csv") if r["table9_row"].strip()]
+    crit.sort(key=lambda r: int(r["table9_row"]))
     body = rows_tex([[tex(r["criterion"]), tex(r["include"])] for r in crit], True)
     src = "\n".join([
-        "% generated by scripts/paper_tables.py from the released data -- do not edit by hand",
-        r"\begin{table}[h!]", r"\centering", r"\footnotesize", r"\caption{Refined exclusions used to filter papers on our \researchObjective.}",
+        GENERATED, r"\begin{table}[h!]", r"\centering", r"\footnotesize", r"\caption{Refined exclusions used to filter papers on our \researchObjective.}",
         r"\vspace{-10pt}", r"\label{app:exclusions}", r"\begin{tabular}{p{6cm}c}", r"\toprule",
         r"\textbf{Exclusionary Criteria} & \textbf{Include} \\", r"\midrule", *body, r"\bottomrule", r"\end{tabular}%", r"\end{table}", ""])
+
     def ids(s):
         return [x.strip() for x in s.split(";") if x.strip()]
-    rows = [{"cells": [r["criterion"], r["include"]], "extra": {"code": r["code"], "records": int(r["records"] or 0),
-             "decided": len(ids(r["decided_by_this_rule"]))}, "papers": ids(r["decided_by_this_rule"])} for r in crit]
-    csv_rows = [[r["table10_row"], r["code"], r["criterion"], r["include"], r["records"], len(ids(r["decided_by_this_rule"])),
-                 r["decided_by_this_rule"]] for r in crit]
-    return dict(key="exclusionary_criteria", number="Table 10", label="app:exclusions",
+
+    printed = pv.get("Table 9", {}).get("rows", [])
+    diffs = []
+    if printed and len(printed) != len(crit):
+        diffs.append(f"paper {len(printed)} criteria, data {len(crit)}")
+    for i, (p, r) in enumerate(zip(printed, crit), 1):
+        if canon(p["criterion"]) != canon(r["criterion"]):
+            diffs.append(f"row {i}: paper {p['criterion']!r}, data {r['criterion']!r}")
+        if canon(p["include"]) != canon(r["include"]):
+            diffs.append(f"row {i} ({r['criterion'][:40]}...): include paper {p['include']}, data {r['include']}")
+    rows = []
+    for i, r in enumerate(crit):
+        p = printed[i] if i < len(printed) else None
+        same = bool(p) and canon(p["criterion"]) == canon(r["criterion"]) and canon(p["include"]) == canon(r["include"])
+        rows.append({"cells": [r["criterion"], r["include"]], "extra": {"code": r["code"], "records": int(r["records"] or 0),
+                     "decided": len(ids(r["decided_by_this_rule"]))}, "papers": ids(r["decided_by_this_rule"]),
+                     "in_paper": p["include"] if p else None, "same": same})
+    csv_rows = [[r["table9_row"], r["code"], r["criterion"], r["include"], x["in_paper"] or "", "yes" if x["same"] else "no",
+                 r["records"], len(ids(r["decided_by_this_rule"])), r["decided_by_this_rule"]] for r, x in zip(crit, rows)]
+    return dict(key="exclusionary_criteria", number="Table 9", label="app:exclusions",
                 caption="Refined exclusions used to filter papers on our research objective.",
                 sources=["data/2_culling/exclusionary_criteria.csv"], columns=["Exclusionary criteria", "Include"],
                 extra_columns=["records", "decided"], rows=rows, tex=src, checks=[],
-                csv=(["table10_row", "code", "criterion", "include", "records", "decided_by_this_rule", "papers_decided"], csv_rows),
+                compare=compared("Table 9", pv, diffs, "every criterion, in order, and its include value"),
+                csv=(["table9_row", "code", "criterion", "include", "include_in_paper", "same", "records", "decided_by_this_rule",
+                      "papers_decided"], csv_rows),
                 what=f"{len(crit)} criteria; records = times a coder applied the rule, decided = papers whose outcome it decided.")
 
 
-def appendix_f(root):
+def parse_pincite(item):
+    """One pincite as the authors' analysis script read it: (kind, section, subsection, statute)."""
+    if item == "No pincites used" or "caselaw" in item or "ICANN Temporary Specification" in item:
+        return ("other", "--", "--", "--")
+    sp = item.split(" ")
+    kinds = {"article": "article", "artcile": "article", "recital": "recital", "section": "section",
+             "161.116": "section 161.116", "caselaw": "caselaw", "title": "title"}
+    if sp[0] not in kinds:
+        raise ValueError(f"pincite {item!r}: unknown kind {sp[0]!r}")
+    section, sub = sp[1], "--"
+    if len(sp) == 4 and "e-commerce" not in item:
+        sub, statute = sp[2], sp[3].replace("(", "").replace(")", "")
+    elif len(sp) == 4:
+        statute = sp[3].replace("directive", "e-commerce directive").replace(")", "")
+    elif len(sp) > 4:
+        statute = ("".join(sp[3:]).replace("(", "").replace(")", "").replace("workingparty", "gdpr working party")
+                   .replace("FederalOrdinance", "Swiss Federal Ordinance")
+                   .replace("againstunfaircompetitionuwg", "act against unfair competition (uwg)")
+                   .replace("Directive;DirectiveonthePrivacyandElectronicCommunicationsDirective", "epd"))
+    else:
+        statute = sp[2].replace("(", "").replace(")", "")
+    return kinds[sp[0]], section, sub, statute
+
+
+def legal_order(sub):
+    """(1) < (1)(a) < (1)(b) < (2) < (11)"""
+    return tuple((0, int(p), "") if p.isdigit() else (1, 0, p.lower()) for p in (re.findall(r"\(([^()]*)\)", sub) or [sub]))
+
+
+def table_pincites(root, final, pv):
+    """Table 10, counted as the authors' analysis script counted it: for each provision, the distinct papers citing it;
+    for each subsection, the distinct papers citing it (a paper citing two subsections counts in both); N/A, the papers
+    citing the provision with no subsection. Subsections cited by fewer than MIN_PAPERS papers share a line per number
+    of papers. Two corrections, as the caption says: GDPR Art. 5(3) is counted as ePrivacy Directive Art. 5(3), and
+    GDPR Art. 13(1)(a)(b) as 13(1)(a) and 13(1)(b)."""
+    cites, recoded, compound, raw = [], Counter(), Counter(), set()
+    for r in final:
+        if r["question_key"] != "legal_pincites":
+            continue
+        for item in (t.strip() for t in r["themes_counted_in_paper"].split(SEP)):
+            if not item:
+                continue
+            raw.add((r["paper_id"], item))
+            kind, section, sub, statute = parse_pincite(item)
+            kind, section, sub, statute = kind.strip().capitalize(), section.strip(), sub.strip(), statute.strip().lower()
+            if (statute, kind, section, sub) in PINCITE_RECODE:
+                recoded[(statute, kind, section, sub)] += 1
+                statute = PINCITE_RECODE[(statute, kind, section, sub)]
+            cites.append((STATUTE_TO_LAW.get(statute), kind, section, sub, r["paper_id"]))
+    records = []
+    for (law, kind, section), subject in PINCITE_TOPICS:
+        hits = [c for c in cites if c[:3] == (law, kind, section)]
+        by_sub, whole = defaultdict(set), set()
+        for _l, _k, _s, sub, paper in hits:
+            if sub.lower() in NO_SUBSECTION:
+                whole.add(paper)
+                continue
+            if sub in COMPOUND_SUBSECTIONS:
+                compound[(law, kind, section, sub)] += 1
+            for part in COMPOUND_SUBSECTIONS.get(sub, (sub,)):
+                by_sub[part].add(paper)
+        ranked = sorted(((s, len(p)) for s, p in by_sub.items()), key=lambda sn: (-sn[1], legal_order(sn[0])))
+        bars = [(s, n) for s, n in ranked if n >= MIN_PAPERS] + ([(None, len(whole))] if whole else [])
+        bars.sort(key=lambda sn: -sn[1])           # stable: on ties, subsections in legal order, then N/A
+        rest = defaultdict(list)
+        for s, n in ranked:
+            if n < MIN_PAPERS:
+                rest[n].append(s)
+        records.append({"law": law, "kind": kind, "section": section, "subject": subject,
+                        "papers": sorted({c[4] for c in hits}, key=pid_order), "bars": bars, "rest": sorted(rest.items(), reverse=True),
+                        "provision": KIND_LABEL[kind] + section + PROVISION_SUFFIX.get(law, ""),
+                        "provision_tex": KIND_TEX[kind] + tex(section) + PROVISION_SUFFIX.get(law, "")})
+    grouped = []
+    for heading, laws in PINCITE_GROUPS:
+        part = sorted((r for r in records if r["law"] in laws), key=lambda r: -len(r["papers"]))   # stable: ties keep the order above
+        for r in part:
+            r["group"] = heading
+        grouped += part
+
+    def gloss(r, s):
+        g = PINCITE_GLOSS.get((r["law"], r["kind"], r["section"], s), "")
+        return f"{s} {g}".strip()
+
+    def counts(r):                               # subsection (or N/A) -> papers, as in paper_values.json
+        d = {("N/A" if s is None else s): n for s, n in r["bars"]}
+        for n, subs in r["rest"]:
+            d.update({s: n for s in subs})
+        return d
+
+    def bars_text(r):
+        parts = [f"{NA_BAR if s is None else gloss(r, s)}: {n}" for s, n in r["bars"]]
+        parts += [f"{', '.join(subs)}: {n if len(subs) == 1 else f'{n} each'}" for n, subs in r["rest"]]
+        return "; ".join(parts)
+
+    printed = {(p["law"], canon(p["provision"])): p for p in pv.get("Table 10", {}).get("rows", [])}
+    diffs = compare_rows([((r["group"], canon(r["provision"])), f"{r['group']} {r['provision']}", len(r["papers"])) for r in grouped],
+                         [((p["law"], canon(p["provision"])), f"{p['law']} {p['provision']}", p["papers"])
+                          for p in pv.get("Table 10", {}).get("rows", [])], "provision")
+    rows, csv_rows, body = [], [], []
+    last = None
+    for r in grouped:
+        p = printed.get((r["group"], canon(r["provision"])))
+        c = counts(r)
+        if p and p["bars"] != c:
+            ds = sorted(set(p["bars"]) | set(c), key=lambda s: (s == "N/A", legal_order(s) if s != "N/A" else ()))
+            diffs.append(f"{r['group']} {r['provision']}: subsections differ: " + "; ".join(
+                f"{s} paper {p['bars'].get(s, 0)}, data {c.get(s, 0)}" for s in ds if p["bars"].get(s) != c.get(s)))
+        same = bool(p) and p["papers"] == len(r["papers"]) and p["bars"] == c
+        paper_text = ("; ".join(f"{s}: {n}" for s, n in p["bars"].items()) if p else "")
+        rows.append({"cells": [r["provision"], r["subject"], bars_text(r), len(r["papers"])], "group": r["group"],
+                     "n": len(r["papers"]), "papers": r["papers"], "in_paper": p["papers"] if p else None, "same": same,
+                     "subsections": c, "subsections_in_paper": p["bars"] if p else None})
+        csv_rows.append([r["group"], r["provision"], r["subject"], len(r["papers"]), p["papers"] if p else "",
+                         "; ".join(f"{s}: {n}" for s, n in c.items()), paper_text, "yes" if same else "no", "; ".join(r["papers"])])
+        if r["group"] != last:
+            body += [r"\midrule", r"\multicolumn{3}{l}{\emph{" + tex(r["group"]) + r"}} \\"]
+            j = 0
+            last = r["group"]
+        body.append((GRAY if j % 2 == 0 else "") + r["provision_tex"] + r"\par{\scriptsize " + tex(r["subject"]) + "} & "
+                    + tex(bars_text(r)).replace(f"{NA_BAR}:", r"\emph{N/A---no pincite reference}:").replace("“", "``").replace("”", "''")
+                    + " & " + str(len(r["papers"])) + r" \\")
+        j += 1
+    notes = [f"GDPR Art. 13(1)(a)(b) counted as 13(1)(a) and 13(1)(b) (n = {sum(compound.values())})",
+             f"GDPR Art. 5(3) counted as ePrivacy Directive Art. 5(3) (n = {sum(recoded.values())})"]
+    caption = ("Legal provisions cited by pincite. Some pincites, with clear errors, were corrected (e.g., GDPR Art. 13(1)(a)(b) "
+               f"counted as 13(1)(a) and 13(1)(b) (n = {sum(compound.values())}); Art. 29 (WP) as Article 29 Working Party "
+               "(Directive 95/46/EC), not GDPR Art. 29; GDPR Art. 5(3) is counted as ePrivacy Directive Art. 5(3) "
+               f"(n = {sum(recoded.values())})).")
+    src = "\n".join([GENERATED, r"% needs \usepackage{booktabs}, \usepackage{tabularx} and \usepackage[table]{xcolor}",
+                     r"\begin{table}[!t]", r"\centering", r"\footnotesize", r"\caption{" + tex(caption) + "}", r"\label{tab:pincites}",
+                     r"\scriptsize", r"\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.25in}>{\raggedright\arraybackslash}Xr}",
+                     r"\toprule", r"Provision & Subsection cited: papers citing it & Papers \\", *body, r"\bottomrule",
+                     r"\end{tabularx}", r"\end{table}", ""])
+    return dict(key="pincites", number="Table 10", label="tab:pincites", caption=caption,
+                sources=["data/3_deep_coding/coding_decisions.csv (question legal_pincites, column themes_counted_in_paper)"],
+                columns=["Provision", "Subject", "Subsection cited: papers citing it", "Papers"], extra_columns=["papers"],
+                rows=rows, tex=src, checks=[], info=notes,
+                compare=compared("Table 10", pv, diffs, "every provision, its number of papers, every subsection's number and the row order"),
+                csv=(["law", "provision", "subject", "papers", "papers_in_paper", "subsections", "subsections_in_paper", "same",
+                      "papers_counted"], csv_rows),
+                what=f"{len({p for p, _i in raw})} papers of the final corpus cite at least one pincite ({len(raw)} pincites in "
+                     f"all); the table has the {len(grouped)} provisions it prints. Subsections cited by one paper share a line.")
+
+
+def appendix_f(root, pv):
     papers = [p for p in read(root, "data", "3_deep_coding", "coded_papers.csv") if p["coding_status"].startswith("final")]
     papers.sort(key=lambda p: int(p["appendix_F_number"]))
     checks = []
@@ -450,34 +813,81 @@ def appendix_f(root):
         if p["appendix_F_tag"] and not tag:
             checks.append(f"{p['paper_id']}: unknown tag {p['appendix_F_tag']!r}")
         items_tex.append(r"\item " + tex(p["title"]) + (" " + tag if tag else ""))
-    src = "\n".join([
-        "% generated by scripts/paper_tables.py from the released data -- do not edit by hand",
-        r"\begin{enumerate}[nosep, leftmargin=*, before=\small, after=\normalsize]", *items_tex, r"\end{enumerate}", ""])
-    rows = [{"cells": [int(p["appendix_F_number"]), p["title"], p["appendix_F_tag"]], "papers": [p["paper_id"]]} for p in papers]
-    csv_rows = [[p["appendix_F_number"], p["paper_id"], p["title"], p["appendix_F_tag"]] for p in papers]
+    src = "\n".join([GENERATED, r"\begin{enumerate}[nosep, leftmargin=*, before=\small, after=\normalsize]", *items_tex,
+                     r"\end{enumerate}", ""])
+    printed = {r["number"]: r for r in pv.get("Appendix F", {}).get("rows", [])}
+    diffs = []
+    if printed and len(printed) != len(papers):
+        diffs.append(f"paper {len(printed)} papers, data {len(papers)}")
+    rows = []
+    for p in papers:
+        n = int(p["appendix_F_number"])
+        pr = printed.get(n)
+        same = bool(pr) and alnum(pr["title"]) == alnum(p["title"]) and pr["tag"] == p["appendix_F_tag"]
+        if pr and alnum(pr["title"]) != alnum(p["title"]):
+            diffs.append(f"{n}: title in the paper {pr['title']!r}, data {p['title']!r}")
+        if pr and pr["tag"] != p["appendix_F_tag"]:
+            diffs.append(f"{n}: tag in the paper {pr['tag']!r}, data {p['appendix_F_tag']!r}")
+        rows.append({"cells": [n, p["title"], p["appendix_F_tag"]], "papers": [p["paper_id"]], "in_paper": pr["tag"] if pr else None,
+                     "same": same})
+    csv_rows = [[p["appendix_F_number"], p["paper_id"], p["title"], p["appendix_F_tag"], "yes" if r["same"] else "no"]
+                for p, r in zip(papers, rows)]
     tags = Counter(p["appendix_F_tag"] for p in papers if p["appendix_F_tag"])
     return dict(key="final_corpus", number="Appendix F", label="", caption="The final corpus.",
                 sources=["data/3_deep_coding/coded_papers.csv"], columns=["#", "Title", "Tag"], extra_columns=[], rows=rows,
-                tex=src, checks=checks, csv=(["number", "paper_id", "title", "tag"], csv_rows),
+                tex=src, checks=checks, compare=compared("Appendix F", pv, diffs, "every paper's number, title and tag"),
+                csv=(["number", "paper_id", "title", "tag", "same_as_paper"], csv_rows),
                 what=f"{len(papers)} papers; " + ", ".join(f"{n} tagged {t}" for t, n in sorted(tags.items())) + ".")
 
 
-def build(root, out_dir=None, quiet=False):
+def compute(root=ROOT):
+    """Every table, computed from the data under root and compared with paper_values.json (nothing is written)."""
+    root = str(root)
+    pv = paper_values()
+    themed, papers, cons, final = themed_tables(root, pv)
+    return [figure1(root, pv), table_questions(root, pv), *themed, table_venues(root, papers, cons, pv), table_criteria(root, pv),
+            table_pincites(root, final, pv), appendix_f(root, pv)], len(papers)
+
+
+def dataframes(root=None):
+    """Every table as a pandas DataFrame, keyed "Figure 1", "Table 1", ..., "Table 10", "Appendix F": the rows of its
+    CSV (counts, denominators, the value printed in the paper, the papers counted). Computed from the data files;
+    nothing is written."""
+    import pandas as pd
+    tables, _n = compute(root or ROOT)
+    return {t["number"]: pd.DataFrame(t["csv"][1], columns=t["csv"][0]) for t in tables}
+
+
+def report(tables):
+    lines = []
+    for t in tables:
+        c = t["compare"]
+        if c["same"] is None:
+            lines.append(f"{t['number']}: not compared ({c['what']})")
+        elif c["same"]:
+            lines.append(f"{t['number']}: same as the paper ({c['what']})")
+        else:
+            lines.append(f"{t['number']}: DIFFERS from the paper in {len(c['differences'])} point(s):")
+            lines += [f"    - {d}" for d in c["differences"]]
+    return lines
+
+
+def build(root=ROOT, out_dir=None, quiet=False):
     root = str(root)
     out = Path(out_dir) if out_dir else Path(root) / "visualizer" / "figures" / "paper_tables"
     out.mkdir(parents=True, exist_ok=True)
-    themed, papers, cons = themed_tables(root)
-    tables = [table_targets(root), table_questions(root), *themed, table_venues(root, papers, cons), table_criteria(root),
-              appendix_f(root)]
+    tables, n_final = compute(root)
     files = []
     for t in tables:
-        stem = "appendix_F_final_corpus" if t["key"] == "final_corpus" else "tab_" + t["key"]
+        stem = {"final_corpus": "appendix_F_final_corpus", "figure1": "figure1_numbers"}.get(t["key"], "tab_" + t["key"])
         (out / f"{stem}.tex").write_text(t["tex"], encoding="utf-8")
         header, rows = t.pop("csv")
         write_csv(out / f"{stem}.csv", header, rows)
         t["files"] = {"tex": f"{stem}.tex", "csv": f"{stem}.csv"}
         files += [f"{stem}.tex", f"{stem}.csv"]
-    doc = {"made_by": "scripts/paper_tables.py", "final_corpus": len(papers), "tables": tables}
+    differ = [t["number"] for t in tables if t["compare"]["same"] is False]
+    doc = {"made_by": "scripts/paper_tables.py", "paper_values": "scripts/paper_values.json", "final_corpus": n_final,
+           "compared": sum(t["compare"]["same"] is not None for t in tables), "differ": differ, "tables": tables}
     (out / "paper_tables.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not quiet:
         for t in tables:
@@ -486,15 +896,21 @@ def build(root, out_dir=None, quiet=False):
                 cells = [str(c) for c in r["cells"]]
                 if "n" in r and "pct" in r:
                     cells = [cells[0], f"n={r['n']}", f"{r['pct']}%"]
-                print("   " + " | ".join(c if len(c) < 70 else c[:67] + "..." for c in cells))
+                mark = "" if r.get("same") is None else ("" if r["same"] else f"   <- paper: {r.get('in_paper')}")
+                print("   " + " | ".join(c if len(c) < 70 else c[:67] + "..." for c in cells) + mark)
             for c in t["checks"]:
                 print("   CHECK:", c)
             for c in t.get("info", []):
                 print("   note:", c)
             print()
-        print(f"wrote {len(files) + 1} files to {os.path.relpath(out, root)}")
+        print("\n".join(["Compared with the paper (scripts/paper_values.json):"] + report(tables)))
+        print(f"\nwrote {len(files) + 1} files to {os.path.relpath(out, root)}")
     return doc
 
 
 if __name__ == "__main__":
-    build(Path(__file__).resolve().parent.parent)
+    if "--check" in sys.argv[1:]:
+        tabs, _n = compute(ROOT)
+        print("\n".join(report(tabs)))
+        sys.exit(1 if any(t["compare"]["same"] is False for t in tabs) else 0)
+    build(ROOT)

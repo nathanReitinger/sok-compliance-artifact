@@ -43,7 +43,7 @@
   const PAP = K ? K.papers : [], PAPid = Object.fromEntries(PAP.map((p) => [p.id, p]));
   const DEC = {};
   if (K) K.decisions.forEach((r) => { const o = {}; K.dcols.forEach((c, i) => (o[c] = r[i])); (DEC[o.pid] = DEC[o.pid] || {})[o.q] = o; });
-  const QS = K ? K.questions.map((q) => ({ key: q.question_key, section: q.section, label: q["question (Table 2)"], values: q.values, comment: q["comment (Table 2)"], coded: !String(q.coded || "yes").startsWith("no") })) : [];
+  const QS = K ? K.questions.map((q) => ({ key: q.question_key, section: q.section, label: q["question (Table 1)"], values: q.values, comment: q["comment (Table 1)"], coded: !String(q.coded || "yes").startsWith("no") })) : [];
   const QC = QS.filter((q) => q.coded), NOTCODED = new Set(QS.filter((q) => !q.coded).map((q) => q.key));
   const QLAB = Object.fromEntries(QS.map((q) => [q.key, q.label]));
   const RES = K ? Object.fromEntries(K.resolution.map((r) => [r.question_key, r])) : {};
@@ -106,9 +106,9 @@
   const pchip = (pid, href, title) => `<a class="pchip" href="${href || L.paper(pid)}" title="${esc(title || (PAPid[pid] || {}).title || "")}">${esc(pid)}</a>`;
   const NOT_FIG1 = new Set(["cal80", "reldispute"]);
   const listChips = (groups) => groups.map(([k, g]) => `<a class="chip plain" href="${L.list(k)}">${NOT_FIG1.has(k) ? "" : "Figure 1: "}${esc(g.label)} (${g.n})</a>`).join("");
-  // Table 10's rules in its printed order: [rule code, criterion, include]; the printed table has no rule column
+  // Table 9's rules in its printed order: [rule code, criterion, include]; the printed table has no rule column
   const CRIT = M.criteria || [], CRITROW = Object.fromEntries(CRIT.map((c, i) => [c[0], i + 1]));
-  const critChip = (o) => chip(o.cdec === "relevant" ? "yes" : "no", esc(o.ccode), `Rule ${o.ccode} (Table 10, row ${CRITROW[o.ccode] || "?"}): ${o.ctext} (${o.cdec})`);
+  const critChip = (o) => chip(o.cdec === "relevant" ? "yes" : "no", esc(o.ccode), `Rule ${o.ccode} (Table 9, row ${CRITROW[o.ccode] || "?"}): ${o.ctext} (${o.cdec})`);
   const NC_CHIP = `<span class="chip nc" title="${NC_NOTE}">quote · not coded</span>`;
 
   // ---------------------------------------------------------------- tables: sorting links, pages of 100 rows, clickable rows
@@ -289,7 +289,7 @@
   const NOTES = {
     conf: `Figure 1's ${fmt(N.conf)}: every paper from the ten venues' proceedings (2018 to 2022).`,
     kw: `Figure 1's ${fmt(N.kw)} are search results; they are ${fmt(fcount.kw)} distinct papers (${fmt(N.conf)} + ${fmt(fcount.kw)} = ${fmt(CR.length)}).`,
-    exa: `${fmt(fcount.exa)} records have a criterion code. Figure 1's ${(G.exa65 || {}).n}: papers decided by the criteria (<a href="${L.list("exa65")}">list</a>); the other ${fmt(fcount.exa - ((G.exa65 || {}).n || 0))}: decided by the revote. By rule: <a href="culling.html?view=criteria">Exclusionary criteria (Table 10)</a>.`,
+    exa: `${fmt(fcount.exa)} records have a criterion code. Figure 1's ${(G.exa65 || {}).n}: papers decided by the criteria (<a href="${L.list("exa65")}">list</a>); the other ${fmt(fcount.exa - ((G.exa65 || {}).n || 0))}: decided by the revote. By rule: <a href="culling.html?view=criteria">Exclusionary criteria (Table 9)</a>.`,
   };
   const CULL_CSV_HEAD = ["paper_id", "title", "found_via", "duplicate_group", "votes", "round1_outcome", "revote_votes (original -> revised)", "revote_outcome", "exclusionary_criterion_code", "exclusionary_criterion_decision", "final_culling_decision", "advanced_to_deep_coding"];
   const cullCsvRow = (o) => [o.id, o.title, o.found, o.dup, o.votes, o.r1, o.revotes, o.rv, o.ccode, o.cdec, o.final, o.adv];
@@ -301,7 +301,7 @@
       { key: "all", href: "culling.html", label: "All culled papers", what: `${fmt(N.culled || 0)} papers, searchable and sortable` },
       { key: "stage", href: "culling.html?f=rel", label: "By stage", more: [["culling.html?f=rel", "Relevant"], ["culling.html?f=split", "Split in round 1"], ["culling.html?f=exa", "Exclusionary criteria"], ["culling.html?f=nr", "Not relevant"], ["culling.html?f=nap", "Not a paper"], ["culling.html?f=cal", "Calibration batch"]] },
       { key: "source", href: "culling.html?f=conf", label: "By source", more: [["culling.html?f=conf", "Conference proceedings"], ["culling.html?f=kw", "ACM DL keyword search"]] },
-      { key: "criteria", href: "culling.html?view=criteria", label: "Exclusionary criteria (Table 10)", what: "each rule, and the papers it decided" },
+      { key: "criteria", href: "culling.html?view=criteria", label: "Exclusionary criteria (Table 9)", what: "each rule, and the papers it decided" },
     ] },
     { page: "coding", href: "coding.html", title: "coding-table", what: "Deep coding: each coder's codes, the consensus, and how every disagreement was resolved.", subs: [
       { key: "all", href: "coding.html", label: "All deep-coded papers", what: "searchable by any code" },
@@ -312,12 +312,12 @@
       { key: "codebook", href: "codes.html", label: "Codebook", what: "every code of the consensus records, per question; a code opens its papers" },
       { key: "per-paper", href: "codes.html#per-paper", label: "Consensus codes per paper", what: "table" },
     ] },
-    { page: "themes", href: "themes.html", title: "Themes", what: "The Question Set (Table 2), the summary table, the answers and themes (Tables 3 to 8), how codes became themes, and every table of the paper made from the data.", subs: [
+    { page: "themes", href: "themes.html", title: "Themes", what: "The Question Set (Table 1), the summary table, the answers and themes (Tables 2 to 7), how codes became themes, and every table of the paper made from the data.", subs: [
       { key: "questions", href: "themes.html#questions", label: "Questions" },
       { key: "sok", href: "themes.html#sok", label: "Summary table", what: "written in LaTeX" },
       { key: "tree", href: "themes.html#tree", label: "The Question Set as a tree" },
       { key: "flows", href: "themes.html#flows", label: "Codes to themes", what: "one flow per question with themes" },
-      { key: "ptables", href: "paper-tables.html", label: "The paper's tables", what: "Tables 1 to 10 and Appendix F, made from the data: HTML, LaTeX and CSV" },
+      { key: "ptables", href: "paper-tables.html", label: "The paper's tables", what: "Tables 1 to 10, Appendix F and Figure 1's numbers, made from the data and checked against the paper" },
     ] },
     { page: "irr", href: "irr.html", title: "IRR (pre-resolution)", what: "The two coders' answers compared before disagreements were resolved.", subs: [
       { key: "per-question", href: "irr.html#per-question", label: "Per question" },
@@ -334,7 +334,7 @@
     ] },
     { page: "recall", href: "recall.html", title: "Recall", what: "The recall check: An LLM read the full text of culled papers to find potentially relevant papers missed on a title/abstract read. The top 3 LLM runs, the papers identified, and the coders' votes are found here.", subs: [
       { key: "top", href: "recall.html#top", label: "The top 3 runs" },
-      { key: "found", href: "recall.html#found", label: "The papers they found, and the people's votes" },
+      { key: "found", href: "recall.html#found", label: "The papers they found, and the coders' votes" },
       { key: "runs", href: "recall.html#runs", label: "Every Phase 6 run" },
       { key: "calibration", href: "recall.html#calibration", label: "Calibration set", what: "the papers the runs were graded on" },
       { key: "sample", href: "recall.html#sample", label: "The 1,090", what: "a random sample of the papers the culling voted not relevant" },
@@ -627,21 +627,21 @@
   }
 
   // ================================================================== culling-table
-  // 1.4: the rules of Table 10, in its printed order, with the records each rule was recorded for
+  // 1.4: the rules of Table 9, in its printed order, with the records each rule was recorded for
   function pageCriteria() {
     const recs = CR.filter((o) => o.ccode), by = {};
     recs.forEach((o) => (by[o.ccode] = by[o.ccode] || []).push(o));
     const decided = (o) => /\(exclusionary criteria\)$/.test(o.final || "");
     const list = (arr, why) => (arr.length ? `<ul class="critlist">${arr.slice().sort((a, b) => cmpId(a.id, b.id)).map((o) =>
       `<li>${pchip(o.id, L.cull(o.id), o.title)} ${esc(o.title || "(no title)")}${why ? ` <span class="small muted">→ ${esc(o.final)}</span>` : ""}</li>`).join("")}</ul>` : '<span class="muted">—</span>');
-    const csv = () => ["exclusionary_criteria.csv", ["table10_row", "rule", "criterion", "include", "paper_id", "title", "decided_by_this_rule", "final_culling_decision"],
+    const csv = () => ["exclusionary_criteria.csv", ["table9_row", "rule", "criterion", "include", "paper_id", "title", "decided_by_this_rule", "final_culling_decision"],
       CRIT.flatMap(([code, text, inc], i) => (by[code] || []).slice().sort((a, b) => cmpId(a.id, b.id)).map((o) => [i + 1, code, text, inc, o.id, o.title, decided(o) ? "yes" : "no", o.final]))];
     main.innerHTML = `
-      <h1>${sn("culling", "criteria")}Exclusionary criteria (Table 10)</h1>
+      <h1>${sn("culling", "criteria")}Exclusionary criteria (Table 9)</h1>
       <p class="lead">Papers still split after the revote were decided by Coder D with these rules. ${plural(recs.length, "record")} have a rule; ${fmt(recs.filter(decided).length)} were decided by it.</p>
-      <p class="small muted">Rule: the code recorded for each paper (culling_decisions.csv, column exclusionary_criterion_code). Table 10 prints the rules without codes, in this order (rule 4 above rule 3).</p>
+      <p class="small muted">Rule: the code recorded for each paper (culling_decisions.csv, column exclusionary_criterion_code). Table 9 prints the rules without codes, in this order (rule 4 above rule 3).</p>
       ${dlLine(csv, "Download this table (CSV)", "2_culling/exclusionary_criteria.csv")}
-      <div class="tablewrap"><table class="crit"><thead><tr><th>Table 10 row</th><th>Rule</th><th>Exclusionary criterion</th><th>Include</th><th>Decided by this rule</th><th>Rule recorded, decided otherwise</th></tr></thead><tbody>
+      <div class="tablewrap"><table class="crit"><thead><tr><th>Table 9 row</th><th>Rule</th><th>Exclusionary criterion</th><th>Include</th><th>Decided by this rule</th><th>Rule recorded, decided otherwise</th></tr></thead><tbody>
       ${CRIT.map(([code, text, inc], i) => { const all = by[code] || [];
         return `<tr id="rule-${esc(code)}"><td class="num">${i + 1}</td><td>${chip(inc === "Yes" ? "yes" : "no", esc(code))}</td><td class="ttl">${esc(text)}</td><td>${esc(inc)}</td>
           <td>${list(all.filter(decided), false)}</td><td>${list(all.filter((o) => !decided(o)), true)}</td></tr>`; }).join("")}
@@ -711,7 +711,7 @@
         ${o.dup ? `<dt>Duplicate group</dt><dd>${dupLinks} <span class="small muted">records of the same paper</span></dd>` : ""}
         <dt>Round 1</dt><dd>${voteChips(o.votes)} <span class="small muted">${esc(o.r1)}</span></dd>
         ${o.revotes ? `<dt>Revote</dt><dd>${voteChips(o.revotes)} <span class="small muted">${esc(o.rv)}</span></dd>` : ""}
-        ${o.ccode ? `<dt>Exclusionary criterion</dt><dd>${critChip(o)} rule ${esc(o.ccode)} (Table 10, row ${CRITROW[o.ccode] || "?"}): ${esc(o.ctext)} → <b>${esc(o.cdec)}</b> <a class="small" href="culling.html?view=criteria#rule-${esc(o.ccode)}">all papers under this rule</a></dd>` : ""}
+        ${o.ccode ? `<dt>Exclusionary criterion</dt><dd>${critChip(o)} rule ${esc(o.ccode)} (Table 9, row ${CRITROW[o.ccode] || "?"}): ${esc(o.ctext)} → <b>${esc(o.cdec)}</b> <a class="small" href="culling.html?view=criteria#rule-${esc(o.ccode)}">all papers under this rule</a></dd>` : ""}
         ${o.listed ? `<dt>Authors' relevant list</dt><dd>${esc(o.listed)}</dd>` : ""}
         <dt>Decision</dt><dd>${esc(o.final)}</dd>
         <dt>Deep coding</dt><dd>${coded ? `<a href="${L.paper(coded)}">${esc(o.adv.replace("yes -> ", ""))}</a>` : esc(o.adv || "did not advance")}</dd>
@@ -865,9 +865,9 @@
   }
 
   // ================================================================== Themes and one question
-  // the venue codes as the coders entered them -> the venue's name as printed in Table 9 of the paper
+  // the venue codes as the coders entered them -> the venue's name as printed in Table 8 of the paper
   const VENUE = { popets: "Proceedings on Privacy Enhancing Technologies", wpes: "Workshop on Privacy in the Electronic Society",
-    usenix: "USENIX Conference on Security Symposium", www: "ACM Web Conference", ccs: "ACM Computer and Communications Security Conference",
+    usenix: "USENIX Security Symposium", www: "ACM Web Conference", ccs: "ACM Computer and Communications Security Conference",
     chi: "ACM Conference on Human Factors in Computing Systems", ares: "Availability, Reliability and Security", ndss: "Network and Distributed System Security",
     "ieee symposium on security and privacy": "IEEE Symposium on Security and Privacy", oakland: "IEEE Symposium on Security and Privacy",
     "acm transaction of management information systems": "ACM Transaction of Management Information Systems", "ubicomp-iswc": "Ubiquitous Computing",
@@ -913,7 +913,7 @@
   };
   // facts that help to read a question's numbers next to the paper
   const QNOTE = {
-    conference_list: () => `Venues are named as in Table 9 of the paper. ${pchip("S2")} was published at the DPM workshop held with ESORICS and is coded ESORICS; ${pchip("S3")} is coded Lecture Notes in Informatics (its bibliography entry is an arXiv preprint).`,
+    conference_list: () => `Venues are named as in Table 8 of the paper. ${pchip("S2")} was published at the DPM workshop held with ESORICS and is coded ESORICS; ${pchip("S3")} is coded Lecture Notes in Informatics (its bibliography entry is an arXiv preprint).`,
     years_list: () => `${pchip("S3")} ${PAPER_NOTE.S3()} ${pchip("C9222")} ${PAPER_NOTE.C9222()}`,
     multiRegulation_paper: () => { const n = FINAL.filter((p) => new Set(themesOf((DEC[p.id] || {}).main_regulations_list)).size > 1).length;
       return `This is the coders' own yes/no answer. Counting the laws named under "Primary law being studied", grouped as in the paper (for example, the CCPA and the CPRA as one law), ${n} papers name more than one law.`; },
@@ -1011,11 +1011,11 @@
     const wanted = (P.get("open") || "").split(",").filter((k) => TQ.some((q) => q.key === k));
     main.innerHTML = `
       <h1>${sn("themes")}Themes</h1>
-      <p class="lead">The Question Set (Table 2). Click a question to open its answers, themes and papers. Every table of the paper, made from the data: <a href="paper-tables.html">${secNum("themes", "ptables")} The paper's tables</a>.</p>
+      <p class="lead">The Question Set (Table 1). Click a question to open its answers, themes and papers. Every table of the paper, made from the data: <a href="paper-tables.html">${secNum("themes", "ptables")} The paper's tables</a>.</p>
       <h2 id="questions">${sn("themes", "questions")}Questions</h2>
-      ${dlLine(() => ["question_set.csv", ["section", "question", "question_key", "values", "comment (Table 2)", "reported_in", "categories"],
+      ${dlLine(() => ["question_set.csv", ["section", "question", "question_key", "values", "comment (Table 1)", "reported_in", "categories"],
         TQ.map((q) => [q.section, q.label, q.key, q.values, q.comment, whereOf(q.key), q.coded ? catsOf(q.key).length : "not coded"])], "Download this table (CSV)", "3_deep_coding/question_set.csv")}
-      <div class="tablewrap"><table class="qtable"><thead><tr><th>Question</th><th>Values</th><th>Comment (Table 2)</th><th class="n">Categories</th></tr></thead><tbody>
+      <div class="tablewrap"><table class="qtable"><thead><tr><th>Question</th><th>Values</th><th>Comment (Table 1)</th><th class="n">Categories</th></tr></thead><tbody>
       ${secs.map(([s, lab]) => `<tr class="secrow" id="sec-${s}"><td colspan="4">${esc(lab)}</td></tr>` + TQ.filter((q) => q.section === s).map((q) => `
         <tr class="qrow" id="q-${esc(q.key)}" data-q="${esc(q.key)}"><td><button type="button" class="qtoggle" aria-expanded="false" aria-controls="qd-${esc(q.key)}"><span class="cbox" aria-hidden="true"><span class="caret"></span></span><b>${esc(q.label)}</b></button> ${whereOf(q.key) ? chip("plain", esc(whereOf(q.key))) : ""}${q.coded ? "" : NC_CHIP}</td>
           <td>${esc(q.values)}</td><td class="small">${esc(q.comment)}</td><td class="n">${q.coded ? catsOf(q.key).length : "—"}</td></tr>
@@ -1075,7 +1075,7 @@
     const b = questionBlocks(key, false);
     main.innerHTML = `${back("themes.html")}<h1>${esc(q.label)}</h1>
       <p class="tags">${chip("plain big", esc(q.section))}${whereOf(key) ? chip("plain big", esc(whereOf(key))) : ""}${NOTCODED.has(key) ? NC_CHIP : ""}</p>
-      <dl class="kv"><dt>Values</dt><dd>${esc(q.values)}</dd><dt>Comment (Table 2)</dt><dd>${esc(q.comment)}</dd>${QNOTE[key] ? `<dt>Note</dt><dd>${QNOTE[key]()}</dd>` : ""}</dl>
+      <dl class="kv"><dt>Values</dt><dd>${esc(q.values)}</dd><dt>Comment (Table 1)</dt><dd>${esc(q.comment)}</dd>${QNOTE[key] ? `<dt>Note</dt><dd>${QNOTE[key]()}</dd>` : ""}</dl>
       ${b.html}`;
     b.mount();
   }
@@ -1180,7 +1180,7 @@
   const CB_RULE_OF = { technical_limitations_noted: "lim", technical_limitations_were: "lim", legal_limitations_noted: "lim", legal_limitations_were: "lim", legal_pincites: "pin" };
   // what is needed to read a question's codes
   const CB_NOTE = {
-    conference_list: () => "Venues by their abbreviation in the paper (Table 9); a code's full name and the coders' wordings are in its tooltip. S2 (the DPM workshop held with ESORICS) is coded ESORICS; S3 is coded LNI (Lecture Notes in Informatics).",
+    conference_list: () => "Venues by their abbreviation in the paper (Table 8); a code's full name and the coders' wordings are in its tooltip. S2 (the DPM workshop held with ESORICS) is coded ESORICS; S3 is coded LNI (Lecture Notes in Informatics).",
     years_list: () => "2016: S3, a seed paper. 2017: C9222, published in 2018 in the STAST 2017 proceedings; on the other tabs it is counted under 2018.",
     multiRegulation_paper: () => QNOTE.multiRegulation_paper(),
   };
@@ -1338,7 +1338,7 @@
       </div>
       <h2 id="ties">${sn("coders", "ties")}How ties were broken</h2>
       <div class="grid2">
-        <div class="card"><h3>Culling</h3><p>Split votes: revote by the same two coders (<a href="${L.list("split")}">${fmt((G.split || {}).n)} papers</a>). Still split: Coder D applied the exclusionary criteria of Table 10 (<a href="${L.list("exa65")}">${exa} papers</a>${c.n_criteria && exa ? `; ${c.n_criteria - exa} other records have a criterion code but were decided by the revote` : ""}).</p></div>
+        <div class="card"><h3>Culling</h3><p>Split votes: revote by the same two coders (<a href="${L.list("split")}">${fmt((G.split || {}).n)} papers</a>). Still split: Coder D applied the exclusionary criteria of Table 9 (<a href="${L.list("exa65")}">${exa} papers</a>${c.n_criteria && exa ? `; ${c.n_criteria - exa} other records have a criterion code but were decided by the revote` : ""}).</p></div>
         <div class="card"><h3>Deep coding</h3><p>Two independent coder records and one negotiated consensus record per paper; Coder D broke ties when the two coders could not agree (the consensus record is the outcome; ties are not counted per paper). ${esc(c.n_relevance_disputes_final)} final-corpus papers: one coder first voted not relevant; the consensus kept the paper (<a href="${L.list("reldispute")}">list</a>).</p></div>
       </div>
       <details class="acc" id="tables"${location.hash === "#tables" ? " open" : ""}><summary><span class="cbox" aria-hidden="true"><span class="caret"></span></span><h2>${sn("coders", "tables")}All counts as tables</h2></summary><div class="acc-body">
@@ -1452,19 +1452,30 @@
     const chips = (ids, link) => ids.map((id) => pchip(id, link(id), "")).join("");
     const papersCell = (ids, link) => (ids && ids.length ? `<details class="pcell"><summary>${plural(ids.length, "paper")}</summary><div class="pchips">${chips(ids, link)}</div></details>` : '<span class="muted">—</span>');
     const srcLink = (s) => { const m = /^data\/(\S+)(.*)$/.exec(s); return m ? fileLink(m[1]) + esc(m[2]) : esc(s); };
-    // the columns each table adds to the paper's own (header, cell)
+    // the paper's value next to the computed one: ✓ same, ✗ differs
+    const same = (r, shown) => (r.same === undefined || r.same === null ? '<span class="muted">—</span>'
+      : (shown === "" || shown === null || shown === undefined ? "" : esc(shown) + " ") + (r.same ? chip("yes", "✓", "same as the paper") : chip("split", "✗", "differs from the paper")));
+    // the columns each table adds to the paper's own (header, cell, class)
     const EXTRA = {
-      targets: [["In the data", (r) => `<code>${esc(r.extra["in the data"])}</code>`], ["Records", (r) => fmt(r.extra["records in the initial pull"]), "n"], ["Years", (r) => esc(r.extra.years)]],
-      questions: [["Key", (r) => `<code>${esc(r.extra.question_key)}</code>${String(r.extra.coded || "yes").startsWith("no") ? " " + chip("nc", "not coded", r.extra.coded) : ""}`]],
-      venues: [["Short", (r) => esc(r.extra.short || "")], ["Papers", (r, link) => papersCell(r.papers, link)]],
-      exclusionary_criteria: [["Rule", (r) => `<code>${esc(r.extra.code)}</code>`], ["Records", (r) => fmt(r.extra.records), "n"], ["Decided", (r) => fmt(r.extra.decided), "n"], ["Papers", (r, link) => papersCell(r.papers, link)]],
-      final_corpus: [["Paper", (r, link) => chips(r.papers || [], link)]],
-      themed: [["n", (r) => fmt(r.n), "n"], ["Papers", (r, link) => papersCell(r.papers, link)]],
+      figure1: [["Paper", (r) => same(r, r.in_paper === null ? "not in the figure" : fmt(r.in_paper)), "n"], ["From", (r) => `<span class="small">${esc(r.extra.how)}</span>`]],
+      questions: [["Key", (r) => `<code>${esc(r.extra.question_key)}</code>${String(r.extra.coded || "yes").startsWith("no") ? " " + chip("nc", "not coded", r.extra.coded) : ""}`], ["Paper", (r) => same(r, "")]],
+      venues: [["Short", (r) => esc(r.extra.short || "")], ["Paper", (r) => same(r, r.in_paper === null ? "not in the paper" : r.in_paper), "n"], ["Papers", (r, link) => papersCell(r.papers, link)]],
+      exclusionary_criteria: [["Paper", (r) => same(r, r.in_paper)], ["Rule", (r) => `<code>${esc(r.extra.code)}</code>`], ["Records", (r) => fmt(r.extra.records), "n"], ["Decided", (r) => fmt(r.extra.decided), "n"], ["Papers", (r, link) => papersCell(r.papers, link)]],
+      pincites: [["Paper", (r) => same(r, r.in_paper === null ? "not in the paper" : r.in_paper), "n"], ["Papers", (r, link) => papersCell(r.papers, link)]],
+      final_corpus: [["Paper", (r) => same(r, "")], ["Id", (r, link) => chips(r.papers || [], link)]],
+      themed: [["n", (r) => fmt(r.n), "n"], ["Paper", (r) => same(r, r.in_paper === null ? "not in the paper" : r.in_paper + "%"), "n"], ["Papers", (r, link) => papersCell(r.papers, link)]],
+    };
+    const verdict = (t) => {
+      const c = t.compare || {};
+      const where = c.page ? ` (page ${esc(c.page)} of the paper)` : "";
+      if (c.same === null || c.same === undefined) return `<p class="hint">Not compared: ${esc(c.what || "")}.</p>`;
+      if (c.same) return `<p class="note">${chip("yes", "✓ same as the paper")} ${esc(c.what)}${where}.</p>`;
+      return `<div class="note">${chip("split", "✗ differs from the paper")} in ${plural(c.differences.length, "point")}${where}:<ul>${c.differences.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>`;
     };
     const one = (t) => {
       const link = t.key === "exclusionary_criteria" ? L.cull : L.paper, themed = !!t.denominator;
       const ex = EXTRA[themed ? "themed" : t.key] || [], exCol = themed ? t.columns.indexOf("Example") : -1, last = t.columns.length - 1;
-      const numCol = (i) => (themed && i === last) || t.columns[i] === "Count" || t.columns[i] === "#";
+      const numCol = (i) => (themed && i === last) || ["Count", "#", "Papers"].includes(t.columns[i]);
       const head = t.columns.map((c, i) => `<th${numCol(i) ? ' class="n"' : ""}>${esc(c)}</th>`).join("") + ex.map(([h, , c]) => `<th${c ? ` class="${c}"` : ""}>${esc(h)}</th>`).join("");
       const ncol = t.columns.length + ex.length;
       let group = null;
@@ -1476,13 +1487,14 @@
             const miss = r.examples_counted === false ? " " + chip("split", "not counted in this row in the data", "The data does not count this example paper in this row (see the check above the table)") : "";
             return `<td class="small">${esc(c)}${(r.example_papers || []).length ? " " + chips(r.example_papers, link) : ""}${miss}</td>`;
           }
-          return `<td${numCol(i) ? ' class="n"' : ""}>${esc(c)}${themed && i === last ? "%" : ""}</td>`;
+          return `<td${numCol(i) ? ' class="n"' : ""}>${typeof c === "number" ? fmt(c) : esc(c)}${themed && i === last ? "%" : ""}</td>`;
         }).join("");
         return `${sec}<tr>${cells}${ex.map(([, f, c]) => `<td${c ? ` class="${c}"` : ""}>${f(r, link)}</td>`).join("")}</tr>`;
       }).join("");
       const unpr = (t.unprinted_themes || []).filter((x) => x.n);
       return `<h2 id="t-${esc(t.key)}">${esc(t.number)}: ${esc(t.caption)}</h2>
         <p class="hint">${esc(t.what)} From ${t.sources.map(srcLink).join(", ")}.</p>
+        ${verdict(t)}
         ${(t.checks || []).map((c) => `<p class="note"><b>Check</b> (scripts/paper_tables.py): ${esc(c)}</p>`).join("")}
         ${(t.info || []).map((c) => `<p class="hint">${esc(c)}</p>`).join("")}
         ${unpr.length ? `<p class="hint">Counted in the data but not a row of the paper's table: ${unpr.map((x) => `${esc(x.theme)} (${fmt(x.n)})`).join("; ")}.</p>` : ""}
@@ -1490,9 +1502,13 @@
         <div class="tablewrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
         <details class="texsrc"><summary>LaTeX source of ${esc(t.number)}</summary><pre class="ptext">${esc(t.tex)}</pre></details>`;
     };
+    const differ = T.tables.filter((t) => t.compare && t.compare.same === false);
+    const link = (t) => `<a href="#t-${esc(t.key)}">${esc(t.number)}</a>`;
     main.innerHTML = `
       <h1>${sn("themes", "ptables")}The paper's tables</h1>
-      <p class="lead">Every table of the paper that is made from data (Tables 1 to 10, and Appendix F: the final corpus), made by <code>scripts/paper_tables.py</code> from the released CSV files: <code>python3 scripts/paper_tables.py</code> writes them again. Each table is shown below as HTML, with the papers behind each row, and comes as LaTeX and as data (CSV). Percentages are rounded half up.</p>
+      <p class="lead">Every table of the paper (Tables 1 to 10, Appendix F) and the numbers of Figure 1, computed by <code>scripts/paper_tables.py</code> from the released CSV files and compared with what the paper prints (<code>scripts/paper_values.json</code>, taken from the paper's PDF). The <b>Paper</b> column shows the paper's value: ${chip("yes", "✓")} same, ${chip("split", "✗")} differs. Percentages are rounded half up.</p>
+      <p class="note">${T.compared - differ.length} of ${T.compared} are the same as the paper: ${T.tables.filter((t) => t.compare && t.compare.same).map(link).join(", ")}.${differ.length ? ` Different: ${differ.map(link).join(", ")}.` : ""}</p>
+      <p class="hint">Run it yourself: <code>python3 scripts/paper_tables.py</code> (every table, and the files below) or <code>python3 scripts/paper_tables.py --check</code> (the comparison only). In Python, <code>paper_tables.dataframes()</code> returns each table as a pandas DataFrame.</p>
       ${T.tables.map(one).join("")}`;
   }
 
@@ -1518,7 +1534,7 @@
     // "Coder D: relevant (coded all questions); Coder F: ..." -> chips
     const relChips = (s) => (!s ? '<span class="muted">—</span>' : s.split("; ").map((x) => { const m = /^(Coder [A-F]): (.*)$/.exec(x);
       return m ? chip(/^relevant/.test(m[2]) ? "yes" : /^not relevant/.test(m[2]) ? "no" : "plain", `${esc(m[1].replace("Coder ", ""))} ${/^relevant/.test(m[2]) ? "✓" : /^not relevant/.test(m[2]) ? "✗" : "?"}`, x) : chip("plain", esc(x)); }).join(""));
-    // the people's votes on the papers a top run called relevant
+    // the coders' votes on the papers a top run called relevant
     const VOTES = {}; R.votes.forEach((v) => (VOTES[v.paper_id] = VOTES[v.paper_id] || []).push(v));
     const vChip = (v) => chip(v.vote === "yes" ? "yes" : "no", `${esc(v.reviewer.replace("Coder ", ""))} ${v.vote === "yes" ? "✓" : "✗"}`,
       `${v.reviewer}${v.role === "tie-breaker" ? " (tie-breaker; had not reviewed this paper)" : ""}: ${v.vote === "yes" ? "relevant" : "not relevant"}, ${v.date}`);
@@ -1551,7 +1567,7 @@
     const SF = [["", "All 1,090 papers", () => true],
       ["any", "Called relevant by a top run", (o) => TN.some((k) => isYes(o[k]))],
       ...TOP.map((t, i) => ["r" + (i + 1), `Called relevant by ${t.place}`, (o) => isYes(o[TN[i]])]),
-      ["rel", "Relevant after the people's review", (o) => o.human_decision === "relevant"],
+      ["rel", "Relevant after the coders' review", (o) => o.human_decision === "relevant"],
       ...venues.map((v) => ["v:" + v, "Venue: " + v, (o) => o.venue === v])];
     const prm = { cs: CS.some((x) => x[0] === P.get("cs")) ? P.get("cs") : "", cq: (P.get("cq") || "").trim(),
       sf: SF.some((x) => x[0] === P.get("sf")) ? P.get("sf") : "", sq: (P.get("sq") || "").trim(), page: P.get("page") || "" };
@@ -1572,17 +1588,19 @@
     const runLine = (r) => `${esc(short(r.model))}, prompt ${esc(r.prompt_version)}, ${esc(r.test)}`;
     const diffHtml = (d) => d.map(([op, t]) => (op === "+" ? `<ins>${esc(t)}</ins>` : op === "-" ? `<del>${esc(t)}</del>` : esc(t))).join("");
     const V = R.prompts.map((p) => p.v);
+    // v3's notes number the paper's tables as its draft did then; the final paper's numbers, next to them
+    const draftNum = (s) => /Table 10|Appendix G/.test(s || "") ? ' <span class="muted">(These notes use the draft\'s numbering: the refined exclusions are Table 9 (Appendix E) of the final paper, and the list of laws is its Appendix C. The prompts themselves name no table.)</span>' : "";
     const pv = { v: V.includes(P.get("pv")) ? P.get("pv") : V[V.length - 1], t: P.get("pt") === "zs" ? "zs" : "fs", d: P.get("pd") === "full" ? "full" : "diff" };
     const CALHEAD = ["paper_id", "paper_number", "title", "in_calibration_set", "ground_truth", "why", "how_it_entered_coding", "coding_status", "coders", "coder_relevance_votes", ...TN];
     const SMPHEAD = ["order", "paper_id", "title", "venue", "year", "found_via", "culling_votes", ...TN, "called_relevant_by", "human_votes", "human_decision"];
     main.innerHTML = `
       <h1>${sn("recall")}Recall</h1>
-      <p class="lead">How many relevant papers did the culling miss? A language model, run on our HPC cluster, read the full text of papers that the culling had voted not relevant. Each run was first graded on a <a href="#calibration">calibration set</a>: papers the coders had decided after reading them in full. In the same run (Phase 6) it decided <a href="#sample">the 1,090</a>: the first 1,090 papers with a readable PDF in a random order of the culled papers that both culling coders voted not relevant. Two people then read every paper that the top 3 runs called relevant. Data: <a href="downloads.html#d-6_recall">data/6_recall/</a>; scripts: <a href="downloads.html#d-recall">scripts/recall/</a>; recomputed by <code>python3 scripts/recall_tables.py</code>.</p>
+      <p class="lead">How many relevant papers did the culling miss? A language model, run on our HPC cluster, read the full text of papers that the culling had voted not relevant. Each run was first graded on a <a href="#calibration">calibration set</a>: papers the coders had decided after reading them in full. In the same run (Phase 6) it decided <a href="#sample">the 1,090</a>: the first 1,090 papers with a readable PDF in a random order of the culled papers that both culling coders voted not relevant. Two coders then read every paper that the top 3 runs called relevant. Data: <a href="downloads.html#d-6_recall">data/6_recall/</a>; scripts: <a href="downloads.html#d-recall">scripts/recall/</a>; recomputed by <code>python3 scripts/recall_tables.py</code>.</p>
       <div class="stats">
         ${stat("Calibration set", `${fmt(nY)} + ${fmt(nN)}`, `relevant + not relevant papers${zsOnly.length ? `; the zero-shot test adds the ${zsOnly.length} not-relevant few-shot examples` : ""}`, "#calibration")}
         ${stat("The 1,090", fmt(SMP.length), `papers read in full and decided${I.pool ? `: those with a readable PDF among orders ${fmt(I.first)} to ${fmt(I.last)} of ${fmt(I.pool)} in random order` : ""}${I.skipped ? `; the other ${fmt(I.skipped)} were skipped` : ""}`, "#sample")}
         ${stat("Called relevant by a top run", fmt(F.length), TOP.map((t) => `${esc(t.place)}: ${esc(t.sample_1090_called_relevant)}`).join(" · ") + " of the 1,090", "#found")}
-        ${stat("Relevant after the people's review", fmt(nRel), `of the ${fmt(F.length)}; two people read each paper`, "#found")}
+        ${stat("Relevant after the coders' review", fmt(nRel), `of the ${fmt(F.length)}; two coders read each paper`, "#found")}
       </div>
 
       <h2 id="top">${sn("recall", "top")}The top 3 runs</h2>
@@ -1595,16 +1613,16 @@
         <div class="tablewrap"><table><tbody>${SKEYS.map(([k, l]) => `<tr><th scope="row">${esc(l)}</th><td class="small">${setVal(k)}</td></tr>`).join("")}</tbody></table></div>
         <p class="small muted">Every run's settings: ${fileLink("6_recall/phase6_run_settings.csv")}.</p></details>
 
-      <h2 id="found">${sn("recall", "found")}The papers they found, and the people's votes</h2>
+      <h2 id="found">${sn("recall", "found")}The papers they found, and the coders' votes</h2>
       <p class="lead">The top 3 runs called ${plural(F.length, "paper")} of the 1,090 relevant. Each was read in full by ${esc(reviewers.join(" and "))}; exactly two votes count per paper. They agreed on ${fmt(agreeNo.length + agreeYes.length)}: ${fmt(agreeNo.length)} not relevant, ${fmt(agreeYes.length)} relevant${agreeYes.length ? ` (${ids(agreeYes)})` : ""}.${split.length ? ` They split on ${fmt(split.length)} (${ids(split)}); ${esc(breakers.join(" and "))}, who had not reviewed ${split.length > 1 ? "them" : "it"}, broke the tie${split.length > 1 ? "s" : ""}: ${split.map((f) => `${esc(f.paper_id)} ${esc(f.human_decision)}`).join(", ")}.` : ""} In all: <b>${fmt(nRel)} relevant</b>, ${fmt(F.length - nRel)} not relevant.</p>
       ${dlLine(() => ["papers_found.csv", ["paper_id", "title", "venue", "year", "called_relevant_by", "how_many_top_runs", "human_votes", "human_decision"], F.map((f) => [f.paper_id, f.title, f.venue, f.year, f.called_relevant_by, f.how_many_top_runs, f.human_votes, f.human_decision])], "Download this table (CSV)", "6_recall/papers_found.csv")}
-      <div class="tablewrap"><table><thead><tr><th>Paper</th><th>Title</th><th>Called relevant by</th><th>The people's votes and decision</th></tr></thead><tbody>
+      <div class="tablewrap"><table><thead><tr><th>Paper</th><th>Title</th><th>Called relevant by</th><th>The coders' votes and decision</th></tr></thead><tbody>
       ${F.map((f) => `<tr class="clickable" data-href="${L.cull(f.paper_id)}"><td>${pchip(f.paper_id, L.cull(f.paper_id), f.title)}</td><td class="ttl">${esc(f.title)}<div class="small muted">${vy(f)}</div></td><td class="nowrap">${f.called_relevant_by.split("; ").map((p) => chip("plain", esc(p))).join("")}</td><td class="votes">${peopleCell(f.paper_id, f.human_decision)}</td></tr>`).join("")}
       </tbody></table></div>
       <p class="small muted">Every counted vote, with its date: ${fileLink("6_recall/human_review_votes.csv")}.</p>
 
       <h2 id="runs">${sn("recall", "runs")}Every Phase 6 run</h2>
-      <p class="hint">One row per run and answer (a run can answer with two prompt versions and both tests). Forced: answers given after the thinking ran out of its budget (the answer was then constrained to yes or no). ${H.stopped && H.stopped.length ? `${plural(H.stopped.length, "run")} stopped before the end and ${H.stopped.length > 1 ? "have" : "has"} no results (${H.stopped.map(esc).join(", ")}).` : ""}</p>
+      <p class="hint">One row per run and answer (a run can answer with two prompt versions and both tests). Forced: answers given after the thinking ran out of its budget (the answer was then constrained to yes or no). ${H.stopped && H.stopped.length ? `${plural(H.stopped.length, "run")} had not finished when the results were copied from the cluster and ${H.stopped.length > 1 ? "are" : "is"} left out (${H.stopped.map(esc).join(", ")}).` : ""}</p>
       ${dlLine(() => ["phase6_runs.csv", ["rank", "competes", "in_top_3", "place", "model", "prompt_version", "test", "run_id", "run_of_this_answer", "sensitivity", "specificity", "calibration_forced", "sample_1090_called_relevant", "sample_1090_forced"], R.runs.map((r) => [r.rank, r.competes, r.in_top_3, r.place, r.model, r.prompt_version, r.test, r.run_id, r.run_of_this_answer, r.sensitivity, r.specificity, r.calibration_forced, r.sample_1090_called_relevant, r.sample_1090_forced])], "Download this table (CSV)", "6_recall/phase6_runs.csv")}
       <div class="tablewrap"><table><thead><tr><th class="n">Rank</th><th>Model, prompt, test</th><th>Run</th><th>Sensitivity</th><th>Specificity</th><th class="n">Forced</th><th class="n">The 1,090: called relevant</th></tr></thead><tbody>
       ${R.runs.map((r) => `<tr><td class="n">${esc(r.rank || "—")}${r.place ? `<div>${chip("yes", "top 3: " + esc(r.place))}</div>` : ""}</td><td>${runLine(r)}${r.competes === "yes" ? "" : ` <span class="small muted">(does not compete)</span>`}</td><td class="small">${esc(r.run_of_this_answer)}<div class="muted">${esc(r.run_id)}</div></td><td class="nowrap">${esc(r.sensitivity)}</td><td class="nowrap">${esc(r.specificity)}</td><td class="n">${esc(r.calibration_forced)}${+r.sample_1090_forced ? ` + ${esc(r.sample_1090_forced)}` : ""}</td><td class="n">${esc(r.sample_1090_called_relevant)}</td></tr>`).join("")}
@@ -1628,7 +1646,7 @@
       </tbody></table></div>
 
       <h2 id="sample">${sn("recall", "sample")}The 1,090</h2>
-      <p class="lead">${fmt(SMP.length)} papers that both culling coders voted not relevant, each read in full, in their random order${I.pool ? ` (those with a readable PDF among orders ${fmt(I.first)} to ${fmt(I.last)} of the ${fmt(I.pool)} such papers${R.skipped.length ? `; the other ${fmt(R.skipped.length)} are listed below the table` : ""})` : ""}; each top run's answer, and for the papers a top run called relevant, the people's votes. A row opens the paper's culling record.</p>
+      <p class="lead">${fmt(SMP.length)} papers that both culling coders voted not relevant, each read in full, in their random order${I.pool ? ` (those with a readable PDF among orders ${fmt(I.first)} to ${fmt(I.last)} of the ${fmt(I.pool)} such papers${R.skipped.length ? `; the other ${fmt(R.skipped.length)} are listed below the table` : ""})` : ""}; each top run's answer, and for the papers a top run called relevant, the coders' votes. A row opens the paper's culling record.</p>
       <form class="controls" method="get" action="recall.html#sample" role="search">${hidden(["cs", "cq"])}
         <input type="text" name="sq" value="${esc(prm.sq)}" placeholder="Search titles, ids, venues" aria-label="Search the 1,090">
         <select name="sf" aria-label="Show">${SF.map(([k, l, f]) => `<option value="${esc(k)}"${k === prm.sf ? " selected" : ""}>${esc(l)} (${fmt(SMP.filter(f).length)})</option>`).join("")}</select>
@@ -1637,7 +1655,7 @@
       <div class="count">${plural(shit.length, "paper")}</div>
       ${dlLine(() => ["sample_1090.csv", SMPHEAD, shit.map((o) => SMPHEAD.map((k) => o[k]))], `Download these ${fmt(shit.length)} rows (CSV)`, "6_recall/sample_1090.csv")}
       ${pager("recall.html", prm, shit.length, "#sample", PER, "papers")}
-      <div class="tablewrap"><table><thead><tr><th class="n">Order</th><th>Paper</th><th>Title</th><th>Culling votes</th>${ansHead}<th>The people</th></tr></thead><tbody>
+      <div class="tablewrap"><table><thead><tr><th class="n">Order</th><th>Paper</th><th>Title</th><th>Culling votes</th>${ansHead}<th>The coders</th></tr></thead><tbody>
       ${shown.map((o) => `<tr class="clickable" data-href="${L.cull(o.paper_id)}"><td class="n">${esc(o.order)}</td><td>${pchip(o.paper_id, L.cull(o.paper_id), o.title)}</td><td class="ttl">${hl(o.title, stoks)}<div class="small muted">${vy(o)} · PDF: ${esc(o.pdf_source)}</div></td><td class="votes">${voteChips(o.culling_votes)}</td>${ansCells(o, "")}<td class="votes">${o.human_decision ? peopleCell(o.paper_id, o.human_decision) : '<span class="muted">—</span>'}</td></tr>`).join("")}
       </tbody></table></div>
       ${pager("recall.html", prm, shit.length, "#sample", PER, "papers")}
@@ -1666,7 +1684,7 @@
       <div id="pvbody"></div>
       <details class="texsrc"><summary>All versions at a glance</summary>
         <div class="tablewrap"><table><thead><tr><th>Version</th><th>What changed (the script's notes)</th><th class="n">Words: zero-shot</th><th class="n">few-shot</th><th>In Phase 6</th></tr></thead><tbody>
-        ${R.prompts.map((p) => `<tr><td><b>${esc(p.v)}</b></td><td class="small">${esc(p.changed)}</td><td class="n">${fmt(p.zs.words)}</td><td class="n">${fmt(p.fs.words)}</td><td class="small">${runIn.has(p.v) ? "yes" : "—"}${[...topV].some((x) => x.startsWith(p.v + " ")) ? " " + chip("yes", "top 3") : ""}</td></tr>`).join("")}
+        ${R.prompts.map((p) => `<tr><td><b>${esc(p.v)}</b></td><td class="small">${esc(p.changed)}${draftNum(p.changed)}</td><td class="n">${fmt(p.zs.words)}</td><td class="n">${fmt(p.fs.words)}</td><td class="small">${runIn.has(p.v) ? "yes" : "—"}${[...topV].some((x) => x.startsWith(p.v + " ")) ? " " + chip("yes", "top 3") : ""}</td></tr>`).join("")}
         </tbody></table></div></details>
       <h3 id="prompt-examples">The few-shot examples, in the order shown</h3>
       ${dlLine(() => ["few_shot_examples.csv", ["position", "paper_id", "title", "shown_with_the_answer", "coders_final_decision"], R.few.map((f) => [f.position, f.paper_id, f.title, f.shown_with_the_answer, f.coders_final_decision])], "Download this table (CSV)", "6_recall/prompts/few_shot_examples.csv")}
@@ -1693,7 +1711,7 @@
       const body = pv.d === "diff" && prev ? diffHtml(x.diff) : esc(x.text);
       main.querySelector("#pvbody").innerHTML = `<p class="small"><b>${esc(p.v)}</b>, ${pv.t === "zs" ? "zero-shot" : "few-shot"}: ${fmt(x.words)} words${runIn.has(p.v) ? "; used in Phase 6" : ""}${topV.has(p.v + " " + (pv.t === "zs" ? "zero-shot" : "few-shot")) ? " " + chip("yes", "the top 3 runs") : ""}.
         ${pv.d === "diff" ? (prev ? `Marked: the changes against ${esc(prev)} (<ins>added</ins>, <del>removed</del>).` : "The first version (nothing to compare with).") : ""}</p>
-        <p class="note"><b>What changed</b> (the script's notes): ${esc(p.changed)}</p>
+        <p class="note"><b>What changed</b> (the script's notes): ${esc(p.changed)}${draftNum(p.changed)}</p>
         <pre class="ptext">${body}</pre>`;
       main.querySelectorAll("[data-pv]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pv === pv.v)));
       main.querySelectorAll("[data-pt]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pt === pv.t)));

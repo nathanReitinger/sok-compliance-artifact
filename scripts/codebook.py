@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 The codebook as it was used: every code of the consensus records of the 84 final-corpus papers, for each coded
-question of the Question Set (Table 2), with the wordings of both coders' own records merged into it; from the released
+question of the Question Set (Table 1), with the wordings of both coders' own records merged into it; from the released
 CSVs (Python 3, standard library only):
 
     python3 scripts/codebook.py      # writes data/3_deep_coding/codebook.csv
@@ -19,8 +19,8 @@ under, and for Primary law the law as the paper groups it; from code_to_theme_ma
 does not list, from the themes counted for the papers with the code (coding_decisions.csv, themes_counted_in_paper).
 
 One row per question and code, in Question Set order, the most used codes first:
-    section, question_key, question        the question (Table 2)
-    code                                   a venue: its abbreviation in the paper (Table 9, as in the summary table); a
+    section, question_key, question        the question (Table 1)
+    code                                   a venue: its abbreviation in the paper (Table 8, as in the summary table); a
                                            legal provision: one notation (Art. 13(1)(c) GDPR, Recital 32 GDPR,
                                            § 1798.140(o) CCPA, 16 CFR § 312.2); otherwise
                                            the code in its most frequent wording (with its capitals where a coder wrote
@@ -45,7 +45,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compute_agreement as cag  # noqa: E402  (the merging rules)
-import soktable  # noqa: E402  (the venues' names and abbreviations of the paper's Table 9)
+import soktable  # noqa: E402  (the venues' names and abbreviations of the paper's Table 8)
 
 ROOT = Path(__file__).resolve().parents[1]
 NOT_CODES = {"nogoodfit", "other"}
@@ -138,7 +138,7 @@ def build(root=None):
         rows = [r for r in dec if r["question_key"] == k]
         canon = {}
         _units, _listed, merged_as = cag.collapse(
-            k, q["question (Table 2)"], [(r["paper_id"], r["coder_1_code"], r["coder_2_code"]) for r in rows]
+            k, q["question (Table 1)"], [(r["paper_id"], r["coder_1_code"], r["coder_2_code"]) for r in rows]
             + [(r["paper_id"], r["consensus_code"], "") for r in rows], mapping, canon_out=canon)
 
         def keys_of(raw):
@@ -222,7 +222,7 @@ def build(root=None):
         for x in sorted(found, key=lambda x: (-len(by_cons[x]), -len(by_coders[x]), label_of(x).casefold())):
             label = label_of(x)
             other = sorted((w for w in words[x] if w != label), key=lambda w: (-words[x][w], w.casefold(), w))
-            out.append(dict(section=q["section"], question_key=k, question=q["question (Table 2)"], code=label,
+            out.append(dict(section=q["section"], question_key=k, question=q["question (Table 1)"], code=label,
                             also_entered_as=json.dumps(other, ensure_ascii=False) if other else "",
                             papers_consensus=len(by_cons[x]), papers_coders=len(by_coders[x]),
                             themes=json.dumps(sorted(th[x]), ensure_ascii=False) if th[x] else "",

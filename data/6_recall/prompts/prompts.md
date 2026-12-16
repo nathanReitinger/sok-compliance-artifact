@@ -128,6 +128,8 @@ no, not relevant
 
 **What changed** (the script's own notes): v2 + the clarifications of the SoK paper itself: Table 10's refined exclusions (tools, privacy policies, participants' opinions), Appendix G (what counts as law), Section 3 (legal terms only in the abstract; partly relevant papers).
 
+(The notes number the paper's tables as its draft did then: the refined exclusions are Table 9 (Appendix E) of the final paper, and the list of laws is its Appendix C. The prompts themselves name no table.)
+
 ### v3, zero-shot system prompt
 
 ```

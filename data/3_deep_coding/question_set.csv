@@ -1,4 +1,4 @@
-question_key,section,question (Table 2),values,comment (Table 2),coded
+question_key,section,question (Table 1),values,comment (Table 1),coded
 conference_list,General,Conference,[free text],Conference name (short-hand),yes
 years_list,General,Year,[free text],Year of publication (noted by conference),yes
 legal_expertise_noted_options,General,Legal Expertise,Yes–No,Legal expertise noted in author block,yes
@@ -12,7 +12,7 @@ technical_target_resource_generation,Technical,Resource used to find companies t
 technical_tools_used,Technical,Tools used to assess compliance,[free text],High-level tools used,yes
 technical_limitations_noted,Technical,Technical limitations noted,Yes–No,What technical limitations impacted compliance,yes
 technical_limitations_were,Technical,Technical limitations were,[free text],List multiple if several were mentioned,yes
-legal_pincites,Legal,Pincite used,[free text],Substantive focus on specific law,yes
+legal_pincites,Legal,Pincite used,[free text],Substantive focus on specific law (pincite means exact section of law),yes
 legal_definition_of_law,Legal,Resources used to define law,[free text],Resources used to understand what law means,yes
 legal_application_of_definition_of_law_method,Legal,Method for law-to-technical translation,[free text],Operationalization of law to measure-able quantity,yes
 legal_limitations_noted,Legal,Were legal limitations noted,Yes–No,Paper noted legal limitation impacting compliance,yes

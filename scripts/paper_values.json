@@ -1,0 +1,1466 @@
+{
+ "about": "What the paper prints (final version, 28 pages), taken from the text of its PDF: every table, Appendix F and the numbers of Figure 1. scripts/paper_tables.py compares each table it computes from the data with these values.",
+ "Figure 1": {
+  "page": 4,
+  "caption": "An overview of our process.",
+  "boxes": [
+   {
+    "box": "records from 10 conferences",
+    "value": 8893
+   },
+   {
+    "box": "records from 6 ACM Digital Library law keywords",
+    "value": 2898
+   },
+   {
+    "box": "culled (title and abstract)",
+    "value": 10894
+   },
+   {
+    "box": "round 1: relevant",
+    "value": 108
+   },
+   {
+    "box": "round 1: split",
+    "value": 206
+   },
+   {
+    "box": "revote: relevant",
+    "value": 24
+   },
+   {
+    "box": "exclusionary criteria applied",
+    "value": 65
+   },
+   {
+    "box": "exclusionary criteria: relevant",
+    "value": 12
+   },
+   {
+    "box": "seed set",
+    "value": 13
+   },
+   {
+    "box": "total",
+    "value": 157
+   },
+   {
+    "box": "coded (duplicates removed)",
+    "value": 138
+   },
+   {
+    "box": "final corpus",
+    "value": 84
+   }
+  ],
+  "conferences": [
+   "S&P",
+   "IPR",
+   "WPES",
+   "NDSS",
+   "WWW",
+   "CHI",
+   "CCS",
+   "SOUPS",
+   "USENIX",
+   "PoPETS"
+  ],
+  "law_keywords": [
+   "FERPA",
+   "HIPAA",
+   "COPPA",
+   "CPRA",
+   "CCPA",
+   "GDPR"
+  ]
+ },
+ "Table 1": {
+  "page": 5,
+  "caption": "The final Question Set. The ⋄ means low pre-resolution inter-rater reliability scores (α ≤ 0.40).",
+  "columns": [
+   "",
+   "Values",
+   "Comment"
+  ],
+  "rows": [
+   {
+    "section": "General",
+    "question": "Conference",
+    "values": "[free text]",
+    "comment": "Conference name (short-hand)",
+    "low_irr": false
+   },
+   {
+    "section": "General",
+    "question": "Year",
+    "values": "[free text]",
+    "comment": "Year of publication (noted by conference)",
+    "low_irr": false
+   },
+   {
+    "section": "General",
+    "question": "Legal Expertise",
+    "values": "Yes–No",
+    "comment": "Legal expertise noted in author block",
+    "low_irr": false
+   },
+   {
+    "section": "General",
+    "question": "Primary law being studied",
+    "values": "[free text]",
+    "comment": "Law the paper focused on overall",
+    "low_irr": false
+   },
+   {
+    "section": "General",
+    "question": "Evidence of non-compliance",
+    "values": "Yes–No",
+    "comment": "Did the paper find any evidence of non-compliance",
+    "low_irr": false
+   },
+   {
+    "section": "General",
+    "question": "Multi-law paper",
+    "values": "Yes–No",
+    "comment": "Did the paper study more than one law",
+    "low_irr": false
+   },
+   {
+    "section": "General",
+    "question": "Paper's primary conclusion",
+    "values": "[free text]",
+    "comment": "Use a quote from the paper",
+    "low_irr": false
+   },
+   {
+    "section": "General",
+    "question": "Partially relevant",
+    "values": "Yes–No",
+    "comment": "Only portions of the research meet our qualifying criteria",
+    "low_irr": true
+   },
+   {
+    "section": "Technical",
+    "question": "Technical type of study",
+    "values": "[free text]",
+    "comment": "Broad category of methodology",
+    "low_irr": true
+   },
+   {
+    "section": "Technical",
+    "question": "Resource used to find companies to audit",
+    "values": "[free text]",
+    "comment": "How did the authors pick which entities to measure",
+    "low_irr": true
+   },
+   {
+    "section": "Technical",
+    "question": "Tools used to assess compliance",
+    "values": "[free text]",
+    "comment": "High-level tools used",
+    "low_irr": true
+   },
+   {
+    "section": "Technical",
+    "question": "Technical limitations noted",
+    "values": "Yes–No",
+    "comment": "What technical limitations impacted compliance",
+    "low_irr": true
+   },
+   {
+    "section": "Technical",
+    "question": "Technical limitations were",
+    "values": "[free text]",
+    "comment": "List multiple if several were mentioned",
+    "low_irr": true
+   },
+   {
+    "section": "Legal",
+    "question": "Pincite used",
+    "values": "[free text]",
+    "comment": "Substantive focus on specific law (pincite means exact section of law)",
+    "low_irr": true
+   },
+   {
+    "section": "Legal",
+    "question": "Resources used to define law",
+    "values": "[free text]",
+    "comment": "Resources used to understand what law means",
+    "low_irr": true
+   },
+   {
+    "section": "Legal",
+    "question": "Method for law-to-technical translation",
+    "values": "[free text]",
+    "comment": "Operationalization of law to measure-able quantity",
+    "low_irr": true
+   },
+   {
+    "section": "Legal",
+    "question": "Were legal limitations noted",
+    "values": "Yes–No",
+    "comment": "Paper noted legal limitation impacting compliance",
+    "low_irr": true
+   },
+   {
+    "section": "Legal",
+    "question": "Legal limitations were",
+    "values": "[free text]",
+    "comment": "List multiple if several were mentioned",
+    "low_irr": true
+   },
+   {
+    "section": "Ethics",
+    "question": "Did this paper discuss ethics",
+    "values": "Yes–No",
+    "comment": "Any consideration of ethics",
+    "low_irr": false
+   },
+   {
+    "section": "Ethics",
+    "question": "Methods used to address ethics",
+    "values": "[free text]",
+    "comment": "List multiple if several were used",
+    "low_irr": true
+   },
+   {
+    "section": "Ethics",
+    "question": "Ethical limitations noted",
+    "values": "Yes–No",
+    "comment": "Authors noted unaddressed ethical concerns",
+    "low_irr": false
+   },
+   {
+    "section": "Ethics",
+    "question": "Ethical limitations were",
+    "values": "[free text]",
+    "comment": "List multiple if several were used",
+    "low_irr": true
+   }
+  ]
+ },
+ "Table 2": {
+  "page": 9,
+  "caption": "Technical approaches used by papers in our corpus. Individual papers may use more than one method.",
+  "columns": [
+   "Method",
+   "Example",
+   "%"
+  ],
+  "rows": [
+   {
+    "label": "Website analysis",
+    "example": "Crawling many websites to check for the presence of a required hyperlink",
+    "pct": 43
+   },
+   {
+    "label": "Document analysis",
+    "example": "Smart home device privacy policy text analyzed for data collection disclosures",
+    "pct": 26
+   },
+   {
+    "label": "Self-management request",
+    "example": "Sending right to portability requests via an automated email program",
+    "pct": 20
+   },
+   {
+    "label": "Tool developed",
+    "example": "Developing tool to automatically analyze cookies, assessing tool on web corpora",
+    "pct": 18
+   },
+   {
+    "label": "Mobile app analysis",
+    "example": "Analyzing compliance on a large set of mobile apps",
+    "pct": 14
+   },
+   {
+    "label": "Qualitative or quantitative work",
+    "example": "Survey used to learn more from certain companies following a direct measurement",
+    "pct": 12
+   },
+   {
+    "label": "Custom resource analysis",
+    "example": "Domain registrations checked for GDPR-required redaction",
+    "pct": 4
+   },
+   {
+    "label": "Adversarial experiment",
+    "example": "Sending simulated SARs to targeted entities",
+    "pct": 4
+   },
+   {
+    "label": "Software tool analysis",
+    "example": "Analyzing database software for compliance",
+    "pct": 4
+   },
+   {
+    "label": "Static or dynamic analysis",
+    "example": "Using static analysis to analyze compliance",
+    "pct": 2
+   },
+   {
+    "label": "Re-identification attack",
+    "example": "Proof of concept re-identification attack on k-anonymized dataset",
+    "pct": 1
+   },
+   {
+    "label": "Theory-based proofs",
+    "example": "Using cryptographic analysis to show how an attacker could undermine legal requirements",
+    "pct": 1
+   },
+   {
+    "label": "VPA analysis",
+    "example": "Analyzing voice assistant skills for vulnerabilities affecting consent",
+    "pct": 1
+   }
+  ]
+ },
+ "Table 3": {
+  "page": 10,
+  "caption": "Technical limitations noted by papers in our corpus; individual papers may include more than one limitation.",
+  "columns": [
+   "Limitation",
+   "Example",
+   "%"
+  ],
+  "rows": [
+   {
+    "label": "Dataset issues",
+    "example": "Limited in scope, convenience sample, language exclusions",
+    "pct": 62
+   },
+   {
+    "label": "False negatives/positives",
+    "example": "Keyword matching creates false positives in classification",
+    "pct": 28
+   },
+   {
+    "label": "Lower bound identified, but not upper",
+    "example": "Network traffic time window observed, more data possibly sent outside window",
+    "pct": 21
+   },
+   {
+    "label": "Tool-based imperfections",
+    "example": "Tool used to collect privacy policies could have missed \"layered\" policies",
+    "pct": 13
+   },
+   {
+    "label": "Ecological validity issues",
+    "example": "Help given by authors to participants to successfully complete a SAR request",
+    "pct": 13
+   },
+   {
+    "label": "Imperfect ML/NLP",
+    "example": "Noting machine learning imprecision in classifier that infers purposes from cookies",
+    "pct": 13
+   },
+   {
+    "label": "Partial observations",
+    "example": "Traffic analysis limited to knowledge of what happens client-side",
+    "pct": 8
+   },
+   {
+    "label": "Anti-audit techniques possible",
+    "example": "Mobile apps may detect and react to testing device (i.e., jailbroken phone)",
+    "pct": 8
+   },
+   {
+    "label": "Manual limits",
+    "example": "Targeting a limited number of entities because of the manual effort each one required",
+    "pct": 8
+   },
+   {
+    "label": "Ground truth unknown",
+    "example": "Unsure what a complete data access request consists of",
+    "pct": 5
+   },
+   {
+    "label": "Abnormal circumstances",
+    "example": "COVID impacted business operations",
+    "pct": 2
+   },
+   {
+    "label": "Unstudied factors impacted results",
+    "example": "Study conditions did not cover all features that may impact participant decisions",
+    "pct": 2
+   },
+   {
+    "label": "Unverified external data used",
+    "example": "Relying on tracking blocklists that were not fully validated",
+    "pct": 2
+   },
+   {
+    "label": "No optimizations implemented",
+    "example": "Performance degradation in speed of relational database not investigated",
+    "pct": 2
+   }
+  ]
+ },
+ "Table 4": {
+  "page": 11,
+  "caption": "Operationalization of the law (e.g., how legal terms were measured). One paper may use multiple methods.",
+  "columns": [
+   "Method",
+   "Example",
+   "%"
+  ],
+  "rows": [
+   {
+    "label": "Presence of information",
+    "example": "Privacy policy failing to mention specific information sharing practices",
+    "pct": 38
+   },
+   {
+    "label": "Measured behavior",
+    "example": "Covert data collection from children",
+    "pct": 35
+   },
+   {
+    "label": "Custom legal-to-technical",
+    "example": "Interpreting the GDPR's right to portability to require CSV, JSON or a similar format",
+    "pct": 21
+   },
+   {
+    "label": "Legal opinion",
+    "example": "Using an expert to determine specific requirements of a law",
+    "pct": 8
+   },
+   {
+    "label": "N/A",
+    "example": "The authors did not specify",
+    "pct": 6
+   },
+   {
+    "label": "Tool determined compliance",
+    "example": "Classifying privacy policy text (ML) into categories deemed necessary for compliance",
+    "pct": 6
+   },
+   {
+    "label": "Timing",
+    "example": "Checking adherence to time limits set by law",
+    "pct": 5
+   },
+   {
+    "label": "Formal logic, proof, or graph",
+    "example": "Process used to analyze system architecture against legal requirements",
+    "pct": 4
+   },
+   {
+    "label": "User opinion",
+    "example": "Whether a SAR seemed complete to a user",
+    "pct": 2
+   },
+   {
+    "label": "Medical opinion",
+    "example": "Opinions from medical students about validity of app-based medical diagnosis",
+    "pct": 1
+   }
+  ]
+ },
+ "Table 5": {
+  "page": 12,
+  "caption": "Legal limitations noted. One paper may note several limitations. Percentages out of papers noting legal limitations.",
+  "columns": [
+   "Limitation",
+   "Example",
+   "%"
+  ],
+  "rows": [
+   {
+    "label": "Court/authority not yet considered terms exactly",
+    "example": "Noting only judicial assessment can provide legal certainty",
+    "pct": 46
+   },
+   {
+    "label": "How data processed by entity changes legal outcome",
+    "example": "Purposes for processing data are unknown",
+    "pct": 31
+   },
+   {
+    "label": "Exceptions not analyzed",
+    "example": "Permissible purposes for processing data unknown",
+    "pct": 26
+   },
+   {
+    "label": "Other non-compliance may exist",
+    "example": "Study focused on one type of compliance assessment; others exist",
+    "pct": 8
+   },
+   {
+    "label": "Law studied not in force yet",
+    "example": "Leaving changes after the law goes into effect for future work",
+    "pct": 5
+   },
+   {
+    "label": "Non-legal interpretation of legal instruments",
+    "example": "Noting how legal advice is not being offered",
+    "pct": 3
+   },
+   {
+    "label": "Biases in comparing multiple methods to fulfill law",
+    "example": "Noting how the law may be fulfilled in multiple ways",
+    "pct": 3
+   },
+   {
+    "label": "Finding compliance, but non-compliance may exist",
+    "example": "Satisfied studied law, not any law",
+    "pct": 3
+   },
+   {
+    "label": "The identity of the non-compliant entity is unclear",
+    "example": "Multiple parties could have violated the law",
+    "pct": 3
+   },
+   {
+    "label": "Results based on current law and law might change",
+    "example": "Noting how legal interpretations could change in future",
+    "pct": 3
+   }
+  ]
+ },
+ "Table 6": {
+  "page": 12,
+  "caption": "Methods addressing ethics. Percentages of papers considering ethics (not total papers). One paper may use several methods.",
+  "columns": [
+   "Method",
+   "%"
+  ],
+  "rows": [
+   {
+    "label": "IRB, institutional guidance, or ethics committee",
+    "pct": 41
+   },
+   {
+    "label": "Targeted entities' information kept private",
+    "pct": 29
+   },
+   {
+    "label": "Coordinated disclosure of non-compliance",
+    "pct": 26
+   },
+   {
+    "label": "Ethics review unnecessary",
+    "pct": 21
+   },
+   {
+    "label": "No breaking laws (e.g., no falsified documents)",
+    "pct": 18
+   },
+   {
+    "label": "Fictitious accounts or data used",
+    "pct": 18
+   },
+   {
+    "label": "Minimization of data used or collected",
+    "pct": 15
+   },
+   {
+    "label": "Steps taken to minimize human risk or exposure",
+    "pct": 12
+   },
+   {
+    "label": "Authors' own accounts or data used",
+    "pct": 12
+   },
+   {
+    "label": "Secure data handling practices (e.g., encryption)",
+    "pct": 9
+   },
+   {
+    "label": "Consent",
+    "pct": 9
+   },
+   {
+    "label": "Ensuring study does not deviate from standard workflow of company",
+    "pct": 9
+   },
+   {
+    "label": "Preemptively sharing purpose of study",
+    "pct": 6
+   },
+   {
+    "label": "Legal review of study",
+    "pct": 6
+   },
+   {
+    "label": "Debriefing about study purpose",
+    "pct": 3
+   }
+  ]
+ },
+ "Table 7": {
+  "page": 13,
+  "caption": "Ethical limitations noted in papers. Individual papers may include multiple limitations.",
+  "columns": [
+   "Limitation",
+   "Example",
+   "%"
+  ],
+  "rows": [
+   {
+    "label": "No consent obtained",
+    "example": "Deception deemed necessary, but consent was desirable",
+    "pct": 18
+   },
+   {
+    "label": "Research caused company effort",
+    "example": "Study may have caused more work or stress for website owners",
+    "pct": 12
+   },
+   {
+    "label": "Felt it necessary to follow the law",
+    "example": "Avoided falsifying government documents to \"prove\" identity of SAR author",
+    "pct": 6
+   },
+   {
+    "label": "No ethics review available",
+    "example": "Noting that ethics review does not exist at researchers' institution",
+    "pct": 3
+   },
+   {
+    "label": "Breaking entities' terms of use",
+    "example": "Untruthful information used to sign up for a service",
+    "pct": 3
+   },
+   {
+    "label": "Failed ethical method",
+    "example": "Attempted coordinated disclosure failed because of failed email contact points",
+    "pct": 3
+   }
+  ]
+ },
+ "Table 8": {
+  "page": 24,
+  "caption": "Venues associated with the final corpus of papers.",
+  "columns": [
+   "Short-Name Venue",
+   "Count"
+  ],
+  "rows": [
+   {
+    "venue": "Proceedings on Privacy Enhancing Technologies",
+    "count": 15
+   },
+   {
+    "venue": "Workshop on Privacy in the Electronic Society",
+    "count": 7
+   },
+   {
+    "venue": "USENIX Security Symposium",
+    "count": 6
+   },
+   {
+    "venue": "ACM Web Conference",
+    "count": 5
+   },
+   {
+    "venue": "ACM Computer and Communications Security Conference",
+    "count": 5
+   },
+   {
+    "venue": "ACM Conference on Human Factors in Computing Systems",
+    "count": 5
+   },
+   {
+    "venue": "Availability, Reliability and Security",
+    "count": 4
+   },
+   {
+    "venue": "Network and Distributed System Security",
+    "count": 3
+   },
+   {
+    "venue": "IEEE Symposium on Security and Privacy",
+    "count": 2
+   },
+   {
+    "venue": "ACM Transaction of Management Information Systems",
+    "count": 2
+   },
+   {
+    "venue": "Ubiquitous Computing",
+    "count": 2
+   },
+   {
+    "venue": "Very Large Data Bases",
+    "count": 2
+   },
+   {
+    "venue": "Internet Measurement Conference",
+    "count": 2
+   },
+   {
+    "venue": "Symposium on Usable Privacy and Security",
+    "count": 2
+   },
+   {
+    "venue": "Data Privacy Management, Cryptocurrencies and Blockchain Technology",
+    "count": 3
+   },
+   {
+    "venue": "Workshop on Technology and Consumer Protection",
+    "count": 1
+   },
+   {
+    "venue": "Black Hat",
+    "count": 1
+   },
+   {
+    "venue": "IEEE International Conference on Web Services",
+    "count": 1
+   },
+   {
+    "venue": "International Symposium on Research in Attacks, Intrusions and Defenses",
+    "count": 1
+   },
+   {
+    "venue": "Annual Computer Security Applications Conference",
+    "count": 1
+   },
+   {
+    "venue": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
+    "count": 1
+   },
+   {
+    "venue": "Technological Ecosystems for Enhancing Multiculturality",
+    "count": 1
+   },
+   {
+    "venue": "Mensch und Computer 2019",
+    "count": 1
+   },
+   {
+    "venue": "International Conference on Artificial Intelligence and Law",
+    "count": 1
+   },
+   {
+    "venue": "International Data Privacy Law",
+    "count": 1
+   },
+   {
+    "venue": "Internet Policy Review Journal on Internet Regulation",
+    "count": 1
+   },
+   {
+    "venue": "European Symposium on Usable Security",
+    "count": 1
+   },
+   {
+    "venue": "Computer Law & Security Review",
+    "count": 1
+   },
+   {
+    "venue": "Proceedings of the ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering",
+    "count": 1
+   },
+   {
+    "venue": "Socio-Technical Aspects in Security and Trust",
+    "count": 1
+   },
+   {
+    "venue": "Proceedings of the 2nd International Workshop on Multimedia Privacy and Security",
+    "count": 1
+   },
+   {
+    "venue": "International Conference Series on Theory and Practice of Electronic Governance",
+    "count": 1
+   },
+   {
+    "venue": "Nordic Conference on Human-Computer Interaction",
+    "count": 1
+   },
+   {
+    "venue": "Web Science",
+    "count": 1
+   }
+  ]
+ },
+ "Table 9": {
+  "page": 25,
+  "caption": "Refined exclusions used to filter papers on our Research Objective.",
+  "columns": [
+   "Exclusionary Criteria",
+   "Include"
+  ],
+  "rows": [
+   {
+    "criterion": "Paper developed a tool that relates to compliance, but authors did not test the tool in a measurement study",
+    "include": "No"
+   },
+   {
+    "criterion": "Paper developed a tool that relates to compliance, and tested it at least minimally on a real-world entity",
+    "include": "Yes"
+   },
+   {
+    "criterion": "Participants' opinions on compliance is not a judgment of compliance without explicit legal reference",
+    "include": "No"
+   },
+   {
+    "criterion": "Participants' opinions, even those tasked with ensuring compliance, is not a judgment of compliance",
+    "include": "No"
+   },
+   {
+    "criterion": "Technically defined part of a statute, but did not make a judgment on real-world compliance",
+    "include": "No"
+   },
+   {
+    "criterion": "Exploratory look on laws in the compliance setting without explicit analysis of compliance",
+    "include": "No"
+   },
+   {
+    "criterion": "Assessing compliance to a privacy policy without explicit reference to legal significance of privacy policy",
+    "include": "No"
+   },
+   {
+    "criterion": "Assessing compliance to a privacy policy, but with explicit reference to the legal significance of the policy",
+    "include": "Yes"
+   },
+   {
+    "criterion": "Catch-all: Preference given to inclusion, paper is close to relevant and should be determined in full paper review",
+    "include": "Yes"
+   }
+  ]
+ },
+ "Table 10": {
+  "page": 27,
+  "caption": "Legal provisions cited by pincite. Some pincites, with clear errors, were corrected (e.g., GDPR Art. 13(1)(a)(b) counted as 13(1)(a) and 13(1)(b) (n = 1); Art. 29 (WP) as Article 29 Working Party (Directive 95/46/EC), not GDPR Art. 29; GDPR Art. 5(3) is counted as ePrivacy Directive Art. 5(3) (n = 2)).",
+  "columns": [
+   "Provision",
+   "Subsection cited",
+   "Papers citing it",
+   "Papers"
+  ],
+  "rows": [
+   {
+    "law": "GDPR",
+    "provision": "Art. 6",
+    "papers": 12,
+    "bars": {
+     "N/A": 5,
+     "(1)": 4,
+     "(1)(a)": 3,
+     "(1)(f)": 2,
+     "(1)(b)": 1,
+     "(1)(c)": 1,
+     "(1)(d)": 1,
+     "(1)(e)": 1
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 13",
+    "papers": 10,
+    "bars": {
+     "(1)(c)": 4,
+     "(1)(a)": 3,
+     "(1)(e)": 3,
+     "(2)(a)": 3,
+     "(1)(b)": 2,
+     "(2)(b)": 2,
+     "(3)": 2,
+     "N/A": 2,
+     "(1)": 1,
+     "(1)(f)": 1,
+     "(2)(d)": 1,
+     "(2)(f)": 1
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 4",
+    "papers": 8,
+    "bars": {
+     "(11)": 7,
+     "(1)": 1,
+     "(2)": 1
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 7",
+    "papers": 8,
+    "bars": {
+     "(2)": 3,
+     "(3)": 3,
+     "N/A": 3,
+     "(4)": 2
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 15",
+    "papers": 8,
+    "bars": {
+     "N/A": 7,
+     "(1)": 1,
+     "(1)(g)": 1
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Rec. 32",
+    "papers": 8,
+    "bars": {
+     "N/A": 8
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 5",
+    "papers": 6,
+    "bars": {
+     "(1)(a)": 3,
+     "N/A": 2,
+     "(1)(b)": 1,
+     "(1)(e)": 1
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 12",
+    "papers": 6,
+    "bars": {
+     "N/A": 3,
+     "(1)": 1,
+     "(2)": 1,
+     "(3)": 1,
+     "(4)": 1,
+     "(6)": 1
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 29 (WP)",
+    "papers": 6,
+    "bars": {
+     "N/A": 6
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 20",
+    "papers": 5,
+    "bars": {
+     "N/A": 3,
+     "(1)": 2,
+     "(2)": 2
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 9",
+    "papers": 4,
+    "bars": {
+     "N/A": 2,
+     "(1)": 1,
+     "(2)(a)": 1
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 14",
+    "papers": 4,
+    "bars": {
+     "(1)(d)": 3,
+     "(1)(e)": 2,
+     "(2)(c)": 2,
+     "N/A": 1,
+     "(1)(a)": 1,
+     "(1)(c)": 1,
+     "(1)(f)": 1,
+     "(2)(a)": 1,
+     "(2)(g)": 1,
+     "(5)(b)": 1
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 17",
+    "papers": 4,
+    "bars": {
+     "N/A": 2,
+     "(1)(a)": 1,
+     "(1)(b)": 1,
+     "(1)(e)": 1
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 32",
+    "papers": 3,
+    "bars": {
+     "N/A": 3
+    }
+   },
+   {
+    "law": "GDPR",
+    "provision": "Art. 35",
+    "papers": 3,
+    "bars": {
+     "N/A": 2,
+     "(3)(b)": 1
+    }
+   },
+   {
+    "law": "ePrivacy Directive",
+    "provision": "Art. 5",
+    "papers": 8,
+    "bars": {
+     "(3)": 8
+    }
+   },
+   {
+    "law": "CCPA",
+    "provision": "§ 1798.140",
+    "papers": 2,
+    "bars": {
+     "(c)(1)": 1,
+     "(e)": 1,
+     "(o)": 1,
+     "(v)": 1
+    }
+   },
+   {
+    "law": "CCPA",
+    "provision": "§ 999.325",
+    "papers": 1,
+    "bars": {
+     "(b)": 1,
+     "(f)": 1,
+     "(g)": 1
+    }
+   }
+  ]
+ },
+ "Appendix F": {
+  "page": "25-26",
+  "caption": "Final corpus.",
+  "columns": [
+   "#",
+   "Title",
+   "Tag"
+  ],
+  "rows": [
+   {
+    "number": 1,
+    "title": "(Un)clear and (In)conspicuous: The Right to Opt-Out of Sale Under CCPA",
+    "tag": ""
+   },
+   {
+    "number": 2,
+    "title": "(Un)informed Consent: Studying GDPR Consent Notices in the Field",
+    "tag": ""
+   },
+   {
+    "number": 3,
+    "title": "4 Years of EU Cookie Law: Results and Lessons Learned",
+    "tag": "Question Set"
+   },
+   {
+    "number": 4,
+    "title": "A Study on Subject Data Access in Online Advertising After the GDPR",
+    "tag": "Seed"
+   },
+   {
+    "number": 5,
+    "title": "A Combined Rule-Based and Machine Learning Approach for Automated GDPR Compliance Checking",
+    "tag": ""
+   },
+   {
+    "number": 6,
+    "title": "A Fait Accompli? An Empirical Study Into the Absence of Consent to {Third-Party} Tracking in Android Apps",
+    "tag": ""
+   },
+   {
+    "number": 7,
+    "title": "All Eyes on Me: Inside Third Party Trackers Exfiltration of PHI From Healthcare Providers Online Systems",
+    "tag": ""
+   },
+   {
+    "number": 8,
+    "title": "Angel or Devil? A Privacy Study of Mobile Parental Control Apps",
+    "tag": ""
+   },
+   {
+    "number": 9,
+    "title": "Apps, Trackers, Privacy, and Regulators: A Global Study of the Mobile Tracking Ecosystem",
+    "tag": ""
+   },
+   {
+    "number": 10,
+    "title": "Are iPhones Really Better for Privacy? A Comparative Study of iOS and Android Apps",
+    "tag": ""
+   },
+   {
+    "number": 11,
+    "title": "Assessing Discrepancies Between Network Traffic and Privacy Policies of Public Sector Web Services",
+    "tag": ""
+   },
+   {
+    "number": 12,
+    "title": "Attacks on Deidentification's Defenses",
+    "tag": ""
+   },
+   {
+    "number": 13,
+    "title": "Auditing for Discrimination in Algorithms Delivering Job Ads",
+    "tag": ""
+   },
+   {
+    "number": 14,
+    "title": "Automating Cookie Consent and GDPR Violation Detection",
+    "tag": ""
+   },
+   {
+    "number": 15,
+    "title": "Beyond the Front Page:Measuring Third Party Dynamics in the Field",
+    "tag": ""
+   },
+   {
+    "number": 16,
+    "title": "Can Browser Add-Ons Protect Your Children From Online Tracking?",
+    "tag": ""
+   },
+   {
+    "number": 17,
+    "title": "Caring for Intimate Data in Fertility Technologies",
+    "tag": ""
+   },
+   {
+    "number": 18,
+    "title": "Casino Royale: A Deep Exploration of Illegal Online Gambling",
+    "tag": ""
+   },
+   {
+    "number": 19,
+    "title": "Characterising Third Party Cookie Usage in the EU After GDPR",
+    "tag": ""
+   },
+   {
+    "number": 20,
+    "title": "Checking Websites GDPR Consent Compliance for Marketing Emails",
+    "tag": ""
+   },
+   {
+    "number": 21,
+    "title": "Checking Conformance of Applications Against GUI Policies",
+    "tag": ""
+   },
+   {
+    "number": 22,
+    "title": "Circumvention by Design - Dark Patterns in Cookie Consent for Online News Outlets",
+    "tag": ""
+   },
+   {
+    "number": 23,
+    "title": "Collectively Exercising the Right of Access: Individual Effort, Societal Effect",
+    "tag": ""
+   },
+   {
+    "number": 24,
+    "title": "Commitment on Data Privacy Towards E-Governance: The Case of Local Government Units",
+    "tag": ""
+   },
+   {
+    "number": 25,
+    "title": "Cookie Banners, Whats the Purpose?: Analyzing Cookie Banner Text Through a Legal Lens",
+    "tag": ""
+   },
+   {
+    "number": 26,
+    "title": "Dangerous Skills Got Certified: Measuring the Trustworthiness of Skill Certification in Voice Personal Assistant Platforms",
+    "tag": ""
+   },
+   {
+    "number": 27,
+    "title": "Dark Patterns After the GDPR: Scraping Consent Pop-Ups and Demonstrating Their Influence",
+    "tag": ""
+   },
+   {
+    "number": 28,
+    "title": "Dark Patterns and the Legal Requirements of Consent Banners: An Interaction Criticism Perspective",
+    "tag": ""
+   },
+   {
+    "number": 29,
+    "title": "Dark Patterns in the Wild: Review of Cookie Disclaimer Designs on Top 500 German Websites",
+    "tag": ""
+   },
+   {
+    "number": 30,
+    "title": "Data Portability as a Tool for Audit",
+    "tag": ""
+   },
+   {
+    "number": 31,
+    "title": "Data Portability Between Online Services: An Empirical Analysis on the Effectiveness of GDPR Art. 20",
+    "tag": ""
+   },
+   {
+    "number": 32,
+    "title": "DataProVe: Fully Automated Conformance Verification Between Data Protection Policies and System Architectures",
+    "tag": ""
+   },
+   {
+    "number": 33,
+    "title": "Demystifying Illegal Mobile Gambling Apps",
+    "tag": ""
+   },
+   {
+    "number": 34,
+    "title": "Developers Say the Darnedest Things: Privacy Compliance Processes Followed by Developers of Child-Directed Apps",
+    "tag": "Seed"
+   },
+   {
+    "number": 35,
+    "title": "Dissolving Privacy, One Merger at a Time: Competition, Data and Third Party Tracking",
+    "tag": "Seed"
+   },
+   {
+    "number": 36,
+    "title": "Do Cookie Banners Respect My Choice?: Measuring Legal Compliance of Banners From IAB Europes Transparency and Consent Framework",
+    "tag": ""
+   },
+   {
+    "number": 37,
+    "title": "Effective Notification Campaigns on the Web: A Matter of Trust, Framing, and Support",
+    "tag": ""
+   },
+   {
+    "number": 38,
+    "title": "Fighting the Fog: Evaluating the Clarity of Privacy Disclosures in the Age of CCPA",
+    "tag": "Question Set"
+   },
+   {
+    "number": 39,
+    "title": "Freely Given Consent?: Studying Consent Notice of Third-Party Tracking and Its Violations of GDPR in Android Apps",
+    "tag": ""
+   },
+   {
+    "number": 40,
+    "title": "From WHOIS to WHOWAS: A Large-Scale Measurement Study of Domain Registration Privacy Under the GDPR",
+    "tag": ""
+   },
+   {
+    "number": 41,
+    "title": "GDPR Compliance in Cybersecurity Software: A Case Study of DPIA in Information Sharing Platform",
+    "tag": ""
+   },
+   {
+    "number": 42,
+    "title": "GDPR Security and Confidentiality Compliance in LMS a Problem Analysis and Engineering Solution Proposal",
+    "tag": ""
+   },
+   {
+    "number": 43,
+    "title": "GDPR: When the Right to Access Personal Data Becomes a Threat",
+    "tag": "Seed"
+   },
+   {
+    "number": 44,
+    "title": "GDPiRated–stealing Personal Information on-and Offline",
+    "tag": "Seed"
+   },
+   {
+    "number": 45,
+    "title": "Gdparrrrr: Using Privacy Laws to Steal Identities",
+    "tag": "Seed"
+   },
+   {
+    "number": 46,
+    "title": "Have You Been Properly Notified? Automatic Compliance Analysis of Privacy Policy Text With GDPR Article 13",
+    "tag": ""
+   },
+   {
+    "number": 47,
+    "title": "How Portable Is Portable?: Exercising the GDPRs Right to Data Portability",
+    "tag": "Question Set"
+   },
+   {
+    "number": 48,
+    "title": "How Do App Vendors Respond to Subject Access Requests? a Longitudinal Privacy Study on iOS and Android Apps",
+    "tag": ""
+   },
+   {
+    "number": 49,
+    "title": "How Not to Prove Your Election Outcome",
+    "tag": ""
+   },
+   {
+    "number": 50,
+    "title": "Human-GDPR Interaction: Practical Experiences of Accessing Personal Data",
+    "tag": "Question Set"
+   },
+   {
+    "number": 51,
+    "title": "In-Depth Technical and Legal Analysis of Tracking on Health Related Websites With ERNIE Extension",
+    "tag": ""
+   },
+   {
+    "number": 52,
+    "title": "Is This an Ad?: Automatically Disclosing Online Endorsements on YouTube With AdIntuition",
+    "tag": ""
+   },
+   {
+    "number": 53,
+    "title": "Is Your Policy Compliant?: A Deep Learning-Based Empirical Study of Privacy Policies Compliance With GDPR",
+    "tag": ""
+   },
+   {
+    "number": 54,
+    "title": "Keeping Privacy Labels Honest",
+    "tag": ""
+   },
+   {
+    "number": 55,
+    "title": "Leave No Data Behind Empirical Insights Into Data Erasure From Online Services",
+    "tag": ""
+   },
+   {
+    "number": 56,
+    "title": "Listen to Your Heart: Evaluation of the Cardiologic Ecosystem",
+    "tag": ""
+   },
+   {
+    "number": 57,
+    "title": "Mathematical Reconciliation of Medical Privacy Policies",
+    "tag": ""
+   },
+   {
+    "number": 58,
+    "title": "Measuring the Emergence of Consent Management on the Web",
+    "tag": ""
+   },
+   {
+    "number": 59,
+    "title": "My Cookie Is a Phoenix: Detection, Measurement, and Lawfulness of Cookie Respawning With Browser Fingerprinting",
+    "tag": ""
+   },
+   {
+    "number": 60,
+    "title": "Obtaining Personal Data and Asking for Erasure: Do App Vendors and Website Owners Honour Your Privacy Rights?",
+    "tag": "Seed"
+   },
+   {
+    "number": 61,
+    "title": "On Dark Patterns and Manipulation of Website Publishers by CMPs",
+    "tag": ""
+   },
+   {
+    "number": 62,
+    "title": "On the Ridiculousness of Notice and Consent: Contradictions in App Privacy Policies",
+    "tag": "Seed"
+   },
+   {
+    "number": 63,
+    "title": "Online Tracking of Kids and Teens by Means of Invisible Images: COPPA vs. GDPR",
+    "tag": "Seed"
+   },
+   {
+    "number": 64,
+    "title": "Personal Information Leakage by Abusing the GDPR'Right of Access'",
+    "tag": ""
+   },
+   {
+    "number": 65,
+    "title": "Retrofitting GDPR Compliance Onto Legacy Databases",
+    "tag": ""
+   },
+   {
+    "number": 66,
+    "title": "Revisiting Identification Issues in GDPR Right of Access Policies: A Technical and Longitudinal Analysis",
+    "tag": ""
+   },
+   {
+    "number": 67,
+    "title": "Security Certification in Payment Card Industry: Testbeds, Measurements, and Recommendations",
+    "tag": ""
+   },
+   {
+    "number": 68,
+    "title": "Setting the Bar Low: Are Websites Complying With the Minimum Requirements of the CCPA?",
+    "tag": ""
+   },
+   {
+    "number": 69,
+    "title": "Share First, Ask Later (Or Never?) Studying Violations of GDPR's Explicit Consent in Android Apps",
+    "tag": ""
+   },
+   {
+    "number": 70,
+    "title": "Shattering One-Way Mirrors–Data Subject Access Rights in Practice",
+    "tag": "Seed"
+   },
+   {
+    "number": 71,
+    "title": "Smart Home Privacy Policies Demystified: A Study of Availability, Content, and Coverage",
+    "tag": ""
+   },
+   {
+    "number": 72,
+    "title": "Tales From the Porn: A Comprehensive Privacy Analysis of the Web Porn Ecosystem",
+    "tag": ""
+   },
+   {
+    "number": 73,
+    "title": "The Effect of the GDPR on Privacy Policies: Recent Progress and Future Promise",
+    "tag": ""
+   },
+   {
+    "number": 74,
+    "title": "The Privacy Policy Landscape After the GDPR",
+    "tag": ""
+   },
+   {
+    "number": 75,
+    "title": "Towards a Comprehensive Analytical Framework for Smart Toy Privacy Practices",
+    "tag": ""
+   },
+   {
+    "number": 76,
+    "title": "Understanding and Benchmarking the Impact of GDPR on Database Systems",
+    "tag": ""
+   },
+   {
+    "number": 77,
+    "title": "Unveiling and Quantifying Facebook Exploitation of Sensitive Personal Data for Advertising Purposes",
+    "tag": ""
+   },
+   {
+    "number": 78,
+    "title": "User Tracking in the Post-Cookie Era: How Websites Bypass GDPR Consent to Track Users",
+    "tag": ""
+   },
+   {
+    "number": 79,
+    "title": "VerHealth: Vetting Medical Voice Applications Through Policy Enforcement",
+    "tag": ""
+   },
+   {
+    "number": 80,
+    "title": "Viopolicy-Detector: An Automated Approach to Detecting GDPR Suspected Compliance Violations in Websites",
+    "tag": ""
+   },
+   {
+    "number": 81,
+    "title": "We Value Your Privacy... Now Take Some Cookies: Measuring the GDPR's Impact on Web Privacy",
+    "tag": ""
+   },
+   {
+    "number": 82,
+    "title": "Webtracking Under the New Data Protection Law: Design Potentials at the Intersection of Jurisprudence and HCI",
+    "tag": ""
+   },
+   {
+    "number": 83,
+    "title": "Wont Somebody Think of the Children? Examining COPPA Compliance at Scale",
+    "tag": ""
+   },
+   {
+    "number": 84,
+    "title": "Your Consent Is Worth 75 Euros a Year - Measurement and Lawfulness of Cookie Paywalls",
+    "tag": ""
+   }
+  ]
+ }
+}

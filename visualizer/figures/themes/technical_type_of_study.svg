@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1517" viewBox="0 0 1180 1517" role="img" aria-label="Technical type of study: codes → themes">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="10" y="22" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:600" fill="#1C1C21">Technical type of study: codes → themes</text>
-<text x="10" y="40" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px" fill="#5E5E66">Table 3. Left: consensus codes (count = final-corpus papers using that code). Right: theme as counted in the paper (papers counted once per theme).</text>
+<text x="10" y="40" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px" fill="#5E5E66">Table 2. Left: consensus codes (count = final-corpus papers using that code). Right: theme as counted in the paper (papers counted once per theme).</text>
 <text x="407" y="60" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#5E5E66">Code (as resolved by coders)</text>
 <text x="785" y="60" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600" fill="#5E5E66">Theme (as reported)</text>
 <path d="M407,70.0 C586.0,70.0 586.0,79.5 765,79.5 L765,322.5 C586.0,322.5 586.0,313.0 407,313.0 Z" fill="#0072B2" fill-opacity="0.34" stroke="none"/>

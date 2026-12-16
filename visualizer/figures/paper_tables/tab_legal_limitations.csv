@@ -1,11 +1,11 @@
-row,example,papers,denominator,percent,example_papers,papers_counted,themes (a.py)
-Court/authority not yet considered terms exactly,Noting only judicial assessment can provide legal certainty,18,39,46,C9469,C774; C1308; C4797; C5219; C5951; C6045; C6050; C6065; C6156; C6269; C6685; C9287; C9354; C9363; C9469; C9600; C9795; C10475,Court or authority has not yet considered or defined terms exactly
-How data processed by entity changes legal outcome,Purposes for processing data are unknown,12,39,31,C7288,C774; C5483; C5623; C5951; C6065; C6196; C6666; C7229; C7281; C7288; C8156; C10475,Unsure of how data actually processed by targeted entity
-Exceptions not analyzed,Permissible purposes for processing data unknown,10,39,26,C8156,C5397; C5946; C6045; C6067; C6132; C6156; C7632; C8156; C9670; C10444,"Exceptions not considered or only considered in part (e.g., law may not apply)"
-Other non-compliance may exist,Study focused on one type of compliance assessment; others exist,3,39,8,C1133,C1133; C6065; S8,Targeted entity may be non-compliant in other ways
-Law studied not in force yet,Leaving changes after the law goes into effect for future work,2,39,5,C6346,C6346; S11,"Law studied is not in force (e.g., grace period)"
-Non-legal interpretation of legal instruments,Noting how legal advice is not being offered,1,39,3,C6045,C6045,Non-legal interpretation of legal instruments
-Biases in comparing multiple methods to fulfill law,Noting how the law may be fulfilled in multiple ways,1,39,3,C6123,C6123,Biases in comparing multiple methods to fulfill law (filling out form versus sending letter)
-"Finding compliance, but non-compliance may exist","Satisfied studied law, not any law",1,39,3,C1308,C1308,"False negatives (e.g., targeted entity might not be compliant even if study found compliance)"
-Who non-compliant entity is is unclear,Multiple parties could have violated the law,1,39,3,C7904,C7904,Who non-compliant entity is is unclear (multiple parties could have violated the law)
-Results based on current law and law might change,Noting how legal interpretations could change in future,1,39,3,C9287,C9287,Results based on current law and law might change
+row,example,papers,denominator,percent,percent_in_paper,same,example_papers,papers_counted,themes (a.py)
+Court/authority not yet considered terms exactly,Noting only judicial assessment can provide legal certainty,18,39,46,46,yes,C9469,C774; C1308; C4797; C5219; C5951; C6045; C6050; C6065; C6156; C6269; C6685; C9287; C9354; C9363; C9469; C9600; C9795; C10475,Court or authority has not yet considered or defined terms exactly
+How data processed by entity changes legal outcome,Purposes for processing data are unknown,12,39,31,31,yes,C7288,C774; C5483; C5623; C5951; C6065; C6196; C6666; C7229; C7281; C7288; C8156; C10475,Unsure of how data actually processed by targeted entity
+Exceptions not analyzed,Permissible purposes for processing data unknown,10,39,26,26,yes,C8156,C5397; C5946; C6045; C6067; C6132; C6156; C7632; C8156; C9670; C10444,"Exceptions not considered or only considered in part (e.g., law may not apply)"
+Other non-compliance may exist,Study focused on one type of compliance assessment; others exist,3,39,8,8,yes,C1133,C1133; C6065; S8,Targeted entity may be non-compliant in other ways
+Law studied not in force yet,Leaving changes after the law goes into effect for future work,2,39,5,5,yes,C6346,C6346; S11,"Law studied is not in force (e.g., grace period)"
+Non-legal interpretation of legal instruments,Noting how legal advice is not being offered,1,39,3,3,yes,C6045,C6045,Non-legal interpretation of legal instruments
+Biases in comparing multiple methods to fulfill law,Noting how the law may be fulfilled in multiple ways,1,39,3,3,yes,C6123,C6123,Biases in comparing multiple methods to fulfill law (filling out form versus sending letter)
+"Finding compliance, but non-compliance may exist","Satisfied studied law, not any law",1,39,3,3,yes,C1308,C1308,"False negatives (e.g., targeted entity might not be compliant even if study found compliance)"
+The identity of the non-compliant entity is unclear,Multiple parties could have violated the law,1,39,3,3,yes,C7904,C7904,Who non-compliant entity is is unclear (multiple parties could have violated the law)
+Results based on current law and law might change,Noting how legal interpretations could change in future,1,39,3,3,yes,C9287,C9287,Results based on current law and law might change

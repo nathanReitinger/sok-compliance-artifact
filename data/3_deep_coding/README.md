@@ -1,7 +1,7 @@
 # 03 — Deep coding (full-paper qualitative coding)
 
 Process (paper Sections 3.3–3.4): each paper was coded independently by two coders using the Question Set
-(Table 2; [`question_set.csv`](question_set.csv)), each entering their own record in the coding tool. Disagreements were
+(Table 1; [`question_set.csv`](question_set.csv)), each entering their own record in the coding tool. Disagreements were
 resolved in a negotiation phase and the outcome was entered as a single **consensus record**; Coder D broke ties
 when the two could not agree (the tool stores no separate tie-break record — the outcome is the consensus record). Coders could also vote that a paper was not relevant after a full read (all answers set to `noGoodFit`).
 Papers were reassigned if a coder was an author.
@@ -22,7 +22,7 @@ one); the other 9 were removed before coding. 6 papers were used to develop the 
 * **`coding_decisions.csv`** — one row per paper × question (3,058 rows): `coder_1_code`, `coder_2_code` (raw, as
   entered), `agreement` (after ignoring case, spacing and empty placeholders such as `--`/`na`), `consensus_code`,
   `how_resolved`, `consensus_matches` (whose code the consensus adopted), and `themes_counted_in_paper` (the theme(s)
-  this paper contributed to in Tables 3–8).
+  this paper contributed to in Tables 2–7).
 * **`coding_records_raw.csv`** — the raw records as stored in the tool, one row per coder record and consensus
   record, one column per question, plus the tool's flag `user_says_they_are_done`.
 * **`resolution_by_question.csv`** — the summary below.

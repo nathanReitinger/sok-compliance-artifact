@@ -7,8 +7,8 @@ reads only these released files
 
     repo_root/data/3_deep_coding/coded_papers.csv        the 84 final papers (non-empty appendix_F_number)
     repo_root/data/3_deep_coding/coding_decisions.csv    consensus code and themes per paper x question
-    repo_root/data/3_deep_coding/question_set.csv        the Question Set (Table 2)
-    repo_root/data/4_thematic_analysis/theme_counts.csv  papers per theme (Tables 3-8, Sections 4.2-4.3)
+    repo_root/data/3_deep_coding/question_set.csv        the Question Set (Table 1)
+    repo_root/data/4_thematic_analysis/theme_counts.csv  papers per theme (Tables 2-7, Sections 4.2-4.3)
 
 and writes
 
@@ -58,10 +58,10 @@ NOT_CODED = "papers_main_conclusion_is"     # a quotation recorded for reference
 # ----------------------------------------------------------------------------- mirrored from site.js
 # placeholders meaning "nothing named" (site.js NONE); "--" is an empty placeholder there as well
 NONE = {"na", "n/a", "none", "none listed", "nothing specific mentioned", "not mentioned"}
-# the coders' venue codes -> the venue's name as printed in Table 9 of the paper (site.js VENUE)
+# the coders' venue codes -> the venue's name as printed in Table 8 of the paper (site.js VENUE)
 VENUE = {
     "popets": "Proceedings on Privacy Enhancing Technologies", "wpes": "Workshop on Privacy in the Electronic Society",
-    "usenix": "USENIX Conference on Security Symposium", "www": "ACM Web Conference",
+    "usenix": "USENIX Security Symposium", "www": "ACM Web Conference",
     "ccs": "ACM Computer and Communications Security Conference",
     "chi": "ACM Conference on Human Factors in Computing Systems", "ares": "Availability, Reliability and Security",
     "ndss": "Network and Distributed System Security",
@@ -89,11 +89,11 @@ VENUE = {
     "icegov": "International Conference Series on Theory and Practice of Electronic Governance",
     "nordchi": "Nordic Conference on Human-Computer Interaction", "websci": "Web Science",
 }
-# venue name (Table 9) -> the abbreviation printed in the table
+# venue name (Table 8) -> the abbreviation printed in the table
 VENUE_SHORT = {
     "Proceedings on Privacy Enhancing Technologies": "PoPETS",
     "Workshop on Privacy in the Electronic Society": "WPES",
-    "USENIX Conference on Security Symposium": "USENIX Sec.",
+    "USENIX Security Symposium": "USENIX Sec.",
     "ACM Web Conference": "WWW",
     "ACM Computer and Communications Security Conference": "CCS",
     "ACM Conference on Human Factors in Computing Systems": "CHI",
@@ -136,7 +136,7 @@ FIRST_GROUP_END = 2018
 # Theme columns. At least MIN_PAPERS papers per theme column makes the tabular about 9.7 in wide at \scriptsize;
 # no threshold up to the cap THRESHOLD_CAP reaches the 7 in target (at 8 it is still about 8.5 in). The threshold is
 # RAISED_MIN_PAPERS for every themed question that has a theme of that many papers; this keeps the themes of 7
-# papers that the paper prints in Tables 5 and 7 (Legal opinion, Ethics review unnecessary) for about 16 pt. A
+# papers that the paper prints in Tables 4 and 6 (Legal opinion, Ethics review unnecessary) for about 16 pt. A
 # question none of whose themes reaches it keeps MIN_PAPERS (only Ethical limitations were: No consent obtained,
 # 6 papers). The rarer themes of a question form its Other column.
 MIN_PAPERS = 5
@@ -152,7 +152,7 @@ NO_OTHER_COLUMN = ("ethical_limitations_were",)
 LAW_COLUMNS = (("gdpr", "GDPR", "GDPR (EU)"), ("eprivacy", "ePrivacy", "ePrivacy Directive (EU)"),
                ("ccpa-cpra", "CCPA/CPRA", "CCPA/CPRA (US)"), ("coppa", "COPPA", "COPPA (US)"))
 OTHER_LAW_LABEL = "Other law or area"       # it also counts the theme "Studies an area of law, ..."
-# Columns in Table 2 order: section -> groups (group id, group label in the header or None, column specs).
+# Columns in Table 1 order: section -> groups (group id, group label in the header or None, column specs).
 # Column specs: ("venue", key) | ("yesno", key, label[, "note"]) | ("pincite", key, label) | ("law", key)
 #             | ("themes", key)
 LAYOUT = (
@@ -187,7 +187,7 @@ LAYOUT = (
                                            ("themes", "ethical_limitations_were"))),
     )),
 )
-# the short group labels that do not repeat the Table 2 wording (explained in the notes)
+# the short group labels that do not repeat the Table 1 wording (explained in the notes)
 GROUP_MEANING = (("Targets", "resource used to find companies to audit"),
                  ("Sources", "resources used to define law"),
                  ("Translation", "method for law-to-technical translation"),
@@ -226,7 +226,6 @@ HEADER = {
 DISPLAY = {
     "Companies listed on stock markget": "Companies listed on stock market",
     "cryptograpic proofs": "Cryptographic proofs",
-    "Who non-compliant entity is is unclear": "Unclear who the non-compliant entity is",
     "Website users posts or personal data": "Website users’ posts or personal data",
     "android’s ui/application exerciser monkey": "Android’s UI/Application Exerciser Monkey",
     "app x-ray": "App X-Ray",
@@ -392,7 +391,7 @@ def load(repo_root):
     return papers, dec, qs, tc
 
 
-# rows are grouped by the paper's type of study (Table 3); a paper with several types is listed in the first group
+# rows are grouped by the paper's type of study (Table 2); a paper with several types is listed in the first group
 # that applies, in this order (the most specific methods first)
 METHOD_GROUPS = [
     ("Self-management request (e.g., access)", "Self-management request"),
@@ -543,7 +542,7 @@ def make_sections(rows, dec, qs, tc, warnings, used_display):
                     raise ValueError(f"{q} is not a coded question of question_set.csv")
                 if info["section"] != sec_name:
                     warnings.append(f"{q}: section {info['section']} in question_set.csv, shown under {sec_name}")
-                base = {"question": q, "question_label": info["question (Table 2)"], "section": sec_name,
+                base = {"question": q, "question_label": info["question (Table 1)"], "section": sec_name,
                         "group": gid, "themes": [], "note": None, "label_in_paper": ""}
                 if kind == "venue":
                     cols.append(dict(base, key=q, label="Venue", kind="text"))
