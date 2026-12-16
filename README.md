@@ -10,6 +10,8 @@ From a copy of this repository (Python 3, nothing to install):
 python3 scripts/paper_tables.py --check
 ```
 
+To see each step for Tables 2 to 8 and 10 (the raw answers, a.py's themes, then the table), run `python3 scripts/show_tables.py` (or `python3 scripts/show_tables.py 2` for one table).
+
 It recomputes every table of the paper (Tables 1–10, Appendix F) and the numbers of Figure 1 from the CSV files in
 `data/`, and prints, for each, "same as the paper" or every difference from what the paper prints
 (`scripts/paper_values.json`, taken from the paper's PDF).

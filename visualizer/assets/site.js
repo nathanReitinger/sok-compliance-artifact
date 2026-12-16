@@ -843,7 +843,7 @@
     }).join("");
     main.innerHTML = `${back("coding.html")}
       <h1>${esc(p.title)}</h1>
-      <p class="tags">${statusBadge(p.status)}${p.appF ? chip("plain big", `Appendix F #${esc(p.appF)}${p.appFtag ? " · " + esc(p.appFtag) : ""}`) : ""}${p.ref ? chip("plain big", `reference ${esc(p.ref)}`) : ""}${listChips(inGroups)}</p>
+      <p class="tags">${statusBadge(p.status)}${p.appF ? chip("plain big", `Appendix F #${esc(p.appF)}${p.appFtag ? " · " + esc(p.appFtag) : ""}`) : ""}${false ? chip("plain big", `reference ${esc(p.ref)}`) : ""}${listChips(inGroups)}</p>
       <dl class="kv">
         <dt>Paper id</dt><dd>${esc(p.id)}</dd>
         ${p.authors ? `<dt>Authors</dt><dd>${esc(p.authors)}</dd>` : ""}
@@ -1588,8 +1588,6 @@
     const runLine = (r) => `${esc(short(r.model))}, prompt ${esc(r.prompt_version)}, ${esc(r.test)}`;
     const diffHtml = (d) => d.map(([op, t]) => (op === "+" ? `<ins>${esc(t)}</ins>` : op === "-" ? `<del>${esc(t)}</del>` : esc(t))).join("");
     const V = R.prompts.map((p) => p.v);
-    // v3's notes number the paper's tables as its draft did then; the final paper's numbers, next to them
-    const draftNum = (s) => /Table 10|Appendix G/.test(s || "") ? ' <span class="muted">(These notes use the draft\'s numbering: the refined exclusions are Table 9 (Appendix E) of the final paper, and the list of laws is its Appendix C. The prompts themselves name no table.)</span>' : "";
     const pv = { v: V.includes(P.get("pv")) ? P.get("pv") : V[V.length - 1], t: P.get("pt") === "zs" ? "zs" : "fs", d: P.get("pd") === "full" ? "full" : "diff" };
     const CALHEAD = ["paper_id", "paper_number", "title", "in_calibration_set", "ground_truth", "why", "how_it_entered_coding", "coding_status", "coders", "coder_relevance_votes", ...TN];
     const SMPHEAD = ["order", "paper_id", "title", "venue", "year", "found_via", "culling_votes", ...TN, "called_relevant_by", "human_votes", "human_decision"];
@@ -1677,15 +1675,14 @@
       <p class="small"><b>User template</b></p>
       <pre class="ptext">${esc(H.user_template || "")}</pre>
       <details class="texsrc"><summary>The zero-shot prompt against the few-shot prompt (${esc(V[V.length - 1])})</summary><pre class="ptext">${diffHtml(R.fsdiff || [])}</pre></details>
-      <h3 id="prompt-versions">The versions</h3>
-      <div class="palpick" role="group" aria-label="Prompt version"><span class="label">Version</span>${V.map((v) => `<button type="button" data-pv="${esc(v)}" aria-pressed="${v === pv.v}">${esc(v)}</button>`).join("")}</div>
-      <div class="palpick" role="group" aria-label="Test"><span class="label">Test</span><button type="button" data-pt="zs" aria-pressed="${pv.t === "zs"}">zero-shot</button><button type="button" data-pt="fs" aria-pressed="${pv.t === "fs"}">few-shot</button>
-        <span class="label" style="margin-left:0.8rem">Show</span><button type="button" data-pd="diff" aria-pressed="${pv.d === "diff"}">Changes against the version before</button><button type="button" data-pd="full" aria-pressed="${pv.d === "full"}">Full text</button></div>
-      <div id="pvbody"></div>
-      <details class="texsrc"><summary>All versions at a glance</summary>
+      <h3 id="prompt-versions">All versions at a glance</h3>
         <div class="tablewrap"><table><thead><tr><th>Version</th><th>What changed (the script's notes)</th><th class="n">Words: zero-shot</th><th class="n">few-shot</th><th>In Phase 6</th></tr></thead><tbody>
-        ${R.prompts.map((p) => `<tr><td><b>${esc(p.v)}</b></td><td class="small">${esc(p.changed)}${draftNum(p.changed)}</td><td class="n">${fmt(p.zs.words)}</td><td class="n">${fmt(p.fs.words)}</td><td class="small">${runIn.has(p.v) ? "yes" : "—"}${[...topV].some((x) => x.startsWith(p.v + " ")) ? " " + chip("yes", "top 3") : ""}</td></tr>`).join("")}
-        </tbody></table></div></details>
+        ${R.prompts.map((p) => `<tr><td><b>${esc(p.v)}</b></td><td class="small">${esc(p.changed)}</td><td class="n">${fmt(p.zs.words)}</td><td class="n">${fmt(p.fs.words)}</td><td class="small">${runIn.has(p.v) ? "yes" : "—"}${[...topV].some((x) => x.startsWith(p.v + " ")) ? " " + chip("yes", "top 3") : ""}</td></tr>`).join("")}
+        </tbody></table></div>
+      <h3>The prompt text</h3>
+      <div class="palpick" role="group" aria-label="Prompt version"><span class="label">Version</span>${V.map((v) => `<button type="button" data-pv="${esc(v)}" aria-pressed="${v === pv.v}">${esc(v)}</button>`).join("")}</div>
+      <div class="palpick" role="group" aria-label="Test"><span class="label">Test</span><button type="button" data-pt="zs" aria-pressed="${pv.t === "zs"}">zero-shot</button><button type="button" data-pt="fs" aria-pressed="${pv.t === "fs"}">few-shot</button></div>
+      <div id="pvbody"></div>
       <h3 id="prompt-examples">The few-shot examples, in the order shown</h3>
       ${dlLine(() => ["few_shot_examples.csv", ["position", "paper_id", "title", "shown_with_the_answer", "coders_final_decision"], R.few.map((f) => [f.position, f.paper_id, f.title, f.shown_with_the_answer, f.coders_final_decision])], "Download this table (CSV)", "6_recall/prompts/few_shot_examples.csv")}
       <div class="tablewrap"><table><thead><tr><th class="n">#</th><th>Paper</th><th>Title</th><th>Answer shown</th><th>The coders' final decision</th></tr></thead><tbody>
@@ -1707,15 +1704,10 @@
         </tbody></table></div></details>`;
     // the prompt versions: the choice is kept in the address (?pv=, pt=, pd=)
     const drawPrompt = (remember) => {
-      const i = V.indexOf(pv.v), p = R.prompts[i], x = p[pv.t], prev = i > 0 ? V[i - 1] : "";
-      const body = pv.d === "diff" && prev ? diffHtml(x.diff) : esc(x.text);
-      main.querySelector("#pvbody").innerHTML = `<p class="small"><b>${esc(p.v)}</b>, ${pv.t === "zs" ? "zero-shot" : "few-shot"}: ${fmt(x.words)} words${runIn.has(p.v) ? "; used in Phase 6" : ""}${topV.has(p.v + " " + (pv.t === "zs" ? "zero-shot" : "few-shot")) ? " " + chip("yes", "the top 3 runs") : ""}.
-        ${pv.d === "diff" ? (prev ? `Marked: the changes against ${esc(prev)} (<ins>added</ins>, <del>removed</del>).` : "The first version (nothing to compare with).") : ""}</p>
-        <p class="note"><b>What changed</b> (the script's notes): ${esc(p.changed)}${draftNum(p.changed)}</p>
-        <pre class="ptext">${body}</pre>`;
+      const i = V.indexOf(pv.v), p = R.prompts[i], x = p[pv.t];
+      main.querySelector("#pvbody").innerHTML = `<pre class="ptext">${esc(x.text)}</pre>`;
       main.querySelectorAll("[data-pv]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pv === pv.v)));
       main.querySelectorAll("[data-pt]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pt === pv.t)));
-      main.querySelectorAll("[data-pd]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pd === pv.d)));
       if (!remember) return;
       const u = new URLSearchParams(location.search); u.set("pv", pv.v); u.set("pt", pv.t); u.set("pd", pv.d);
       history.replaceState(history.state, "", location.pathname + "?" + u.toString() + "#prompt-versions");

@@ -16,7 +16,7 @@ one); the other 9 were removed before coding. 6 papers were used to develop the 
 
 * **`coding_guidelines.md`** — the rules page of the deep-coding tool, with its saved versions.
 * **`coded_papers.csv`** — one row per coded paper: title, authors, venue and year (final corpus, from the paper's
-  bibliography), reference number in the paper, DOI/URL, how it entered coding (seed / culling stage), coding status
+  bibliography), DOI/URL, how it entered coding (seed / culling stage), coding status
   and **how that status was determined**, coders, each coder's relevance vote, consensus record, Appendix F number,
   dates.
 * **`coding_decisions.csv`** — one row per paper × question (3,058 rows): `coder_1_code`, `coder_2_code` (raw, as

@@ -131,7 +131,7 @@ VENUE_SHORT = {
 
 # ------------------------------------------------------------------------------------------- the design
 # Rows: grouped by the consensus code of years_list; the years up to FIRST_GROUP_END form one group
-# (2016 and 2017 have one paper each); inside a group by first author's surname, then reference number.
+# (2016 and 2017 have one paper each); inside a group by first author's surname, then paper id.
 FIRST_GROUP_END = 2018
 # Theme columns. At least MIN_PAPERS papers per theme column makes the tabular about 9.7 in wide at \scriptsize;
 # no threshold up to the cap THRESHOLD_CAP reaches the 7 in target (at 8 it is still about 8.5 in). The threshold is
@@ -445,10 +445,7 @@ def make_rows(papers, dec, warnings, fixes):
             label, label_tex = f"{first} and {second}", f"{tex(first)} and {tex(second)}"
         else:
             label, label_tex = first, tex(first)
-        ref = (p.get("reference_number_in_paper") or "").strip()
-        m = re.fullmatch(r"\[(\d+)\]", ref)
-        if not m:
-            warnings.append(f"{pid}: reference number {ref!r} is not like [n]")
+        ref, m = "", None       # the paper's reference numbers are not used (they change with the paper)
         code = dec[pid]["years_list"]["consensus_code"]
         years = [norm(x) for x in items(code)]
         year = int(years[0]) if len(years) == 1 and years[0].isdigit() else None
@@ -469,7 +466,7 @@ def make_rows(papers, dec, warnings, fixes):
         if not link:
             warnings.append(f"{pid}: no DOI or URL; the row is not linked")
         rows.append({
-            "paper_id": pid, "label": f"{label} {ref}", "label_tex": f"{label_tex}~{tex(ref)}", "reference": ref,
+            "paper_id": pid, "label": label, "label_tex": label_tex, "reference": ref,
             "link": link,
             "ref_no": int(m.group(1)) if m else 10 ** 6,
             "sort": (sort_name, int(m.group(1)) if m else 10 ** 6, pid),
